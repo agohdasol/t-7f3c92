@@ -1875,6 +1875,7 @@
       else if(type==='company'&&companyUI){icon.innerHTML=companyUI.logo(symbol,28);}
       else if(type==='mc'){const glyph=doc.createElement('i');glyph.className='ri-mc';glyph.textContent=symbol;icon.appendChild(glyph);}
       else if(type==='wc'&&doc.defaultView?.WhiteCastleVisual?.icon){icon.innerHTML=doc.defaultView.WhiteCastleVisual.icon(symbol);}
+      else if(idOf(game)==='andromedasedge'&&doc.defaultView?.AEBoardUI&&['에너지','나노카본'].includes(name)){icon.innerHTML=doc.defaultView.AEBoardUI.resourceIcon(name==='에너지'?'energy':'nanocarbon');}
       else icon.textContent=type==='wc'?name:symbol;
       label.className='ri-name';label.textContent=name;detail.textContent=note;
       term.appendChild(icon);term.appendChild(label);row.appendChild(term);row.appendChild(detail);list.appendChild(row);
