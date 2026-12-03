@@ -18,6 +18,7 @@
   catalog.galacticcruise=['갤럭틱 크루즈','galacticcruise-save-v1','GalacticCruise'];
   catalog.sweetlands=['스위트 랜드','sweetlands-save-v1','SweetLands'];
   catalog.barrage=['버라지','barrage-save-v1','Barrage'];
+  catalog.greenwood=['그린우드','greenwood-save-v1','Greenwood'];
   const gamesByKey=Object.fromEntries(Object.entries(catalog).map(([id,c])=>[c[1],id]));
   const difficulty={easy:'쉬움',normal:'보통',hard:'어려움'},species={mascamites:'마스카마이트',anomalies:'이상현상',oumuamua:'오우무아무아',centaurians:'센타우리안',exertians:'엑서티안',amoeba:'아메바',glyphids:'글리피드',arkhos:'아르코스'};
   const now=()=>new Date().toISOString(),uid=game=>game+'-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,12);
@@ -28,7 +29,7 @@
   function metadata(game,s,fresh=false){const old=s[META];if(validMeta(old,game))return copy(old);return {version:1,game,id:s.result?'legacy-'+game+'-'+hash(JSON.stringify([s.seed,s.result])):uid(game),startedAt:fresh?now():null,endedAt:null,full:fresh,turns:0,playerTurns:Array((s.players||[{}]).length).fill(0),lastTurn:null};}
   function actor(game,s){return ['container','ostia','andromedasedge','seti','shackleton','bloodhunt','whitecastle'].includes(game)?s.active:s.current??0;}
   function turnToken(game,s,a,method){
-    if(s.result||s.tutorial||game==='gaia'||game==='nippon'||game==='galacticcruise'||game==='sweetlands'||game==='barrage')return null;
+    if(s.result||s.tutorial||game==='gaia'||game==='nippon'||game==='galacticcruise'||game==='sweetlands'||game==='barrage'||game==='greenwood')return null;
     if(game==='distilled'&&['mash','distiller','result-next'].includes(typeof a==='string'?a.split(':')[0]:a?.type))return null;
     if(game==='kanban'&&s.order?.[s.index]===-1)return null;
     if(game==='whitecastle')return a?.type==='place-die'?'turn-'+s.turn:null;
@@ -53,7 +54,7 @@
   }
   function after(game,b,s,a,method){if(!s||typeof s!=='object')return s;const m=metadata(game,b),token=turnToken(game,b,a,method);
     if(token!==null&&token!==m.lastTurn){m.lastTurn=token;m.turns++;const who=actor(game,b);if(integer(who)&&who<m.playerTurns.length)m.playerTurns[who]++;}
-    if(game==='gaia'||game==='nippon'||game==='galacticcruise'||game==='sweetlands'||game==='barrage'){m.turns=s.turn;m.playerTurns=s.players.map(p=>p.turns);}
+    if(game==='gaia'||game==='nippon'||game==='galacticcruise'||game==='sweetlands'||game==='barrage'||game==='greenwood'){m.turns=s.turn;m.playerTurns=s.players.map(p=>p.turns);}
     if(s.result&&!b.result)m.endedAt=now();else if(!s.result)m.endedAt=null;
     s[META]=m;if(s.result)m.completed=snapshot(game,s);else delete m.completed;return s;
   }
@@ -65,7 +66,8 @@
   function settings(game,s){const result=[],add=(label,value)=>{if(value!==null&&value!==undefined&&value!=='')result.push({label,value:String(value)});},yes=x=>x?'사용':'사용 안 함';
     const ais=(s.players||[]).filter(p=>p.isAI);if(ais.length){const ds=[...new Set(ais.map(p=>p.difficulty||s.difficulty||s.options?.difficulty||'normal'))];result.splice(0,result.length,...result.filter(x=>x.label!=='AI 난이도'));add('AI 난이도',ds.map(d=>difficulty[d]||d).join(' · '));}
     add('배치 시드',s.seed??s.options?.seed);
-    if(game==='barrage'){const d=root.Barrage?.D;add('게임 구성','본판 · 숙련자 규칙');if(s.players.some(p=>p.officer==='mahiri')&&s.extraOfficers?.length)add('마히리 복사용 간부',s.extraOfficers.map(id=>d?.officers.find(o=>o.id===id)?.name||id).join(' · '));add('첫 플레이어',s.players[s.initialFirst]?.name);add('목표 타일',d?.objectives.find(x=>x.id===s.objective)?.detail||s.objective);add('라운드 보너스',s.bonus.map(id=>d?.bonusTiles.find(x=>x.id===id)?.name||id).join(' → '));add('강 원류',s.sources.map(x=>x.id+': '+(d?.headstreamTiles.find(t=>t.id===x.tile)?.water.join('/')||x.tile)).join(' · '));for(const p of s.players){add(p.name+'의 회사',d?.nations.find(x=>x.id===p.nation)?.name||p.nation);add(p.name+'의 간부',d?.officers.find(x=>x.id===p.officer)?.name||p.officer);}}
+    if(game==='greenwood'){add('게임 모드',s.mode==='clan'?'클랜 모드':'기본 모드');add('잠수함',s.submarine+'번');add('첫 플레이어',s.players[s.initialFirst]?.name);for(const p of s.players)add(p.name+'의 구출팀',p.clan==='basic'?'기본 보드':root.Greenwood?.D.clans.find(c=>c.id===p.clan)?.nameKo||p.clan);}
+    else if(game==='barrage'){const d=root.Barrage?.D;add('게임 구성','본판 · 숙련자 규칙');if(s.players.some(p=>p.officer==='mahiri')&&s.extraOfficers?.length)add('마히리 복사용 간부',s.extraOfficers.map(id=>d?.officers.find(o=>o.id===id)?.name||id).join(' · '));add('첫 플레이어',s.players[s.initialFirst]?.name);add('목표 타일',d?.objectives.find(x=>x.id===s.objective)?.detail||s.objective);add('라운드 보너스',s.bonus.map(id=>d?.bonusTiles.find(x=>x.id===id)?.name||id).join(' → '));add('강 원류',s.sources.map(x=>x.id+': '+(d?.headstreamTiles.find(t=>t.id===x.tile)?.water.join('/')||x.tile)).join(' · '));for(const p of s.players){add(p.name+'의 회사',d?.nations.find(x=>x.id===p.nation)?.name||p.nation);add(p.name+'의 간부',d?.officers.find(x=>x.id===p.officer)?.name||p.officer);}}
     else if(game==='sweetlands'){const d=root.SweetLands?.D;add('게임 구성','본판 · 공통 지도 A면 · 기본 기술 12종');add('첫 플레이어',s.players[s.initialFirst]?.name);add('변동 차례',yes(s.options.variableOrder));for(const p of s.players)add(p.name+'의 캐릭터',d?.characters.find(c=>c.id===p.character)?.nameKo||p.character);add('최종 비교',s.finalGoals.map(i=>(d?.finalGoalsKo[i]||i)+' · 중립 '+(d?.finalNeutral[i]||'')).join(' / '));add('이정표',s.goals.map(g=>(g.id+1)+(g.side?'B':'A')).join(' · '));}
     else if(game==='galacticcruise'){const d=root.GalacticCruise?.D;add('게임 구성','본판'+(s.options.advancements?' · 진보':'')+(s.options.accommodations?' · 숙박 시설':''));add('설계도',s.options.specializedBlueprints?'특화 설계도':s.options.cabinMatching?'객실 일치':'본판');add('고급 기술',yes(s.options.advancedTechnology));add('장소 보너스',yes(s.options.locationBonuses));add('시작 업그레이드',s.options.startingUpgrades?'한국어 초판 33장':'사용 안 함');add('첫 플레이어',s.players[s.initialFirst].name);add('전문가',d?.expertsById[s.expert]?.textKo||s.expert);add('기술',s.technologies.map(t=>d?.technologiesById[t.id]?.nameKo||t.id).join(' · '));add('회사 목표',d?.companyGoalsById[s.companyGoal]?.goals.map(g=>g.nameKo).join(' · ')||s.companyGoal);add('행동 배치',s.locations.map(l=>l.actions.map(k=>d?.actions[k]?.name||k).join(' + ')).join(' / '));add('손님 보너스',Object.entries(s.guestBonuses).map(([k,v])=>(d?.labels[k]||k)+': '+(d?.labels[v]||v)).join(' / '));for(const p of s.players)if(p.startChosen)add(p.name+' 시작 업그레이드',d?.startingUpgradesById[p.startChosen]?.nameKo||p.startChosen);}
     else if(game==='nippon'){add('게임 구성','본판'+(s.options.lateFactories?' · 후반 공장':'')+(s.options.commonGoals?' · 공통 목표':''));add('공장 면',s.options.randomSides?'A/B 무작위':'A면');add('첫 플레이어',s.players[s.initialFirst]?.name);for(const p of s.players){const d=root.NipponData||root.NipponEngine?.D;add(p.name+'의 시작 조건',(d?.startingA.find(a=>a.id===p.startA)?.textKo||p.startA)+' / '+(root.NipponEngine?.startBText?.(d?.startingB.find(b=>b.id===p.startB))||p.startB));}if(s.options.commonGoals)add('시대별 공통 목표',s.commonGoals.map(a=>a.map(k=>root.NipponData?.labels[k]||k).join(', ')).join(' / '));add('수요 배치',s.regions.map(r=>r.markets.map(m=>m.demandId+'@'+m.rotation).join(', ')).join(' / '));}
