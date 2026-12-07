@@ -1,5 +1,5 @@
 (function(root){'use strict';
-const KEYS=['solo-completed-games-v1','solo-history-cloud-journal-v1','solo-history-cloud-connection-v1'];
+const KEYS=['solo-completed-games-v1','solo-history-cloud-journal-v1','solo-history-cloud-connection-v1','solo-progress-cloud-v1','solo-progress-backup-v1','solo-progress-backup-recovery-v1'];
 function storageError(e){return /quota|exceeded|storage.*full/i.test(e?.name+' '+e?.message)?Error('기기의 기록 저장 공간이 부족합니다. 기존 기록과 전송 대기분은 보존했습니다. 기록 백업 후 다시 시도해 주세요.'):e;}
 function create({storage,indexedDB=root.indexedDB,notify=()=>{},database='board-table-history-v1'}={}){
  const cache=new Map(KEYS.map(k=>[k,storage.getItem(k)])),dirty=new Map();let db=null,lastError=null,chain=Promise.resolve(),loaded=false;
