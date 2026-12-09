@@ -23,6 +23,7 @@
   catalog.deckers=['덱커스','deckers-save-v1','DeckersEngine'];
   catalog.nusfjord=['누스피요르드','nusfjord-save-v1','Nusfjord'];
   catalog.marcopolo=['마르코 폴로의 발자취','marcopolo-save-v1','MarcoPolo'];
+  catalog.northamericanrailways=['노스 아메리칸 레일웨이즈','northamericanrailways-save-v1','NorthAmericanRailways'];
   const gamesByKey=Object.fromEntries(Object.entries(catalog).map(([id,c])=>[c[1],id]));
   const difficulty={easy:'쉬움',normal:'보통',hard:'어려움'},species={mascamites:'마스카마이트',anomalies:'이상현상',oumuamua:'오우무아무아',centaurians:'센타우리안',exertians:'엑서티안',amoeba:'아메바',glyphids:'글리피드',arkhos:'아르코스'};
   const now=()=>new Date().toISOString(),uid=game=>game+'-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,12);
@@ -31,8 +32,9 @@
   function hash(x){let n=2166136261;for(const c of x)n=Math.imul(n^c.charCodeAt(0),16777619);return(n>>>0).toString(36);}
   function validMeta(m,game){return m&&m.version===1&&m.game===game&&typeof m.id==='string'&&m.id.length<150&&integer(m.turns)&&Array.isArray(m.playerTurns)&&m.playerTurns.every(integer)&&(m.startedAt===null||validDate(m.startedAt))&&(m.endedAt===null||validDate(m.endedAt));}
   function metadata(game,s,fresh=false){const old=s[META];if(validMeta(old,game))return copy(old);return {version:1,game,id:s.result?'legacy-'+game+'-'+hash(JSON.stringify([s.seed,s.result])):uid(game),startedAt:fresh?now():null,endedAt:null,full:fresh,turns:0,playerTurns:Array((s.players||[{}]).length).fill(0),lastTurn:null};}
-  function actor(game,s){return ['container','ostia','andromedasedge','seti','shackleton','bloodhunt','whitecastle'].includes(game)?s.active:s.current??0;}
+  function actor(game,s){if(game==='northamericanrailways')return s.offer?s.companies[s.offer.company].director:s.current;return ['container','ostia','andromedasedge','seti','shackleton','bloodhunt','whitecastle'].includes(game)?s.active:s.current??0;}
   function turnToken(game,s,a,method){
+    if(game==='northamericanrailways')return s.result||a?.type==='next'?null:'choice-'+s.turn;
     if(game==='nusfjord'||game==='marcopolo')return s.phase==='work'&&!s.queue?.length&&(a?.type==='end'||game==='nusfjord'&&a?.type==='pass')?'turn-'+s.turn:null;
     if(game==='deckers')return s.phase==='action'&&s.turn>0?'turn-'+s.turn:null;
     if(s.result||s.tutorial||game==='gaia'||game==='nippon'||game==='galacticcruise'||game==='sweetlands'||game==='barrage'||game==='greenwood'||game==='gangster')return null;
@@ -72,7 +74,8 @@
   function settings(game,s){const result=[],add=(label,value)=>{if(value!==null&&value!==undefined&&value!=='')result.push({label,value:String(value)});},yes=x=>x?'사용':'사용 안 함';
     const ais=(s.players||[]).filter(p=>p.isAI);if(ais.length){const ds=[...new Set(ais.map(p=>p.difficulty||s.difficulty||s.options?.difficulty||'normal'))];result.splice(0,result.length,...result.filter(x=>x.label!=='AI 난이도'));add('AI 난이도',ds.map(d=>difficulty[d]||d).join(' · '));}
     add('배치 시드',s.seed??s.options?.seed);
-    if(game==='nusfjord'){add('게임 구성','기본판 · '+(s.players.length===1?'솔로':'경쟁 게임'));add('건물 덱',root.NusfjordData?.decks[s.deck]||s.deck);if(s.players.length===1)add('솔로 난도',s.advanced?'상급 · 일꾼 3색':'일반 · 일꾼 2색');}
+    if(game==='northamericanrailways'){add('게임 구성','2016 원작 기본판 · 도시 36장');add('금액 단위','$100');}
+    else if(game==='nusfjord'){add('게임 구성','기본판 · '+(s.players.length===1?'솔로':'경쟁 게임'));add('건물 덱',root.NusfjordData?.decks[s.deck]||s.deck);if(s.players.length===1)add('솔로 난도',s.advanced?'상급 · 일꾼 3색':'일반 · 일꾼 2색');}
     else if(game==='marcopolo'){add('게임 구성','2015년 원작 기본판');add('선택 방식',s.advanced?'인물 선택 · 목표 4장 중 2장':'입문 인물 배치 · 목표 2장');add('인물',s.players.map(p=>root.MarcoPoloData?.characters.find(c=>c.id===p.character)?.name||p.character).join(' · '));}
     else if(game==='deckers'){const d=root.DeckersData;add('게임 구성','기본판 전체 · 협력 게임');add('SMC',d?.smcs.find(x=>x.id===s.smc)?.name||s.smc);add('덱커',s.players.map(p=>d?.profiles.find(x=>x.id===p.profile)?.name||p.profile).join(' · '));add('분할 서버',yes(s.variants.fragmented));add('패킷 토큰',yes(s.variants.packets));add('SMC 업그레이드',s.variants.upgrade?String(s.variants.upgrade/10):'기본');}
     else if(game==='gangster'){add('게임 구성','플레이테 갱스터 · '+(s.players.length===2?'두 색씩 맡는 2인 게임':s.players.length+'인 게임'));add('구역 타일',s.layout==='example'?'확인된 예시 배치':'직접 지정');add('첫 플레이어',s.players[s.initialFirst]?.name);}
@@ -111,9 +114,10 @@
     return result;
   }
   function snapshot(game,s){if(!catalog[game]||!s?.result||s.tutorial)return null;const m=metadata(game,s),r=s.result,people=s.players||[{name:'나',isAI:false}],winners=game==='deckers'?(r.win?people.map((p,i)=>i):[]):(game==='distilled'?s.winners:null)||r.winners||('winner'in r?[r.winner]:game==='etchinstone'?(r.win?[0]:[]):[]);
-    let scoreLabel=game==='deckers'?'협력 결과':game==='nusfjord'&&s.players.length===1?'솔로 점수':'최종 점수';const rows=game==='distilled'&&Array.isArray(r)?r:r.rows||r.ranking||r.scores||r.breakdown||[];
+    let scoreLabel=game==='northamericanrailways'?'최종 자산 ($)':game==='deckers'?'협력 결과':game==='nusfjord'&&s.players.length===1?'솔로 점수':'최종 점수';const rows=game==='distilled'&&Array.isArray(r)?r:r.rows||r.ranking||r.scores||r.breakdown||[];
     const players=people.map((p,id)=>{const row=rows.find((x,k)=>(x.id??x.player??k)===id)||{};let score=row.total??row.score??row.vp;
       const detail=[];
+      if(game==='northamericanrailways'){detail.push({label:'현금 ($)',value:String(row.parts?.cash??0)},{label:'대륙 횡단 보너스 ($)',value:String(row.parts?.liquidation??0)});}
       if(game==='nusfjord'||game==='marcopolo'){const labels=game==='nusfjord'?{buildings:'건물',ships:'선박',shares:'발행 주식',gold:'금화',empty:'빈 건물 칸',unissued:'미발행 주식'}:{during:'진행 점수',character:'인물 보너스',goals:'목표 완성',goalCities:'목표 도시 수',coins:'동전',beijing:'베이징',goods:'남은 상품',contracts:'최다 완료 계약'};for(const [key,label]of Object.entries(labels))detail.push({label,value:String(row.parts?.[key]??0)});}
       if(game==='barrage'){for(const[k,label]of Object.entries({tracked:'누적 승점',objective:'목표 타일',resources:'남은 기계류·크레딧',water:'남은 물방울'}))detail.push({label,value:String(row[k]??0)});detail.push({label:'발전 횟수',value:String(p.stats.productions)},{label:'완수한 계약',value:String(p.fulfilled.length)},{label:'라운드별 발전량',value:p.stats.rounds.map(r=>r.energy).join(' / ')});}
       if(game==='sweetlands'){for(const[k,label]of Object.entries({own:'누적 승점',city:'도시 점수 환산',port:'항구',milestones:'이정표',competition:'최종 비교'}))detail.push({label,value:String(row[k]??0)});detail.push({label:'번영 트랙 점수',value:(row.pros||[]).join(' / ')});}
@@ -129,7 +133,7 @@
       if(score===undefined&&finite(p.vp))score=p.vp;
       return {id,name:String(p.name||'플레이어 '+(id+1)),isAI:!!p.isAI,difficulty:p.isAI?(p.difficulty||s.difficulty||s.options?.difficulty||'normal'):null,score:finite(score)?score:null,winner:winners.includes(id),turns:m.full?m.playerTurns[id]??0:null,details:detail};
     });
-    let turns=m.full?{total:m.turns,exact:true,unit:game==='manila'?'조력자 배치·패스 차례':game==='hellas'?'행동 선택':'플레이어 턴'}:fallbackTurns(game,s);
+    let turns=m.full?{total:m.turns,exact:true,unit:game==='manila'?'조력자 배치·패스 차례':game==='hellas'||game==='northamericanrailways'?'행동 선택':'플레이어 턴'}:fallbackTurns(game,s);
     return {version:1,id:m.id,game,gameName:catalog[game][0],startedAt:m.startedAt,endedAt:m.endedAt,recordedAt:now(),turns:turns.total,turnUnit:turns.unit,turnsExact:turns.exact,scoreLabel,players,settings:settings(game,s),outcome:game==='nusfjord'&&s.players.length===1?'솔로 점수':game==='deckers'?(r.win?'협력 승리':'패배'):game==='etchinstone'?(r.win?'승리':'패배'):'완료',reason:String(r.reason||r.cause||''),durationMs:m.startedAt&&m.endedAt?Math.max(0,Date.parse(m.endedAt)-Date.parse(m.startedAt)):null};
   }
   function validRecord(r){return r&&r.version===1&&typeof r.id==='string'&&r.id.length<=150&&catalog[r.game]&&typeof r.gameName==='string'&&typeof r.scoreLabel==='string'&&typeof r.turnUnit==='string'&&validDate(r.recordedAt)&&(r.durationMs===null||finite(r.durationMs)&&r.durationMs>=0)&&Array.isArray(r.players)&&r.players.length>=1&&r.players.length<=5&&r.players.every(p=>typeof p.name==='string'&&p.name.length<150&&typeof p.isAI==='boolean'&&(p.score===null||finite(p.score))&&typeof p.winner==='boolean'&&(p.turns===null||integer(p.turns)))&&Array.isArray(r.settings)&&r.settings.length<100&&r.settings.every(x=>typeof x.label==='string'&&typeof x.value==='string')&&(r.startedAt===null||validDate(r.startedAt))&&(r.endedAt===null||validDate(r.endedAt))&&(r.turns===null||integer(r.turns));}
