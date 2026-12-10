@@ -1,0 +1,659 @@
+{
+  "revision": "2026-12-10-barrage-r4",
+  "engineTests": {
+    "games": 60,
+    "perPlayerCount": 20,
+    "negativeResources": 0,
+    "invalidStates": 0,
+    "capacityViolations": 0,
+    "effectCount": 184,
+    "undefinedLabels": 0,
+    "protectedDataUnchanged": true,
+    "results": [
+      {
+        "players": 2,
+        "seed": 0,
+        "steps": 153,
+        "scores": [
+          92,
+          93
+        ]
+      },
+      {
+        "players": 2,
+        "seed": 1,
+        "steps": 118,
+        "scores": [
+          54,
+          39
+        ]
+      },
+      {
+        "players": 2,
+        "seed": 2,
+        "steps": 125,
+        "scores": [
+          83,
+          42
+        ]
+      },
+      {
+        "players": 2,
+        "seed": 3,
+        "steps": 120,
+        "scores": [
+          72,
+          41
+        ]
+      },
+      {
+        "players": 2,
+        "seed": 4,
+        "steps": 127,
+        "scores": [
+          41,
+          74
+        ]
+      },
+      {
+        "players": 2,
+        "seed": 5,
+        "steps": 136,
+        "scores": [
+          45,
+          68
+        ]
+      },
+      {
+        "players": 2,
+        "seed": 6,
+        "steps": 110,
+        "scores": [
+          25,
+          74
+        ]
+      },
+      {
+        "players": 2,
+        "seed": 7,
+        "steps": 136,
+        "scores": [
+          63,
+          56
+        ]
+      },
+      {
+        "players": 2,
+        "seed": 8,
+        "steps": 123,
+        "scores": [
+          72,
+          34
+        ]
+      },
+      {
+        "players": 2,
+        "seed": 9,
+        "steps": 135,
+        "scores": [
+          88,
+          71
+        ]
+      },
+      {
+        "players": 2,
+        "seed": 10,
+        "steps": 134,
+        "scores": [
+          88,
+          66
+        ]
+      },
+      {
+        "players": 2,
+        "seed": 11,
+        "steps": 127,
+        "scores": [
+          82,
+          91
+        ]
+      },
+      {
+        "players": 2,
+        "seed": 12,
+        "steps": 139,
+        "scores": [
+          98,
+          38
+        ]
+      },
+      {
+        "players": 2,
+        "seed": 13,
+        "steps": 132,
+        "scores": [
+          75,
+          77
+        ]
+      },
+      {
+        "players": 2,
+        "seed": 14,
+        "steps": 126,
+        "scores": [
+          91,
+          63
+        ]
+      },
+      {
+        "players": 2,
+        "seed": 15,
+        "steps": 122,
+        "scores": [
+          32,
+          38
+        ]
+      },
+      {
+        "players": 2,
+        "seed": 16,
+        "steps": 128,
+        "scores": [
+          72,
+          84
+        ]
+      },
+      {
+        "players": 2,
+        "seed": 17,
+        "steps": 140,
+        "scores": [
+          87,
+          89
+        ]
+      },
+      {
+        "players": 2,
+        "seed": 18,
+        "steps": 127,
+        "scores": [
+          84,
+          52
+        ]
+      },
+      {
+        "players": 2,
+        "seed": 19,
+        "steps": 135,
+        "scores": [
+          54,
+          104
+        ]
+      },
+      {
+        "players": 3,
+        "seed": 0,
+        "steps": 205,
+        "scores": [
+          95,
+          44,
+          82
+        ]
+      },
+      {
+        "players": 3,
+        "seed": 1,
+        "steps": 195,
+        "scores": [
+          64,
+          83,
+          66
+        ]
+      },
+      {
+        "players": 3,
+        "seed": 2,
+        "steps": 183,
+        "scores": [
+          74,
+          45,
+          57
+        ]
+      },
+      {
+        "players": 3,
+        "seed": 3,
+        "steps": 168,
+        "scores": [
+          70,
+          61,
+          28
+        ]
+      },
+      {
+        "players": 3,
+        "seed": 4,
+        "steps": 177,
+        "scores": [
+          66,
+          40,
+          50
+        ]
+      },
+      {
+        "players": 3,
+        "seed": 5,
+        "steps": 174,
+        "scores": [
+          54,
+          25,
+          46
+        ]
+      },
+      {
+        "players": 3,
+        "seed": 6,
+        "steps": 165,
+        "scores": [
+          47,
+          74,
+          26
+        ]
+      },
+      {
+        "players": 3,
+        "seed": 7,
+        "steps": 186,
+        "scores": [
+          64,
+          25,
+          50
+        ]
+      },
+      {
+        "players": 3,
+        "seed": 8,
+        "steps": 181,
+        "scores": [
+          25,
+          66,
+          100
+        ]
+      },
+      {
+        "players": 3,
+        "seed": 9,
+        "steps": 174,
+        "scores": [
+          58,
+          68,
+          26
+        ]
+      },
+      {
+        "players": 3,
+        "seed": 10,
+        "steps": 192,
+        "scores": [
+          45,
+          92,
+          62
+        ]
+      },
+      {
+        "players": 3,
+        "seed": 11,
+        "steps": 170,
+        "scores": [
+          38,
+          36,
+          70
+        ]
+      },
+      {
+        "players": 3,
+        "seed": 12,
+        "steps": 183,
+        "scores": [
+          38,
+          83,
+          35
+        ]
+      },
+      {
+        "players": 3,
+        "seed": 13,
+        "steps": 183,
+        "scores": [
+          58,
+          73,
+          46
+        ]
+      },
+      {
+        "players": 3,
+        "seed": 14,
+        "steps": 190,
+        "scores": [
+          75,
+          16,
+          33
+        ]
+      },
+      {
+        "players": 3,
+        "seed": 15,
+        "steps": 173,
+        "scores": [
+          51,
+          30,
+          24
+        ]
+      },
+      {
+        "players": 3,
+        "seed": 16,
+        "steps": 189,
+        "scores": [
+          68,
+          93,
+          44
+        ]
+      },
+      {
+        "players": 3,
+        "seed": 17,
+        "steps": 189,
+        "scores": [
+          69,
+          71,
+          56
+        ]
+      },
+      {
+        "players": 3,
+        "seed": 18,
+        "steps": 185,
+        "scores": [
+          74,
+          46,
+          75
+        ]
+      },
+      {
+        "players": 3,
+        "seed": 19,
+        "steps": 177,
+        "scores": [
+          46,
+          61,
+          9
+        ]
+      },
+      {
+        "players": 4,
+        "seed": 0,
+        "steps": 250,
+        "scores": [
+          34,
+          60,
+          55,
+          34
+        ]
+      },
+      {
+        "players": 4,
+        "seed": 1,
+        "steps": 227,
+        "scores": [
+          44,
+          47,
+          43,
+          30
+        ]
+      },
+      {
+        "players": 4,
+        "seed": 2,
+        "steps": 236,
+        "scores": [
+          42,
+          26,
+          49,
+          76
+        ]
+      },
+      {
+        "players": 4,
+        "seed": 3,
+        "steps": 240,
+        "scores": [
+          66,
+          41,
+          58,
+          61
+        ]
+      },
+      {
+        "players": 4,
+        "seed": 4,
+        "steps": 243,
+        "scores": [
+          44,
+          53,
+          91,
+          28
+        ]
+      },
+      {
+        "players": 4,
+        "seed": 5,
+        "steps": 233,
+        "scores": [
+          55,
+          60,
+          25,
+          44
+        ]
+      },
+      {
+        "players": 4,
+        "seed": 6,
+        "steps": 231,
+        "scores": [
+          47,
+          32,
+          49,
+          60
+        ]
+      },
+      {
+        "players": 4,
+        "seed": 7,
+        "steps": 220,
+        "scores": [
+          7,
+          36,
+          51,
+          53
+        ]
+      },
+      {
+        "players": 4,
+        "seed": 8,
+        "steps": 234,
+        "scores": [
+          43,
+          106,
+          52,
+          32
+        ]
+      },
+      {
+        "players": 4,
+        "seed": 9,
+        "steps": 248,
+        "scores": [
+          55,
+          74,
+          42,
+          74
+        ]
+      },
+      {
+        "players": 4,
+        "seed": 10,
+        "steps": 249,
+        "scores": [
+          64,
+          68,
+          35,
+          88
+        ]
+      },
+      {
+        "players": 4,
+        "seed": 11,
+        "steps": 236,
+        "scores": [
+          76,
+          20,
+          11,
+          10
+        ]
+      },
+      {
+        "players": 4,
+        "seed": 12,
+        "steps": 246,
+        "scores": [
+          99,
+          48,
+          35,
+          24
+        ]
+      },
+      {
+        "players": 4,
+        "seed": 13,
+        "steps": 244,
+        "scores": [
+          49,
+          49,
+          56,
+          54
+        ]
+      },
+      {
+        "players": 4,
+        "seed": 14,
+        "steps": 254,
+        "scores": [
+          83,
+          28,
+          40,
+          76
+        ]
+      },
+      {
+        "players": 4,
+        "seed": 15,
+        "steps": 225,
+        "scores": [
+          25,
+          21,
+          55,
+          43
+        ]
+      },
+      {
+        "players": 4,
+        "seed": 16,
+        "steps": 212,
+        "scores": [
+          70,
+          22,
+          54,
+          30
+        ]
+      },
+      {
+        "players": 4,
+        "seed": 17,
+        "steps": 233,
+        "scores": [
+          60,
+          60,
+          25,
+          20
+        ]
+      },
+      {
+        "players": 4,
+        "seed": 18,
+        "steps": 233,
+        "scores": [
+          52,
+          73,
+          62,
+          43
+        ]
+      },
+      {
+        "players": 4,
+        "seed": 19,
+        "steps": 238,
+        "scores": [
+          49,
+          51,
+          43,
+          55
+        ]
+      }
+    ]
+  },
+  "saveVersion": 1,
+  "oldRevisionRetained": true,
+  "otherGameFilesUnchanged": true,
+  "browserViewports": [
+    [
+      375,
+      812
+    ],
+    [
+      1440,
+      900
+    ]
+  ],
+  "touchEmulation": [
+    {
+      "game": "barrage-r4",
+      "width": 375,
+      "height": 812,
+      "vertical": true,
+      "horizontal": true,
+      "diagonal": true,
+      "pinch": true
+    },
+    {
+      "game": "barrage-r4",
+      "width": 812,
+      "height": 375,
+      "vertical": true,
+      "horizontal": true,
+      "diagonal": true,
+      "pinch": true
+    }
+  ],
+  "physicalIOSAndroidChecked": false,
+  "riverRoutes": 10,
+  "conduitRoutes": 20,
+  "svgSamples": 80960,
+  "sheetStates": [
+    "collapsed",
+    "half",
+    "full"
+  ],
+  "mobileTouchAction": "pan-x pan-y",
+  "protectedEngineAIAndRulesUnchanged": true
+}
