@@ -1,0 +1,460 @@
+{
+  "revision": "2026-12-11-barrage-expansions-r6",
+  "scope": {
+    "included": [
+      "The Leeghwater Project",
+      "The Far Companies",
+      "The Geological Factor",
+      "Executive Officer Promos A–E",
+      "The Nile Affair",
+      "The Colorado Connection"
+    ],
+    "excludedByRequest": [
+      "The Duel",
+      "5th Player Expansion"
+    ],
+    "pending": [
+      {
+        "name": "The China Challenge",
+        "reason": "Four printed China company income spaces cannot be reliably transcribed from available source images. China map remains disabled."
+      },
+      {
+        "name": "Earned Authority",
+        "reason": "Detailed officer rules are not confirmed in the available public materials."
+      }
+    ]
+  },
+  "compatibility": {
+    "baseDataUnchanged": true,
+    "baseRulesUnchanged": true,
+    "otherGameReferencesUnchanged": true,
+    "existingSavesRetained": true,
+    "expansionsApplyToNewGames": true
+  },
+  "sources": [
+    {
+      "name": "레이흐바터르 프로젝트 공식 한국어 규칙서",
+      "url": "https://storage.craniocreations.it/media/product_downloads/39/492/Barrage_LWP_Rulebook_KOR_Low.pdf"
+    },
+    {
+      "name": "The Far Companies official rules",
+      "url": "https://cdn.shopify.com/s/files/1/1010/2246/6379/files/Barrage_-_The_Far_Companies_ENG_-_Rulebook_Compressed.pdf?v=1784712519"
+    },
+    {
+      "name": "The Nile Affair official rules",
+      "url": "https://cdn.shopify.com/s/files/1/1010/2246/6379/files/Barrage_Nilo_Rules_ENG_compressed.pdf?v=1784712634"
+    },
+    {
+      "name": "The Colorado Connection official rules",
+      "url": "https://cdn.shopify.com/s/files/1/1010/2246/6379/files/Barrage_Colorado_Rules_ENG_low.pdf?v=1784708399"
+    },
+    {
+      "name": "Sammelbecken collected geology and promo rules",
+      "url": "https://www.feuerland-spiele.de/fileadmin/game/Wasserkraft/Exp_5_Sammelbecken/Regel_Sammelbecken_DE_V6.pdf"
+    },
+    {
+      "name": "Component reference cross-check",
+      "url": "https://ludex.dev/barrage/cards/"
+    }
+  ],
+  "validation": {
+    "ruleChecks": {
+      "passed": 30,
+      "tests": [
+        "No expansion keeps the legacy save shape",
+        "Expansion settings survive JSON and do not leak into a second game",
+        "Ordinary building construction invests machinery, without taking its action",
+        "Building actions use printed engineers and the right-side fee",
+        "Margot may repeat an already used building",
+        "External Work slots remain independent",
+        "Leslie invests Work machinery and can still discard while her technology is busy",
+        "Japan may build a free-standing elevation but never raise it",
+        "Japan and Graziano have capacity three for Base plus Elevation",
+        "Brazil column five permanently discards extra machinery outside the Wheel",
+        "Paid Brazil income is optional and spends the printed amount",
+        "Geology extra machinery is paid on free builds without rotating",
+        "Angelo can waive the geological cost twice per round",
+        "Wu produces without consuming stored water",
+        "Simone spends one shared energy budget across multiple contracts",
+        "Architect alone grants an immediate second turn",
+        "Amir can flow pending-source water immediately or place immediate water in a dam",
+        "Excamixers are invested and returned by the Wheel",
+        "Gennaro adds a construction after four company construction spaces",
+        "Franz deducts the energy requirement of a fulfilled contract",
+        "Nile adds two scheduled water drops at source B",
+        "Nile irrigation consumes one water and retains its printed irrigation points",
+        "A Colorado bridge locks ordinary elevations",
+        "Colorado settlement road payments go to bridge owners with one VP per crossed bridge",
+        "Octavius combines several dams in a single production",
+        "Japan chains connected systems and does not consume intermediate stored water",
+        "The geological plus-four powerhouse does not offer contract fulfilment",
+        "Advanced building technology II waives either machinery type",
+        "Copied Franz energy is restored at the start of the next round",
+        "All map routes have distinct parallel lanes and stay on the canvas"
+      ]
+    },
+    "fullGames": {
+      "completed": 29,
+      "games": [
+        {
+          "seed": "all-base20",
+          "players": 2,
+          "map": "base",
+          "steps": 107,
+          "scores": [
+            59,
+            85
+          ]
+        },
+        {
+          "seed": "all-base21",
+          "players": 2,
+          "map": "base",
+          "steps": 124,
+          "scores": [
+            59,
+            54
+          ]
+        },
+        {
+          "seed": "all-base30",
+          "players": 3,
+          "map": "base",
+          "steps": 175,
+          "scores": [
+            39,
+            100,
+            68
+          ]
+        },
+        {
+          "seed": "all-base31",
+          "players": 3,
+          "map": "base",
+          "steps": 184,
+          "scores": [
+            72,
+            105,
+            33
+          ]
+        },
+        {
+          "seed": "all-base40",
+          "players": 4,
+          "map": "base",
+          "steps": 222,
+          "scores": [
+            40,
+            42,
+            30,
+            103
+          ]
+        },
+        {
+          "seed": "all-base41",
+          "players": 4,
+          "map": "base",
+          "steps": 228,
+          "scores": [
+            80,
+            61,
+            65,
+            36
+          ]
+        },
+        {
+          "seed": "all-nile20",
+          "players": 2,
+          "map": "nile",
+          "steps": 141,
+          "scores": [
+            82,
+            114
+          ]
+        },
+        {
+          "seed": "all-nile21",
+          "players": 2,
+          "map": "nile",
+          "steps": 142,
+          "scores": [
+            98,
+            71
+          ]
+        },
+        {
+          "seed": "all-nile30",
+          "players": 3,
+          "map": "nile",
+          "steps": 197,
+          "scores": [
+            66,
+            93,
+            72
+          ]
+        },
+        {
+          "seed": "all-nile31",
+          "players": 3,
+          "map": "nile",
+          "steps": 202,
+          "scores": [
+            56,
+            84,
+            58
+          ]
+        },
+        {
+          "seed": "all-nile40",
+          "players": 4,
+          "map": "nile",
+          "steps": 273,
+          "scores": [
+            98,
+            113,
+            63,
+            55
+          ]
+        },
+        {
+          "seed": "all-nile41",
+          "players": 4,
+          "map": "nile",
+          "steps": 266,
+          "scores": [
+            78,
+            86,
+            50,
+            75
+          ]
+        },
+        {
+          "seed": "all-colorado20",
+          "players": 2,
+          "map": "colorado",
+          "steps": 140,
+          "scores": [
+            96,
+            103
+          ]
+        },
+        {
+          "seed": "all-colorado21",
+          "players": 2,
+          "map": "colorado",
+          "steps": 129,
+          "scores": [
+            100,
+            84
+          ]
+        },
+        {
+          "seed": "all-colorado30",
+          "players": 3,
+          "map": "colorado",
+          "steps": 183,
+          "scores": [
+            73,
+            94,
+            70
+          ]
+        },
+        {
+          "seed": "all-colorado31",
+          "players": 3,
+          "map": "colorado",
+          "steps": 182,
+          "scores": [
+            65,
+            131,
+            46
+          ]
+        },
+        {
+          "seed": "all-colorado40",
+          "players": 4,
+          "map": "colorado",
+          "steps": 232,
+          "scores": [
+            81,
+            68,
+            54,
+            74
+          ]
+        },
+        {
+          "seed": "all-colorado41",
+          "players": 4,
+          "map": "colorado",
+          "steps": 208,
+          "scores": [
+            85,
+            72,
+            58,
+            52
+          ]
+        },
+        {
+          "seed": "single-leeghwater",
+          "players": 3,
+          "map": "base",
+          "steps": 185,
+          "scores": [
+            80,
+            44,
+            77
+          ]
+        },
+        {
+          "seed": "single-far",
+          "players": 3,
+          "map": "base",
+          "steps": 183,
+          "scores": [
+            38,
+            81,
+            62
+          ]
+        },
+        {
+          "seed": "single-geology",
+          "players": 3,
+          "map": "base",
+          "steps": 169,
+          "scores": [
+            73,
+            84,
+            54
+          ]
+        },
+        {
+          "seed": "single-promoA",
+          "players": 3,
+          "map": "base",
+          "steps": 191,
+          "scores": [
+            85,
+            53,
+            56
+          ]
+        },
+        {
+          "seed": "single-promoB",
+          "players": 3,
+          "map": "base",
+          "steps": 170,
+          "scores": [
+            59,
+            75,
+            29
+          ]
+        },
+        {
+          "seed": "single-promoC",
+          "players": 3,
+          "map": "base",
+          "steps": 180,
+          "scores": [
+            57,
+            62,
+            46
+          ]
+        },
+        {
+          "seed": "single-promoD",
+          "players": 3,
+          "map": "base",
+          "steps": 190,
+          "scores": [
+            28,
+            61,
+            49
+          ]
+        },
+        {
+          "seed": "single-promoE",
+          "players": 3,
+          "map": "base",
+          "steps": 193,
+          "scores": [
+            97,
+            77,
+            54
+          ]
+        },
+        {
+          "seed": "legacy-2",
+          "players": 2,
+          "map": "base",
+          "steps": 140,
+          "scores": [
+            90,
+            103
+          ]
+        },
+        {
+          "seed": "legacy-3",
+          "players": 3,
+          "map": "base",
+          "steps": 177,
+          "scores": [
+            43,
+            73,
+            42
+          ]
+        },
+        {
+          "seed": "legacy-4",
+          "players": 4,
+          "map": "base",
+          "steps": 246,
+          "scores": [
+            82,
+            45,
+            28,
+            61
+          ]
+        }
+      ]
+    },
+    "compiledBundleBrowsers": {
+      "widths": [
+        375,
+        1440
+      ],
+      "cases": [
+        "legacy",
+        "base",
+        "nile",
+        "colorado"
+      ],
+      "passed": 8,
+      "checks": [
+        "resume",
+        "legal action descriptions",
+        "expansion status",
+        "new-game setup submission",
+        "option persistence",
+        "Promo E geology dependency"
+      ]
+    },
+    "shelfIntegration": {
+      "widths": [
+        375,
+        1440
+      ],
+      "passed": true,
+      "checks": [
+        "legacy Barrage resume",
+        "durable storage bridge",
+        "Barrage map layout",
+        "SETI resume and layout",
+        "SETI setup and handoff privacy"
+      ]
+    },
+    "limitations": [
+      "Browser checks use isolated desktop Chromium with viewport emulation; physical Android/iOS hardware was not tested.",
+      "Simulation and regression scenarios do not exhaust every possible interaction."
+    ]
+  }
+}
