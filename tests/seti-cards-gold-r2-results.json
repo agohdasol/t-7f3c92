@@ -1,0 +1,87 @@
+{
+  "revision": "2026-12-10-seti-cards-gold-r2",
+  "viewports": [
+    "375x812",
+    "1440x900"
+  ],
+  "checks": [
+    "existing version 1 save resumes",
+    "every hand card remains in list",
+    "full effect text matches card promo-drake",
+    "effect visible before card selection promo-drake",
+    "effect wraps in the card without clipping promo-drake",
+    "effect text remains readable promo-drake",
+    "card height includes entire effect promo-drake",
+    "full effect text matches card 117",
+    "effect visible before card selection 117",
+    "effect wraps in the card without clipping 117",
+    "effect text remains readable 117",
+    "card height includes entire effect 117",
+    "full effect text matches card 131",
+    "effect visible before card selection 131",
+    "effect wraps in the card without clipping 131",
+    "effect text remains readable 131",
+    "card height includes entire effect 131",
+    "full effect text matches card SA.27",
+    "effect visible before card selection SA.27",
+    "effect wraps in the card without clipping SA.27",
+    "effect text remains readable SA.27",
+    "card height includes entire effect SA.27",
+    "full effect text matches card 130",
+    "effect visible before card selection 130",
+    "effect wraps in the card without clipping 130",
+    "effect text remains readable 130",
+    "card height includes entire effect 130",
+    "long effects wrap across multiple visible lines",
+    "focus and hover keep effect in the list",
+    "card selection still opens full details",
+    "reading cards does not alter game state",
+    "gold scoring button is at the top of personal board",
+    "gold scoring overview opens",
+    "all four public gold scoring tiles visible before claiming",
+    "tile name and full condition 0",
+    "all selection rates and owners shown 0",
+    "current or preview score matches game engine 0",
+    "claimed state matches player 0",
+    "tile name and full condition 1",
+    "all selection rates and owners shown 1",
+    "current or preview score matches game engine 1",
+    "claimed state matches player 1",
+    "tile name and full condition 2",
+    "all selection rates and owners shown 2",
+    "current or preview score matches game engine 2",
+    "claimed state matches player 2",
+    "tile name and full condition 3",
+    "all selection rates and owners shown 3",
+    "current or preview score matches game engine 3",
+    "claimed state matches player 3",
+    "organization scoring marker is shown separately",
+    "selection timing and unclaimed score explanation shown",
+    "gold overview has no horizontal overflow",
+    "gold overview is read-only",
+    "shared menu stays singular with gold dialog",
+    "gold overview close works",
+    "board-info gold tab is also available",
+    "no runtime errors"
+  ],
+  "protectedFiles": [
+    {
+      "name": "data.js",
+      "sha256": "d5c979db5c49730d19fc4a78de7927a70e34cf03a47f303e173023b724345da5",
+      "unchanged": true
+    },
+    {
+      "name": "engine.js",
+      "sha256": "d54093365b8764791f0eb89b775505bf366ee7b7b893097ef0d7316b8a7d9fe6",
+      "unchanged": true
+    },
+    {
+      "name": "ai.js",
+      "sha256": "23191b443f714c0ce4c697cf1bf8a1ed5c0f6cba0cb7082e2686aa9eba0b2563",
+      "unchanged": true
+    }
+  ],
+  "limitations": [
+    "Chrome mobile emulation; no physical Android or iOS device available"
+  ]
+}
