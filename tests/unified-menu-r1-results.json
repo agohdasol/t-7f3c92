@@ -1,0 +1,1934 @@
+{
+  "version": "2026-12-10-unified-menu-r1",
+  "scope": "Shared menu only. All other index blocks and game asset references are unchanged.",
+  "checks": [
+    "One common launcher; 44px touch target; fixed top-right position",
+    "No visible native menu launchers or overlapping game controls",
+    "Original game settings handlers reachable via shared menu",
+    "Common cloud continuation, game picker, records, and library actions",
+    "Launcher remains fixed during game dialogs and scrolling",
+    "Arkham and Marvel Champions checked after entering a game",
+    "Existing SETI and Barrage v1 saves resume; storage bridge intact"
+  ],
+  "limitations": [
+    "Chrome mobile emulation and desktop; no physical Android or iOS device available"
+  ],
+  "results": [
+    {
+      "width": 375,
+      "height": 812,
+      "rows": [
+        {
+          "id": "tkid",
+          "launcher": {
+            "x": 323,
+            "y": 4,
+            "width": 44,
+            "height": 44
+          },
+          "nativeLaunchers": 0,
+          "utilities": [
+            {
+              "key": "rules-button",
+              "label": "게임 안내"
+            },
+            {
+              "key": "new-button",
+              "label": "새 게임"
+            }
+          ],
+          "proxy": false
+        },
+        {
+          "id": "cm",
+          "launcher": {
+            "x": 323,
+            "y": 4,
+            "width": 44,
+            "height": 44
+          },
+          "nativeLaunchers": 0,
+          "utilities": [
+            {
+              "key": "rules-button",
+              "label": "게임 안내"
+            },
+            {
+              "key": "new-button",
+              "label": "새 게임"
+            }
+          ],
+          "proxy": false
+        },
+        {
+          "id": "container",
+          "launcher": {
+            "x": 323,
+            "y": 4,
+            "width": 44,
+            "height": 44
+          },
+          "nativeLaunchers": 0,
+          "utilities": [
+            {
+              "key": "rules",
+              "label": "규칙"
+            },
+            {
+              "key": "export",
+              "label": "저장 내보내기"
+            },
+            {
+              "key": "import",
+              "label": "불러오기"
+            },
+            {
+              "key": "new-game",
+              "label": "새 게임"
+            }
+          ],
+          "proxy": false
+        },
+        {
+          "id": "manila",
+          "launcher": {
+            "x": 323,
+            "y": 4,
+            "width": 44,
+            "height": 44
+          },
+          "nativeLaunchers": 1,
+          "utilities": [
+            {
+              "key": "rules",
+              "label": "게임 안내"
+            },
+            {
+              "key": "새 게임",
+              "label": "새 게임"
+            },
+            {
+              "key": "records",
+              "label": "전체 보기"
+            },
+            {
+              "key": "menu",
+              "label": "게임 설정·저장"
+            }
+          ],
+          "proxy": true
+        },
+        {
+          "id": "hellas",
+          "launcher": {
+            "x": 323,
+            "y": 4,
+            "width": 44,
+            "height": 44
+          },
+          "nativeLaunchers": 1,
+          "utilities": [
+            {
+              "key": "rules",
+              "label": "규칙"
+            },
+            {
+              "key": "새 게임",
+              "label": "새 게임"
+            },
+            {
+              "key": "records",
+              "label": "전체 보기"
+            },
+            {
+              "key": "menu",
+              "label": "게임 설정·저장"
+            }
+          ],
+          "proxy": true
+        },
+        {
+          "id": "redcathedral",
+          "launcher": {
+            "x": 323,
+            "y": 4,
+            "width": 44,
+            "height": 44
+          },
+          "nativeLaunchers": 2,
+          "utilities": [
+            {
+              "key": "menu",
+              "label": "게임 설정·저장"
+            },
+            {
+              "key": "records",
+              "label": "전체"
+            },
+            {
+              "key": "rules",
+              "label": "규칙"
+            }
+          ],
+          "proxy": true
+        },
+        {
+          "id": "ostia",
+          "launcher": {
+            "x": 323,
+            "y": 4,
+            "width": 44,
+            "height": 44
+          },
+          "nativeLaunchers": 3,
+          "utilities": [
+            {
+              "key": "settings",
+              "label": "게임 설정·저장"
+            },
+            {
+              "key": "records",
+              "label": "전체 보기"
+            },
+            {
+              "key": "rules",
+              "label": "규칙"
+            }
+          ],
+          "proxy": true
+        },
+        {
+          "id": "hanami",
+          "launcher": {
+            "x": 323,
+            "y": 4,
+            "width": 44,
+            "height": 44
+          },
+          "nativeLaunchers": 3,
+          "utilities": [
+            {
+              "key": "settings",
+              "label": "게임 설정·저장"
+            },
+            {
+              "key": "records",
+              "label": "전체 보기"
+            },
+            {
+              "key": "rules",
+              "label": "규칙"
+            }
+          ],
+          "proxy": true
+        },
+        {
+          "id": "rebirth",
+          "launcher": {
+            "x": 323,
+            "y": 4,
+            "width": 44,
+            "height": 44
+          },
+          "nativeLaunchers": 3,
+          "utilities": [
+            {
+              "key": "settings",
+              "label": "게임 설정·저장"
+            },
+            {
+              "key": "records",
+              "label": "전체 보기"
+            },
+            {
+              "key": "rules",
+              "label": "규칙"
+            }
+          ],
+          "proxy": true
+        },
+        {
+          "id": "etchinstone",
+          "launcher": {
+            "x": 323,
+            "y": 4,
+            "width": 44,
+            "height": 44
+          },
+          "nativeLaunchers": 2,
+          "utilities": [
+            {
+              "key": "settings",
+              "label": "게임 설정·저장"
+            },
+            {
+              "key": "records",
+              "label": "전체 보기"
+            },
+            {
+              "key": "rules",
+              "label": "규칙"
+            }
+          ],
+          "proxy": true
+        },
+        {
+          "id": "teotihuacan",
+          "launcher": {
+            "x": 323,
+            "y": 4,
+            "width": 44,
+            "height": 44
+          },
+          "nativeLaunchers": 2,
+          "utilities": [
+            {
+              "key": "settings",
+              "label": "게임 설정·저장"
+            },
+            {
+              "key": "records",
+              "label": "전체"
+            },
+            {
+              "key": "rules",
+              "label": "규칙"
+            }
+          ],
+          "proxy": true
+        },
+        {
+          "id": "stupormundi",
+          "launcher": {
+            "x": 323,
+            "y": 4,
+            "width": 44,
+            "height": 44
+          },
+          "nativeLaunchers": 2,
+          "utilities": [
+            {
+              "key": "settings",
+              "label": "게임 설정·저장"
+            },
+            {
+              "key": "records",
+              "label": "전체"
+            },
+            {
+              "key": "rules",
+              "label": "규칙"
+            }
+          ],
+          "proxy": true
+        },
+        {
+          "id": "andromedasedge",
+          "launcher": {
+            "x": 323,
+            "y": 4,
+            "width": 44,
+            "height": 44
+          },
+          "nativeLaunchers": 1,
+          "utilities": [
+            {
+              "key": "settings",
+              "label": "게임 설정·저장"
+            },
+            {
+              "key": "records",
+              "label": "전체"
+            },
+            {
+              "key": "rules",
+              "label": "규칙"
+            }
+          ],
+          "proxy": true
+        },
+        {
+          "id": "worldorder",
+          "launcher": {
+            "x": 323,
+            "y": 4,
+            "width": 44,
+            "height": 44
+          },
+          "nativeLaunchers": 1,
+          "utilities": [
+            {
+              "key": "settings",
+              "label": "게임 설정·저장"
+            },
+            {
+              "key": "history",
+              "label": "전체"
+            },
+            {
+              "key": "rules",
+              "label": "규칙"
+            }
+          ],
+          "proxy": true
+        },
+        {
+          "id": "greatlibrary",
+          "launcher": {
+            "x": 323,
+            "y": 4,
+            "width": 44,
+            "height": 44
+          },
+          "nativeLaunchers": 1,
+          "utilities": [
+            {
+              "key": "settings",
+              "label": "게임 설정·저장"
+            },
+            {
+              "key": "records",
+              "label": "기록"
+            },
+            {
+              "key": "rules",
+              "label": "규칙"
+            }
+          ],
+          "proxy": true
+        },
+        {
+          "id": "seti",
+          "launcher": {
+            "x": 323,
+            "y": 4,
+            "width": 44,
+            "height": 44
+          },
+          "nativeLaunchers": 2,
+          "utilities": [
+            {
+              "key": "settings",
+              "label": "게임 설정·저장"
+            },
+            {
+              "key": "records",
+              "label": "기록"
+            }
+          ],
+          "proxy": true
+        },
+        {
+          "id": "mlem",
+          "launcher": {
+            "x": 323,
+            "y": 4,
+            "width": 44,
+            "height": 44
+          },
+          "nativeLaunchers": 2,
+          "utilities": [
+            {
+              "key": "map",
+              "label": "전체 보드"
+            },
+            {
+              "key": "menu",
+              "label": "게임 설정·저장"
+            },
+            {
+              "key": "playback",
+              "label": "AI 속도 · 일시 정지"
+            },
+            {
+              "key": "records",
+              "label": "전체 보기"
+            },
+            {
+              "key": "rules",
+              "label": "규칙"
+            }
+          ],
+          "proxy": true
+        },
+        {
+          "id": "shackleton",
+          "launcher": {
+            "x": 323,
+            "y": 4,
+            "width": 44,
+            "height": 44
+          },
+          "nativeLaunchers": 1,
+          "utilities": [
+            {
+              "key": "menu",
+              "label": "게임 설정·저장"
+            },
+            {
+              "key": "records",
+              "label": "기록"
+            },
+            {
+              "key": "rules",
+              "label": "규칙"
+            },
+            {
+              "key": "playback",
+              "label": "◷ AI 속도"
+            }
+          ],
+          "proxy": true
+        },
+        {
+          "id": "bloodhunt",
+          "launcher": {
+            "x": 323,
+            "y": 4,
+            "width": 44,
+            "height": 44
+          },
+          "nativeLaunchers": 1,
+          "utilities": [
+            {
+              "key": "menu",
+              "label": "게임 설정·저장"
+            },
+            {
+              "key": "records",
+              "label": "기록"
+            },
+            {
+              "key": "rules",
+              "label": "규칙"
+            },
+            {
+              "key": "playback",
+              "label": "◷ AI 속도"
+            }
+          ],
+          "proxy": true
+        },
+        {
+          "id": "whitecastle",
+          "launcher": {
+            "x": 323,
+            "y": 4,
+            "width": 44,
+            "height": 44
+          },
+          "nativeLaunchers": 1,
+          "utilities": [
+            {
+              "key": "menu",
+              "label": "게임 설정·저장"
+            },
+            {
+              "key": "records",
+              "label": "기록"
+            },
+            {
+              "key": "rules",
+              "label": "규칙"
+            },
+            {
+              "key": "playback",
+              "label": "AI 속도"
+            }
+          ],
+          "proxy": true
+        },
+        {
+          "id": "kanban",
+          "launcher": {
+            "x": 323,
+            "y": 4,
+            "width": 44,
+            "height": 44
+          },
+          "nativeLaunchers": 1,
+          "utilities": [
+            {
+              "key": "menu",
+              "label": "게임 설정·저장"
+            },
+            {
+              "key": "playback",
+              "label": "AI 속도"
+            },
+            {
+              "key": "records",
+              "label": "기록"
+            },
+            {
+              "key": "rules",
+              "label": "규칙"
+            }
+          ],
+          "proxy": true
+        },
+        {
+          "id": "gaia",
+          "launcher": {
+            "x": 323,
+            "y": 4,
+            "width": 44,
+            "height": 44
+          },
+          "nativeLaunchers": 1,
+          "utilities": [
+            {
+              "key": "menu",
+              "label": "게임 설정·저장"
+            },
+            {
+              "key": "records",
+              "label": "기록"
+            },
+            {
+              "key": "rules",
+              "label": "규칙"
+            },
+            {
+              "key": "playback",
+              "label": "AI 속도"
+            }
+          ],
+          "proxy": true
+        },
+        {
+          "id": "marvelchampions",
+          "launcher": {
+            "x": 323,
+            "y": 4,
+            "width": 44,
+            "height": 44
+          },
+          "nativeLaunchers": 1,
+          "utilities": [
+            {
+              "key": "menu",
+              "label": "게임 설정·저장"
+            },
+            {
+              "key": "log",
+              "label": "기록"
+            }
+          ],
+          "proxy": true
+        },
+        {
+          "id": "arkham",
+          "launcher": {
+            "x": 323,
+            "y": 4,
+            "width": 44,
+            "height": 44
+          },
+          "nativeLaunchers": 1,
+          "utilities": [
+            {
+              "key": "log",
+              "label": "기록"
+            },
+            {
+              "key": "menu",
+              "label": "게임 설정·저장"
+            }
+          ],
+          "proxy": true
+        },
+        {
+          "id": "barcelona",
+          "launcher": {
+            "x": 323,
+            "y": 4,
+            "width": 44,
+            "height": 44
+          },
+          "nativeLaunchers": 1,
+          "utilities": [
+            {
+              "key": "menu",
+              "label": "게임 설정·저장"
+            },
+            {
+              "key": "records",
+              "label": "기록"
+            },
+            {
+              "key": "rules",
+              "label": "규칙"
+            },
+            {
+              "key": "playback",
+              "label": "◷ AI 속도"
+            }
+          ],
+          "proxy": true
+        },
+        {
+          "id": "distilled",
+          "launcher": {
+            "x": 323,
+            "y": 4,
+            "width": 44,
+            "height": 44
+          },
+          "nativeLaunchers": 1,
+          "utilities": [
+            {
+              "key": "menu",
+              "label": "게임 설정·저장"
+            },
+            {
+              "key": "records",
+              "label": "기록"
+            },
+            {
+              "key": "rules",
+              "label": "규칙"
+            },
+            {
+              "key": "playback",
+              "label": "AI 속도"
+            }
+          ],
+          "proxy": true
+        },
+        {
+          "id": "nippon",
+          "launcher": {
+            "x": 323,
+            "y": 4,
+            "width": 44,
+            "height": 44
+          },
+          "nativeLaunchers": 1,
+          "utilities": [
+            {
+              "key": "menu",
+              "label": "게임 설정·저장"
+            },
+            {
+              "key": "records",
+              "label": "기록"
+            },
+            {
+              "key": "rules",
+              "label": "규칙"
+            },
+            {
+              "key": "playback",
+              "label": "AI 속도"
+            }
+          ],
+          "proxy": true
+        },
+        {
+          "id": "galacticcruise",
+          "launcher": {
+            "x": 323,
+            "y": 4,
+            "width": 44,
+            "height": 44
+          },
+          "nativeLaunchers": 1,
+          "utilities": [
+            {
+              "key": "menu",
+              "label": "게임 설정·저장"
+            },
+            {
+              "key": "records",
+              "label": "☷ 기록"
+            },
+            {
+              "key": "rules",
+              "label": "규칙"
+            },
+            {
+              "key": "playback",
+              "label": "◷ AI 속도"
+            }
+          ],
+          "proxy": true
+        },
+        {
+          "id": "sweetlands",
+          "launcher": {
+            "x": 323,
+            "y": 4,
+            "width": 44,
+            "height": 44
+          },
+          "nativeLaunchers": 1,
+          "utilities": [
+            {
+              "key": "menu",
+              "label": "게임 설정·저장"
+            },
+            {
+              "key": "records",
+              "label": "기록"
+            },
+            {
+              "key": "rules",
+              "label": "규칙"
+            },
+            {
+              "key": "playback",
+              "label": "AI 속도"
+            }
+          ],
+          "proxy": true
+        },
+        {
+          "id": "barrage",
+          "launcher": {
+            "x": 323,
+            "y": 4,
+            "width": 44,
+            "height": 44
+          },
+          "nativeLaunchers": 1,
+          "utilities": [
+            {
+              "key": "menu",
+              "label": "게임 설정·저장"
+            },
+            {
+              "key": "records",
+              "label": "기록"
+            },
+            {
+              "key": "playback",
+              "label": "AI 설정"
+            }
+          ],
+          "proxy": true
+        },
+        {
+          "id": "greenwood",
+          "launcher": {
+            "x": 323,
+            "y": 4,
+            "width": 44,
+            "height": 44
+          },
+          "nativeLaunchers": 1,
+          "utilities": [
+            {
+              "key": "menu",
+              "label": "게임 설정·저장"
+            },
+            {
+              "key": "records",
+              "label": "기록"
+            },
+            {
+              "key": "rules",
+              "label": "규칙"
+            },
+            {
+              "key": "playback",
+              "label": "AI 진행"
+            }
+          ],
+          "proxy": true
+        },
+        {
+          "id": "gangster",
+          "launcher": {
+            "x": 323,
+            "y": 4,
+            "width": 44,
+            "height": 44
+          },
+          "nativeLaunchers": 2,
+          "utilities": [
+            {
+              "key": "menu",
+              "label": "게임 설정·저장"
+            },
+            {
+              "key": "rules",
+              "label": "규칙·효과"
+            },
+            {
+              "key": "playback",
+              "label": "AI 진행"
+            }
+          ],
+          "proxy": true
+        },
+        {
+          "id": "deckers",
+          "launcher": {
+            "x": 323,
+            "y": 4,
+            "width": 44,
+            "height": 44
+          },
+          "nativeLaunchers": 1,
+          "utilities": [
+            {
+              "key": "menu",
+              "label": "게임 설정·저장"
+            },
+            {
+              "key": "playback",
+              "label": "AI 진행"
+            }
+          ],
+          "proxy": true
+        },
+        {
+          "id": "marcopolo",
+          "launcher": {
+            "x": 323,
+            "y": 4,
+            "width": 44,
+            "height": 44
+          },
+          "nativeLaunchers": 1,
+          "utilities": [
+            {
+              "key": "menu",
+              "label": "게임 설정·저장"
+            },
+            {
+              "key": "rules",
+              "label": "규칙·효과"
+            },
+            {
+              "key": "records",
+              "label": "진행 기록"
+            },
+            {
+              "key": "playback",
+              "label": "AI 진행"
+            }
+          ],
+          "proxy": true
+        },
+        {
+          "id": "nusfjord",
+          "launcher": {
+            "x": 323,
+            "y": 4,
+            "width": 44,
+            "height": 44
+          },
+          "nativeLaunchers": 1,
+          "utilities": [
+            {
+              "key": "menu",
+              "label": "게임 설정·저장"
+            },
+            {
+              "key": "rules",
+              "label": "규칙·효과"
+            },
+            {
+              "key": "records",
+              "label": "진행 기록"
+            },
+            {
+              "key": "playback",
+              "label": "AI 진행"
+            }
+          ],
+          "proxy": true
+        },
+        {
+          "id": "northamericanrailways",
+          "launcher": {
+            "x": 323,
+            "y": 4,
+            "width": 44,
+            "height": 44
+          },
+          "nativeLaunchers": 1,
+          "utilities": [
+            {
+              "key": "menu",
+              "label": "게임 설정·저장"
+            },
+            {
+              "key": "playback",
+              "label": "AI 설정"
+            },
+            {
+              "key": "rules",
+              "label": "규칙·카드"
+            },
+            {
+              "key": "records",
+              "label": "진행 기록"
+            }
+          ],
+          "proxy": true
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "rows": [
+        {
+          "id": "tkid",
+          "launcher": {
+            "x": 1388,
+            "y": 4,
+            "width": 44,
+            "height": 44
+          },
+          "nativeLaunchers": 0,
+          "utilities": [
+            {
+              "key": "rules-button",
+              "label": "게임 안내"
+            },
+            {
+              "key": "new-button",
+              "label": "새 게임"
+            }
+          ],
+          "proxy": false
+        },
+        {
+          "id": "cm",
+          "launcher": {
+            "x": 1388,
+            "y": 4,
+            "width": 44,
+            "height": 44
+          },
+          "nativeLaunchers": 0,
+          "utilities": [
+            {
+              "key": "rules-button",
+              "label": "게임 안내"
+            },
+            {
+              "key": "new-button",
+              "label": "새 게임"
+            }
+          ],
+          "proxy": false
+        },
+        {
+          "id": "container",
+          "launcher": {
+            "x": 1388,
+            "y": 4,
+            "width": 44,
+            "height": 44
+          },
+          "nativeLaunchers": 0,
+          "utilities": [
+            {
+              "key": "rules",
+              "label": "규칙"
+            },
+            {
+              "key": "export",
+              "label": "저장 내보내기"
+            },
+            {
+              "key": "import",
+              "label": "불러오기"
+            },
+            {
+              "key": "new-game",
+              "label": "새 게임"
+            }
+          ],
+          "proxy": false
+        },
+        {
+          "id": "manila",
+          "launcher": {
+            "x": 1388,
+            "y": 4,
+            "width": 44,
+            "height": 44
+          },
+          "nativeLaunchers": 1,
+          "utilities": [
+            {
+              "key": "rules",
+              "label": "게임 안내"
+            },
+            {
+              "key": "새 게임",
+              "label": "새 게임"
+            },
+            {
+              "key": "records",
+              "label": "전체 보기"
+            },
+            {
+              "key": "menu",
+              "label": "게임 설정·저장"
+            }
+          ],
+          "proxy": true
+        },
+        {
+          "id": "hellas",
+          "launcher": {
+            "x": 1388,
+            "y": 4,
+            "width": 44,
+            "height": 44
+          },
+          "nativeLaunchers": 1,
+          "utilities": [
+            {
+              "key": "rules",
+              "label": "규칙"
+            },
+            {
+              "key": "새 게임",
+              "label": "새 게임"
+            },
+            {
+              "key": "records",
+              "label": "전체 보기"
+            },
+            {
+              "key": "menu",
+              "label": "게임 설정·저장"
+            }
+          ],
+          "proxy": true
+        },
+        {
+          "id": "redcathedral",
+          "launcher": {
+            "x": 1388,
+            "y": 4,
+            "width": 44,
+            "height": 44
+          },
+          "nativeLaunchers": 2,
+          "utilities": [
+            {
+              "key": "menu",
+              "label": "게임 설정·저장"
+            },
+            {
+              "key": "records",
+              "label": "전체"
+            },
+            {
+              "key": "rules",
+              "label": "규칙"
+            }
+          ],
+          "proxy": true
+        },
+        {
+          "id": "ostia",
+          "launcher": {
+            "x": 1388,
+            "y": 4,
+            "width": 44,
+            "height": 44
+          },
+          "nativeLaunchers": 2,
+          "utilities": [
+            {
+              "key": "settings",
+              "label": "게임 설정·저장"
+            },
+            {
+              "key": "records",
+              "label": "전체 보기"
+            },
+            {
+              "key": "rules",
+              "label": "규칙"
+            }
+          ],
+          "proxy": true
+        },
+        {
+          "id": "hanami",
+          "launcher": {
+            "x": 1388,
+            "y": 4,
+            "width": 44,
+            "height": 44
+          },
+          "nativeLaunchers": 3,
+          "utilities": [
+            {
+              "key": "settings",
+              "label": "게임 설정·저장"
+            },
+            {
+              "key": "records",
+              "label": "전체 보기"
+            },
+            {
+              "key": "rules",
+              "label": "규칙"
+            }
+          ],
+          "proxy": true
+        },
+        {
+          "id": "rebirth",
+          "launcher": {
+            "x": 1388,
+            "y": 4,
+            "width": 44,
+            "height": 44
+          },
+          "nativeLaunchers": 3,
+          "utilities": [
+            {
+              "key": "settings",
+              "label": "게임 설정·저장"
+            },
+            {
+              "key": "records",
+              "label": "전체 보기"
+            },
+            {
+              "key": "rules",
+              "label": "규칙"
+            }
+          ],
+          "proxy": true
+        },
+        {
+          "id": "etchinstone",
+          "launcher": {
+            "x": 1388,
+            "y": 4,
+            "width": 44,
+            "height": 44
+          },
+          "nativeLaunchers": 2,
+          "utilities": [
+            {
+              "key": "settings",
+              "label": "게임 설정·저장"
+            },
+            {
+              "key": "records",
+              "label": "전체 보기"
+            },
+            {
+              "key": "rules",
+              "label": "규칙"
+            }
+          ],
+          "proxy": true
+        },
+        {
+          "id": "teotihuacan",
+          "launcher": {
+            "x": 1388,
+            "y": 4,
+            "width": 44,
+            "height": 44
+          },
+          "nativeLaunchers": 2,
+          "utilities": [
+            {
+              "key": "settings",
+              "label": "게임 설정·저장"
+            },
+            {
+              "key": "records",
+              "label": "전체"
+            },
+            {
+              "key": "rules",
+              "label": "규칙"
+            }
+          ],
+          "proxy": true
+        },
+        {
+          "id": "stupormundi",
+          "launcher": {
+            "x": 1388,
+            "y": 4,
+            "width": 44,
+            "height": 44
+          },
+          "nativeLaunchers": 2,
+          "utilities": [
+            {
+              "key": "settings",
+              "label": "게임 설정·저장"
+            },
+            {
+              "key": "records",
+              "label": "전체"
+            },
+            {
+              "key": "rules",
+              "label": "규칙"
+            }
+          ],
+          "proxy": true
+        },
+        {
+          "id": "andromedasedge",
+          "launcher": {
+            "x": 1388,
+            "y": 4,
+            "width": 44,
+            "height": 44
+          },
+          "nativeLaunchers": 1,
+          "utilities": [
+            {
+              "key": "settings",
+              "label": "게임 설정·저장"
+            },
+            {
+              "key": "records",
+              "label": "전체"
+            },
+            {
+              "key": "rules",
+              "label": "규칙"
+            }
+          ],
+          "proxy": true
+        },
+        {
+          "id": "worldorder",
+          "launcher": {
+            "x": 1388,
+            "y": 4,
+            "width": 44,
+            "height": 44
+          },
+          "nativeLaunchers": 1,
+          "utilities": [
+            {
+              "key": "settings",
+              "label": "게임 설정·저장"
+            },
+            {
+              "key": "history",
+              "label": "전체"
+            },
+            {
+              "key": "rules",
+              "label": "규칙"
+            }
+          ],
+          "proxy": true
+        },
+        {
+          "id": "greatlibrary",
+          "launcher": {
+            "x": 1388,
+            "y": 4,
+            "width": 44,
+            "height": 44
+          },
+          "nativeLaunchers": 1,
+          "utilities": [
+            {
+              "key": "settings",
+              "label": "게임 설정·저장"
+            },
+            {
+              "key": "records",
+              "label": "기록"
+            },
+            {
+              "key": "rules",
+              "label": "규칙"
+            }
+          ],
+          "proxy": true
+        },
+        {
+          "id": "seti",
+          "launcher": {
+            "x": 1388,
+            "y": 4,
+            "width": 44,
+            "height": 44
+          },
+          "nativeLaunchers": 2,
+          "utilities": [
+            {
+              "key": "settings",
+              "label": "게임 설정·저장"
+            },
+            {
+              "key": "records",
+              "label": "기록"
+            }
+          ],
+          "proxy": true
+        },
+        {
+          "id": "mlem",
+          "launcher": {
+            "x": 1388,
+            "y": 4,
+            "width": 44,
+            "height": 44
+          },
+          "nativeLaunchers": 2,
+          "utilities": [
+            {
+              "key": "map",
+              "label": "전체 보드"
+            },
+            {
+              "key": "menu",
+              "label": "게임 설정·저장"
+            },
+            {
+              "key": "playback",
+              "label": "AI 속도 · 일시 정지"
+            },
+            {
+              "key": "records",
+              "label": "전체 보기"
+            },
+            {
+              "key": "rules",
+              "label": "규칙"
+            }
+          ],
+          "proxy": true
+        },
+        {
+          "id": "shackleton",
+          "launcher": {
+            "x": 1388,
+            "y": 4,
+            "width": 44,
+            "height": 44
+          },
+          "nativeLaunchers": 1,
+          "utilities": [
+            {
+              "key": "menu",
+              "label": "게임 설정·저장"
+            },
+            {
+              "key": "records",
+              "label": "기록"
+            },
+            {
+              "key": "rules",
+              "label": "규칙"
+            },
+            {
+              "key": "playback",
+              "label": "◷ AI 속도"
+            }
+          ],
+          "proxy": true
+        },
+        {
+          "id": "bloodhunt",
+          "launcher": {
+            "x": 1388,
+            "y": 4,
+            "width": 44,
+            "height": 44
+          },
+          "nativeLaunchers": 1,
+          "utilities": [
+            {
+              "key": "menu",
+              "label": "게임 설정·저장"
+            },
+            {
+              "key": "records",
+              "label": "기록"
+            },
+            {
+              "key": "rules",
+              "label": "규칙"
+            },
+            {
+              "key": "playback",
+              "label": "◷ AI 속도"
+            }
+          ],
+          "proxy": true
+        },
+        {
+          "id": "whitecastle",
+          "launcher": {
+            "x": 1388,
+            "y": 4,
+            "width": 44,
+            "height": 44
+          },
+          "nativeLaunchers": 1,
+          "utilities": [
+            {
+              "key": "menu",
+              "label": "게임 설정·저장"
+            },
+            {
+              "key": "records",
+              "label": "기록"
+            },
+            {
+              "key": "rules",
+              "label": "규칙"
+            },
+            {
+              "key": "playback",
+              "label": "AI 속도"
+            }
+          ],
+          "proxy": true
+        },
+        {
+          "id": "kanban",
+          "launcher": {
+            "x": 1388,
+            "y": 4,
+            "width": 44,
+            "height": 44
+          },
+          "nativeLaunchers": 1,
+          "utilities": [
+            {
+              "key": "menu",
+              "label": "게임 설정·저장"
+            },
+            {
+              "key": "playback",
+              "label": "AI 속도"
+            },
+            {
+              "key": "records",
+              "label": "기록"
+            },
+            {
+              "key": "rules",
+              "label": "규칙"
+            }
+          ],
+          "proxy": true
+        },
+        {
+          "id": "gaia",
+          "launcher": {
+            "x": 1388,
+            "y": 4,
+            "width": 44,
+            "height": 44
+          },
+          "nativeLaunchers": 1,
+          "utilities": [
+            {
+              "key": "menu",
+              "label": "게임 설정·저장"
+            },
+            {
+              "key": "playback",
+              "label": "일시 정지"
+            },
+            {
+              "key": "records",
+              "label": "기록"
+            },
+            {
+              "key": "rules",
+              "label": "규칙"
+            }
+          ],
+          "proxy": true
+        },
+        {
+          "id": "marvelchampions",
+          "launcher": {
+            "x": 1388,
+            "y": 4,
+            "width": 44,
+            "height": 44
+          },
+          "nativeLaunchers": 1,
+          "utilities": [
+            {
+              "key": "menu",
+              "label": "게임 설정·저장"
+            },
+            {
+              "key": "log",
+              "label": "기록"
+            }
+          ],
+          "proxy": true
+        },
+        {
+          "id": "arkham",
+          "launcher": {
+            "x": 1388,
+            "y": 4,
+            "width": 44,
+            "height": 44
+          },
+          "nativeLaunchers": 1,
+          "utilities": [
+            {
+              "key": "log",
+              "label": "기록"
+            },
+            {
+              "key": "menu",
+              "label": "게임 설정·저장"
+            }
+          ],
+          "proxy": true
+        },
+        {
+          "id": "barcelona",
+          "launcher": {
+            "x": 1388,
+            "y": 4,
+            "width": 44,
+            "height": 44
+          },
+          "nativeLaunchers": 1,
+          "utilities": [
+            {
+              "key": "menu",
+              "label": "게임 설정·저장"
+            },
+            {
+              "key": "records",
+              "label": "기록"
+            },
+            {
+              "key": "rules",
+              "label": "규칙"
+            },
+            {
+              "key": "playback",
+              "label": "◷ AI 속도"
+            }
+          ],
+          "proxy": true
+        },
+        {
+          "id": "distilled",
+          "launcher": {
+            "x": 1388,
+            "y": 4,
+            "width": 44,
+            "height": 44
+          },
+          "nativeLaunchers": 1,
+          "utilities": [
+            {
+              "key": "menu",
+              "label": "게임 설정·저장"
+            },
+            {
+              "key": "records",
+              "label": "기록"
+            },
+            {
+              "key": "rules",
+              "label": "규칙"
+            },
+            {
+              "key": "playback",
+              "label": "AI 속도"
+            }
+          ],
+          "proxy": true
+        },
+        {
+          "id": "nippon",
+          "launcher": {
+            "x": 1388,
+            "y": 4,
+            "width": 44,
+            "height": 44
+          },
+          "nativeLaunchers": 1,
+          "utilities": [
+            {
+              "key": "menu",
+              "label": "게임 설정·저장"
+            },
+            {
+              "key": "records",
+              "label": "기록"
+            },
+            {
+              "key": "rules",
+              "label": "규칙"
+            },
+            {
+              "key": "playback",
+              "label": "AI 속도"
+            }
+          ],
+          "proxy": true
+        },
+        {
+          "id": "galacticcruise",
+          "launcher": {
+            "x": 1388,
+            "y": 4,
+            "width": 44,
+            "height": 44
+          },
+          "nativeLaunchers": 1,
+          "utilities": [
+            {
+              "key": "menu",
+              "label": "게임 설정·저장"
+            },
+            {
+              "key": "playback",
+              "label": "AI 진행 설정"
+            },
+            {
+              "key": "records",
+              "label": "☷ 기록"
+            },
+            {
+              "key": "rules",
+              "label": "규칙"
+            }
+          ],
+          "proxy": true
+        },
+        {
+          "id": "sweetlands",
+          "launcher": {
+            "x": 1388,
+            "y": 4,
+            "width": 44,
+            "height": 44
+          },
+          "nativeLaunchers": 1,
+          "utilities": [
+            {
+              "key": "menu",
+              "label": "게임 설정·저장"
+            },
+            {
+              "key": "records",
+              "label": "기록"
+            },
+            {
+              "key": "rules",
+              "label": "규칙"
+            },
+            {
+              "key": "playback",
+              "label": "AI 속도"
+            }
+          ],
+          "proxy": true
+        },
+        {
+          "id": "barrage",
+          "launcher": {
+            "x": 1388,
+            "y": 4,
+            "width": 44,
+            "height": 44
+          },
+          "nativeLaunchers": 1,
+          "utilities": [
+            {
+              "key": "menu",
+              "label": "게임 설정·저장"
+            },
+            {
+              "key": "records",
+              "label": "기록"
+            },
+            {
+              "key": "playback",
+              "label": "AI 설정"
+            }
+          ],
+          "proxy": true
+        },
+        {
+          "id": "greenwood",
+          "launcher": {
+            "x": 1388,
+            "y": 4,
+            "width": 44,
+            "height": 44
+          },
+          "nativeLaunchers": 1,
+          "utilities": [
+            {
+              "key": "menu",
+              "label": "게임 설정·저장"
+            },
+            {
+              "key": "records",
+              "label": "기록"
+            },
+            {
+              "key": "rules",
+              "label": "규칙"
+            },
+            {
+              "key": "playback",
+              "label": "AI 진행"
+            }
+          ],
+          "proxy": true
+        },
+        {
+          "id": "gangster",
+          "launcher": {
+            "x": 1388,
+            "y": 4,
+            "width": 44,
+            "height": 44
+          },
+          "nativeLaunchers": 2,
+          "utilities": [
+            {
+              "key": "menu",
+              "label": "게임 설정·저장"
+            },
+            {
+              "key": "rules",
+              "label": "규칙·효과"
+            },
+            {
+              "key": "playback",
+              "label": "AI 진행"
+            }
+          ],
+          "proxy": true
+        },
+        {
+          "id": "deckers",
+          "launcher": {
+            "x": 1388,
+            "y": 4,
+            "width": 44,
+            "height": 44
+          },
+          "nativeLaunchers": 1,
+          "utilities": [
+            {
+              "key": "menu",
+              "label": "게임 설정·저장"
+            },
+            {
+              "key": "playback",
+              "label": "AI 진행"
+            }
+          ],
+          "proxy": true
+        },
+        {
+          "id": "marcopolo",
+          "launcher": {
+            "x": 1388,
+            "y": 4,
+            "width": 44,
+            "height": 44
+          },
+          "nativeLaunchers": 1,
+          "utilities": [
+            {
+              "key": "menu",
+              "label": "게임 설정·저장"
+            },
+            {
+              "key": "rules",
+              "label": "규칙·효과"
+            },
+            {
+              "key": "records",
+              "label": "진행 기록"
+            },
+            {
+              "key": "playback",
+              "label": "AI 진행"
+            }
+          ],
+          "proxy": true
+        },
+        {
+          "id": "nusfjord",
+          "launcher": {
+            "x": 1388,
+            "y": 4,
+            "width": 44,
+            "height": 44
+          },
+          "nativeLaunchers": 1,
+          "utilities": [
+            {
+              "key": "menu",
+              "label": "게임 설정·저장"
+            },
+            {
+              "key": "rules",
+              "label": "규칙·효과"
+            },
+            {
+              "key": "records",
+              "label": "진행 기록"
+            },
+            {
+              "key": "playback",
+              "label": "AI 진행"
+            }
+          ],
+          "proxy": true
+        },
+        {
+          "id": "northamericanrailways",
+          "launcher": {
+            "x": 1388,
+            "y": 4,
+            "width": 44,
+            "height": 44
+          },
+          "nativeLaunchers": 1,
+          "utilities": [
+            {
+              "key": "menu",
+              "label": "게임 설정·저장"
+            },
+            {
+              "key": "playback",
+              "label": "AI 설정"
+            },
+            {
+              "key": "rules",
+              "label": "규칙·카드"
+            },
+            {
+              "key": "records",
+              "label": "진행 기록"
+            }
+          ],
+          "proxy": true
+        }
+      ]
+    }
+  ]
+}

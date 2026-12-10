@@ -1,0 +1,41 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:0;overflow:hidden}iframe{display:block;width:100vw;height:100dvh;border:0}pre{position:fixed;bottom:0;max-height:10vh;overflow:auto;font:9px monospace;pointer-events:none;background:#edf4e3}</style><iframe id="root"></iframe><pre id="result">RUNNING</pre><script>
+const frame=document.getElementById('root'),out=document.getElementById('result'),rows=[],sleep=ms=>new Promise(r=>setTimeout(r,ms));let w,c,errors=[];
+function assert(v,m){if(!v)throw Error(m);}
+function rect(el){const r=el.getBoundingClientRect();return{x:r.x,y:r.y,width:r.width,height:r.height};}
+const visible=el=>el.getClientRects().length&&getComputedStyle(el).display!=='none'&&getComputedStyle(el).visibility!=='hidden'&&!el.closest('[hidden]');
+async function settle(){await sleep(130);await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));}
+(async()=>{
+ frame.src='/publish/index.html';await new Promise(r=>frame.onload=r);w=frame.contentWindow;await w.SoloShelf.ready;
+ const ids=Object.keys(w.SoloShelf.catalog);assert(ids.length===36,'36 games in catalog');
+ for(const id of ids){
+  out.textContent='RUNNING '+id+' '+rows.length+'/'+ids.length;
+  const game=w.document.getElementById('game-frame'),loaded=new Promise(r=>game.addEventListener('load',r,{once:true}));await w.SoloShelf.open(id);await loaded;await settle();c=game.contentWindow;const d=c.document;errors=[];c.addEventListener('error',e=>errors.push(e.message));
+  if(id==='arkham'){c.ArkhamApp.startGame();await settle();assert(c.ArkhamApp.state.s,'Arkham playing screen');}
+  if(id==='marvelchampions'){for(let i=0;i<150&&!d.querySelector('[data-act="start"]');i++)await sleep(30);d.querySelector('[data-act="start"]').click();await settle();assert(c.__MCUI.g,'Marvel playing screen');}
+  const launch=w.document.getElementById('table-tools-open'),r=rect(launch);
+  assert(visible(launch)&&w.document.querySelectorAll('#table-tools-open').length===1,id+' one shared launcher');
+  assert(r.width===44&&r.height===44&&r.y===4&&Math.abs(w.innerWidth-r.x-r.width-8)<1,id+' common launcher geometry '+JSON.stringify(r));
+  const native=[...d.querySelectorAll('button[data-panel="menu"],button[data-panel="settings"],button[data-cmd="menu"],button[data-cmd="settings"],button[data-act="menu"],button[data-act="settings"]')].filter(el=>!el.closest('dialog,[role="dialog"],.sheet-scrim,#modal-root'));
+  assert(native.every(el=>!visible(el)),id+' native menu launchers hidden: '+native.filter(visible).map(x=>x.outerHTML).join(''));
+  const overlaps=[...d.querySelectorAll('button,select')].filter(visible).filter(el=>{const b=el.getBoundingClientRect();return b.top<r.y+r.height&&b.bottom>r.y&&b.left<r.x+r.width&&b.right>r.x;});
+  assert(!overlaps.length,id+' menu does not cover game controls: '+overlaps.map(x=>x.outerHTML.slice(0,180)+JSON.stringify(rect(x))).join(''));
+  launch.click();const menu=w.document.getElementById('table-tools');assert(menu.open,id+' shared menu opens');
+  const utilities=[...menu.querySelectorAll('[data-game-utility]')];
+  const common=[...menu.querySelectorAll('button')].map(x=>x.textContent);assert(['기기 간 이어하기','게임 선택','완료한 게임 기록','게임 목록으로'].every(s=>common.includes(s)),id+' common actions available');
+  for(const el of native.filter(el=>!el.hidden)){const key=el.dataset.panel||el.dataset.cmd||el.dataset.act;assert(utilities.some(b=>b.dataset.gameUtility===key),id+' native settings kept '+key);}
+  let nativeClick=false;const target=utilities.find(b=>['menu','settings'].includes(b.dataset.gameUtility));
+  if(target){const el=native.find(el=>!el.hidden&&(el.dataset.panel||el.dataset.cmd||el.dataset.act)===target.dataset.gameUtility);el.addEventListener('click',()=>nativeClick=true,{once:true});target.click();await settle();assert(nativeClick&&!menu.open,id+' proxy calls original game menu');}
+  else w.document.getElementById('table-tools-close').click();
+  // Dialogs, scrolling and resizing must never move the common launcher.
+  const dialog=[...d.querySelectorAll('dialog[open],[role="dialog"]')].filter(visible).at(-1);if(dialog){dialog.scrollTop=dialog.scrollHeight;dialog.dispatchEvent(new c.Event('scroll',{bubbles:true}));await settle();}
+  assert(JSON.stringify(rect(launch))===JSON.stringify(r),id+' fixed menu while dialog scrolls');
+  assert(!errors.length,id+' runtime errors '+errors.join(';'));
+  rows.push({id,launcher:r,nativeLaunchers:native.length,utilities:utilities.map(b=>({key:b.dataset.gameUtility,label:b.textContent})),proxy:!!target});
+  if(['barrage','seti','andromedasedge','arkham','marvelchampions'].includes(id)){
+   w.document.getElementById('table-popup-close').click();for(const dialog of d.querySelectorAll('dialog[open]'))dialog.close();await settle();window.currentShot=id;await new Promise(resolve=>window.nextShot=resolve);
+  }
+  await w.SoloShelf.home();assert(launch.hidden,id+' menu hides in library');
+ }
+ window.results={width:w.innerWidth,height:w.innerHeight,rows};out.textContent='PASS\n'+JSON.stringify(window.results);
+})().catch(e=>{window.results={error:e.stack,rows};out.textContent='FAIL\n'+e.stack;});
+</script>
