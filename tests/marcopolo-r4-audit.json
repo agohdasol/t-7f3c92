@@ -1,0 +1,53 @@
+{
+  "revision": "2026-12-11-marcopolo-r4",
+  "scope": "marcopolo",
+  "saveFormat": "marcopolo-save-v1",
+  "otherGameAssetsChanged": false,
+  "indexChange": "Only this game script path",
+  "rules": {
+    "R1": "Supplement p.4 grants posts in passed cities in addition to normal compulsory final-city placement. Only passed cities may be skipped; legacy pending final-city posts are compulsory too.",
+    "R2": "Award most-contracts seven points only when at least one contract was completed; interpretation shown in rules panel",
+    "R3": "Original licensed board image verified: 3/7/12/12/18/18. Data unchanged; source comment added",
+    "dice": "Equivalent same-color/same-value combinations deduplicated; black/white/own distinctions retained"
+  },
+  "sources": [
+    "https://cs.uwaterloo.ca/~dtompkin/archive/dtlib/base/The%20Voyages%20of%20Marco%20Polo%20~%20Supplement.pdf",
+    "https://www.yucata.de/en/Rules/MarcoPolo",
+    "https://www.yucata.de/game-plugins/marcopolo/1.0.9/images/rules/travel.png"
+  ],
+  "validation": {
+    "unitChecks": 7,
+    "completed": 240,
+    "negativeResources": 0,
+    "invariantFailures": 0,
+    "matrix": {
+      "2//false/ai": 20,
+      "2//false/random": 20,
+      "2//true/ai": 20,
+      "2//true/random": 20,
+      "3//false/ai": 20,
+      "3//false/random": 20,
+      "3//true/ai": 20,
+      "3//true/random": 20,
+      "4//false/ai": 20,
+      "4//false/random": 20,
+      "4//true/ai": 20,
+      "4//true/random": 20
+    },
+    "browserWidths": [
+      375,
+      1440
+    ],
+    "browserHeights": [
+      812,
+      900
+    ],
+    "browserCases": [
+      "legacy",
+      "goals",
+      "travel dice",
+      "destination routes"
+    ],
+    "physicalDevicesTested": false
+  }
+}
