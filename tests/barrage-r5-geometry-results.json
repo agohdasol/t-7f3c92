@@ -1,0 +1,10 @@
+{
+  "routes": 30,
+  "segments": 178,
+  "parallelPairs": 1209,
+  "samples": 10514,
+  "sharedSegments": 0,
+  "distinctArrivalPorts": true,
+  "protectedEngineDataAI": true,
+  "constructionMs": 0.30299999999999727
+}
