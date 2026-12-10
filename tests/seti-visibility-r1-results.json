@@ -1,0 +1,148 @@
+{
+  "revision": "2026-12-10-seti-visibility-r1",
+  "engineTests": {
+    "games": 240,
+    "decisions": 97572,
+    "violations": 0,
+    "nameChecks": 292,
+    "configs": [
+      {
+        "players": 2,
+        "organizations": false,
+        "mode": "AI",
+        "games": 20,
+        "minDecisions": 321,
+        "maxDecisions": 418
+      },
+      {
+        "players": 2,
+        "organizations": false,
+        "mode": "random",
+        "games": 20,
+        "minDecisions": 150,
+        "maxDecisions": 199
+      },
+      {
+        "players": 2,
+        "organizations": true,
+        "mode": "AI",
+        "games": 20,
+        "minDecisions": 255,
+        "maxDecisions": 416
+      },
+      {
+        "players": 2,
+        "organizations": true,
+        "mode": "random",
+        "games": 20,
+        "minDecisions": 127,
+        "maxDecisions": 211
+      },
+      {
+        "players": 3,
+        "organizations": false,
+        "mode": "AI",
+        "games": 20,
+        "minDecisions": 525,
+        "maxDecisions": 668
+      },
+      {
+        "players": 3,
+        "organizations": false,
+        "mode": "random",
+        "games": 20,
+        "minDecisions": 222,
+        "maxDecisions": 309
+      },
+      {
+        "players": 3,
+        "organizations": true,
+        "mode": "AI",
+        "games": 20,
+        "minDecisions": 435,
+        "maxDecisions": 589
+      },
+      {
+        "players": 3,
+        "organizations": true,
+        "mode": "random",
+        "games": 20,
+        "minDecisions": 181,
+        "maxDecisions": 287
+      },
+      {
+        "players": 4,
+        "organizations": false,
+        "mode": "AI",
+        "games": 20,
+        "minDecisions": 728,
+        "maxDecisions": 880
+      },
+      {
+        "players": 4,
+        "organizations": false,
+        "mode": "random",
+        "games": 20,
+        "minDecisions": 299,
+        "maxDecisions": 399
+      },
+      {
+        "players": 4,
+        "organizations": true,
+        "mode": "AI",
+        "games": 20,
+        "minDecisions": 639,
+        "maxDecisions": 764
+      },
+      {
+        "players": 4,
+        "organizations": true,
+        "mode": "random",
+        "games": 20,
+        "minDecisions": 283,
+        "maxDecisions": 374
+      }
+    ]
+  },
+  "saveVersion": 1,
+  "oldRevisionRetained": true,
+  "otherGameFilesUnchanged": true,
+  "browserViewports": [
+    [
+      375,
+      812
+    ],
+    [
+      1440,
+      900
+    ]
+  ],
+  "touchEmulation": [
+    {
+      "game": "seti-visibility-r1",
+      "width": 375,
+      "height": 812,
+      "vertical": true,
+      "horizontal": true,
+      "diagonal": true,
+      "pinch": true
+    },
+    {
+      "game": "seti-visibility-r1",
+      "width": 812,
+      "height": 375,
+      "vertical": true,
+      "horizontal": true,
+      "diagonal": true,
+      "pinch": true
+    }
+  ],
+  "physicalIOSAndroidChecked": false,
+  "movementCostPaths": 2048,
+  "legacyNamesChecked": 292,
+  "setupAndIncomeProgress": true,
+  "privateHandoff": true,
+  "desktopTechnologySummaries": 12,
+  "expandedTouchTargetMinimum": 44,
+  "expandedLabelMinimum": 11
+}
