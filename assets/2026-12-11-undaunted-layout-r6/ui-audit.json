@@ -1,0 +1,41 @@
+{
+  "revision": "2026-12-11-undaunted-layout-r6",
+  "scope": "Undaunted token presentation only",
+  "saveFormat": "undaunted-save-v1",
+  "engineUnchanged": true,
+  "artUnchanged": true,
+  "presentation": "Nonoverlapping fixed-size counter grid, expanding tile display space, readable crowded-map default with explicit fit control, and matching nation colors on rings, labels and map legend.",
+  "armyColors": {
+    "usa": "#b2cc87",
+    "ger": "#8dc4e0"
+  },
+  "denseStacks": "No counter or label intersections, including all 22 units on one tile.",
+  "viewports": [
+    [
+      375,
+      812
+    ],
+    [
+      1440,
+      900
+    ]
+  ],
+  "physicalDevicesTested": false,
+  "layoutCases": 44,
+  "occupantsPerTile": "1–22 for both PC and phone layouts",
+  "testedUnitsPerCase": 22,
+  "nameBackgroundIntersections": 0,
+  "counterIntersections": 0,
+  "individualNameSelection": true,
+  "unitFaceVariants": 44,
+  "namesAndStatsMatchCards": true,
+  "armyColorMatching": true,
+  "legendMatchesColors": true,
+  "crowdedDefaultMinimumNamePixels": 12.000507620100043,
+  "zoomAndFit": true,
+  "saveReload": true,
+  "perChoiceUndo": true,
+  "campaignContinuation": true,
+  "sharedDevicePrivacy": true,
+  "browserErrors": 0
+}
