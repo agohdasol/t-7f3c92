@@ -1,0 +1,77 @@
+{
+  "revision": "2026-12-11-undaunted-r1",
+  "game": "undaunted",
+  "scope": "Undaunted: Normandy base game, all 12 scenarios; custom AI; 1 human + AI or 2 humans sharing one device",
+  "saveFormat": "undaunted-save-v1",
+  "sources": {
+    "rules": "https://www.ospreypublishing.com/media/nb5javdo/lr_undaunted_normandy_rulebook.pdf",
+    "scenarios": "https://www.spiele-offensive.de/gfx/cf/undaunted/UN_ScenarioBook.pdf",
+    "components": "https://vassalengine.org/library/projects/Undaunted_Normandy",
+    "controlUpdate": "https://www.ospreypublishing.com/media/nqynlnut/undaunted_reinforcements_rulebook.pdf"
+  },
+  "assets": {
+    "source": "Vassal module UndauntedNormandy_1-0-1.vmod",
+    "sha256": "8de9d34fcdf246f63036ad4ca0a347b37607a141ae972adfd7062722c1112d75",
+    "tileFaces": 36,
+    "unitFaces": 44,
+    "cardImages": 92,
+    "markerImages": 32,
+    "format": "Preserved native artwork packed as WebP atlases"
+  },
+  "terminology": "Korean edition verified; a public Korean rulebook could not be retrieved. Consistent Korean labels with printed English aliases; no claim of official Korean terminology verification.",
+  "rules": {
+    "initiative": [
+      0,
+      0,
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1
+    ],
+    "control": "Original and official Reinforcements revision selectable",
+    "friendlyFire": "Reinforcements clarification: played area, hand, discard, deck",
+    "command": "Up to two draws, one at a time, may finish early",
+    "inspire": "Current resolving leader excluded; only already resolved matching squad cards may return",
+    "victory": "Immediate objective or pin victory; both-pinned and Beyond All Hope rules; scenario 10 radio intel"
+  },
+  "validation": {
+    "assertions": 109854,
+    "aiGames": 144,
+    "completed": 144,
+    "capped": [],
+    "originalControlAiGames": 24,
+    "campaignHistory": true,
+    "saveReload": true,
+    "completedHistory": true,
+    "randomRuns": 24,
+    "viewports": [
+      [
+        1440,
+        900
+      ],
+      [
+        375,
+        812
+      ]
+    ],
+    "browserExceptions": 0,
+    "undo": {
+      "available": true,
+      "correct": true,
+      "beforeRound": 2
+    },
+    "handoff": {
+      "locked": "true",
+      "open": true,
+      "privateVisible": true
+    },
+    "physicalDevicesTested": false
+  },
+  "unchanged": "All previous game asset paths and hidden-game settings preserved"
+}

@@ -24,6 +24,7 @@
   catalog.nusfjord=['누스피요르드','nusfjord-save-v1','Nusfjord'];
   catalog.marcopolo=['마르코 폴로의 발자취','marcopolo-save-v1','MarcoPolo'];
   catalog.northamericanrailways=['노스 아메리칸 레일웨이즈','northamericanrailways-save-v1','NorthAmericanRailways'];
+  catalog.undaunted=['언던티드: 노르망디','undaunted-save-v1','Undaunted'];
   const gamesByKey=Object.fromEntries(Object.entries(catalog).map(([id,c])=>[c[1],id]));
   const difficulty={easy:'쉬움',normal:'보통',hard:'어려움'},species={mascamites:'마스카마이트',anomalies:'이상현상',oumuamua:'오우무아무아',centaurians:'센타우리안',exertians:'엑서티안',amoeba:'아메바',glyphids:'글리피드',arkhos:'아르코스'};
   const now=()=>new Date().toISOString(),uid=game=>game+'-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,12);
@@ -34,6 +35,7 @@
   function metadata(game,s,fresh=false){const old=s[META];if(validMeta(old,game))return copy(old);return {version:1,game,id:s.result?'legacy-'+game+'-'+hash(JSON.stringify([s.seed,s.result])):uid(game),startedAt:fresh?now():null,endedAt:null,full:fresh,turns:0,playerTurns:Array((s.players||[{}]).length).fill(0),lastTurn:null};}
   function actor(game,s){if(game==='northamericanrailways')return s.offer?s.companies[s.offer.company].director:s.current;return ['container','ostia','andromedasedge','seti','shackleton','bloodhunt','whitecastle'].includes(game)?s.active:s.current??0;}
   function turnToken(game,s,a,method){
+    if(game==='undaunted')return s.phase==='action'?'turn-'+s.turn:null;
     if(game==='northamericanrailways')return s.result||a?.type==='next'?null:'choice-'+s.turn;
     if(game==='nusfjord'||game==='marcopolo')return s.phase==='work'&&!s.queue?.length&&(a?.type==='end'||game==='nusfjord'&&a?.type==='pass')?'turn-'+s.turn:null;
     if(game==='deckers')return s.phase==='action'&&s.turn>0?'turn-'+s.turn:null;
@@ -60,7 +62,7 @@
     if(game==='manila')return {total:null,unit:'조력자 배치 차례',exact:false};
     return {total:integer(s.turn)?s.turn:null,unit:game==='etchinstone'?'모험 턴':'게임의 턴 번호',exact:false};
   }
-  function after(game,b,s,a,method){if(!s||typeof s!=='object')return s;const m=metadata(game,b),token=turnToken(game,b,a,method);
+  function after(game,b,s,a,method){if(!s||typeof s!=='object')return s;if(game==='undaunted'&&a?.type==='nextScenario'){s[META]=metadata(game,s,true);return s;}const m=metadata(game,b),token=turnToken(game,b,a,method);
     if(token!==null&&token!==m.lastTurn){m.lastTurn=token;m.turns++;const who=actor(game,b);if(integer(who)&&who<m.playerTurns.length)m.playerTurns[who]++;}
     if(game==='gaia'||game==='nippon'||game==='galacticcruise'||game==='sweetlands'||game==='barrage'||game==='greenwood'||game==='gangster'){m.turns=s.turn;m.playerTurns=s.players.map(p=>p.turns);}
     if(s.result&&!b.result)m.endedAt=now();else if(!s.result)m.endedAt=null;
@@ -74,7 +76,8 @@
   function settings(game,s){const result=[],add=(label,value)=>{if(value!==null&&value!==undefined&&value!=='')result.push({label,value:String(value)});},yes=x=>x?'사용':'사용 안 함';
     const ais=(s.players||[]).filter(p=>p.isAI);if(ais.length){const ds=[...new Set(ais.map(p=>p.difficulty||s.difficulty||s.options?.difficulty||'normal'))];result.splice(0,result.length,...result.filter(x=>x.label!=='AI 난이도'));add('AI 난이도',ds.map(d=>difficulty[d]||d).join(' · '));}
     add('배치 시드',s.seed??s.options?.seed);
-    if(game==='northamericanrailways'){add('게임 구성','2016 원작 기본판 · 도시 36장');add('금액 단위','$100');}
+    if(game==='undaunted'){add('게임 구성','기본판 12개 시나리오');add('시나리오',s.scenario+'. '+(root.UndauntedData?.scenarios[s.scenario-1]?.name||''));add('점령 규칙',s.controlRule==='revised'?'공식 변경 규칙':'원래 규칙');add('진영',s.players.map(p=>p.name+': '+(p.army===0?'미군':'독일군')).join(' · '));add('AI','자체 AI · 비공개 정보 미사용');add('캠페인',yes(s.campaign));}
+    else if(game==='northamericanrailways'){add('게임 구성','2016 원작 기본판 · 도시 36장');add('금액 단위','$100');}
     else if(game==='nusfjord'){add('게임 구성','기본판 · '+(s.players.length===1?'솔로':'경쟁 게임'));add('건물 덱',root.NusfjordData?.decks[s.deck]||s.deck);if(s.players.length===1)add('솔로 난도',s.advanced?'상급 · 일꾼 3색':'일반 · 일꾼 2색');}
     else if(game==='marcopolo'){add('게임 구성','2015년 원작 기본판');add('선택 방식',s.advanced?'인물 선택 · 목표 4장 중 2장':'입문 인물 배치 · 목표 2장');add('인물',s.players.map(p=>root.MarcoPoloData?.characters.find(c=>c.id===p.character)?.name||p.character).join(' · '));}
     else if(game==='deckers'){const d=root.DeckersData;add('게임 구성','기본판 전체 · 협력 게임');add('SMC',d?.smcs.find(x=>x.id===s.smc)?.name||s.smc);add('덱커',s.players.map(p=>d?.profiles.find(x=>x.id===p.profile)?.name||p.profile).join(' · '));add('분할 서버',yes(s.variants.fragmented));add('패킷 토큰',yes(s.variants.packets));add('SMC 업그레이드',s.variants.upgrade?String(s.variants.upgrade/10):'기본');}
@@ -114,11 +117,12 @@
     return result;
   }
   function snapshot(game,s){if(!catalog[game]||!s?.result||s.tutorial)return null;const m=metadata(game,s),r=s.result,people=s.players||[{name:'나',isAI:false}],winners=game==='deckers'?(r.win?people.map((p,i)=>i):[]):(game==='distilled'?s.winners:null)||r.winners||('winner'in r?[r.winner]:game==='etchinstone'?(r.win?[0]:[]):[]);
-    let scoreLabel=game==='northamericanrailways'?'최종 자산 ($)':game==='deckers'?'협력 결과':game==='nusfjord'&&s.players.length===1?'솔로 점수':'최종 점수';const rows=game==='distilled'&&Array.isArray(r)?r:r.rows||r.ranking||r.scores||r.breakdown||[];
+    let scoreLabel=game==='undaunted'?'점령 목표 점수':game==='northamericanrailways'?'최종 자산 ($)':game==='deckers'?'협력 결과':game==='nusfjord'&&s.players.length===1?'솔로 점수':'최종 점수';const rows=game==='distilled'&&Array.isArray(r)?r:r.rows||r.ranking||r.scores||r.breakdown||[];
     const players=people.map((p,id)=>{const row=rows.find((x,k)=>(x.id??x.player??k)===id)||{};let score=row.total??row.score??row.vp;
       const detail=[];
       if(game==='northamericanrailways'){detail.push({label:'현금 ($)',value:String(row.parts?.cash??0)},{label:'대륙 횡단 보너스 ($)',value:String(row.parts?.liquidation??0)});}
       if(game==='nusfjord'||game==='marcopolo'){const labels=game==='nusfjord'?{buildings:'건물',ships:'선박',shares:'발행 주식',gold:'금화',empty:'빈 건물 칸',unissued:'미발행 주식'}:{during:'진행 점수',character:'인물 보너스',goals:'목표 완성',goalCities:'목표 도시 수',coins:'동전',beijing:'베이징',goods:'남은 상품',contracts:'최다 완료 계약'};for(const [key,label]of Object.entries(labels))detail.push({label,value:String(row.parts?.[key]??0)});}
+      if(game==='undaunted'){detail.push({label:'진영',value:p.army===0?'미군':'독일군'},{label:'손실 부대 카드',value:String(p.casualties)},{label:'승리 조건',value:p.goal==='pin'?'적 소총수 전멸':p.goal+'점 점령'});}
       if(game==='barrage'){for(const[k,label]of Object.entries({tracked:'누적 승점',objective:'목표 타일',resources:'남은 기계류·크레딧',water:'남은 물방울'}))detail.push({label,value:String(row[k]??0)});detail.push({label:'발전 횟수',value:String(p.stats.productions)},{label:'완수한 계약',value:String(p.fulfilled.length)},{label:'라운드별 발전량',value:p.stats.rounds.map(r=>r.energy).join(' / ')});}
       if(game==='sweetlands'){for(const[k,label]of Object.entries({own:'누적 승점',city:'도시 점수 환산',port:'항구',milestones:'이정표',competition:'최종 비교'}))detail.push({label,value:String(row[k]??0)});detail.push({label:'번영 트랙 점수',value:(row.pros||[]).join(' / ')});}
       if(game==='galacticcruise'){for(const[k,label]of Object.entries({earned:'게임 중 획득 승점',progress:'마지막 진행 트랙',reputation:'종료 평판',segments:'구획',developments:'개발품 열',cockpits:'조종실·미발사 감점',supplies:'남은 물자'}))detail.push({label,value:String(row[k]??0)});detail.push({label:'발사 횟수',value:String(p.stats.launches)},{label:'손님 득점',value:String(p.stats.guestVP)});}
