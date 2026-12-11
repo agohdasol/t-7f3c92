@@ -1,0 +1,51 @@
+{
+  "revision": "2026-12-11-undaunted-readability-r3",
+  "scope": "Undaunted token presentation only",
+  "saveFormat": "undaunted-save-v1",
+  "engineUnchanged": true,
+  "artUnchanged": true,
+  "translation": "Korean names, defence values and squad letters use dark ink on plain light labels, medium weight and no outline. Tile badges show position number and tile ID with the same contrast.",
+  "mobileScale": 1.2,
+  "denseStacks": "Constrained to the tile bounds; no token is omitted.",
+  "unitFaceVariants": 44,
+  "allNamesAndStatsMatchCards": true,
+  "unitText": {
+    "fill": "rgb(37, 49, 40)",
+    "background": "#f5edd9",
+    "weight": 500,
+    "stroke": "none",
+    "hatchBehindText": false,
+    "contrastRatio": 11.621976142045618
+  },
+  "mapText": {
+    "fill": "rgb(37, 49, 40)",
+    "background": "#f1e4bf",
+    "weight": 500,
+    "stroke": "none",
+    "contrastRatio": 10.712598496823203,
+    "caption": "Position number + tile ID"
+  },
+  "mobileCounterScale": 1.2,
+  "tokenSizesPreserved": true,
+  "dense": {
+    "units": 22,
+    "inBounds": true
+  },
+  "browserErrors": [],
+  "saveReload": true,
+  "undo": true,
+  "completedHistory": true,
+  "campaignContinuation": true,
+  "sharedDevicePrivacy": true,
+  "viewports": [
+    [
+      1440,
+      900
+    ],
+    [
+      375,
+      812
+    ]
+  ],
+  "physicalDevicesTested": false
+}
