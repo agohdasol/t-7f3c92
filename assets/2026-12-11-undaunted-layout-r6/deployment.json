@@ -1,0 +1,10 @@
+{
+  "revision": "2026-12-11-undaunted-layout-r6",
+  "applicationCommit": "d96375e99e7e23fa8180aee84ee17af45c83c0aa",
+  "deploymentAttempt": "fresh-build-after-sync-timeout",
+  "verifiedFiles": {
+    "index.html": "22520858fcfbfd1097f7e47a9138d3065cc45266ad326116b97267098711e82b",
+    "undaunted.js": "5407a11bbfe0038178bd933b76a0a9b3120935adb3b413b96ee6e8853fb8bfcd"
+  },
+  "saveFormat": "undaunted-save-v1"
+}
