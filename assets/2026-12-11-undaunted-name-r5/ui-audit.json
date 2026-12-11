@@ -1,0 +1,71 @@
+{
+  "revision": "2026-12-11-undaunted-name-r5",
+  "scope": "Undaunted token presentation only",
+  "saveFormat": "undaunted-save-v1",
+  "engineUnchanged": true,
+  "artUnchanged": true,
+  "translation": "Keep counter dimensions fixed; enlarge Korean names by 10% and extend the plain label into the portrait area. Defence values and squad badges keep their existing positions.",
+  "relativeCounterScale": 1,
+  "relativeNameScale": 1.1,
+  "denseStacks": "Counters stay within tile bounds; nameplates render above pieces.",
+  "relativeVisibleNameScale": 1.1,
+  "portraitBoundary": 62,
+  "previousPortraitBoundary": 78,
+  "nameBackground": {
+    "top": 62,
+    "bottom": 109
+  },
+  "minimumNameStatsGap": 2.268169403076172,
+  "measured": [
+    {
+      "view": "bid",
+      "width": 375,
+      "tokenScale": 1,
+      "nameScale": 1.0999975147958405
+    },
+    {
+      "view": "bid",
+      "width": 1440,
+      "tokenScale": 1,
+      "nameScale": 1.0999975147958405
+    },
+    {
+      "view": "resized-back",
+      "width": 1440,
+      "tokenScale": 1,
+      "nameScale": 1.0999975147958405
+    },
+    {
+      "view": "dense",
+      "width": 375,
+      "tokenScale": 1,
+      "nameScale": 1.0999975147958405
+    }
+  ],
+  "rosterAndDetailScaleVerified": true,
+  "unitFaceVariants": 44,
+  "allNamesAndStatsMatchCards": true,
+  "allNameBoundsInsideBackground": true,
+  "dense": {
+    "nameHits": true,
+    "units": 22,
+    "inBounds": true
+  },
+  "browserErrors": [],
+  "saveReload": true,
+  "undo": true,
+  "completedHistory": true,
+  "campaignContinuation": true,
+  "sharedDevicePrivacy": true,
+  "viewports": [
+    [
+      1440,
+      900
+    ],
+    [
+      375,
+      812
+    ]
+  ],
+  "physicalDevicesTested": false
+}
