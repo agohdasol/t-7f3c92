@@ -1,0 +1,1671 @@
+{
+  "date": "2026-12-11",
+  "baseline": "c99f76303a8243fd0c39f7bca4b804eb470e75a9",
+  "viewports": [
+    {
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "width": 375,
+      "height": 812
+    }
+  ],
+  "games": 36,
+  "adapted": 29,
+  "preserved": [
+    "etchinstone",
+    "barrage",
+    "seti",
+    "marcopolo",
+    "nusfjord",
+    "arkham",
+    "marvelchampions"
+  ],
+  "checks": [
+    {
+      "game": "tkid",
+      "checks": {
+        "snapshotState": true,
+        "snapshotSave": true,
+        "snapshotDOM": true,
+        "diagnostics": true,
+        "navigation": true,
+        "navigationState": true,
+        "locked": true
+      },
+      "navigation": [
+        {
+          "kind": "personal",
+          "open": true,
+          "characters": 272
+        },
+        {
+          "kind": "public",
+          "open": true,
+          "characters": 163
+        },
+        {
+          "kind": "opponents",
+          "open": true,
+          "characters": 93
+        }
+      ],
+      "preserveMobile": false,
+      "privateVisible": true,
+      "errors": [],
+      "stateBefore": 1524
+    },
+    {
+      "game": "cm",
+      "checks": {
+        "snapshotState": true,
+        "snapshotSave": true,
+        "snapshotDOM": true,
+        "diagnostics": true,
+        "navigation": true,
+        "navigationState": true,
+        "locked": true
+      },
+      "navigation": [
+        {
+          "kind": "personal",
+          "open": true,
+          "characters": 29
+        },
+        {
+          "kind": "public",
+          "open": true,
+          "characters": 205
+        },
+        {
+          "kind": "opponents",
+          "open": true,
+          "characters": 205
+        }
+      ],
+      "preserveMobile": false,
+      "privateVisible": true,
+      "errors": [],
+      "stateBefore": 2517
+    },
+    {
+      "game": "container",
+      "checks": {
+        "snapshotState": true,
+        "snapshotSave": true,
+        "snapshotDOM": true,
+        "diagnostics": true,
+        "navigation": true,
+        "navigationState": true,
+        "locked": true
+      },
+      "navigation": [
+        {
+          "kind": "personal",
+          "open": true,
+          "characters": 179
+        },
+        {
+          "kind": "public",
+          "open": true,
+          "characters": 241
+        },
+        {
+          "kind": "opponents",
+          "open": true,
+          "characters": 15
+        }
+      ],
+      "preserveMobile": false,
+      "privateVisible": true,
+      "errors": [],
+      "stateBefore": 1515
+    },
+    {
+      "game": "manila",
+      "checks": {
+        "snapshotState": true,
+        "snapshotSave": true,
+        "snapshotDOM": true,
+        "diagnostics": true,
+        "navigation": true,
+        "navigationState": true,
+        "locked": true
+      },
+      "navigation": [
+        {
+          "kind": "personal",
+          "open": true,
+          "characters": 200
+        },
+        {
+          "kind": "public",
+          "open": true,
+          "characters": 168
+        },
+        {
+          "kind": "opponents",
+          "open": true,
+          "characters": 215
+        }
+      ],
+      "preserveMobile": false,
+      "privateVisible": true,
+      "errors": [],
+      "stateBefore": 1372
+    },
+    {
+      "game": "hellas",
+      "checks": {
+        "snapshotState": true,
+        "snapshotSave": true,
+        "snapshotDOM": true,
+        "diagnostics": true,
+        "navigation": true,
+        "navigationState": true,
+        "locked": true
+      },
+      "navigation": [
+        {
+          "kind": "personal",
+          "open": true,
+          "characters": 164
+        },
+        {
+          "kind": "public",
+          "open": true,
+          "characters": 171
+        },
+        {
+          "kind": "opponents",
+          "open": true,
+          "characters": 195
+        }
+      ],
+      "preserveMobile": false,
+      "privateVisible": true,
+      "errors": [],
+      "stateBefore": 2228
+    },
+    {
+      "game": "redcathedral",
+      "checks": {
+        "snapshotState": true,
+        "snapshotSave": true,
+        "snapshotDOM": true,
+        "diagnostics": true,
+        "navigation": true,
+        "navigationState": true,
+        "locked": true
+      },
+      "navigation": [
+        {
+          "kind": "personal",
+          "open": true,
+          "characters": 123
+        },
+        {
+          "kind": "public",
+          "open": true,
+          "characters": 102
+        },
+        {
+          "kind": "opponents",
+          "open": true,
+          "characters": 257
+        }
+      ],
+      "preserveMobile": false,
+      "privateVisible": true,
+      "errors": [],
+      "stateBefore": 12066
+    },
+    {
+      "game": "ostia",
+      "checks": {
+        "snapshotState": true,
+        "snapshotSave": true,
+        "snapshotDOM": true,
+        "diagnostics": true,
+        "navigation": true,
+        "navigationState": true,
+        "locked": true
+      },
+      "navigation": [
+        {
+          "kind": "personal",
+          "open": true,
+          "characters": 612
+        },
+        {
+          "kind": "public",
+          "open": true,
+          "characters": 158
+        },
+        {
+          "kind": "opponents",
+          "open": true,
+          "characters": 164
+        }
+      ],
+      "preserveMobile": false,
+      "privateVisible": true,
+      "errors": [],
+      "stateBefore": 5477
+    },
+    {
+      "game": "hanami",
+      "checks": {
+        "snapshotState": true,
+        "snapshotSave": true,
+        "snapshotDOM": true,
+        "diagnostics": true,
+        "navigation": true,
+        "navigationState": true,
+        "locked": true
+      },
+      "navigation": [
+        {
+          "kind": "personal",
+          "open": true,
+          "characters": 270
+        },
+        {
+          "kind": "public",
+          "open": true,
+          "characters": 266
+        },
+        {
+          "kind": "opponents",
+          "open": true,
+          "characters": 140
+        }
+      ],
+      "preserveMobile": false,
+      "privateVisible": true,
+      "errors": [],
+      "stateBefore": 7829
+    },
+    {
+      "game": "rebirth",
+      "checks": {
+        "snapshotState": true,
+        "snapshotSave": true,
+        "snapshotDOM": true,
+        "diagnostics": true,
+        "navigation": true,
+        "navigationState": true,
+        "locked": true
+      },
+      "navigation": [
+        {
+          "kind": "personal",
+          "open": true,
+          "characters": 136
+        },
+        {
+          "kind": "public",
+          "open": true,
+          "characters": 164
+        },
+        {
+          "kind": "opponents",
+          "open": true,
+          "characters": 157
+        }
+      ],
+      "preserveMobile": false,
+      "privateVisible": true,
+      "errors": [],
+      "stateBefore": 6510
+    },
+    {
+      "game": "teotihuacan",
+      "checks": {
+        "snapshotState": true,
+        "snapshotSave": true,
+        "snapshotDOM": true,
+        "diagnostics": true,
+        "navigation": true,
+        "navigationState": true,
+        "locked": true
+      },
+      "navigation": [
+        {
+          "kind": "personal",
+          "open": true,
+          "characters": 179
+        },
+        {
+          "kind": "public",
+          "open": true,
+          "characters": 475
+        },
+        {
+          "kind": "opponents",
+          "open": true,
+          "characters": 233
+        }
+      ],
+      "preserveMobile": false,
+      "privateVisible": true,
+      "errors": [],
+      "stateBefore": 5200
+    },
+    {
+      "game": "stupormundi",
+      "checks": {
+        "snapshotState": true,
+        "snapshotSave": true,
+        "snapshotDOM": true,
+        "diagnostics": true,
+        "navigation": true,
+        "navigationState": true,
+        "locked": true
+      },
+      "navigation": [
+        {
+          "kind": "personal",
+          "open": true,
+          "characters": 336
+        },
+        {
+          "kind": "public",
+          "open": true,
+          "characters": 262
+        },
+        {
+          "kind": "opponents",
+          "open": true,
+          "characters": 206
+        }
+      ],
+      "preserveMobile": false,
+      "privateVisible": true,
+      "errors": [],
+      "stateBefore": 5847
+    },
+    {
+      "game": "andromedasedge",
+      "checks": {
+        "snapshotState": true,
+        "snapshotSave": true,
+        "snapshotDOM": true,
+        "diagnostics": true,
+        "navigation": true,
+        "navigationState": true,
+        "locked": true
+      },
+      "navigation": [
+        {
+          "kind": "personal",
+          "open": true,
+          "characters": 702
+        },
+        {
+          "kind": "public",
+          "open": true,
+          "characters": 954
+        },
+        {
+          "kind": "opponents",
+          "open": true,
+          "characters": 119
+        }
+      ],
+      "preserveMobile": false,
+      "privateVisible": true,
+      "errors": [],
+      "stateBefore": 15849
+    },
+    {
+      "game": "worldorder",
+      "checks": {
+        "snapshotState": true,
+        "snapshotSave": true,
+        "snapshotDOM": true,
+        "diagnostics": true,
+        "navigation": true,
+        "navigationState": true,
+        "locked": true
+      },
+      "navigation": [
+        {
+          "kind": "personal",
+          "open": true,
+          "characters": 1189
+        },
+        {
+          "kind": "public",
+          "open": true,
+          "characters": 432
+        },
+        {
+          "kind": "opponents",
+          "open": true,
+          "characters": 164
+        }
+      ],
+      "preserveMobile": false,
+      "privateVisible": true,
+      "errors": [],
+      "stateBefore": 9934
+    },
+    {
+      "game": "greatlibrary",
+      "checks": {
+        "snapshotState": true,
+        "snapshotSave": true,
+        "snapshotDOM": true,
+        "diagnostics": true,
+        "navigation": true,
+        "navigationState": true,
+        "locked": true
+      },
+      "navigation": [
+        {
+          "kind": "personal",
+          "open": true,
+          "characters": 286
+        },
+        {
+          "kind": "public",
+          "open": true,
+          "characters": 140
+        },
+        {
+          "kind": "opponents",
+          "open": true,
+          "characters": 196
+        }
+      ],
+      "preserveMobile": false,
+      "privateVisible": true,
+      "errors": [],
+      "stateBefore": 22240
+    },
+    {
+      "game": "mlem",
+      "checks": {
+        "snapshotState": true,
+        "snapshotSave": true,
+        "snapshotDOM": true,
+        "diagnostics": true,
+        "navigation": true,
+        "navigationState": true,
+        "locked": true
+      },
+      "navigation": [
+        {
+          "kind": "personal",
+          "open": true,
+          "characters": 929
+        },
+        {
+          "kind": "public",
+          "open": true,
+          "characters": 52
+        },
+        {
+          "kind": "opponents",
+          "open": true,
+          "characters": 224
+        }
+      ],
+      "preserveMobile": false,
+      "privateVisible": true,
+      "errors": [],
+      "stateBefore": 2757
+    },
+    {
+      "game": "shackleton",
+      "checks": {
+        "snapshotState": true,
+        "snapshotSave": true,
+        "snapshotDOM": true,
+        "diagnostics": true,
+        "navigation": true,
+        "navigationState": true,
+        "locked": true
+      },
+      "navigation": [
+        {
+          "kind": "personal",
+          "open": true,
+          "characters": 2096
+        },
+        {
+          "kind": "public",
+          "open": true,
+          "characters": 185
+        },
+        {
+          "kind": "opponents",
+          "open": true,
+          "characters": 198
+        }
+      ],
+      "preserveMobile": false,
+      "privateVisible": true,
+      "errors": [],
+      "stateBefore": 6113
+    },
+    {
+      "game": "bloodhunt",
+      "checks": {
+        "snapshotState": true,
+        "snapshotSave": true,
+        "snapshotDOM": true,
+        "diagnostics": true,
+        "navigation": true,
+        "navigationState": true,
+        "locked": true
+      },
+      "navigation": [
+        {
+          "kind": "personal",
+          "open": true,
+          "characters": 398
+        },
+        {
+          "kind": "public",
+          "open": true,
+          "characters": 357
+        },
+        {
+          "kind": "opponents",
+          "open": true,
+          "characters": 263
+        }
+      ],
+      "preserveMobile": false,
+      "privateVisible": true,
+      "errors": [],
+      "stateBefore": 4150
+    },
+    {
+      "game": "whitecastle",
+      "checks": {
+        "snapshotState": true,
+        "snapshotSave": true,
+        "snapshotDOM": true,
+        "diagnostics": true,
+        "navigation": true,
+        "navigationState": true,
+        "locked": true
+      },
+      "navigation": [
+        {
+          "kind": "personal",
+          "open": true,
+          "characters": 61
+        },
+        {
+          "kind": "public",
+          "open": true,
+          "characters": 59
+        },
+        {
+          "kind": "opponents",
+          "open": true,
+          "characters": 110
+        }
+      ],
+      "preserveMobile": false,
+      "privateVisible": true,
+      "errors": [],
+      "stateBefore": 6582
+    },
+    {
+      "game": "kanban",
+      "checks": {
+        "snapshotState": true,
+        "snapshotSave": true,
+        "snapshotDOM": true,
+        "diagnostics": true,
+        "navigation": true,
+        "navigationState": true,
+        "locked": true
+      },
+      "navigation": [
+        {
+          "kind": "personal",
+          "open": true,
+          "characters": 835
+        },
+        {
+          "kind": "public",
+          "open": true,
+          "characters": 571
+        },
+        {
+          "kind": "opponents",
+          "open": true,
+          "characters": 176
+        }
+      ],
+      "preserveMobile": false,
+      "privateVisible": true,
+      "errors": [],
+      "stateBefore": 6213
+    },
+    {
+      "game": "gaia",
+      "checks": {
+        "snapshotState": true,
+        "snapshotSave": true,
+        "snapshotDOM": true,
+        "diagnostics": true,
+        "navigation": true,
+        "navigationState": true,
+        "locked": true
+      },
+      "navigation": [
+        {
+          "kind": "personal",
+          "open": true,
+          "characters": 1232
+        },
+        {
+          "kind": "public",
+          "open": true,
+          "characters": 2381
+        },
+        {
+          "kind": "opponents",
+          "open": true,
+          "characters": 269
+        }
+      ],
+      "preserveMobile": false,
+      "privateVisible": true,
+      "errors": [],
+      "stateBefore": 31714
+    },
+    {
+      "game": "barcelona",
+      "checks": {
+        "snapshotState": true,
+        "snapshotSave": true,
+        "snapshotDOM": true,
+        "diagnostics": true,
+        "navigation": true,
+        "navigationState": true,
+        "locked": true
+      },
+      "navigation": [
+        {
+          "kind": "personal",
+          "open": true,
+          "characters": 703
+        },
+        {
+          "kind": "public",
+          "open": true,
+          "characters": 1469
+        },
+        {
+          "kind": "opponents",
+          "open": true,
+          "characters": 235
+        }
+      ],
+      "preserveMobile": false,
+      "privateVisible": true,
+      "errors": [],
+      "stateBefore": 4580
+    },
+    {
+      "game": "distilled",
+      "checks": {
+        "snapshotState": true,
+        "snapshotSave": true,
+        "snapshotDOM": true,
+        "diagnostics": true,
+        "navigation": true,
+        "navigationState": true,
+        "locked": true
+      },
+      "navigation": [
+        {
+          "kind": "personal",
+          "open": true,
+          "characters": 183
+        },
+        {
+          "kind": "public",
+          "open": true,
+          "characters": 673
+        },
+        {
+          "kind": "opponents",
+          "open": true,
+          "characters": 211
+        }
+      ],
+      "preserveMobile": false,
+      "privateVisible": true,
+      "errors": [],
+      "stateBefore": 5466
+    },
+    {
+      "game": "nippon",
+      "checks": {
+        "snapshotState": true,
+        "snapshotSave": true,
+        "snapshotDOM": true,
+        "diagnostics": true,
+        "navigation": true,
+        "navigationState": true,
+        "locked": true
+      },
+      "navigation": [
+        {
+          "kind": "personal",
+          "open": true,
+          "characters": 1252
+        },
+        {
+          "kind": "public",
+          "open": true,
+          "characters": 2138
+        },
+        {
+          "kind": "opponents",
+          "open": true,
+          "characters": 190
+        }
+      ],
+      "preserveMobile": false,
+      "privateVisible": true,
+      "errors": [],
+      "stateBefore": 5613
+    },
+    {
+      "game": "galacticcruise",
+      "checks": {
+        "snapshotState": true,
+        "snapshotSave": true,
+        "snapshotDOM": true,
+        "diagnostics": true,
+        "navigation": true,
+        "navigationState": true,
+        "locked": true
+      },
+      "navigation": [
+        {
+          "kind": "personal",
+          "open": true,
+          "characters": 847
+        },
+        {
+          "kind": "public",
+          "open": true,
+          "characters": 370
+        },
+        {
+          "kind": "opponents",
+          "open": true,
+          "characters": 222
+        }
+      ],
+      "preserveMobile": false,
+      "privateVisible": true,
+      "errors": [],
+      "stateBefore": 8535
+    },
+    {
+      "game": "sweetlands",
+      "checks": {
+        "snapshotState": true,
+        "snapshotSave": true,
+        "snapshotDOM": true,
+        "diagnostics": true,
+        "navigation": true,
+        "navigationState": true,
+        "locked": true
+      },
+      "navigation": [
+        {
+          "kind": "personal",
+          "open": true,
+          "characters": 798
+        },
+        {
+          "kind": "public",
+          "open": true,
+          "characters": 1742
+        },
+        {
+          "kind": "opponents",
+          "open": true,
+          "characters": 206
+        }
+      ],
+      "preserveMobile": false,
+      "privateVisible": true,
+      "errors": [],
+      "stateBefore": 14772
+    },
+    {
+      "game": "greenwood",
+      "checks": {
+        "snapshotState": true,
+        "snapshotSave": true,
+        "snapshotDOM": true,
+        "diagnostics": true,
+        "navigation": true,
+        "navigationState": true,
+        "locked": true
+      },
+      "navigation": [
+        {
+          "kind": "personal",
+          "open": true,
+          "characters": 2356
+        },
+        {
+          "kind": "public",
+          "open": true,
+          "characters": 826
+        },
+        {
+          "kind": "opponents",
+          "open": true,
+          "characters": 236
+        }
+      ],
+      "preserveMobile": false,
+      "privateVisible": true,
+      "errors": [],
+      "stateBefore": 5353
+    },
+    {
+      "game": "gangster",
+      "checks": {
+        "snapshotState": true,
+        "snapshotSave": true,
+        "snapshotDOM": true,
+        "diagnostics": true,
+        "navigation": true,
+        "navigationState": true,
+        "locked": true
+      },
+      "navigation": [
+        {
+          "kind": "personal",
+          "open": true,
+          "characters": 903
+        },
+        {
+          "kind": "public",
+          "open": true,
+          "characters": 234
+        },
+        {
+          "kind": "opponents",
+          "open": true,
+          "characters": 88
+        }
+      ],
+      "preserveMobile": false,
+      "privateVisible": true,
+      "errors": [],
+      "stateBefore": 2731
+    },
+    {
+      "game": "deckers",
+      "checks": {
+        "snapshotState": true,
+        "snapshotSave": true,
+        "snapshotDOM": true,
+        "diagnostics": true,
+        "navigation": true,
+        "navigationState": true,
+        "locked": true
+      },
+      "navigation": [
+        {
+          "kind": "personal",
+          "open": true,
+          "characters": 1094
+        },
+        {
+          "kind": "public",
+          "open": true,
+          "characters": 1266
+        },
+        {
+          "kind": "opponents",
+          "open": true,
+          "characters": 101
+        }
+      ],
+      "preserveMobile": false,
+      "privateVisible": true,
+      "errors": [],
+      "stateBefore": 7870
+    },
+    {
+      "game": "northamericanrailways",
+      "checks": {
+        "snapshotState": true,
+        "snapshotSave": true,
+        "snapshotDOM": true,
+        "diagnostics": true,
+        "navigation": true,
+        "navigationState": true,
+        "locked": true
+      },
+      "navigation": [
+        {
+          "kind": "personal",
+          "open": true,
+          "characters": 74
+        },
+        {
+          "kind": "public",
+          "open": true,
+          "characters": 431
+        },
+        {
+          "kind": "opponents",
+          "open": true,
+          "characters": 79
+        }
+      ],
+      "preserveMobile": false,
+      "privateVisible": true,
+      "errors": [],
+      "stateBefore": 1157
+    }
+  ],
+  "viewportChecks": [
+    {
+      "game": "tkid",
+      "width": 1440,
+      "pageWidth": 1440,
+      "pageHeight": 900,
+      "dialogs": [],
+      "diagnostics": [],
+      "initialization": ""
+    },
+    {
+      "game": "tkid",
+      "width": 375,
+      "pageWidth": 375,
+      "pageHeight": 812,
+      "dialogs": [],
+      "diagnostics": [],
+      "initialization": ""
+    },
+    {
+      "game": "cm",
+      "width": 1440,
+      "pageWidth": 1440,
+      "pageHeight": 900,
+      "dialogs": [],
+      "diagnostics": [],
+      "initialization": ""
+    },
+    {
+      "game": "cm",
+      "width": 375,
+      "pageWidth": 375,
+      "pageHeight": 812,
+      "dialogs": [],
+      "diagnostics": [],
+      "initialization": ""
+    },
+    {
+      "game": "container",
+      "width": 1440,
+      "pageWidth": 1440,
+      "pageHeight": 900,
+      "dialogs": [],
+      "diagnostics": [],
+      "initialization": "4인 또는 5인 게임만 지원합니다."
+    },
+    {
+      "game": "container",
+      "width": 375,
+      "pageWidth": 375,
+      "pageHeight": 812,
+      "dialogs": [],
+      "diagnostics": [],
+      "initialization": "4인 또는 5인 게임만 지원합니다."
+    },
+    {
+      "game": "manila",
+      "width": 1440,
+      "pageWidth": 1440,
+      "pageHeight": 900,
+      "dialogs": [],
+      "diagnostics": [],
+      "initialization": ""
+    },
+    {
+      "game": "manila",
+      "width": 375,
+      "pageWidth": 375,
+      "pageHeight": 812,
+      "dialogs": [],
+      "diagnostics": [],
+      "initialization": ""
+    },
+    {
+      "game": "hellas",
+      "width": 1440,
+      "pageWidth": 1440,
+      "pageHeight": 900,
+      "dialogs": [],
+      "diagnostics": [],
+      "initialization": ""
+    },
+    {
+      "game": "hellas",
+      "width": 375,
+      "pageWidth": 375,
+      "pageHeight": 812,
+      "dialogs": [],
+      "diagnostics": [],
+      "initialization": ""
+    },
+    {
+      "game": "redcathedral",
+      "width": 1440,
+      "pageWidth": 1440,
+      "pageHeight": 900,
+      "dialogs": [],
+      "diagnostics": [],
+      "initialization": ""
+    },
+    {
+      "game": "redcathedral",
+      "width": 375,
+      "pageWidth": 375,
+      "pageHeight": 812,
+      "dialogs": [],
+      "diagnostics": [],
+      "initialization": ""
+    },
+    {
+      "game": "ostia",
+      "width": 1440,
+      "pageWidth": 1440,
+      "pageHeight": 900,
+      "dialogs": [],
+      "diagnostics": [],
+      "initialization": ""
+    },
+    {
+      "game": "ostia",
+      "width": 375,
+      "pageWidth": 375,
+      "pageHeight": 812,
+      "dialogs": [],
+      "diagnostics": [],
+      "initialization": ""
+    },
+    {
+      "game": "hanami",
+      "width": 1440,
+      "pageWidth": 1440,
+      "pageHeight": 900,
+      "dialogs": [],
+      "diagnostics": [],
+      "initialization": ""
+    },
+    {
+      "game": "hanami",
+      "width": 375,
+      "pageWidth": 375,
+      "pageHeight": 812,
+      "dialogs": [],
+      "diagnostics": [],
+      "initialization": ""
+    },
+    {
+      "game": "rebirth",
+      "width": 1440,
+      "pageWidth": 1440,
+      "pageHeight": 900,
+      "dialogs": [],
+      "diagnostics": [],
+      "initialization": ""
+    },
+    {
+      "game": "rebirth",
+      "width": 375,
+      "pageWidth": 375,
+      "pageHeight": 812,
+      "dialogs": [],
+      "diagnostics": [],
+      "initialization": ""
+    },
+    {
+      "game": "etchinstone",
+      "width": 1440,
+      "pageWidth": 1440,
+      "pageHeight": 900,
+      "dialogs": [],
+      "diagnostics": [],
+      "initialization": ""
+    },
+    {
+      "game": "etchinstone",
+      "width": 375,
+      "pageWidth": 375,
+      "pageHeight": 812,
+      "dialogs": [],
+      "diagnostics": [],
+      "initialization": ""
+    },
+    {
+      "game": "teotihuacan",
+      "width": 1440,
+      "pageWidth": 1440,
+      "pageHeight": 900,
+      "dialogs": [],
+      "diagnostics": [],
+      "initialization": ""
+    },
+    {
+      "game": "teotihuacan",
+      "width": 375,
+      "pageWidth": 375,
+      "pageHeight": 812,
+      "dialogs": [],
+      "diagnostics": [],
+      "initialization": ""
+    },
+    {
+      "game": "stupormundi",
+      "width": 1440,
+      "pageWidth": 1440,
+      "pageHeight": 900,
+      "dialogs": [],
+      "diagnostics": [],
+      "initialization": ""
+    },
+    {
+      "game": "stupormundi",
+      "width": 375,
+      "pageWidth": 375,
+      "pageHeight": 812,
+      "dialogs": [],
+      "diagnostics": [],
+      "initialization": ""
+    },
+    {
+      "game": "andromedasedge",
+      "width": 1440,
+      "pageWidth": 1440,
+      "pageHeight": 900,
+      "dialogs": [],
+      "diagnostics": [],
+      "initialization": ""
+    },
+    {
+      "game": "andromedasedge",
+      "width": 375,
+      "pageWidth": 375,
+      "pageHeight": 812,
+      "dialogs": [],
+      "diagnostics": [],
+      "initialization": ""
+    },
+    {
+      "game": "worldorder",
+      "width": 1440,
+      "pageWidth": 1440,
+      "pageHeight": 900,
+      "dialogs": [],
+      "diagnostics": [],
+      "initialization": ""
+    },
+    {
+      "game": "worldorder",
+      "width": 375,
+      "pageWidth": 375,
+      "pageHeight": 812,
+      "dialogs": [],
+      "diagnostics": [],
+      "initialization": ""
+    },
+    {
+      "game": "greatlibrary",
+      "width": 1440,
+      "pageWidth": 1440,
+      "pageHeight": 900,
+      "dialogs": [],
+      "diagnostics": [],
+      "initialization": ""
+    },
+    {
+      "game": "greatlibrary",
+      "width": 375,
+      "pageWidth": 375,
+      "pageHeight": 812,
+      "dialogs": [],
+      "diagnostics": [],
+      "initialization": ""
+    },
+    {
+      "game": "seti",
+      "width": 1440,
+      "pageWidth": 1440,
+      "pageHeight": 900,
+      "dialogs": [],
+      "diagnostics": [],
+      "initialization": ""
+    },
+    {
+      "game": "seti",
+      "width": 375,
+      "pageWidth": 375,
+      "pageHeight": 812,
+      "dialogs": [],
+      "diagnostics": [],
+      "initialization": ""
+    },
+    {
+      "game": "mlem",
+      "width": 1440,
+      "pageWidth": 1440,
+      "pageHeight": 900,
+      "dialogs": [],
+      "diagnostics": [],
+      "initialization": ""
+    },
+    {
+      "game": "mlem",
+      "width": 375,
+      "pageWidth": 375,
+      "pageHeight": 812,
+      "dialogs": [],
+      "diagnostics": [],
+      "initialization": ""
+    },
+    {
+      "game": "shackleton",
+      "width": 1440,
+      "pageWidth": 1440,
+      "pageHeight": 900,
+      "dialogs": [],
+      "diagnostics": [],
+      "initialization": ""
+    },
+    {
+      "game": "shackleton",
+      "width": 375,
+      "pageWidth": 375,
+      "pageHeight": 812,
+      "dialogs": [],
+      "diagnostics": [],
+      "initialization": ""
+    },
+    {
+      "game": "bloodhunt",
+      "width": 1440,
+      "pageWidth": 1440,
+      "pageHeight": 900,
+      "dialogs": [],
+      "diagnostics": [],
+      "initialization": ""
+    },
+    {
+      "game": "bloodhunt",
+      "width": 375,
+      "pageWidth": 375,
+      "pageHeight": 812,
+      "dialogs": [],
+      "diagnostics": [],
+      "initialization": ""
+    },
+    {
+      "game": "whitecastle",
+      "width": 1440,
+      "pageWidth": 1440,
+      "pageHeight": 900,
+      "dialogs": [],
+      "diagnostics": [],
+      "initialization": ""
+    },
+    {
+      "game": "whitecastle",
+      "width": 375,
+      "pageWidth": 375,
+      "pageHeight": 812,
+      "dialogs": [],
+      "diagnostics": [],
+      "initialization": ""
+    },
+    {
+      "game": "kanban",
+      "width": 1440,
+      "pageWidth": 1440,
+      "pageHeight": 900,
+      "dialogs": [],
+      "diagnostics": [],
+      "initialization": ""
+    },
+    {
+      "game": "kanban",
+      "width": 375,
+      "pageWidth": 375,
+      "pageHeight": 812,
+      "dialogs": [],
+      "diagnostics": [],
+      "initialization": ""
+    },
+    {
+      "game": "gaia",
+      "width": 1440,
+      "pageWidth": 1440,
+      "pageHeight": 900,
+      "dialogs": [],
+      "diagnostics": [],
+      "initialization": ""
+    },
+    {
+      "game": "gaia",
+      "width": 375,
+      "pageWidth": 375,
+      "pageHeight": 812,
+      "dialogs": [],
+      "diagnostics": [],
+      "initialization": ""
+    },
+    {
+      "game": "barcelona",
+      "width": 1440,
+      "pageWidth": 1440,
+      "pageHeight": 900,
+      "dialogs": [],
+      "diagnostics": [],
+      "initialization": ""
+    },
+    {
+      "game": "barcelona",
+      "width": 375,
+      "pageWidth": 375,
+      "pageHeight": 812,
+      "dialogs": [],
+      "diagnostics": [],
+      "initialization": ""
+    },
+    {
+      "game": "distilled",
+      "width": 1440,
+      "pageWidth": 1440,
+      "pageHeight": 900,
+      "dialogs": [],
+      "diagnostics": [],
+      "initialization": ""
+    },
+    {
+      "game": "distilled",
+      "width": 375,
+      "pageWidth": 375,
+      "pageHeight": 812,
+      "dialogs": [],
+      "diagnostics": [],
+      "initialization": ""
+    },
+    {
+      "game": "nippon",
+      "width": 1440,
+      "pageWidth": 1440,
+      "pageHeight": 900,
+      "dialogs": [],
+      "diagnostics": [],
+      "initialization": ""
+    },
+    {
+      "game": "nippon",
+      "width": 375,
+      "pageWidth": 375,
+      "pageHeight": 812,
+      "dialogs": [],
+      "diagnostics": [],
+      "initialization": ""
+    },
+    {
+      "game": "galacticcruise",
+      "width": 1440,
+      "pageWidth": 1440,
+      "pageHeight": 900,
+      "dialogs": [],
+      "diagnostics": [],
+      "initialization": ""
+    },
+    {
+      "game": "galacticcruise",
+      "width": 375,
+      "pageWidth": 375,
+      "pageHeight": 812,
+      "dialogs": [],
+      "diagnostics": [],
+      "initialization": ""
+    },
+    {
+      "game": "sweetlands",
+      "width": 1440,
+      "pageWidth": 1440,
+      "pageHeight": 900,
+      "dialogs": [],
+      "diagnostics": [],
+      "initialization": ""
+    },
+    {
+      "game": "sweetlands",
+      "width": 375,
+      "pageWidth": 375,
+      "pageHeight": 812,
+      "dialogs": [],
+      "diagnostics": [],
+      "initialization": ""
+    },
+    {
+      "game": "barrage",
+      "width": 1440,
+      "pageWidth": 1440,
+      "pageHeight": 900,
+      "dialogs": [],
+      "diagnostics": [],
+      "initialization": ""
+    },
+    {
+      "game": "barrage",
+      "width": 375,
+      "pageWidth": 375,
+      "pageHeight": 814,
+      "dialogs": [],
+      "diagnostics": [],
+      "initialization": ""
+    },
+    {
+      "game": "greenwood",
+      "width": 1440,
+      "pageWidth": 1440,
+      "pageHeight": 900,
+      "dialogs": [],
+      "diagnostics": [],
+      "initialization": ""
+    },
+    {
+      "game": "greenwood",
+      "width": 375,
+      "pageWidth": 375,
+      "pageHeight": 812,
+      "dialogs": [],
+      "diagnostics": [],
+      "initialization": ""
+    },
+    {
+      "game": "gangster",
+      "width": 1440,
+      "pageWidth": 1440,
+      "pageHeight": 900,
+      "dialogs": [],
+      "diagnostics": [],
+      "initialization": ""
+    },
+    {
+      "game": "gangster",
+      "width": 375,
+      "pageWidth": 375,
+      "pageHeight": 812,
+      "dialogs": [],
+      "diagnostics": [],
+      "initialization": ""
+    },
+    {
+      "game": "deckers",
+      "width": 1440,
+      "pageWidth": 1440,
+      "pageHeight": 900,
+      "dialogs": [],
+      "diagnostics": [],
+      "initialization": ""
+    },
+    {
+      "game": "deckers",
+      "width": 375,
+      "pageWidth": 375,
+      "pageHeight": 812,
+      "dialogs": [],
+      "diagnostics": [],
+      "initialization": ""
+    },
+    {
+      "game": "marcopolo",
+      "width": 1440,
+      "pageWidth": 1440,
+      "pageHeight": 900,
+      "dialogs": [],
+      "diagnostics": [],
+      "initialization": ""
+    },
+    {
+      "game": "marcopolo",
+      "width": 375,
+      "pageWidth": 375,
+      "pageHeight": 812,
+      "dialogs": [],
+      "diagnostics": [],
+      "initialization": ""
+    },
+    {
+      "game": "nusfjord",
+      "width": 1440,
+      "pageWidth": 1440,
+      "pageHeight": 900,
+      "dialogs": [],
+      "diagnostics": [],
+      "initialization": ""
+    },
+    {
+      "game": "nusfjord",
+      "width": 375,
+      "pageWidth": 375,
+      "pageHeight": 812,
+      "dialogs": [],
+      "diagnostics": [],
+      "initialization": ""
+    },
+    {
+      "game": "northamericanrailways",
+      "width": 1440,
+      "pageWidth": 1440,
+      "pageHeight": 900,
+      "dialogs": [],
+      "diagnostics": [],
+      "initialization": ""
+    },
+    {
+      "game": "northamericanrailways",
+      "width": 375,
+      "pageWidth": 375,
+      "pageHeight": 812,
+      "dialogs": [],
+      "diagnostics": [],
+      "initialization": ""
+    },
+    {
+      "game": "arkham",
+      "width": 1440,
+      "pageWidth": 1440,
+      "pageHeight": 900,
+      "dialogs": [],
+      "diagnostics": [],
+      "initialization": "configurations is not iterable"
+    },
+    {
+      "game": "arkham",
+      "width": 375,
+      "pageWidth": 375,
+      "pageHeight": 812,
+      "dialogs": [],
+      "diagnostics": [],
+      "initialization": "configurations is not iterable"
+    },
+    {
+      "game": "marvelchampions",
+      "width": 1440,
+      "pageWidth": 1440,
+      "pageHeight": 900,
+      "dialogs": [],
+      "diagnostics": [],
+      "initialization": "No newGame MC"
+    },
+    {
+      "game": "marvelchampions",
+      "width": 375,
+      "pageWidth": 375,
+      "pageHeight": 812,
+      "dialogs": [],
+      "diagnostics": [],
+      "initialization": "No newGame MC"
+    }
+  ],
+  "originalAssets": {
+    "assets/2026-11-16-ai-advice/tkid.js": "41419e47749b4edb931e021ca7ee606b66fe6284d99fa29f5455f3cf7c4a6b85",
+    "assets/2026-11-16-ai-advice/cm.js": "9c8aaa76a9bf3b5127f30b4f5b0560a959bc7be843f88c6bfc428d175546a54e",
+    "assets/2026-11-16-ai-advice/container.js": "421aa7dc52f88e20602c72e52e4bfd70ca67fbc8ac1927a002c2789ebbb82fe5",
+    "assets/2026-11-16-ai-advice/manila.js": "d2a3e4229621c457f167166158e8eb8b7a63e89bb75a3e7377006819b245b3a2",
+    "assets/2026-11-16-ai-advice/hellas.js": "a7f3282e9d2f743e440a327d50b18f97bb96778af2ce4ab2c7af5574d447c529",
+    "assets/2026-11-16-ai-advice/redcathedral.js": "0af982afc896ee9eba85edf0e1548e7fc9e9cf0d828316ccc8cd58fa129c695c",
+    "assets/2026-11-16-ai-advice/ostia.js": "04355c06b5463d69996689140d83e9fdb0e9e3c477791fb573432f5ef51e2c43",
+    "assets/2026-12-07-choices-faction-r1/hanami.js": "69cc3e8d3ce6698a6ae5d4c7afb37419f1b595c18feb814eb8fe4fafa9e7d07d",
+    "assets/2026-12-07-choices-faction-r1/rebirth.js": "bd9c25cc83b1ac4d6d22f028c6b18fed536ac0500abfd2a3e8ac8e7ac2d51816",
+    "assets/2026-11-16-ai-advice/etchinstone.js": "d7792a1c0b35efa7562465ec9c7e4b09b505fe9d65bc712ed89dda5462186852",
+    "assets/2026-11-16-ai-advice/teotihuacan.js": "11970f9e4a129316be4036aa754f9bc0ee561f1d94b63539b015c9b046f547ba",
+    "assets/2026-11-18-choice-ui/stupormundi.js": "5f126b09968924b7eb23f2874aa0c3571f9a68fd832b2203d9ff5d6095a60140",
+    "assets/2026-12-08-card-audit-r1/andromedasedge.js": "8b0540ebd917f33d0b00c20a4094e1acafe6293f8cc8f022cb06020739b53491",
+    "assets/2026-12-07-choices-faction-r1/worldorder.js": "1d39fbf1b6bd6efd40e41b3c3d559f80c334a7bc657fba0c628b268d269df6ba",
+    "assets/2026-11-18-great-library/greatlibrary.js": "cfc005989a6c9554ae2fb2a344c5e7bacf7725748a0b9bf51c435039e5268241",
+    "assets/2026-12-10-seti-cards-gold-r2/seti.js": "53b9825842b947136d93fb41feb4c85e3bc63cd904c47859152ba475febd8ac5",
+    "assets/2026-11-19-mlem/mlem.js": "7a9cda46907ac057dde64d07dced47cd71f2d180c773150dc1d3444a6abdedd9",
+    "assets/2026-11-30-shackleton-reassign-r10/shackleton.js": "0364657b27ef877129ad3ab0c0568bfecdc318ef87b241ea3abdc4279f0692cb",
+    "assets/2026-11-20-blood-hunt-r4/bloodhunt.js": "676c1c5c4cccfc41584a6f29dcdf43aabb99d8ddfb6caa40fd8d56bed553f206",
+    "assets/2026-11-21-white-castle-action-guide/whitecastle.js": "75205018a86b544061ecacb87f1409e725b645c5c7f8043e0dafbed8cb6286a0",
+    "assets/2026-12-07-choices-faction-r1/kanban.js": "7b073dc467786cd445660396dafd487b4e304688aa6f2b6c11eccfaac3f894a7",
+    "assets/2026-11-25-gaia-project-r1/gaia.js": "cd0a7bcf7ad10a1599f425dbfe3bf13950256c1929fdb89900975c3412117859",
+    "assets/2026-11-27-barcelona-r2/barcelona.js": "29f391301a17ce68da9f178dabf8a33e12f5961edb869425963a5db52c283f0c",
+    "assets/2026-11-28-distilled-r1/distilled.js": "489bb4261bbaf05e250b18c86e7ba233df1226c3ca64e816771340e274af0fbd",
+    "assets/2026-12-07-choices-faction-r1/nippon.js": "526bd12f9e39fd3f2205f07684eb8d22f22c551331f007b3ed20e54f2c8d76c6",
+    "assets/2026-12-07-choices-faction-r1/galacticcruise.js": "d22055a2f31a5364080ed78ee665c796fa3a8990356e8900f4752c1c09855873",
+    "assets/2026-11-30-sweet-lands-r2/sweetlands.js": "01da57c81152a28818c3fc79f830f2d57a54389c28c53fd74d0db0c91ec8b132",
+    "assets/2026-12-11-barrage-expansions-r6/barrage.js": "992163d5e52a55d16d0ebd3c2901a8e3eb75b967b0af471f5a2627266bb81565",
+    "assets/2026-12-04-greenwood-route-primal-r1/greenwood.js": "8a3526830975c3a7cdaf901b07b59610cab767942d1f70f931dd99675910d781",
+    "assets/2026-12-07-choices-faction-r1/gangster.js": "6c515ae5479bbedcada4884bb91b9ab1f32b33bcea2e41b8ed2e2b51f0e060b9",
+    "assets/2026-12-07-deckers-r1/deckers.js": "51e85f6136b8c129bd9a0e871b15748a042fa449e973208706f9bf2a7758de4e",
+    "assets/2026-12-11-marcopolo-r4/marcopolo.js": "ce904d006af10a9d11038f0c425df83f2efa387552ef7859e38c5107628125e5",
+    "assets/2026-12-11-nusfjord-r4/nusfjord.js": "73b63cb0ce51f21eec43e8b4a1143e2601dba38f449e0d5cd40252f1c549e568",
+    "assets/2026-12-09-nar-money-ui-r1/northamericanrailways.js": "2c20fa3aea3762dac209efc6e712a9063d724fb411e5dd7ba5ab7277a20df327"
+  },
+  "baselineIndexSha256": "ea60999e3575b3595a28fad09aecfbe76ff969de191fd0f26f1cedab56d99d26"
+}
