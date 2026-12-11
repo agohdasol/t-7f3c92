@@ -1,0 +1,37 @@
+{
+  "revision": "2026-12-11-undaunted-tokens-r2",
+  "scope": "Undaunted token presentation only",
+  "saveFormat": "undaunted-save-v1",
+  "engineUnchanged": true,
+  "artUnchanged": true,
+  "translation": "Unit name band is an SVG overlay reading D.cards[code].name; defence and squad badges remain visible.",
+  "mobileScale": 1.2,
+  "denseStacks": "Constrained to the tile bounds; no token is omitted.",
+  "mobileMapScale": 1.199999982660467,
+  "desktopMapScale": 1,
+  "mobileRosterScale": 1.2,
+  "unitFaceVariants": 44,
+  "allNamesMatchCards": true,
+  "unitStatesPreserved": true,
+  "dense": {
+    "units": 22,
+    "inBounds": true
+  },
+  "browserErrors": [],
+  "saveReload": true,
+  "undo": true,
+  "completedHistory": true,
+  "campaignContinuation": true,
+  "sharedDevicePrivacy": true,
+  "viewports": [
+    [
+      1440,
+      900
+    ],
+    [
+      375,
+      812
+    ]
+  ],
+  "physicalDevicesTested": false
+}
