@@ -770,4 +770,4 @@ S.ready.then(render).catch(e=>{error=e.message;render();});root.DeviceSaveUI={op
  document.getElementById('table-tools-close').addEventListener('click',close);menu.addEventListener('close',()=>open.setAttribute('aria-expanded','false'));menu.addEventListener('click',e=>{if(e.target!==menu)return;const r=menu.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)close();});
  frame.addEventListener('load',()=>{sync();attach();});new MutationObserver(sync).observe(table,{attributes:true,attributeFilter:['hidden']});window.addEventListener('resize',position);sync();if(!table.hidden)attach();
 })();
-</script><script src="assets/2026-12-13-table-ui-r1/table-ui.js"></script><script src="assets/2026-12-13-information-choices-r2/choice-overview.js"></script></body></html>
+</script><script src="assets/2026-12-13-map-orientation-r1/map-orientation.js"></script><script src="assets/2026-12-13-information-choices-r2/choice-overview.js"></script></body></html>
