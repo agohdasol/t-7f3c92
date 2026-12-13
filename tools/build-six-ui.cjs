@@ -1,5 +1,5 @@
 const fs=require('fs'),path=require('path'),vm=require('vm');
-const root=fs.existsSync('publish/index.html')?'publish':'.',src=path.join(__dirname,'six-ui-source'),revision='2026-12-13-six-table-r1';
+const root=fs.existsSync('publish/index.html')?'publish':'.',src=path.join(__dirname,'six-ui-source'),revision='2026-12-13-six-table-r2';
 const profiles=JSON.parse(fs.readFileSync(path.join(src,'profiles.json'))),indexPath=path.join(root,'index.html');let index=fs.readFileSync(indexPath,'utf8');
 fs.mkdirSync('work/six-games-ui',{recursive:true});if(!fs.existsSync('work/six-games-ui/base-index.html'))fs.writeFileSync('work/six-games-ui/base-index.html',index);
 const initial=fs.readFileSync('work/six-games-ui/base-index.html','utf8'),sandbox={window:{SOLO_GAMES:{}}};vm.createContext(sandbox);
@@ -21,10 +21,10 @@ for(const [id,config]of Object.entries(profiles)){
  index=index.replace(sources[id],'assets/'+config.revision+'/'+id+'.js');stats.push({id,source:sources[id],revision:config.revision,scripts:originalScripts.length,injected});
 }
 const common=path.join(root,'assets',revision);fs.mkdirSync(common,{recursive:true});
-let js='(function(root){"use strict";const profiles='+JSON.stringify(profiles)+';\n';
+let js='(function(root){"use strict";const tableAssetRevision='+JSON.stringify(revision)+';const profiles='+JSON.stringify(profiles)+';\n';
 for(const f of ['components.js','scenes.js',...Object.keys(profiles).map(id=>'games/'+id+'.js'),'enhancements.js','app.js'])if(fs.existsSync(path.join(src,f)))js+=fs.readFileSync(path.join(src,f),'utf8')+'\n';
 js+='const sixParentStyle=document.createElement("style");sixParentStyle.textContent="body.six-shell-active #table-tools-open{visibility:hidden!important}";document.head.append(sixParentStyle);root.TableShellV2={profiles,version:"'+revision+'",create:typeof createTableShell==="function"?createTableShell:null};\nconst frame=document.getElementById("game-frame");function attach(){const id=frame?.dataset.game;root.document.body.classList.toggle("six-shell-active",!!profiles[id]);if(!profiles[id])return;const w=frame.contentWindow;if(typeof createTableShell==="function")createTableShell(w,profiles[id]);}frame?.addEventListener("load",attach);\n})(window);\n';
 fs.writeFileSync(path.join(common,'table-ui.js'),js);for(const f of ['table-ui.css','table-icons.svg'])if(fs.existsSync(path.join(src,f)))fs.copyFileSync(path.join(src,f),path.join(common,f));
 const load='<script src="assets/'+revision+'/table-ui.js"></script>';
-if(!index.includes(load))index=index.replace('<script src="assets/2026-12-13-information-choices-r2/choice-overview.js"></script>',load+'\n<script src="assets/2026-12-13-information-choices-r2/choice-overview.js"></script>');
+index=index.replace(/<script src="assets\/2026-12-13-six-table-r\d+\/table-ui.js"><\/script>/g,load);if(!index.includes(load))index=index.replace(/(<script src="assets\/2026-12-13-information-choices-r[23]\/choice-overview.js"><\/script>)/,load+'\n$1');
 const choiceRevision='2026-12-13-information-choices-r3';const choiceOut=path.join(root,'assets',choiceRevision);fs.mkdirSync(choiceOut,{recursive:true});let choiceJS=fs.readFileSync(path.join(root,'assets/2026-12-13-information-choices-r2/choice-overview.js'),'utf8');choiceJS=choiceJS.replace('function decorate(game,html){','function decorate(game,html){if(root.TableShellV2?.profiles[game])return html;').replace('if(!game)return;','if(!game||root.TableShellV2?.profiles[game])return;');fs.writeFileSync(path.join(choiceOut,'choice-overview.js'),choiceJS);index=index.replace('assets/2026-12-13-information-choices-r2/choice-overview.js','assets/'+choiceRevision+'/choice-overview.js');fs.writeFileSync(indexPath,index);fs.writeFileSync('work/six-games-ui/build.json',JSON.stringify(stats,null,2));console.log(JSON.stringify(stats));

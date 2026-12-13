@@ -2,7 +2,7 @@
   "acceptance": {
     "seti": {
       "progress": {
-        "actions": 21,
+        "actions": 19,
         "turnStates": 4,
         "phase": "play",
         "stateKeys": [
@@ -64,15 +64,17 @@
           },
           {
             "a": {
-              "id": "research:{}",
-              "type": "research",
-              "label": "기술 개발",
-              "detail": "명성5 · 태양계 공전 + 기술1",
-              "args": {},
-              "group": "주요 행동"
+              "id": "play:{\"id\":\"18\"}",
+              "type": "play",
+              "label": "하야부사",
+              "detail": "1 크레딧 · 내 탐사선이 소행성에 있다면 노란색 생명 흔적1을 표시합니다. · 수입 카드",
+              "args": {
+                "id": "18"
+              },
+              "group": "카드"
             },
-            "title": "기술 개발",
-            "detail": "명성5 · 태양계 공전 + 기술1"
+            "title": "하야부사",
+            "detail": "1 크레딧 · 내 탐사선이 소행성에 있다면 노란색 생명 흔적1을 표시합니다. · 수입 카드"
           }
         ]
       },
@@ -83,12 +85,12 @@
           "H": 900,
           "scrollH": 900,
           "scrollW": 1440,
-          "textNodes": 255,
+          "textNodes": 271,
           "minFont": 10,
           "p10Font": 10,
-          "under12": 27,
-          "buttons": 139,
-          "smallTargetsPct": 54,
+          "under12": 26,
+          "buttons": 145,
+          "smallTargetsPct": 52,
           "graphicTopPct": 41,
           "graphics": 1,
           "overlays": [],
@@ -97,7 +99,7 @@
           "imgs": 0,
           "bodyBg": "rgba(0, 0, 0, 0)",
           "font": "Pretendard, \"Malgun Gothic\", system-ui, sans-serif",
-          "textLen": 2912,
+          "textLen": 3423,
           "mainRegions": [
             {
               "id": "v-center",
@@ -109,17 +111,17 @@
           ],
           "commonTabs": [],
           "sidebar": false,
-          "title": "3/5 R · 플레이어 2 | 주요 행동 1개와 보조 행동 | 플레이어 1 ★ 4 ◆ 5 ϟ 6 ♩ 4 ▤6 · 탐"
+          "title": "3/5 R · 플레이어 2 | 주요 행동 1개와 보조 행동 | 플레이어 1 ★ 8 ◆ 6 ϟ 4 ♩ 10 ▤6 · "
         },
         "mobile": {
           "W": 375,
           "H": 812,
           "scrollH": 812,
           "scrollW": 375,
-          "textNodes": 94,
+          "textNodes": 100,
           "minFont": 10,
           "p10Font": 11,
-          "under12": 13,
+          "under12": 12,
           "buttons": 105,
           "smallTargetsPct": 44,
           "graphicTopPct": 30,
@@ -130,7 +132,7 @@
           "imgs": 0,
           "bodyBg": "rgba(0, 0, 0, 0)",
           "font": "Pretendard, \"Malgun Gothic\", system-ui, sans-serif",
-          "textLen": 1812,
+          "textLen": 2112,
           "mainRegions": [
             {
               "id": "v-center",
@@ -142,7 +144,7 @@
           ],
           "commonTabs": [],
           "sidebar": false,
-          "title": "3/5 R · 플레이어 2 | ◆ 10 | ϟ 2 | ♩ 8 | ▦ 0 | ⌁ 1 | Ⅱ | ↶ | ✦ AI 추천 | 태양계 · 8개 별 구"
+          "title": "3/5 R · 플레이어 2 | ◆ 7 | ϟ 5 | ♩ 4 | ▦ 0 | ⌁ 1 | Ⅱ | ↶ | ✦ AI 추천 | 태양계 · 8개 별 구역"
         }
       },
       "after": {
@@ -151,28 +153,28 @@
           "H": 900,
           "scrollH": 900,
           "scrollW": 1440,
-          "textNodes": 165,
+          "textNodes": 177,
           "minFont": 12,
           "p10Font": 12,
           "under12": 0,
-          "buttons": 69,
+          "buttons": 72,
           "smallTargetsPct": 17,
           "graphicTopPct": 48,
-          "graphics": 60,
+          "graphics": 66,
           "overlays": [],
           "tabs": 0,
           "dialogs": 0,
           "imgs": 0,
           "bodyBg": "rgb(7, 27, 43)",
           "font": "system-ui, \"Malgun Gothic\", sans-serif",
-          "textLen": 1616,
+          "textLen": 1805,
           "mainRegions": [],
           "commonTabs": [],
           "sidebar": false,
-          "title": "3R · 플레이어 2 | 주요 행동 1개와 보조 행동 | 10 | 10 | 2 | 8 | 0 | 1 | 상대 매트 | ● 플레이어 1 ·  | ",
+          "title": "3R · 플레이어 2 | 주요 행동 1개와 보조 행동 | 5 | 7 | 5 | 4 | 0 | 1 | 상대 매트 | ● 플레이어 1 ·  | 8 | ",
           "mainAreaPct": 51.8,
-          "renderMs": 9.1,
-          "renderStages": "{\"legal\":\"0.2\",\"hud\":\"1.7\",\"board\":\"4.2\",\"market\":\"4.9\",\"mat\":\"8.5\"}",
+          "renderMs": 11.7,
+          "renderStages": "{\"legal\":\"0.1\",\"hud\":\"1.2\",\"board\":\"4.2\",\"market\":\"5.2\",\"mat\":\"9.4\"}",
           "errors": [],
           "nav": [
             "보드",
@@ -208,14 +210,14 @@
           "imgs": 0,
           "bodyBg": "rgb(7, 27, 43)",
           "font": "system-ui, \"Malgun Gothic\", sans-serif",
-          "textLen": 402,
+          "textLen": 387,
           "mainRegions": [],
           "commonTabs": [],
           "sidebar": false,
-          "title": "3R · 플레이어 2 | 10 | 10 | 2 | 8 | 0 | 1 | 태양계 · 8개 별 구역 | − | 전체 | + | 지구 | 태양 | 1 처녀자리 ",
+          "title": "3R · 플레이어 2 | 5 | 7 | 5 | 4 | 0 | 1 | 태양계 · 8개 별 구역 | − | 전체 | + | 지구 | 태양 | 1 처녀자리 6…",
           "mainAreaPct": 75.1,
-          "renderMs": 5.1,
-          "renderStages": "{\"legal\":\"0.1\",\"hud\":\"0.8\",\"board\":\"2.6\",\"market\":\"3.1\",\"mat\":\"4.4\"}",
+          "renderMs": 5.3,
+          "renderStages": "{\"legal\":\"0.1\",\"hud\":\"0.7\",\"board\":\"2.6\",\"market\":\"3.0\",\"mat\":\"4.7\"}",
           "errors": [],
           "nav": [
             "보드",
@@ -228,7 +230,7 @@
           "target": {
             "selected": "planet:uranus",
             "sheet": "half",
-            "transform": "translate(-131.25 -89.69609374999996) scale(1.7)"
+            "transform": "translate(-131.25 -2.8960937499999773) scale(1.7)"
           },
           "inspectionPreservesState": true
         }
@@ -286,7 +288,7 @@
     },
     "andromedasedge": {
       "progress": {
-        "actions": 16,
+        "actions": 11,
         "turnStates": 4,
         "phase": "post",
         "stateKeys": [
@@ -325,12 +327,12 @@
           {
             "a": {
               "type": "resolve",
-              "uid": 12,
-              "title": "위장 격침",
-              "detail": "고철 처리장의 내 함선을 원하는 만큼 전투 지역으로 이동"
+              "uid": 7,
+              "title": "점프 드라이브",
+              "detail": "턴 종료까지 내 함선 한 척에 무한 사거리 부여"
             },
-            "title": "위장 격침",
-            "detail": "고철 처리장의 내 함선을 원하는 만큼 전투 지역으로 이동"
+            "title": "점프 드라이브",
+            "detail": "턴 종료까지 내 함선 한 척에 무한 사거리 부여"
           },
           {
             "a": {
@@ -350,10 +352,10 @@
           "H": 900,
           "scrollH": 900,
           "scrollW": 1440,
-          "textNodes": 273,
-          "minFont": 5.3831,
-          "p10Font": 7.3615,
-          "under12": 59,
+          "textNodes": 277,
+          "minFont": 5.63172,
+          "p10Font": 7.22016,
+          "under12": 60,
           "buttons": 46,
           "smallTargetsPct": 30,
           "graphicTopPct": 0,
@@ -364,21 +366,21 @@
           "imgs": 0,
           "bodyBg": "rgba(0, 0, 0, 0)",
           "font": "Inter, \"Segoe UI\", \"Malgun Gothic\", system-ui, sans-serif",
-          "textLen": 1883,
+          "textLen": 1779,
           "mainRegions": [],
           "commonTabs": [],
           "sidebar": false,
-          "title": "플레이어 2의 차례 | 한 기기에서 · 사람 2명 | 화면 가리기 | 3턴 · 플레이어 2 | 확전 | 이벤트 | · 50점 | ↶ "
+          "title": "플레이어 2의 차례 | 한 기기에서 · 사람 2명 | 화면 가리기 | 1턴 · 플레이어 2 | 상대 턴 전술 | 이벤트 | · 5"
         },
         "mobile": {
           "W": 375,
           "H": 812,
           "scrollH": 812,
           "scrollW": 375,
-          "textNodes": 234,
+          "textNodes": 238,
           "minFont": 4.23321,
           "p10Font": 5.42719,
-          "under12": 83,
+          "under12": 84,
           "buttons": 46,
           "smallTargetsPct": 30,
           "graphicTopPct": 0,
@@ -389,11 +391,11 @@
           "imgs": 0,
           "bodyBg": "rgba(0, 0, 0, 0)",
           "font": "Inter, \"Segoe UI\", \"Malgun Gothic\", system-ui, sans-serif",
-          "textLen": 809,
+          "textLen": 771,
           "mainRegions": [],
           "commonTabs": [],
           "sidebar": false,
-          "title": "플레이어 2의 차례 | 한 기기에서 · 사람 2명 | 화면 가리기 | 3턴 · 플레이어 2 | 확전 | 이벤트 | · 50점 | ↶ | "
+          "title": "플레이어 2의 차례 | 한 기기에서 · 사람 2명 | 화면 가리기 | 1턴 · 플레이어 2 | 상대 턴 전술 | 이벤트 | · 5"
         }
       },
       "after": {
@@ -402,28 +404,28 @@
           "H": 900,
           "scrollH": 900,
           "scrollW": 1440,
-          "textNodes": 193,
+          "textNodes": 177,
           "minFont": 12,
           "p10Font": 12,
           "under12": 0,
-          "buttons": 72,
-          "smallTargetsPct": 18,
+          "buttons": 69,
+          "smallTargetsPct": 19,
           "graphicTopPct": 38,
-          "graphics": 63,
+          "graphics": 57,
           "overlays": [],
           "tabs": 0,
           "dialogs": 0,
           "imgs": 0,
           "bodyBg": "rgb(22, 14, 41)",
           "font": "system-ui, \"Malgun Gothic\", sans-serif",
-          "textLen": 1404,
+          "textLen": 1291,
           "mainRegions": [],
           "commonTabs": [],
           "sidebar": false,
-          "title": "3턴 · 플레이어 2 | 확전 | 이벤트 1/4 · 50점 | 2 | 1 | 1 | 1 | 1 | 0 | 1 | 상대 매트 | ● 플레이어 1 · ",
+          "title": "1턴 · 플레이어 2 | 상대 턴 전술 | 이벤트 0/4 · 50점 | 2 | 3 | 1 | 1 | 1 | 0 | 1 | 상대 매트 | ● 플레이어",
           "mainAreaPct": 51.8,
-          "renderMs": 7.1,
-          "renderStages": "{\"legal\":\"0.1\",\"hud\":\"1.0\",\"board\":\"1.5\",\"market\":\"2.9\",\"mat\":\"5.9\"}",
+          "renderMs": 8.5,
+          "renderStages": "{\"legal\":\"0.1\",\"hud\":\"0.9\",\"board\":\"1.3\",\"market\":\"3.0\",\"mat\":\"7.1\"}",
           "errors": [],
           "nav": [
             "보드",
@@ -445,7 +447,7 @@
           "H": 812,
           "scrollH": 812,
           "scrollW": 375,
-          "textNodes": 93,
+          "textNodes": 86,
           "minFont": 12,
           "p10Font": 12,
           "under12": 0,
@@ -459,14 +461,14 @@
           "imgs": 0,
           "bodyBg": "rgb(22, 14, 41)",
           "font": "system-ui, \"Malgun Gothic\", sans-serif",
-          "textLen": 374,
+          "textLen": 313,
           "mainRegions": [],
           "commonTabs": [],
           "sidebar": false,
-          "title": "3턴 · 플레이어 2 | 이벤트 1/4 · 50점 | 2 | 1 | 1 | 1 | 1 | 0 | 1 | 성운 지도 · 행성·동맹 기지·성운 | ",
+          "title": "1턴 · 플레이어 2 | 이벤트 0/4 · 50점 | 2 | 3 | 1 | 1 | 1 | 0 | 1 | 성운 지도 · 행성·동맹 기지·성운 | ",
           "mainAreaPct": 75.1,
-          "renderMs": 6.9,
-          "renderStages": "{\"legal\":\"0.2\",\"hud\":\"0.9\",\"board\":\"1.6\",\"market\":\"3.5\",\"mat\":\"6.1\"}",
+          "renderMs": 5.9,
+          "renderStages": "{\"legal\":\"0.1\",\"hud\":\"0.8\",\"board\":\"1.3\",\"market\":\"2.6\",\"mat\":\"5.1\"}",
           "errors": [],
           "nav": [
             "보드",
@@ -479,7 +481,7 @@
           "target": {
             "selected": "hex:0:1",
             "sheet": "half",
-            "transform": "translate(61.23387096774192 -101.37805844237701) scale(1.7)"
+            "transform": "translate(61.23387096774192 -14.578058442377085) scale(1.7)"
           },
           "inspectionPreservesState": true
         }
@@ -520,7 +522,7 @@
       "saveCompatible": true,
       "loadedState": {
         "phase": "post",
-        "turn": 3
+        "turn": 1
       },
       "interaction": {
         "previewUnchanged": true,
@@ -536,7 +538,7 @@
     },
     "shackleton": {
       "progress": {
-        "actions": 21,
+        "actions": 19,
         "turnStates": 4,
         "phase": "main",
         "stateKeys": [
@@ -574,6 +576,21 @@
         "choices": [
           {
             "a": {
+              "id": "crater:{\"worker\":\"engineer\",\"row\":\"row-3\"}",
+              "type": "crater",
+              "label": "공학자 · 4번 줄",
+              "detail": "채굴: ⬟ 티타늄 1 · ◆ 희토류 1 · 다른 기지에 지불 4 크레딧",
+              "args": {
+                "worker": "engineer",
+                "row": "row-3"
+              },
+              "group": "크레이터"
+            },
+            "title": "공학자 · 4번 줄",
+            "detail": "채굴: ⬟ 티타늄 1 · ◆ 희토류 1 · 다른 기지에 지불 4 크레딧"
+          },
+          {
+            "a": {
               "id": "crater:{\"worker\":\"engineer\",\"row\":\"row-4\"}",
               "type": "crater",
               "label": "공학자 · 5번 줄",
@@ -601,21 +618,6 @@
             },
             "title": "공학자 · 6번 줄",
             "detail": "채굴: ⬟ 티타늄 1 · 다른 기지에 지불 0 크레딧"
-          },
-          {
-            "a": {
-              "id": "crater:{\"worker\":\"engineer\",\"row\":\"row-6\"}",
-              "type": "crater",
-              "label": "공학자 · 7번 줄",
-              "detail": "채굴할 자원이 없습니다. · 다른 기지에 지불 0 크레딧",
-              "args": {
-                "worker": "engineer",
-                "row": "row-6"
-              },
-              "group": "크레이터"
-            },
-            "title": "공학자 · 7번 줄",
-            "detail": "채굴할 자원이 없습니다. · 다른 기지에 지불 0 크레딧"
           }
         ]
       },
@@ -640,7 +642,7 @@
           "imgs": 18,
           "bodyBg": "rgba(0, 0, 0, 0)",
           "font": "system-ui, -apple-system, \"Segoe UI\", \"Malgun Gothic\", sans-",
-          "textLen": 2283,
+          "textLen": 2106,
           "mainRegions": [],
           "commonTabs": [],
           "sidebar": false,
@@ -665,7 +667,7 @@
           "imgs": 18,
           "bodyBg": "rgba(0, 0, 0, 0)",
           "font": "system-ui, -apple-system, \"Segoe UI\", \"Malgun Gothic\", sans-",
-          "textLen": 690,
+          "textLen": 689,
           "mainRegions": [],
           "commonTabs": [],
           "sidebar": false,
@@ -692,14 +694,14 @@
           "imgs": 0,
           "bodyBg": "rgb(17, 29, 40)",
           "font": "system-ui, \"Malgun Gothic\", sans-serif",
-          "textLen": 1672,
+          "textLen": 1766,
           "mainRegions": [],
           "commonTabs": [],
           "sidebar": false,
-          "title": "1R · 플레이어 2 | 주요 행동 · 우주 작업자 1명 투입 | 0 | 1 | 3 | 0 | 2 | 5 | 상대 매트 | ● 플레이어 1 ",
+          "title": "1R · 플레이어 2 | 주요 행동 · 우주 작업자 1명 투입 | 0 | 4 | 2 | 1 | 0 | 5 | 상대 매트 | ● 플레이어 1 ",
           "mainAreaPct": 51.8,
-          "renderMs": 7,
-          "renderStages": "{\"legal\":\"0.6\",\"hud\":\"1.5\",\"board\":\"1.9\",\"market\":\"2.8\",\"mat\":\"6.4\"}",
+          "renderMs": 8.7,
+          "renderStages": "{\"legal\":\"0.8\",\"hud\":\"1.9\",\"board\":\"2.2\",\"market\":\"3.3\",\"mat\":\"7.4\"}",
           "errors": [],
           "nav": [
             "보드",
@@ -735,14 +737,14 @@
           "imgs": 0,
           "bodyBg": "rgb(17, 29, 40)",
           "font": "system-ui, \"Malgun Gothic\", sans-serif",
-          "textLen": 351,
+          "textLen": 355,
           "mainRegions": [],
           "commonTabs": [],
           "sidebar": false,
-          "title": "1R · 플레이어 2 | 0 | 1 | 3 | 0 | 2 | 5 | 크레이터 · 공용 에너지 5/9 | − | 전체 | + | 1 | ▲ | 2 | ■ | 3 | ●",
+          "title": "1R · 플레이어 2 | 0 | 4 | 2 | 1 | 0 | 5 | 크레이터 · 공용 에너지 5/9 | − | 전체 | + | 1 | ▲ | 2 | ● | 3 | ■",
           "mainAreaPct": 75.1,
-          "renderMs": 5.9,
-          "renderStages": "{\"legal\":\"0.9\",\"hud\":\"1.5\",\"board\":\"1.9\",\"market\":\"2.8\",\"mat\":\"4.9\"}",
+          "renderMs": 6.4,
+          "renderStages": "{\"legal\":\"1.2\",\"hud\":\"1.9\",\"board\":\"2.5\",\"market\":\"3.5\",\"mat\":\"5.4\"}",
           "errors": [],
           "nav": [
             "보드",
@@ -755,7 +757,7 @@
           "target": {
             "selected": "row:row-0",
             "sheet": "half",
-            "transform": "translate(-131.25 208.8) scale(1.7)"
+            "transform": "translate(-131.25 111.15) scale(1.7)"
           },
           "inspectionPreservesState": true
         }
@@ -813,7 +815,7 @@
     },
     "nippon": {
       "progress": {
-        "actions": 18,
+        "actions": 20,
         "turnStates": 4,
         "phase": "turn",
         "stateKeys": [
@@ -853,31 +855,31 @@
             "a": {
               "type": "begin",
               "kind": "factory",
-              "color": "grey",
+              "color": "blue",
               "modifier": null
             },
             "title": "공장 건설",
-            "detail": "운송 부서 노동자 · 행동 보정 없음"
+            "detail": "금융 부서 노동자 · 행동 보정 없음"
+          },
+          {
+            "a": {
+              "type": "begin",
+              "kind": "factory",
+              "color": "white",
+              "modifier": null
+            },
+            "title": "공장 건설",
+            "detail": "혁신 부서 노동자 · 행동 보정 없음"
           },
           {
             "a": {
               "type": "begin",
               "kind": "rd",
-              "color": "red",
+              "color": "yellow",
               "modifier": null
             },
             "title": "R&D",
-            "detail": "탐사 부서 노동자 · 행동 보정 없음"
-          },
-          {
-            "a": {
-              "type": "begin",
-              "kind": "rd",
-              "color": "black",
-              "modifier": null
-            },
-            "title": "R&D",
-            "detail": "에너지 부서 노동자 · 행동 보정 없음"
+            "detail": "외무 부서 노동자 · 행동 보정 없음"
           }
         ]
       },
@@ -902,7 +904,7 @@
           "imgs": 0,
           "bodyBg": "rgb(16, 42, 49)",
           "font": "system-ui, \"Malgun Gothic\", sans-serif",
-          "textLen": 2269,
+          "textLen": 2447,
           "mainRegions": [],
           "commonTabs": [],
           "sidebar": false,
@@ -913,7 +915,7 @@
           "H": 812,
           "scrollH": 812,
           "scrollW": 375,
-          "textNodes": 77,
+          "textNodes": 79,
           "minFont": 8.06,
           "p10Font": 8.45,
           "under12": 68,
@@ -927,7 +929,7 @@
           "imgs": 0,
           "bodyBg": "rgb(16, 42, 49)",
           "font": "system-ui, \"Malgun Gothic\", sans-serif",
-          "textLen": 1783,
+          "textLen": 1854,
           "mainRegions": [],
           "commonTabs": [],
           "sidebar": false,
@@ -940,7 +942,7 @@
           "H": 900,
           "scrollH": 900,
           "scrollW": 1440,
-          "textNodes": 147,
+          "textNodes": 148,
           "minFont": 12,
           "p10Font": 12,
           "under12": 0,
@@ -954,14 +956,14 @@
           "imgs": 0,
           "bodyBg": "rgb(236, 226, 200)",
           "font": "system-ui, \"Malgun Gothic\", sans-serif",
-          "textLen": 1021,
+          "textLen": 1024,
           "mainRegions": [],
           "commonTabs": [],
           "sidebar": false,
           "title": "1R · 플레이어 1 | 노동자를 고용해 행동하거나 결산하세요 | 8 | 11 | 5 | 2 | 0 | 0 | 상대 매트 | ▲ 플레이어 2",
           "mainAreaPct": 51.8,
-          "renderMs": 5.4,
-          "renderStages": "{\"legal\":\"0.1\",\"hud\":\"1.2\",\"board\":\"1.6\",\"market\":\"2.1\",\"mat\":\"4.9\"}",
+          "renderMs": 6.2,
+          "renderStages": "{\"legal\":\"0.0\",\"hud\":\"1.1\",\"board\":\"1.6\",\"market\":\"2.1\",\"mat\":\"4.8\"}",
           "errors": [],
           "nav": [
             "보드",
@@ -1001,10 +1003,10 @@
           "mainRegions": [],
           "commonTabs": [],
           "sidebar": false,
-          "title": "1R · 플레이어 1 | 8 | 11 | 5 | 2 | 0 | 0 | 일본 산업 지도 · 1시대 | − | 전체 | + | 서부 | 도 · 렌 · 시 ",
+          "title": "1R · 플레이어 1 | 8 | 11 | 5 | 2 | 0 | 0 | 일본 산업 지도 · 1시대 | − | 전체 | + | 서부 | 면 · 렌 · 시 ",
           "mainAreaPct": 75.1,
           "renderMs": 2.7,
-          "renderStages": "{\"legal\":\"0.1\",\"hud\":\"0.7\",\"board\":\"0.8\",\"market\":\"1.4\",\"mat\":\"2.2\"}",
+          "renderStages": "{\"legal\":\"0.1\",\"hud\":\"0.8\",\"board\":\"0.8\",\"market\":\"1.2\",\"mat\":\"2.2\"}",
           "errors": [],
           "nav": [
             "보드",
@@ -1017,7 +1019,7 @@
           "target": {
             "selected": "region:0",
             "sheet": "half",
-            "transform": "translate(53.625 -476.572) scale(1.7)"
+            "transform": "translate(53.625 -293.858) scale(1.7)"
           },
           "inspectionPreservesState": true
         }
@@ -1109,16 +1111,7 @@
           {
             "a": {
               "type": "discard",
-              "id": "draw~0",
-              "label": "새 명령 버리기"
-            },
-            "title": "새 명령 버리기",
-            "detail": ""
-          },
-          {
-            "a": {
-              "type": "discard",
-              "id": "grain~1",
+              "id": "grain~0",
               "label": "곡물 조달 버리기"
             },
             "title": "곡물 조달 버리기",
@@ -1127,10 +1120,19 @@
           {
             "a": {
               "type": "discard",
-              "id": "coins~0",
-              "label": "세금 수입 버리기"
+              "id": "hohenstaufen-1",
+              "label": "호엔슈타우펜 1 버리기"
             },
-            "title": "세금 수입 버리기",
+            "title": "호엔슈타우펜 1 버리기",
+            "detail": ""
+          },
+          {
+            "a": {
+              "type": "discard",
+              "id": "hohenstaufen-2",
+              "label": "호엔슈타우펜 2 버리기"
+            },
+            "title": "호엔슈타우펜 2 버리기",
             "detail": ""
           }
         ]
@@ -1156,7 +1158,7 @@
           "imgs": 0,
           "bodyBg": "rgba(0, 0, 0, 0)",
           "font": "system-ui, -apple-system, \"Segoe UI\", sans-serif",
-          "textLen": 927,
+          "textLen": 933,
           "mainRegions": [
             {
               "id": "board-area",
@@ -1189,7 +1191,7 @@
           "imgs": 0,
           "bodyBg": "rgba(0, 0, 0, 0)",
           "font": "system-ui, -apple-system, \"Segoe UI\", sans-serif",
-          "textLen": 485,
+          "textLen": 492,
           "mainRegions": [
             {
               "id": "board-area",
@@ -1224,14 +1226,14 @@
           "imgs": 0,
           "bodyBg": "rgb(217, 228, 223)",
           "font": "system-ui, \"Malgun Gothic\", sans-serif",
-          "textLen": 888,
+          "textLen": 924,
           "mainRegions": [],
           "commonTabs": [],
           "sidebar": false,
           "title": "1R · 플레이어 2 | 항해와 성 운영 | 7 | 1 | 1 | 0 | 상대 매트 | ● 플레이어 1 ·  | 0 | 6 | 1 | 1 |  | 손패 5",
           "mainAreaPct": 51.8,
-          "renderMs": 12.2,
-          "renderStages": "{\"legal\":\"0.1\",\"hud\":\"3.9\",\"board\":\"4.0\",\"market\":\"4.5\",\"mat\":\"7.0\"}",
+          "renderMs": 13.8,
+          "renderStages": "{\"legal\":\"0.1\",\"hud\":\"3.6\",\"board\":\"3.8\",\"market\":\"4.3\",\"mat\":\"6.9\"}",
           "errors": [],
           "nav": [
             "보드",
@@ -1271,10 +1273,10 @@
           "mainRegions": [],
           "commonTabs": [],
           "sidebar": false,
-          "title": "1R · 플레이어 2 | 7 | 1 | 1 | 0 | 지중해 · 시계 방향 항해 | − | 전체 | + | 로마 | 판매 4 / 구입 2 | 동맹 ",
+          "title": "1R · 플레이어 2 | 7 | 1 | 1 | 0 | 지중해 · 시계 방향 항해 | − | 전체 | + | 로마 | 판매 5 / 구입 4 | 동맹 ",
           "mainAreaPct": 75.1,
-          "renderMs": 10.6,
-          "renderStages": "{\"legal\":\"0.0\",\"hud\":\"2.9\",\"board\":\"3.0\",\"market\":\"3.6\",\"mat\":\"4.9\"}",
+          "renderMs": 9.4,
+          "renderStages": "{\"legal\":\"0.0\",\"hud\":\"2.4\",\"board\":\"2.5\",\"market\":\"2.9\",\"mat\":\"4.0\"}",
           "errors": [],
           "nav": [
             "보드",
@@ -1287,7 +1289,7 @@
           "target": {
             "selected": "city:0",
             "sheet": "half",
-            "transform": "translate(-86.625 -64.662) scale(1.7)"
+            "transform": "translate(-86.625 -62.709) scale(1.7)"
           },
           "inspectionPreservesState": true
         }
@@ -1395,7 +1397,7 @@
               "location": 0
             },
             "title": "1번 장소 · 일꾼 배치",
-            "detail": "설계도 획득 / 크루즈 여행 일정 편성"
+            "detail": "크루즈 여행 일정 편성 / 아젠다 카드 보충"
           },
           {
             "a": {
@@ -1404,7 +1406,7 @@
               "location": 1
             },
             "title": "2번 장소 · 일꾼 배치",
-            "detail": "저장고 보충 / 개발품 설치"
+            "detail": "설계도 획득 / 크루즈 여행 홍보"
           }
         ]
       },
@@ -1415,21 +1417,21 @@
           "H": 900,
           "scrollH": 900,
           "scrollW": 1440,
-          "textNodes": 88,
-          "minFont": 10.2,
-          "p10Font": 11.25,
-          "under12": 27,
-          "buttons": 28,
-          "smallTargetsPct": 14,
+          "textNodes": 177,
+          "minFont": 10.5,
+          "p10Font": 10.95,
+          "under12": 21,
+          "buttons": 34,
+          "smallTargetsPct": 12,
           "graphicTopPct": 0,
           "graphics": 0,
           "overlays": [],
-          "tabs": 6,
+          "tabs": 9,
           "dialogs": 0,
           "imgs": 0,
           "bodyBg": "rgba(0, 0, 0, 0)",
           "font": "system-ui, \"Malgun Gothic\", sans-serif",
-          "textLen": 1039,
+          "textLen": 1336,
           "mainRegions": [],
           "commonTabs": [],
           "sidebar": false,
@@ -1440,21 +1442,21 @@
           "H": 812,
           "scrollH": 812,
           "scrollW": 375,
-          "textNodes": 66,
-          "minFont": 7.67,
+          "textNodes": 155,
+          "minFont": 7.2488,
           "p10Font": 8.06,
-          "under12": 79,
-          "buttons": 28,
-          "smallTargetsPct": 43,
+          "under12": 85,
+          "buttons": 34,
+          "smallTargetsPct": 35,
           "graphicTopPct": 0,
           "graphics": 0,
           "overlays": [],
-          "tabs": 6,
+          "tabs": 9,
           "dialogs": 0,
           "imgs": 0,
           "bodyBg": "rgba(0, 0, 0, 0)",
           "font": "system-ui, \"Malgun Gothic\", sans-serif",
-          "textLen": 593,
+          "textLen": 875,
           "mainRegions": [],
           "commonTabs": [],
           "sidebar": false,
@@ -1481,14 +1483,14 @@
           "imgs": 0,
           "bodyBg": "rgb(16, 39, 44)",
           "font": "system-ui, \"Malgun Gothic\", sans-serif",
-          "textLen": 1358,
+          "textLen": 1399,
           "mainRegions": [],
           "commonTabs": [],
           "sidebar": false,
-          "title": "2R · 플레이어 1 | 배치 · 발사 · 회의 중 선택 | 5 | 10 | 2 | 1/3 | 1/2 | 2/2 | 1 | 상대 매트 | ▲ 플",
+          "title": "2R · 플레이어 1 | 배치 · 발사 · 회의 중 선택 | 5 | 4 | 2 | 1/4 | 1/2 | 1/2 | 1 | 상대 매트 | ▲ 플레",
           "mainAreaPct": 51.8,
-          "renderMs": 6.5,
-          "renderStages": "{\"legal\":\"0.1\",\"hud\":\"1.3\",\"board\":\"1.9\",\"market\":\"2.8\",\"mat\":\"5.9\"}",
+          "renderMs": 7.7,
+          "renderStages": "{\"legal\":\"0.0\",\"hud\":\"1.7\",\"board\":\"2.4\",\"market\":\"3.1\",\"mat\":\"6.4\"}",
           "errors": [],
           "nav": [
             "보드",
@@ -1510,11 +1512,11 @@
           "H": 812,
           "scrollH": 812,
           "scrollW": 375,
-          "textNodes": 78,
+          "textNodes": 77,
           "minFont": 12,
           "p10Font": 12,
           "under12": 0,
-          "buttons": 28,
+          "buttons": 27,
           "smallTargetsPct": 0,
           "graphicTopPct": 70,
           "graphics": 12,
@@ -1524,14 +1526,14 @@
           "imgs": 0,
           "bodyBg": "rgb(16, 39, 44)",
           "font": "system-ui, \"Malgun Gothic\", sans-serif",
-          "textLen": 469,
+          "textLen": 495,
           "mainRegions": [],
           "commonTabs": [],
           "sidebar": false,
-          "title": "2R · 플레이어 1 | 5 | 10 | 2 | 1/3 | 1/2 | 2/2 | 1 | 우주항 · 행동 구역 1–3 / 발사장 | − | 전체 | ",
+          "title": "2R · 플레이어 1 | 5 | 4 | 2 | 1/4 | 1/2 | 1/2 | 1 | 우주항 · 행동 구역 1–3 / 발사장 | − | 전체 | +",
           "mainAreaPct": 75.1,
-          "renderMs": 4.6,
-          "renderStages": "{\"legal\":\"0.0\",\"hud\":\"0.8\",\"board\":\"1.5\",\"market\":\"2.0\",\"mat\":\"4.1\"}",
+          "renderMs": 5.6,
+          "renderStages": "{\"legal\":\"0.1\",\"hud\":\"1.7\",\"board\":\"2.3\",\"market\":\"3.0\",\"mat\":\"5.0\"}",
           "errors": [],
           "nav": [
             "보드",
@@ -1544,7 +1546,7 @@
           "target": {
             "selected": "location:0",
             "sheet": "half",
-            "transform": "translate(71.05 -59.79999999999998) scale(1.7)"
+            "transform": "translate(71.05 -83.83574999999996) scale(1.7)"
           },
           "inspectionPreservesState": true
         }
@@ -1808,8 +1810,20 @@
       "errors": [],
       "tap": {
         "selected": "planet:uranus",
-        "sheet": "half"
+        "sheet": "half",
+        "visible": true,
+        "targetCenter": [
+          187.50000762939453,
+          251.9015655517578
+        ],
+        "viewport": [
+          0,
+          88,
+          375,
+          349.203125
+        ]
       },
+      "fit": "translate(0 0) scale(1)",
       "pinch": "translate(-214.28571428571428 -323.42857142857144) scale(2.142857142857143)",
       "unchanged": true,
       "shellErrors": []
@@ -1818,8 +1832,20 @@
       "errors": [],
       "tap": {
         "selected": "hex:0:1",
-        "sheet": "half"
+        "sheet": "half",
+        "visible": true,
+        "targetCenter": [
+          187.50137329101562,
+          245.1469955444336
+        ],
+        "viewport": [
+          0,
+          88,
+          375,
+          349.203125
+        ]
       },
+      "fit": "translate(0 0) scale(1)",
       "pinch": "translate(-214.28571428571428 -323.42857142857144) scale(2.142857142857143)",
       "unchanged": true,
       "shellErrors": []
@@ -1828,8 +1854,20 @@
       "errors": [],
       "tap": {
         "selected": "row:row-0",
-        "sheet": "half"
+        "sheet": "half",
+        "visible": true,
+        "targetCenter": [
+          187.50000762939453,
+          245.1515655517578
+        ],
+        "viewport": [
+          0,
+          88,
+          375,
+          349.203125
+        ]
       },
+      "fit": "translate(0 0) scale(1)",
       "pinch": "translate(-214.28571428571428 -323.42857142857144) scale(2.142857142857143)",
       "unchanged": true,
       "shellErrors": []
@@ -1838,8 +1876,20 @@
       "errors": [],
       "tap": {
         "selected": "region:0",
-        "sheet": "half"
+        "sheet": "half",
+        "visible": true,
+        "targetCenter": [
+          187.50000762939453,
+          245.9515609741211
+        ],
+        "viewport": [
+          0,
+          88,
+          375,
+          349.203125
+        ]
       },
+      "fit": "translate(0 0) scale(1)",
       "pinch": "translate(-214.28571428571428 -323.42857142857144) scale(2.142857142857143)",
       "unchanged": true,
       "shellErrors": []
@@ -1848,8 +1898,20 @@
       "errors": [],
       "tap": {
         "selected": "city:0",
-        "sheet": "half"
+        "sheet": "half",
+        "visible": true,
+        "targetCenter": [
+          187.50000762939453,
+          245.15155792236328
+        ],
+        "viewport": [
+          0,
+          88,
+          375,
+          349.203125
+        ]
       },
+      "fit": "translate(0 0) scale(1)",
       "pinch": "translate(-214.28571428571428 -323.42857142857144) scale(2.142857142857143)",
       "unchanged": true,
       "shellErrors": []
@@ -1858,8 +1920,20 @@
       "errors": [],
       "tap": {
         "selected": "location:0",
-        "sheet": "half"
+        "sheet": "half",
+        "visible": true,
+        "targetCenter": [
+          183.25,
+          263.46583557128906
+        ],
+        "viewport": [
+          0,
+          88,
+          375,
+          349.203125
+        ]
       },
+      "fit": "translate(0 0) scale(1)",
       "pinch": "translate(-214.28571428571428 -323.42857142857144) scale(2.142857142857143)",
       "unchanged": true,
       "shellErrors": []
@@ -1907,5 +1981,11 @@
       "375×812"
     ],
     "allSavesCompatible": true
+  },
+  "focusCorrection": {
+    "revision": "2026-12-13-six-table-r2",
+    "selectedTargetsVisible": true,
+    "wholeBoardFit": true,
+    "stateUnchanged": true
   }
 }
