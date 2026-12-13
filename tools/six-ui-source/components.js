@@ -18,7 +18,7 @@ function sixRes(player,key){
  return player.resources?.[key]??player[key]??0;
 }
 function createSixComponents(win,profile){
- const esc=sixEscape,iconURL=new URL('assets/2026-12-13-six-table-r1/table-icons.svg',root.document.baseURI).href;
+ const esc=sixEscape,iconURL=new URL('assets/'+tableAssetRevision+'/table-icons.svg',root.document.baseURI).href;
  const alias={credit:'money',credits:'money',coins:'money',silver:'money',publicity:'reputation',signalToken:'satellite',leaders:'worker',workers:'worker',rareEarth:'crystal',ads:'ads',train:'train'};const icon=(name,extra='')=>'<svg class="six-icon '+extra+'" aria-hidden="true" viewBox="0 0 24 24"><use href="'+iconURL+'#'+esc(alias[name]||name)+'"/></svg>';
  const marker=(id,size='')=>'<span class="six-marker '+size+'" style="--player:'+sixPalette[id%sixPalette.length]+'" aria-label="'+(id+1)+'번 플레이어">'+sixShapes[id%sixShapes.length]+'</span>';
  const resource=(key,n,showLabel=false)=>'<span class="six-resource" title="'+esc(sixLabels[key]||key)+'" aria-label="'+esc(sixLabels[key]||key)+' '+n+'">'+icon(key)+'<b>'+esc(n)+'</b>'+(showLabel?'<span>'+esc(sixLabels[key]||key)+'</span>':'')+'</span>';

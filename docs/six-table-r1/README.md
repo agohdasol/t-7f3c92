@@ -29,3 +29,7 @@ To reproduce from a repository checkout, provide Playwright/Chrome via PLAYWRIGH
 6. node tools/six-ui-integrity.cjs
 
 The acceptance script generates a native baseline and test save states in work/six-games-ui. The playthrough script produces the blueprint fixture used by the feature checks.
+
+## Focus correction r2
+
+The selected object is centered after the bottom sheet finishes changing the available board size. Whole-board fit also clears the selection, preventing automatic refocus. All six selected targets were measured inside the visible viewport after touch; fit returns to scale 1 and pinch preserves state. See [focus-validation-r2.json](focus-validation-r2.json).
