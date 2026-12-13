@@ -703,8 +703,8 @@ S.ready.then(render).catch(e=>{error=e.message;render();});root.DeviceSaveUI={op
   const rows=[...doc.querySelectorAll('#v-top,body > header.top-bar,#mobile-table > .mobile-status,main > .turnbar,main > .turn-bar,main > #turn-bar,main > #status,main > .status-bar,main > .table-workspace > .table-toolbar,.game > .table-top,#app > .top,.screen > .top')];
   // New game layouts may leave their original toolbar in the DOM but hidden.
   const next=rows.find(visible)||(frame.dataset.game==='marvelchampions'?[...doc.querySelectorAll('.top')].find(visible):null)||(main&&[...main.children].find(e=>visible(e)&&e.id!=='local-turn-bar'&&!e.matches('#players,#seats,#courts')));
-  hud=next||null;
-  if(header){
+  hud=doc.querySelector('#tui-hud')||next||null;
+  if(header&&!doc.body.classList.contains('tui-layout')){
    header.classList.add('table-game-titlebar');
    if(hud)for(const el of header.querySelectorAll(quickSelector)){
     if(el.matches('[data-ai-advice]')&&hud.querySelector('[data-ai-advice]'))continue;
@@ -754,4 +754,4 @@ S.ready.then(render).catch(e=>{error=e.message;render();});root.DeviceSaveUI={op
  document.getElementById('table-tools-close').addEventListener('click',close);menu.addEventListener('close',()=>open.setAttribute('aria-expanded','false'));menu.addEventListener('click',e=>{if(e.target!==menu)return;const r=menu.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)close();});
  frame.addEventListener('load',()=>{sync();attach();});new MutationObserver(sync).observe(table,{attributes:true,attributeFilter:['hidden']});window.addEventListener('resize',position);sync();if(!table.hidden)attach();
 })();
-</script><script src="assets/2026-12-13-information-choices-r2/table-information.js"></script><script src="assets/2026-12-13-information-choices-r2/choice-overview.js"></script></body></html>
+</script><script src="assets/2026-12-13-table-ui-r1/table-ui.js"></script><script src="assets/2026-12-13-information-choices-r2/choice-overview.js"></script></body></html>
