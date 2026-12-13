@@ -1,0 +1,233 @@
+{
+  "unitTests": 13,
+  "simulation": {
+    "games": 640,
+    "actions": 221440,
+    "phases": {
+      "family": 18954,
+      "company": 99135,
+      "revenue": 4903,
+      "parliament": 21772,
+      "london": 5010,
+      "hiring": 30429,
+      "upkeep": 4555,
+      "final": 404,
+      "setup": 124,
+      "events": 4399,
+      "bonuses": 208,
+      "firms": 31547
+    },
+    "ops": {
+      "family": 18953,
+      "chair": 13487,
+      "director": 6840,
+      "envoyBenefit": 803,
+      "shipping": 6117,
+      "military": 6268,
+      "presidency": 14603,
+      "tradeDeclare": 7188,
+      "fillTrade": 5581,
+      "chooseWriter": 3543,
+      "commander": 10770,
+      "dividends": 1458,
+      "lawDraw": 3482,
+      "policyPick": 1324,
+      "voteRound": 13396,
+      "voteContinue": 2149,
+      "retire": 3638,
+      "prestige": 1476,
+      "blackmailWindow": 1366,
+      "upkeep": 1746,
+      "election": 1412,
+      "electionVote": 3790,
+      "hire": 8977,
+      "consent": 15944,
+      "failedPolicy": 457,
+      "protection": 422,
+      "oldIdeas": 57,
+      "powerSwap": 113,
+      "electionFallback": 265,
+      "tax": 2839,
+      "deployUnits": 17216,
+      "china": 378,
+      "taxCollectorOffer": 35,
+      "taxCollectorConsent": 30,
+      "governor": 1672,
+      "governorBenefit": 749,
+      "restriction": 222,
+      "secondaryAttacks": 274,
+      "general": 411,
+      "attackCompany": 4187,
+      "allianceConsent": 1175,
+      "impeachmentTarget": 84,
+      "militaryReview": 353,
+      "commanderReview": 281,
+      "hireCommander": 224,
+      "insideResponse": 91,
+      "officeReview": 55,
+      "warSelect": 152,
+      "generalBenefit": 684,
+      "commanderConsent": 53,
+      "deregAsk": 356,
+      "firms": 19380,
+      "firmOwnerConsent": 2854,
+      "firmApproval": 7201,
+      "firmStrategy": 955,
+      "firmExpense": 979,
+      "firmDividend": 1183,
+      "tradeSchedule": 13,
+      "mergePlan": 1405,
+      "brokerConsent": 1,
+      "loanVote": 186,
+      "waiveConsent": 137
+    },
+    "failures": []
+  },
+  "browser": {
+    "results": [
+      {
+        "width": 1440,
+        "initialized": {
+          "app": true,
+          "setup": true,
+          "catalog": true
+        },
+        "info": {
+          "state": {
+            "ok": true,
+            "errors": []
+          },
+          "players": 3,
+          "step": 0,
+          "current": 0,
+          "phase": "family",
+          "choices": 8,
+          "scroll": {
+            "w": 1440,
+            "h": 900
+          },
+          "viewport": {
+            "w": 1440,
+            "h": 900
+          },
+          "map": {
+            "w": 876,
+            "h": 368,
+            "x": 277,
+            "y": 161
+          },
+          "company": {
+            "w": 876,
+            "h": 186,
+            "x": 277,
+            "y": 529
+          },
+          "personal": {
+            "w": 260,
+            "h": 600,
+            "x": 8,
+            "y": 116
+          },
+          "market": {
+            "w": 270,
+            "h": 600,
+            "x": 1162,
+            "y": 116
+          }
+        },
+        "full": {
+          "open": true,
+          "count": 8
+        },
+        "mutation": {
+          "before": 0,
+          "after": 1,
+          "restored": 0,
+          "preview": true
+        },
+        "saved": {
+          "format": "johncompany-save-v1",
+          "step": 0,
+          "bytes": 22625
+        },
+        "reload": {
+          "setup": false,
+          "step": 0,
+          "valid": true
+        }
+      },
+      {
+        "width": 375,
+        "initialized": {
+          "app": true,
+          "setup": false,
+          "catalog": true
+        },
+        "info": {
+          "state": {
+            "ok": true,
+            "errors": []
+          },
+          "players": 3,
+          "step": 0,
+          "current": 0,
+          "phase": "family",
+          "choices": 8,
+          "scroll": {
+            "w": 375,
+            "h": 812
+          },
+          "viewport": {
+            "w": 375,
+            "h": 812
+          },
+          "map": {
+            "w": 365,
+            "h": 490,
+            "x": 5,
+            "y": 93
+          },
+          "company": {
+            "w": 0,
+            "h": 0,
+            "x": 0,
+            "y": 0
+          },
+          "personal": {
+            "w": 0,
+            "h": 0,
+            "x": 0,
+            "y": 0
+          },
+          "market": {
+            "w": 0,
+            "h": 0,
+            "x": 0,
+            "y": 0
+          }
+        },
+        "full": {
+          "open": true,
+          "count": 8
+        },
+        "mutation": {
+          "before": 0,
+          "after": 1,
+          "restored": 0,
+          "preview": true
+        },
+        "saved": {
+          "format": "johncompany-save-v1",
+          "step": 0,
+          "bytes": 22625
+        },
+        "reload": {
+          "setup": false,
+          "step": 0,
+          "valid": true
+        }
+      }
+    ],
+    "errors": []
+  }
+}
