@@ -647,20 +647,36 @@ S.ready.then(render).catch(e=>{error=e.message;render();});root.DeviceSaveUI={op
   const $=id=>document.getElementById(id),picker=$('game-picker'),list=$('game-picker-list'),search=$('game-picker-search'),legacy=document.querySelector('#shelf-bar .shelf-nav');
   if(!picker||!legacy)return;
   const normalize=s=>s.normalize('NFKC').toLocaleLowerCase('ko').replace(/\s/g,'');
-  const items=[...legacy.querySelectorAll('button[data-game]')].filter(b=>!b.hidden).map(source=>{
-    const id=source.dataset.game,card=document.querySelector('.enter-game[data-game="'+id+'"]').closest('.game-cover'),name=card.querySelector('.game-korean')?.textContent.trim()||source.textContent.trim(),button=document.createElement('button');
-    button.type='button';button.dataset.game=id;button.className='game-picker-item';
-    const title=document.createElement('span'),current=document.createElement('span');title.className='game-picker-name';title.textContent=name;current.className='game-picker-current';current.textContent='현재 게임';button.append(title,current);list.append(button);
-    return{button,id,name,search:normalize(name+' '+source.textContent+' '+(card.querySelector('h2')?.textContent||''))};
-  });
+  // The cover list owns visibility, order and display names for both launchers.
+  // Keep hidden games in the save catalog, without exposing them in either list.
+  const shelfGames=()=>[...document.querySelectorAll('#library .game-cover')].map(card=>{
+    const source=card.querySelector('.enter-game[data-game]'),id=source?.dataset.game;
+    if(!id||!window.SoloShelf.catalog[id])return null;
+    const english=card.querySelector('h2')?.textContent.trim()||'',name=(card.querySelector('.game-korean')?.textContent||english||window.SoloShelf.catalog[id].name).trim().replace(/\s+/g,' ');
+    return{id,name,english,hidden:card.hidden};
+  }).filter(Boolean);
+  window.SoloShelf.gameList=()=>shelfGames().map(game=>({...game}));
+  let items=[];
+  function rebuild(){
+    const games=shelfGames();legacy.replaceChildren();list.replaceChildren();items=[];
+    for(const game of games){
+      const source=document.createElement('button');source.type='button';source.dataset.game=game.id;source.textContent=game.name;source.hidden=game.hidden;legacy.append(source);
+      if(game.hidden)continue;
+      const button=document.createElement('button');button.type='button';button.dataset.game=game.id;button.className='game-picker-item';
+      const title=document.createElement('span'),current=document.createElement('span');title.className='game-picker-name';title.textContent=game.name;current.className='game-picker-current';current.textContent='현재 게임';button.append(title,current);list.append(button);
+      items.push({...game,button,search:normalize(game.name+' '+game.english)});
+    }
+  }
+  rebuild();
   function sync(){
-    const active=legacy.querySelector('button.active')?.dataset.game;
+    const active=window.SoloShelf.getActive();
+    for(const button of legacy.querySelectorAll('button[data-game]'))button.classList.toggle('active',button.dataset.game===active);
     for(const item of items){const current=item.id===active;item.button.classList.toggle('active',current);item.button.setAttribute('aria-pressed',String(current));}
     $('active-title').textContent=items.find(item=>item.id===active)?.name||'내 보드게임';
   }
   function filter(){const query=normalize(search.value);let shown=0;for(const item of items){item.button.hidden=!item.search.includes(query);if(!item.button.hidden)shown++;}$('game-picker-empty').hidden=shown>0;}
   function close(){if(picker.open)picker.close();$('game-picker-open').setAttribute('aria-expanded','false');}
-  $('game-picker-open').addEventListener('click',()=>{sync();search.value='';filter();picker.showModal();$('game-picker-open').setAttribute('aria-expanded','true');$('game-picker-close').focus({preventScroll:true});});
+  $('game-picker-open').addEventListener('click',()=>{rebuild();sync();search.value='';filter();picker.showModal();$('game-picker-open').setAttribute('aria-expanded','true');$('game-picker-close').focus({preventScroll:true});});
   $('game-picker-close').addEventListener('click',close);
   search.addEventListener('input',filter);
   picker.addEventListener('close',()=>$('game-picker-open').setAttribute('aria-expanded','false'));

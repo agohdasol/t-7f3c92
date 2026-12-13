@@ -1,0 +1,24 @@
+[
+  {
+    "width": 1440,
+    "height": 900,
+    "catalog": 38,
+    "visible": 28,
+    "hidden": 10,
+    "orderAndNamesMatch": true,
+    "johnCompanySearchAndLaunch": true,
+    "hiddenUpdatesMatch": true,
+    "errors": []
+  },
+  {
+    "width": 375,
+    "height": 812,
+    "catalog": 38,
+    "visible": 28,
+    "hidden": 10,
+    "orderAndNamesMatch": true,
+    "johnCompanySearchAndLaunch": true,
+    "hiddenUpdatesMatch": true,
+    "errors": []
+  }
+]
