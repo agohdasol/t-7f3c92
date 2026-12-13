@@ -188,5 +188,14 @@ window.SOLO_GAMES=window.SOLO_GAMES||{};window.SOLO_GAMES.seti="\u003c!doctype h
   change("r.height*zoom/2,pan.y));$('v-map').style.transform='translate('+pan.x+'px,'+pan.y+'px) scale('+zoom+')';","r.height*zoom/2,pan.y));focusBoard();");
   change("pb.orbiters.map(dot)","pb.orbiters.map(id=>dot(id)+esc(name(id)))");
   change("pb.landers.map(x=>dot(x.owner))","pb.landers.map(x=>dot(x.owner)+esc(name(x.owner)))");
+  // Tapping toggles the sheet. Only an upward drag expands it to full height.
+  change("setSheet(sheet==='collapsed'?'half':sheet==='half'?'full':'collapsed');","setSheet(sheet==='collapsed'?'half':'collapsed');");
+  change("sheet=next;$('v-sheet').dataset.state=sheet;",`sheet=next;
+    const handle=$('v-sheet-handle'),closed=sheet==='collapsed';
+    handle.querySelector('i').textContent=closed?'⌃':'⌄';
+    handle.setAttribute('aria-expanded',String(!closed));
+    handle.setAttribute('aria-label',closed?'행동과 정보 열기':'행동과 정보 접기 · 위로 끌면 전체 화면');
+    $('v-sheet').dataset.state=sheet;`);
+  change('id="v-sheet-handle" aria-label="정보 시트 높이 변경"','id="v-sheet-handle" aria-label="행동과 정보 열기" aria-expanded="false"');
   games.seti=html;
 })(window.SOLO_GAMES);
