@@ -1,0 +1,287 @@
+{
+  "andromedasedge": {
+    "source": "assets/2026-12-08-card-audit-r1/andromedasedge.js",
+    "name": "안드로메다 엣지",
+    "nav": ".footer-nav",
+    "personal": "[data-panel=personal]",
+    "inspect": "[data-region=\"2:1\"]",
+    "layer": ".starmap",
+    "compact": true,
+    "zoom": 2.7,
+    "key": "칸의 번호는 행동 선택지의 목적지 번호입니다. 색은 플레이어, 말 옆 숫자는 함선이나 지도자 수입니다.|✧ 성운 · ★ 승점 · ◔ 위성 · ◉ 크레딧 · ▧ 전술 카드|번호 옆 색 점은 해당 칸에 말이 있다는 뜻입니다. 확대하면 종류와 수량을 볼 수 있습니다.",
+    "occupant": ".hex .piece",
+    "style": "#board:has(.starmap){overflow:hidden}\n.starmap{width:min(100%,144cqh);aspect-ratio:auto;height:min(100%,84vw)}\n.starmap:not(.native-detail) .hex>:not(.face,.tile-bonus-resources),.hex .face .icon{display:none}\n.starmap:not(.native-detail) .hex .region-name{inset:50% 0 auto;transform:translateY(-50%);font-size:12px;line-height:1.15;white-space:nowrap;text-align:center}\n.hex .tile-number{display:block;font-size:12px;line-height:1;margin:0 auto 2px;width:fit-content;background:none;box-shadow:none}\n.starmap:not(.native-detail) .hex:has(.tile-bonus-resources) .region-name{top:37%}\n.starmap:not(.native-detail) .tile-bonus-resources{top:63%;font-size:12px}\n.starmap.native-detail .hex{display:flex;flex-flow:row wrap;justify-content:center;align-content:center;gap:1px;padding:7% 2%}\n.starmap.native-detail .hex :is(.face,.region-name,.tile-leaders,.tile-fleets,.tile-moons,.tile-cost,.planet-building,.tile-bonus-resources,.tile-damage){position:static!important;transform:none!important;translate:none!important;max-width:100%;width:auto;height:auto;line-height:1.2;font-size:5px}\n.starmap.native-detail .hex :is(.tile-number,.piece,.piece *,.moon-reward,.moon-rewards,.planet-building *){font-size:5px!important;line-height:1.15}\n.starmap.native-detail .hex .face{width:100%}.starmap.native-detail .hex .tile-number{display:inline}\n#resource-strip>button{padding:2px!important}#resource-strip{gap:1px!important}\n#board .starmap:not(.native-detail) .hex .region-name{letter-spacing:-.65px;max-width:none;left:0;right:0}\n#board .starmap.native-detail .hex .moon-rewards{display:flex;align-items:center;gap:1px}\n#board .starmap.native-detail .hex .moon-reward{min-width:5px}\n#board .starmap.native-detail .hex span{font-size:5px!important}\n#board .starmap.native-detail .hex .planet-building{display:inline-flex;align-items:center}\n#board .starmap:not(.native-detail) .region-name{padding:0 1px;box-sizing:border-box}\n#board .starmap .hex{outline-offset:-4px}\n#board .starmap .hex:focus-visible{outline:2px solid currentColor}\n#board .starmap{width:98%!important;min-width:280px}\n#board .starmap:not(.native-detail) .hex .tile-number{margin:0 auto 3px}\n#board .starmap:not(.native-detail) .hex{min-width:44px;min-height:44px}\n#board .starmap:not(.native-detail) .hex .region-name{line-height:1.15}\n#board .starmap:not(.native-detail) .hex .face{border-radius:25%}\n#board .starmap:not(.native-detail) .hex:has(.piece) .tile-number::before{content:\"●\";color:var(--occupant);margin-right:2px}\n#board:has(.starmap){min-height:210px}\n#board .starmap:not(.native-detail) .hex .tile-number{line-height:1.1}\n#board .starmap:not(.native-detail) .hex .region-name{max-width:100%;text-align:center;white-space:nowrap}\n#board .starmap:not(.native-detail) .hex:has(.piece) .tile-number::before{display:inline-block;line-height:12px}\n#board .starmap:not(.native-detail) .hex .region-name{letter-spacing:-.8px;line-height:1.1}\n#board .starmap:not(.native-detail) .hex .tile-number{line-height:1.1;margin-bottom:2px}\n#turn-bar>div:first-child{min-width:0}\n#phase-title{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}\n#board .starmap:not(.native-detail) .hex{clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}\n#board .starmap{container-type:size}\n@container (max-height:225px){\n  #board .starmap:not(.native-detail) .hex .tile-number{display:none}\n  #board .starmap:not(.native-detail) .hex:has(.piece) .face::after{content:\"\";position:absolute;bottom:17%;left:45%;width:6px;height:6px;border-radius:50%;background:var(--occupant)}\n}"
+  },
+  "nippon": {
+    "source": "assets/2026-12-07-choices-faction-r1/nippon.js",
+    "name": "니폰 자이바츠",
+    "nav": ".bottom",
+    "personal": "[data-panel=personal]",
+    "inspect": "[data-region-panel]",
+    "key": "지역별 시장 칸은 상품과 영향력을 표시합니다. 회사 색으로 철도와 영향력을 구분합니다.|개인판의 트랙 숫자는 현재 위치와 다음 보상 칸을 나타냅니다.",
+    "style": "#board .map-board .markets{display:none}\n#board .map-board .region{justify-content:space-evenly;padding:2px 4px;overflow:auto}\n#board .map-board .region-heading{min-height:44px;flex:none}\n#board .map-board .powers{white-space:normal;line-height:1.25;flex:none}\n#board .map-board .train-row{flex:none}\n.map-zoom .market-cell{min-height:44px!important;min-width:44px!important;white-space:normal}\n.map-zoom .market{overflow:auto}.map-zoom .markets{grid-template-columns:1fr!important}\n.map-zoom .powers{line-height:1.6;white-space:normal}"
+  },
+  "stupormundi": {
+    "source": "assets/2026-11-18-choice-ui/stupormundi.js",
+    "name": "스투포르 문디",
+    "nav": "#bottom-nav",
+    "board": "#board-area",
+    "personal": "[data-panel=personal]",
+    "inspect": "[data-city=\"0\"]",
+    "key": "배의 색은 소유자입니다. 항구의 수치는 판매와 구입 조건입니다.|개인판에서 동맹과 전문가, 카드 자리를 확인할 수 있습니다.",
+    "style": ".sea-board{background:none}\n.sea-board .port{padding:1px 2px;gap:1px;line-height:1.05}\n.sea-board .port small,.sea-center small,.sea-center b,.sea-board .boats:empty{display:none}\n.sea-board .port .boats{display:flex;gap:4px;min-height:0;height:auto}\n.sea-board .port .boat{font-size:12px;line-height:1.1}\n.sea-board .port:nth-of-type(1){top:3%}\n.sea-board .port:nth-of-type(2),.sea-board .port:nth-of-type(5){top:32%}\n.sea-board .port:nth-of-type(3),.sea-board .port:nth-of-type(4){top:66%}\n.sea-center{top:49%;transform:translateY(-50%)}.sea-center button{margin:0}\nbody.native-peek .port small:not(.offer-count){display:block;line-height:1.2}\n#dock{max-height:31dvh;overflow:auto}\n#board-area .sea-board{min-height:152px}\n#board-area{overflow:auto}\n#status>div:first-child{flex:1;min-width:0}\n#status>div:first-child small{display:block;max-height:2.5em;overflow:auto}\n#board-area .board-title{position:absolute;top:3px;left:5px;max-width:32%;white-space:normal;line-height:1.1}"
+  },
+  "galacticcruise": {
+    "source": "assets/2026-12-07-choices-faction-r1/galacticcruise.js",
+    "name": "갤럭틱 크루즈",
+    "nav": ".bottom",
+    "personal": "[data-panel=personal]",
+    "inspect": "[data-location=\"1\"]",
+    "key": "연결선은 장소 사이의 이동 경로입니다. 색이 있는 말은 감독관 위치입니다.|개인판에서 개발품 비용과 발사 타워 펀딩 칸을 확인할 수 있습니다.",
+    "style": "#board{overflow:auto!important}\n#board .network-wrap{height:auto;min-height:100%;gap:4px}\n#board .network-wrap .nodes{grid-template-rows:minmax(54px,auto) 44px minmax(54px,auto);min-height:160px;gap:4px}\n#board .nodes .node{padding:3px;overflow:hidden}\n#board .node .action-icon{display:none}\n#board .node h3{display:flex;font-size:12px;line-height:1.1}\n#board .node .node-actions{display:flex;flex-wrap:wrap;justify-content:space-evenly;gap:2px}\n#board .node .node-actions span{font-size:12px;word-break:keep-all;line-height:1.2}\n#board .network-wrap .worker-tray{flex-wrap:wrap;height:auto;min-height:0}\n#board .worker-tray>small{display:none}\n#board .network-wrap .tech-row button{line-height:1.2;padding:2px}\n#board .tech-row{flex:none}\n#board .network-wrap .tech-row{display:flex;overflow:auto;gap:4px}\n#board .network-wrap .tech-row button{flex:none;padding:3px;white-space:nowrap}\n#board .network-wrap .tech-row .owners{display:none}\n#board .network-wrap .nodes{grid-template-rows:minmax(52px,max-content) 44px minmax(52px,max-content);height:auto;flex:none;min-height:unset}\n#board .nodes .node{height:auto;display:flex;flex-direction:column;justify-content:center;gap:3px}\n#board .nodes .node h3{height:auto;flex:none}\n#board .nodes .node-actions{height:auto;flex:none;line-height:1.35}\n#choices .choice-group{height:auto!important;max-height:none;overflow:auto}"
+  },
+  "redcathedral": {
+    "source": "assets/2026-11-16-ai-advice/redcathedral.js",
+    "name": "레드 캐서드럴",
+    "nav": "#bottom-nav",
+    "board": "#table",
+    "personal": "[data-panel=personal]",
+    "inspect": "[data-view=cathedral]",
+    "key": "색 주사위의 숫자는 시장에서 이동할 칸 수입니다. 성당의 깃발은 구역 소유자를 나타냅니다.|개인판의 창고 칸에 운송할 자원을 둡니다.",
+    "style": "#table .table-edition,.market-city-art,.city-silhouette,.board-view header span{display:none}\n#table[data-view=overview] .board-arena .board-view{display:flex;flex-direction:column;align-items:stretch}\n#table[data-view=overview] .board-view header{display:flex;height:auto;min-height:22px;flex:0 0 auto;padding:2px 4px}\n#table[data-view=overview] .board-view header b{padding:0!important;white-space:nowrap}\n#table[data-view=overview] :is(.market-space,.guild-label,.season,.wheel-direction,.tower-label,.ornament,.tower-city,.territory-label,.city>*,.map-specialist,.city small,.section .cost,.section .floor,.city .contractors){visibility:hidden}\n#table[data-view=overview] .market-space .space-number{visibility:visible;position:static;display:block;font-size:12px!important;line-height:1.15}\n#table[data-view=overview] #cities .city{display:none}\n#table[data-view=overview] .mat-interior :is(.contractor-rack,.ornament-rack,.reserve-flags,.empty-bench,.action-reminders){display:none}\n#table[data-view=overview] .board-lens::after{display:none}\n#table .board-arena .board-view .board-lens{overflow:hidden}\n#table .mat-header{min-height:16px}#table .mat-header *{line-height:1.15}\nbody.native-peek #table{height:calc(45dvh - 58px)!important;overflow:auto!important}\nbody.native-peek #table .board-arena{min-height:190px}\n#table[data-view=overview] .market-surface :is(.scoring-track,.season-wheel,.guild-corners){display:none!important}\n#table[data-view=overview] .market-surface{width:calc(100% - 4px);height:calc(100% - 4px);display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:1fr 1fr;gap:2px}\n#table[data-view=overview] #market button.market-space{visibility:visible;position:static;transform:none;translate:none;inset:auto;min-height:0!important;min-width:0!important;width:100%!important;height:auto!important;padding:1px;display:flex;align-items:center;justify-content:center}\n#table[data-view=overview] #market .market-space>:not(.space-number){display:none}\n#table[data-view=overview] #cities{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:2px}\n#table[data-view=overview] #cities .moscow-roads,#table[data-view=overview] #cities .map-specialist{display:none}\n#table[data-view=overview] #cities button.city{display:block;position:static;transform:none;translate:none;min-height:0!important;min-width:0!important;width:auto;height:auto;padding:2px}\n#table[data-view=overview] #cities button.city b{visibility:visible;position:static;font-size:12px}\n#table[data-view=overview] .tower button.section{min-width:0!important;min-height:0!important}\n#table[data-view=overview] .player-mat button{min-width:0!important;min-height:0!important}\n#table[data-view=overview] .mat-interior :is(.reserve-flags,.ornament-rack){display:flex;gap:2px;position:static}\n#table[data-view=overview] #personal-board .mat-workshops{display:flex;flex-direction:column;justify-content:center;gap:0;min-width:44px}\n#table[data-view=overview] #personal-board .mat-workshops button{width:44px!important;min-width:44px!important;height:44px!important;min-height:44px!important}\n#table[data-view=overview] #personal-board{min-height:176px!important;height:176px!important;flex-basis:176px!important}\n#table[data-view=overview] #personal-board .player-mat{min-height:172px!important}\n#table[data-view=overview] #players .mat-interior{display:none}\n#table[data-view=overview] #players{min-height:50px!important;height:50px!important;flex-basis:50px!important}\n#table[data-view=overview] #cities{align-content:center}\n#table[data-view=overview] .board-arena{min-height:161px}\n#table[data-view=overview]{overflow:auto}\n#table[data-view=overview] #players .mat-open{min-height:44px!important}\n#table[data-view=overview] #cities .city{border-radius:5px;line-height:1.15}\n#table[data-view=overview] #cities-view>header{flex:0 0 22px;height:22px}\n#table[data-view=overview] #cities{padding:0;min-height:0}\n#table[data-view=overview] #cities .city b{margin:0;line-height:1.12}\n#table[data-view=overview] #cities button.city{margin:0;padding:2px 3px}\n#table[data-view=overview] #personal-board .mat-ornament{position:static;line-height:1.1}"
+  },
+  "ostia": {
+    "source": "assets/2026-11-16-ai-advice/ostia.js",
+    "name": "오스티아",
+    "nav": "#bottom-nav",
+    "personal": "[data-panel=personal]",
+    "inspect": "[data-sector=\"1\"]",
+    "key": "항구의 숫자는 구역, 배 색은 소유자를 나타냅니다. 구역을 눌러 행동과 배를 확인할 수 있습니다.",
+    "style": ".harbor-center small{display:none}\n.harbor-center{width:19%;font-size:12px;line-height:1.25;word-break:keep-all}\n.harbor-wheel .harbor-sector{padding:1px;gap:2px;overflow:auto}\n.harbor-sector :is(.stock,.ships){display:flex;height:auto;min-height:16px;line-height:1.25;align-items:center}\n.harbor-sector .ships .piece{font-size:12px}\nbody.native-peek .harbor-board{min-height:310px}\nbody.native-peek #board .harbor-board{min-height:0!important;height:100%}\n.harbor-sector .ships{gap:3px}\n.harbor-sector .ships .ship-piece{width:20px;height:18px;line-height:18px;border-radius:5px;clip-path:none}\n.harbor-sector .ships{gap:5px;align-items:center;min-height:19px}\n.harbor-sector .stock{min-height:20px;padding:1px 0}\n.harbor-sector small{letter-spacing:-.5px;line-height:1.2}"
+  },
+  "gaia": {
+    "source": "assets/2026-11-25-gaia-project-r1/gaia.js",
+    "name": "가이아 프로젝트",
+    "nav": ".bottom",
+    "personal": "[data-panel=personal]",
+    "inspect": "[data-hex]",
+    "layer": "#galaxy-svg",
+    "svg": "#galaxy-svg",
+    "zoom": 5.5,
+    "key": "행성 색은 유형, 건물 색은 소유자를 나타냅니다. 빈 육각형은 우주 공간입니다.|광석과 지식, 정보 지능 큐브, 파워는 자원 줄에서 확인할 수 있습니다.",
+    "style": "#board{overflow:hidden} #galaxy-svg{height:100%;width:100%}\n#local-turn-bar{padding-right:58px} .board-frame{min-height:0}\nbody.native-peek #board{background-color:#0c2230!important} body.native-peek #map-controls{display:none}\n#local-turn-bar:not([hidden]){padding-right:56px!important}\n#status:not(:empty){position:fixed;bottom:30%;max-width:90vw;width:fit-content;z-index:50;left:50%;font-size:13px;line-height:1.4;padding:6px 9px}\nbody.native-peek #status:not(:empty){bottom:56%}"
+  },
+  "hellas": {
+    "source": "assets/2026-11-16-ai-advice/hellas.js",
+    "name": "헬라스",
+    "nav": "#bottom-nav",
+    "personal": "[data-panel=personal]",
+    "inspect": "[data-cell]",
+    "layer": "#board svg",
+    "svg": "#board svg",
+    "zoom": 3,
+    "key": "육각형은 지도 칸입니다. 육지와 바다를 색으로 구분하고 말의 색으로 소유자를 구분합니다.",
+    "secondary": "^[A-Z]\\d+$",
+    "style": "#board{overflow:hidden}#board svg{width:100%;height:100%}\nbody.native-peek #board{background-color:#adcacc!important}\nmain{min-width:0;max-width:100vw;grid-template-columns:minmax(0,1fr)!important}\nmain>*{min-width:0}\n#status #phase-title,#turn-title{white-space:nowrap;text-overflow:ellipsis;overflow:hidden;line-height:1.3}\n#round-strip{overflow:auto}\n#round-strip .remaining{flex:none}\n#round-strip .action-long{display:none}"
+  },
+  "barcelona": {
+    "source": "assets/2026-11-27-barcelona-r2/barcelona.js",
+    "name": "바르셀로나",
+    "nav": ".bottom",
+    "personal": "[data-panel=personal]",
+    "inspect": "[data-target-kind]",
+    "layer": "#board svg",
+    "svg": "#board svg",
+    "zoom": 4.5,
+    "key": "교차로의 원은 시민, 길은 도로입니다. 칸 양끝의 기호는 연결된 행동을 나타냅니다.|개인판에서 창고와 도로, 승객 단계를 확인할 수 있습니다.",
+    "style": "#board{overflow:hidden}\n#views button{padding:3px 4px;word-break:keep-all}\n#board svg{max-width:100%;max-height:100%}\nbody.native-peek #board{background-color:#16313b!important}"
+  },
+  "worldorder": {
+    "source": "assets/2026-12-07-choices-faction-r1/worldorder.js",
+    "name": "월드 오더",
+    "nav": ".footer-nav",
+    "personal": "[data-panel=personal]",
+    "inspect": "[data-region=europe]",
+    "key": "색으로 세력을 구분합니다. 지역별 숫자는 해당 지역의 영향력과 배치 현황입니다."
+  },
+  "northamericanrailways": {
+    "source": "assets/2026-12-09-nar-money-ui-r1/northamericanrailways.js",
+    "name": "노스 아메리칸 레일웨이즈",
+    "nav": "#views",
+    "personal": "[data-view=score]",
+    "inspect": "[data-view=companies]",
+    "key": "색은 철도 회사를 구분합니다. 주식은 보유 지분, 달러는 현금입니다.|회사 탭에서 회사 자금과 노선을 확인할 수 있습니다.",
+    "style": "html,body{height:100%;overflow:hidden}\nbody main{display:flex;flex-direction:column;height:100dvh;overflow:hidden;gap:5px;padding:5px;box-sizing:border-box}\nbody main>*{flex:none;margin:0!important}\nbody main #board{flex:1 1 auto;overflow:auto;min-height:0}\n#board .panel,.seat{padding:5px}\nbody main #seats{display:flex;overflow-x:auto;gap:4px}\n#seats .seat{flex:1 0 86px}\nbody main .dock{position:static;max-height:34dvh;overflow:auto;padding:6px;box-shadow:none}\nbody main .dock>header{margin-bottom:3px}\nbody main .dock #choices{max-height:21dvh}\n#local-turn-bar{padding:2px 55px 2px 6px}\n.market-layout .panel summary{padding:6px}\n.turnbar{padding:1px!important}\n.mast>div small{display:none}\nbody main .mast{min-height:44px;flex-wrap:nowrap;padding-right:50px}\nbody main .mast h1{font-size:15px;margin:0}\n#board .market-layout .panel>p{margin:3px 0}"
+  },
+  "whitecastle": {
+    "source": "assets/2026-11-21-white-castle-action-guide/whitecastle.js",
+    "name": "화이트 캐슬",
+    "nav": ".bottom",
+    "personal": "[data-panel=personal]",
+    "inspect": "[data-location]",
+    "key": "다리 위 주사위는 색과 눈을 함께 봅니다. 성의 층과 칸마다 가능한 행동이 다릅니다.|말의 색은 소유자입니다.",
+    "style": "#board .estate .location{line-height:1.18;overflow:auto;padding:2px}.estate .location .icon{max-height:18px}\n#board{overflow:auto}\nbody.native-peek #board .estate{min-height:380px;height:380px}\n#resources button{height:auto;line-height:1.4;min-height:52px!important;padding:4px 2px}\n#resources button .res-icon{height:auto;line-height:1.3}\n#resources{min-height:52px}\n#resources button{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4px;line-height:1.35;height:auto!important}\n#resources button :is(span,b,small,div){line-height:1.4!important;max-height:none!important;height:auto!important}"
+  },
+  "teotihuacan": {
+    "source": "assets/2026-11-16-ai-advice/teotihuacan.js",
+    "name": "테오티와칸",
+    "nav": "#bottom-nav",
+    "board": "#board-area",
+    "personal": "[data-panel=personal]",
+    "inspect": "[data-board=\"0\"]",
+    "key": "바깥 숫자는 행동판 번호, 색 주사위의 눈은 일꾼의 능력입니다. 가운데는 피라미드입니다.",
+    "style": "#board-area .ring button{padding:3px;line-height:1.22} #board-area .ring button small{white-space:normal}\n#board-area .center-board .mini-pyramid{display:none}\n#board-area .center-board{overflow:auto;gap:3px;line-height:1.2}\n#board-area .center-board small{line-height:1.3;display:block}\n#board-area .ring{min-height:204px}#board-area{overflow:auto}"
+  },
+  "container": {
+    "source": "assets/2026-11-16-ai-advice/container.js",
+    "name": "컨테이너",
+    "nav": ".mobile-nav",
+    "board": "#mobile-board",
+    "panel": "#mobile-panel",
+    "personal": "[data-mobile-open=personal]",
+    "inspect": "[data-mobile-destination=\"1\"]",
+    "layer": "#mobile-board svg",
+    "svg": "#mobile-board svg",
+    "zoom": 2,
+    "key": "항구와 배의 색으로 플레이어를 구분합니다. 색 상자는 종류별 컨테이너입니다.|항구를 누르면 목적지와 적재 상태를 볼 수 있습니다."
+  },
+  "cm": {
+    "source": "assets/2026-11-16-ai-advice/cm.js",
+    "name": "카롤루스 마그누스",
+    "nav": ".mobile-nav",
+    "board": "#mobile-board",
+    "panel": "#mobile-panel",
+    "personal": "[data-mobile-open=personal]",
+    "inspect": "[data-territory=t03]",
+    "layer": "#mobile-board svg",
+    "svg": "#mobile-board svg",
+    "zoom": 2.7,
+    "key": "영지의 색 큐브는 기사, 탑은 지배 세력을 표시합니다. 점선은 황제의 이동 경로입니다.",
+    "decor": "CAROLVS|TERRITORY|THE EMPEROR|MAGNVS",
+    "style": "#mobile-board svg .route-line{stroke-width:1px}"
+  },
+  "tkid": {
+    "source": "assets/2026-11-16-ai-advice/tkid.js",
+    "name": "더 킹 이즈 데드",
+    "nav": ".mobile-nav",
+    "board": "#mobile-board",
+    "panel": "#mobile-panel",
+    "personal": "[data-mobile-open=personal]",
+    "inspect": "[data-region=moray]",
+    "layer": "#mobile-board svg",
+    "svg": "#mobile-board svg",
+    "zoom": 2.8,
+    "key": "지역의 색 큐브는 추종자입니다. 파랑은 스코틀랜드, 빨강은 웨일스, 노랑은 잉글랜드입니다.|지역을 누르면 세력별 수를 확인할 수 있습니다.",
+    "decor": "^[A-Za-z ]+$"
+  },
+  "sweetlands": {
+    "source": "assets/2026-11-30-sweet-lands-r2/sweetlands.js",
+    "name": "스위트 랜드",
+    "nav": ".bottom",
+    "personal": "[data-panel=personal]",
+    "inspect": "[data-hex=\"20\"]",
+    "layer": "svg.map-svg",
+    "svg": "svg.map-svg",
+    "zoom": 3,
+    "key": "육각형은 지도 칸입니다. 지형 색으로 칸의 종류를, 말의 색으로 소유자를 구분합니다.",
+    "style": ".lab-block{position:static!important;display:inline-block!important;width:auto!important}\n#board .map-board{position:relative;display:flex;flex-direction:column;height:100%}\n#board .map-board .map-svg{min-height:0;flex:1;height:100%;width:100%}\n#board .map-board>header{flex:none;min-height:44px}\n#board .map-board>header :is(b,strong){line-height:1.2}\n.industry-board{overflow:auto!important}\n.industry-board .industry-rows{grid-template-columns:repeat(9,minmax(65px,1fr));grid-auto-rows:minmax(64px,auto);grid-template-rows:auto auto;gap:3px}\n.industry-board .industry-cell{position:relative;height:auto;min-height:64px!important;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:1px}\n.industry-board .industry-cell .ip-mark,.industry-board .industry-cell>small,.industry-board .industry-cell>span{position:static!important;line-height:1.25;white-space:nowrap}\n.industry-board .rabbit-row,.industry-board .food-rows{grid-template-columns:repeat(13,minmax(45px,1fr));gap:1px}\n#board .map-board .map-svg{min-height:135px}\n#board .map-board{overflow:auto}\n#board .map-only{overflow:auto}\n.industry-board .food-rows .food-cell{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:2px;height:auto!important}\n.industry-board .food-marker{position:static!important;line-height:1.3!important;transform:none!important}"
+  },
+  "greenwood": {
+    "source": "assets/2026-12-04-greenwood-route-primal-r1/greenwood.js",
+    "name": "그린우드",
+    "nav": ".bottom",
+    "personal": "[data-seat=\"0\"]",
+    "inspect": "[data-panel=hand]",
+    "svg": "#board svg",
+    "key": "연결선은 이동할 수 있는 길입니다. 번호 원은 플레이어의 위치입니다.|연구와 빛정령은 경유지입니다. 타워와 구출 칸은 눌러 자세히 볼 수 있습니다.",
+    "style": "#seats{display:flex;overflow:auto;gap:5px}#seats .seat{flex:1 0 118px;padding:6px}\n#resources{gap:4px}#local-turn-bar{padding:4px 54px 4px 8px}\n#board svg{touch-action:pan-x pan-y}"
+  },
+  "johncompany": {
+    "source": "assets/2026-12-13-john-company-r1/johncompany.js",
+    "name": "존 컴퍼니 2판",
+    "nav": "#mobile-nav",
+    "board": "#map-viewport",
+    "personal": "[data-view=personal]",
+    "inspect": "[data-region=delhi]",
+    "layer": "#map > svg",
+    "svg": "#map > svg",
+    "zoom": 2.5,
+    "key": "지도에서 각 지역의 주문과 지배 상태를 확인할 수 있습니다. 연결선은 지역 사이의 관계를 표시합니다.|£는 파운드입니다. 내 가문에서 가족과 재산을 확인할 수 있습니다."
+  },
+  "kanban": {
+    "source": "assets/2026-12-07-choices-faction-r1/kanban.js",
+    "name": "칸반 EV",
+    "nav": ".bottom",
+    "personal": "[data-panel=personal]",
+    "inspect": "[data-department]",
+    "key": "색으로 부서를 구분합니다. 일꾼은 현재 배치된 작업 칸, 자동차 색은 차종입니다.|부서 이름을 누르면 해당 업무를 확인할 수 있습니다.",
+    "style": "#board .department-overview{padding:4px;height:auto;min-height:60px}\n#board .factory-grid{min-height:220px}#board{overflow:auto}\n#local-turn-bar{padding:3px 56px 3px 8px}"
+  },
+  "marcopolo": {
+    "source": "assets/2026-12-11-marcopolo-r4/marcopolo.js",
+    "name": "마르코 폴로의 발자취",
+    "nav": "#views",
+    "board": "#map-window",
+    "personal": "[data-view=own]",
+    "inspect": "[data-city=moscow]",
+    "svg": "#world-map",
+    "key": "도시 사이 선은 여행 경로입니다. 노선의 동전과 낙타는 추가 비용입니다.|플레이어 색으로 교역소와 여행자를 구분합니다.",
+    "style": "#views.key-row{padding:3px;gap:2px!important}#views.key-row button{white-space:nowrap;padding:2px!important}\n#map-window{overscroll-behavior:contain}"
+  },
+  "barrage": {
+    "source": "assets/2026-12-11-barrage-expansions-r6/barrage.js",
+    "name": "버라지",
+    "nav": "#views",
+    "personal": "[data-view=company]",
+    "inspect": "[data-basin=M2]",
+    "svg": "#map-svg",
+    "key": "점선은 물의 흐름, 실선은 발전소로 연결된 도관입니다. 회색은 중립입니다.|⚡ 발전량 · ★ 승점 · C 크레딧 · 물 옆 숫자는 물방울 수입니다.|도관의 색은 발전값 1부터 5까지 차례로 청록, 연두, 노랑, 주황, 보라입니다.|유역을 누르면 크게 보입니다. 확대 후 댐과 도관, 발전소를 누르세요.",
+    "replace": [
+      [
+        "mapPose={zoom:innerWidth<1280?1.5:.7",
+        "mapPose={fit:true,zoom:innerWidth<1280?1.5:.7"
+      ],
+      [
+        "if(innerWidth<1280){zoomMap(1.6,x,y)",
+        "if(innerWidth<1280){mapPose.fit=false;zoomMap(1.6,x,y)"
+      ],
+      [
+        "mapPose.zoom=Math.min(vp.clientWidth/mapSize.width,vp.clientHeight/mapSize.height)",
+        "mapPose.zoom=Math.min((vp.clientWidth-8)/mapSize.width,(vp.clientHeight-20)/mapSize.height)"
+      ],
+      [
+        "y=\"32\">원류 '+h.id+' · 물 '+h.water",
+        "y=\"40\">'+(mapPose.fit?h.id+' · 물 ':'원류 '+h.id+' · 물 ')+h.water"
+      ]
+    ],
+    "coarse": "#map-viewport.coarse",
+    "style": "body .dock{grid-template-rows:auto 45px minmax(0,1fr) auto!important;gap:3px!important;overflow:auto}\nbody .dock #sheet-handle{grid-row:2}\nbody .dock #choices{grid-row:3;min-height:0}\nbody .dock #activity{grid-row:4}\nbody .dock .choice-overview-open{grid-row:1;justify-self:end}\nbody[data-sheet=collapsed] .dock{height:110px}\nbody[data-setup=true] .dock{display:flex;height:65px}\nbody #local-turn-bar:not([hidden]){top:1px;left:1px;right:auto;margin:0;padding:0 3px;position:fixed;max-width:44%;gap:0}\nbody #local-turn-bar:not([hidden])>div{display:none}\nbody #local-turn-bar:not([hidden]) button{padding:1px}\nbody:has(#local-turn-bar:not([hidden])) .top{padding-left:95px}\n.map-wrap #map-viewport{min-height:0}\n#map-svg text{pointer-events:none}\n#views.key-row button{padding:2px!important;word-break:normal}\nbody:has(#local-turn-bar:not([hidden])) .top-bar{padding-left:84px!important}\nbody .top-bar .top-controls #undo,body .top-bar .top-controls [data-ai-advice]{font-size:0!important;min-width:44px;padding:0!important}\n#board .map-wrap{grid-template-rows:46px minmax(0,1fr) 20px}\n#board .map-wrap .pipe-legend{display:none}\n#board .zoom-controls{margin-left:auto;gap:2px}\n#board .map-viewport.coarse{justify-content:center;align-items:center}\nbody #choices button.choice{height:auto!important;max-height:none!important;line-height:1.3;display:flex;flex-direction:column;justify-content:center;min-height:max-content!important;gap:4px;padding:6px}\nbody #choices{grid-auto-rows:max-content!important}\nbody #choices .choice small{line-height:1.35;white-space:normal}\n#choices button.choice small *{font-size:12px}\n#choices button.choice small{max-height:none!important;display:block}\nbody .dock .choice-overview-toolbar{grid-row:1}\nbody .dock:has(.choice-overview-toolbar){grid-template-rows:44px minmax(0,1fr) auto!important;grid-template-columns:minmax(0,1fr) auto}\nbody .dock:has(.choice-overview-toolbar) #sheet-handle{grid-row:1;grid-column:1;overflow:auto}\nbody .dock:has(.choice-overview-toolbar) .choice-overview-toolbar{grid-column:2}\nbody .dock:has(.choice-overview-toolbar) #choices{grid-row:2;grid-column:1/-1}\nbody .dock:has(.choice-overview-toolbar) #activity{grid-row:3;grid-column:1/-1}\n#board #map-viewport.coarse{display:flex!important;padding:0!important;justify-content:safe center!important;align-items:safe center!important}\n#map-viewport.coarse .map-label{dominant-baseline:central}\n#board .map-viewport.coarse #map-svg{overflow:visible}\n#map-viewport.coarse [data-basin]{pointer-events:all}\n#map-viewport.coarse [data-source]{pointer-events:all!important}\n#map-viewport.coarse [data-basin] text{pointer-events:none}\nbody:has(#local-turn-bar:not([hidden])) .top-bar{padding-left:100px!important}\nbody[data-view=map]:not([data-sheet=full],[data-sheet=collapsed],[data-setup=true]) .dock{height:28dvh}\n#map-viewport.coarse [data-basin] .map-label{dominant-baseline:central}\n#map-viewport.coarse .map-label{font-weight:600}\nbody .dock #choices button.choice{word-break:keep-all}"
+  },
+  "manila": {
+    "source": "assets/2026-11-16-ai-advice/manila.js",
+    "name": "마닐라",
+    "nav": "#phone-nav",
+    "personal": "[data-panel=personal]",
+    "inspect": "[data-slot=\"port:0\"]",
+    "layer": "#board svg",
+    "svg": "#board svg",
+    "zoom": 2,
+    "key": "선박 위 화물과 색은 상품 종류입니다. 칸의 금액은 배치 비용과 성공 시 수입입니다.|♟은 남은 공범 수를 나타냅니다.",
+    "decor": "^MANILA$",
+    "style": ".sea-panel #board{overflow:hidden}\n.sea-panel svg{max-height:100%;max-width:100%}\nbody.native-peek #board{background-color:#daebdf!important}"
+  },
+  "undaunted": {
+    "source": "assets/2026-12-11-undaunted-layout-r6/undaunted.js",
+    "name": "언던티드 노르망디",
+    "nav": "#mobile-nav",
+    "board": "#map-viewport",
+    "personal": "[data-view=hand]",
+    "inspect": "[data-map-label-unit]",
+    "key": "미국과 독일은 상단의 국가별 색과 같은 테두리로 구분합니다. 토큰의 글자는 병력과 분대입니다.|타일 숫자는 시나리오 지도의 위치를 식별합니다.",
+    "layer": "#map > svg",
+    "zoom": 3.8,
+    "svg": "#map > svg",
+    "secondary": "^[0-9]+$",
+    "style": "#app:has(#local-turn-bar:not([hidden])) .workspace{margin-top:48px}\n#app #local-turn-bar:not([hidden]){top:54px;left:3px;right:3px;margin:0;padding:1px 6px;box-shadow:none}\n#app #local-turn-bar span{display:none}\n#app #local-turn-bar strong{margin:0}\n#map-viewport{overflow:auto}\n#army-legend{font-size:12px}\n#map .unit-art{overflow:visible}\n#map svg:not(.native-detail) .unit-info-layer .unit-name-background{display:none}\n#map svg.native-detail .unit-info-layer .unit-name-background{display:block}\n#map .tile-caption{display:none}\n#map .native-detail .tile-caption{display:block}\n#map>svg:not(.native-detail) .unit-overlay [data-unit-squad]{transform:translate(-22px,-27px);paint-order:stroke;stroke:#fff;stroke-width:6}\n#map .native-detail .unit-overlay .unit-stat{transform:translateY(4px)}"
+  }
+}

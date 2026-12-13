@@ -1,0 +1,25 @@
+@media(max-width:760px){
+html body :is(#r5-font,.native-readable).native-readable{font-size:12px!important;line-height:1.22!important}
+html body :is(button,summary,select):not(#r5-skip,.hex,.hex *,.tiny-piece,[hidden],.market-cell,.node-actions button,.native-detail button){min-height:44px!important;min-width:44px!important;box-sizing:border-box}
+html body .key-row:is(nav,#r5-nav){display:flex!important;align-items:stretch;gap:4px!important;flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none}
+html body nav.key-row>button:not([hidden]){flex:1 0 44px;min-width:44px;padding:2px 4px!important;line-height:1.22;word-break:keep-all;white-space:normal}
+html body nav.key-row>button:is(.native-key,.native-fit){flex:0 0 44px!important;width:44px!important;min-height:44px!important;font-weight:bold;font-size:14px!important;touch-action:manipulation}
+html body dialog.board-key[open]{position:fixed;inset:0;width:min(92vw,420px);height:fit-content;max-height:78dvh;overflow:auto;z-index:1000;margin:auto;padding:15px;border-radius:14px;line-height:1.55;font-size:14px}
+dialog.board-key h2{font-size:17px;margin:10px 0 22px}
+dialog.board-key button{float:right}
+dialog.board-key p{margin:10px 0}
+html body dialog:is(#panel,#mobile-panel).native-sheet[open]{position:fixed!important;inset:auto 0 0!important;z-index:1000!important;box-sizing:border-box;width:100%!important;max-width:none!important;height:55dvh!important;min-height:0!important;max-height:none!important;margin:0!important;border-radius:14px 14px 0 0!important;padding:6px 8px max(6px,env(safe-area-inset-bottom))!important;display:flex!important;flex-direction:column;overflow:auto;overscroll-behavior:contain;box-shadow:0 -4px 18px #0004}
+html body dialog:is(#panel,#mobile-panel).native-sheet.raised[open]{height:100dvh!important}
+html body dialog.native-sheet[open]>header{position:relative;flex:none;touch-action:none;cursor:ns-resize;min-height:54px!important;display:flex;align-items:center;padding:8px 0 0!important}
+#mobile-panel.native-sheet>header>div{min-width:0;flex:1}
+#mobile-panel.native-sheet #mobile-panel-title{max-width:none!important;width:auto;font-size:16px!important;line-height:1.25;margin:0}
+dialog.native-sheet>header .native-fit{flex:none!important;margin-right:4px;padding:2px!important;font-size:13px!important}
+dialog.native-sheet>header:has(.native-fit)>:is(h2,h3){max-width:calc(100% - 170px)}
+dialog.native-sheet>header::before{content:"";position:absolute;top:1px;left:44%;width:12%;height:4px;border-radius:4px;background:currentColor;opacity:.6}
+dialog.native-sheet>header>:is(h2,h3){font-size:16px!important;line-height:1.22;max-width:calc(100% - 120px);margin:0}
+dialog.native-sheet :is(#panel-content,#mobile-panel-content){overflow:auto;min-height:0;flex:1 1 auto;overscroll-behavior:contain}
+dialog.native-sheet :is(#panel-tabs,#mobile-panel-tabs,footer){flex-shrink:0;overflow-x:auto}
+html body.native-peek BOARD{position:fixed!important;top:58px!important;bottom:auto!important;left:0!important;right:0!important;width:100%!important;height:calc(45dvh - 58px)!important;min-height:0!important;max-height:none!important;z-index:45!important;overflow:auto}
+.native-window{overflow:hidden!important;overscroll-behavior:contain}
+.native-detail{touch-action:none!important;transition:none!important}
+}
