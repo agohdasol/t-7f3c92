@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>세티 · 섀클턴 베이스 화면 비교</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#edf5fb;background:#0a121d;font:16px/1.5 system-ui,sans-serif}
+main{max-width:900px;margin:auto;padding:16px}h1{font-size:22px;margin:0}p{color:#bfd2df;margin:6px 0 14px}
+nav,div{display:flex;gap:6px;margin:6px 0}a,button{flex:1;color:inherit;text-align:center;font:inherit;text-decoration:none;border-radius:6px;background:#172638;border:1px solid #4c6479;padding:8px 3px;min-height:44px;cursor:pointer}
+[aria-current=true],[aria-pressed=true]{background:#184b4a;border-color:#74dfca}
+figure{margin:0;flex:1;min-width:0}img{display:block;width:100%;max-width:412px;margin:auto;height:auto}figcaption{text-align:center;margin:6px}
+#toggle{display:none}footer{font-size:14px;margin-top:14px}
+@media(max-width:760px){main{padding:6px}h1{font-size:18px}p{font-size:14px;margin:2px 0 6px}#toggle{display:flex}figcaption,figure:not(.current){display:none}nav,div{margin:4px 0}#toggle{position:sticky;top:0;background:#0a121d;padding:2px 0}}
+</style>
+<main>
+<h1>세티 · 섀클턴 베이스 화면 비교</h1>
+<p>같은 저장을 412×740 화면에서 열었습니다. 작은 화면에서는 이전과 개선을 번갈아 눌러 비교하세요.</p>
+<nav aria-label="게임"><a id="seti" href="#seti">세티</a><a id="shackleton" href="#shackleton">섀클턴 베이스</a></nav>
+<nav id="scenes" aria-label="상황"><button data-scene="first">첫 화면</button><button data-scene="personal">개인판</button><button data-scene="target">판 상세</button></nav>
+<div id="toggle"><button data-mode="before">이전</button><button data-mode="after">개선</button></div>
+<div>
+<figure id="before"><figcaption>이전</figcaption><img width="412" height="740" alt=""></figure>
+<figure id="after"><figcaption>개선</figcaption><img width="412" height="740" alt=""></figure>
+</div>
+<footer><p id="hint"></p>
+<p>삼성 인터넷의 화면 크기와 터치 환경을 적용한 Chromium에서 촬영했습니다. 휴대폰 기종과 글자 크기 설정에 따라 실제 화면은 달라질 수 있습니다.</p>
+<nav aria-label="게임 열기"><a href="../../?ui=before">이전 화면으로 열기</a><a href="../../">개선 화면으로 열기</a></nav></footer>
+</main>
+<script>
+let scene='first',mode='after';
+const el=id=>document.getElementById(id);
+function refresh(){
+ const id=location.hash==='#shackleton'?'shackleton':'seti';
+ for(const game of ['seti','shackleton'])el(game).setAttribute('aria-current',String(game===id));
+ for(const b of document.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.scene===scene||b.dataset.mode===mode));
+ for(const v of ['before','after']){
+  const figure=el(v),img=figure.querySelector('img');
+  figure.classList.toggle('current',v===mode);
+  img.src=id+'/'+v+'-'+scene+'.png';
+  img.alt=[el(id).textContent,document.querySelector('[data-scene="'+scene+'"]').textContent,figure.querySelector('figcaption').textContent].join(' · ');
+ }
+ el('hint').textContent=id==='seti'?'화성을 한 번 눌러 확대하고 다시 누르면 궤도·착륙·위성 정보를 확인할 수 있습니다. 태양계 오른쪽의 ? 버튼에서 기호를 확인하세요.':'크레이터에서 구역 9를 누른 모습입니다. 명령 행동은 판 왼쪽 위에서 열 수 있습니다. 개인판의 위쪽을 끌어 올리면 전체 화면으로 펼쳐집니다.';
+}
+for(const b of document.querySelectorAll('button'))b.onclick=()=>{scene=b.dataset.scene||scene;mode=b.dataset.mode||mode;refresh()};
+window.addEventListener('hashchange',refresh);refresh();
+</script>
+</html>

@@ -1,4 +1,5 @@
 // Run from checkout: node tools/native-r5-pilot.cjs seti shackleton
+// Set CAPTURE_R5=1 to update only the six published captures per selected game.
 const {run}=require('./native-r5-check.cjs'),fs=require('fs'),assert=require('node:assert/strict');
 if(!process.argv[2])process.argv.push('seti','shackleton');
 process.env.REPORT='pilot';
@@ -58,18 +59,23 @@ run(async({entry,id,page,save,open,ready})=>{
     const snap=async scene=>{
       await page.waitForTimeout(280);
       const key=mode+'-'+scene;
-      const dest=mode==='large'||scene==='zoom'?'work/r5/'+id+'-'+key:dir+'/'+key;
+      const dest=!process.env.CAPTURE_R5||mode==='large'||!['first','personal','target'].includes(scene)?'work/r5/'+id+'-'+key:dir+'/'+key;
       await page.screenshot({path:dest+'.png',scale:'css'});
       const a=entry[key]=await f.evaluate(measure);
       console.log(key,a.small.length+'/'+a.texts,a.svg.length,a.tiny.length+'/'+a.targets,a.overlaps.length);
     };
     const tap=async sel=>{await f.locator(sel).first().tap({timeout:2300});await page.waitForTimeout(150)};
     await snap('first');
+    if(!seti&&mode!=='before'){
+      const area=await f.locator('#board .crater-svg').boundingBox();assert(area.width>=410);
+      const clipped=await f.locator('#board [data-row] .row-number').evaluateAll(nodes=>nodes.some(n=>{const r=n.getBoundingClientRect(),b=n.ownerSVGElement.getBoundingClientRect();return r.y<b.y-1||r.bottom>b.bottom+1}));assert(!clipped,'clipped row');
+    }
     await tap(seti?'[data-v-tab=personal]':'[data-panel=personal]');
     await snap('personal');
     if(mode!=='before'){
-      const grip=f.locator(seti?'#v-sheet-handle':'#panel header');const b=await grip.boundingBox();
+      const grip=f.locator(seti?'#v-sheet-handle':'#panel > header');const b=await grip.boundingBox();
       const drag=async (y,d)=>{await page.mouse.move(120,y);await page.mouse.down();await page.mouse.move(120,y+d,{steps:4});await page.mouse.up();await page.waitForTimeout(150)};
+      if(!seti){await tap('#panel [data-select-person="1"]');assert(await f.locator('#panel [data-select-person="1"][aria-pressed=true]').isVisible());await tap('#panel [data-select-person="0"]')}
       assert(Math.abs(b.y/740-.45)<.02,'sheet should use 55% of screen');await drag(b.y+20,-130);let top=(await grip.boundingBox()).y;assert(top<15,'drag to full');await drag(top+20,180);assert(Math.abs(b.y-(await grip.boundingBox()).y)<5,'drag to half');
     }
     if(mode==='before'){
@@ -99,9 +105,20 @@ run(async({entry,id,page,save,open,ready})=>{
       assert(await f.locator(seti?'#v-sheet-content .v-planet-info':'#panel[open] #panel-content').first().isVisible(),'board detail did not open');
       if(seti){
         await tap('#v-help');assert(await f.locator('#v-key[open]').isVisible());await page.locator('#table-popup-close').tap();assert(!await f.locator('#v-key[open]').isVisible());
+      }else{
+        await page.locator('#table-popup-close').tap();await tap('#moon-fit');
+        for(const tab of ['corporations','projects','base','crater','key']){
+          await tap(tab==='key'?'#moon-key':'#views [data-view='+tab+']');
+          assert(await f.locator('#moon-body').isVisible());await snap(tab);
+          if(tab==='corporations'||tab==='projects')await tap('#moon-body [data-board-page="1"]');
+          if(tab==='base')await tap('#moon-body [data-base-person="1"]');
+        }
+        await tap('#moon-drawer header button');assert(await f.locator('#board .crater-svg').isVisible());
       }
     }
   }
+  const debug=await open('?debug=viewport');await ready(debug);
+  assert((await debug.locator('output').allTextContents()).some(t=>t.includes('412×740')&&t.includes('DPR')));
   for(const [k,v]of Object.entries(entry))if(/^(large|after)-/.test(k)){
     assert(v.small.length<=v.texts*.05&&!v.svg.length&&v.tiny.length<=v.targets*.10&&!v.overlaps.length,'layout regression '+k);
   }
