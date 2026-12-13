@@ -1,0 +1,813 @@
+{
+  "gaia": {
+    "id": "gaia",
+    "title": "가이아 프로젝트",
+    "legal": "actions",
+    "apply": "apply",
+    "ready": "loaded",
+    "theme": "space",
+    "resources": [
+      "credits",
+      "ores",
+      "knowledge",
+      "qics"
+    ],
+    "draw": "drawGalaxy",
+    "selector": "#galaxy,#board",
+    "view": "galaxy",
+    "stateVar": "state",
+    "nativeSource": "assets/2026-11-25-gaia-project-r1/gaia.js",
+    "revision": "2026-12-13-gaia-table-r1",
+    "actions": [
+      [
+        "main",
+        "주요 행동"
+      ],
+      [
+        "card",
+        "카드·능력"
+      ],
+      [
+        "trade",
+        "교환·구매"
+      ],
+      [
+        "end",
+        "차례 마치기"
+      ]
+    ],
+    "twenty": true,
+    "resourceLimits": {
+      "credits": 30,
+      "ores": 15,
+      "knowledge": 15
+    }
+  },
+  "container": {
+    "id": "container",
+    "title": "컨테이너",
+    "legal": "legalActions",
+    "apply": "act",
+    "ready": null,
+    "theme": "mediterranean",
+    "resources": [
+      "cash",
+      "loans"
+    ],
+    "draw": "renderShipping",
+    "selector": "#shipping",
+    "view": null,
+    "stateVar": "state",
+    "nativeSource": "assets/2026-11-16-ai-advice/container.js",
+    "revision": "2026-12-13-container-table-r1",
+    "actions": [
+      [
+        "main",
+        "주요 행동"
+      ],
+      [
+        "card",
+        "카드·능력"
+      ],
+      [
+        "trade",
+        "교환·구매"
+      ],
+      [
+        "end",
+        "차례 마치기"
+      ]
+    ],
+    "twenty": true,
+    "noScore": true,
+    "resourceLabels": {
+      "cash": "현금 ($)"
+    }
+  },
+  "redcathedral": {
+    "id": "redcathedral",
+    "title": "레드 캐서드럴",
+    "legal": "legal",
+    "apply": "act",
+    "ready": null,
+    "theme": "japan",
+    "resources": [
+      "money",
+      "wood",
+      "brick",
+      "stone",
+      "gold",
+      "green",
+      "purple",
+      "diamond"
+    ],
+    "draw": "renderCathedral",
+    "selector": "#cathedral",
+    "view": null,
+    "stateVar": "s",
+    "nativeSource": "assets/2026-11-16-ai-advice/redcathedral.js",
+    "revision": "2026-12-13-redcathedral-table-r1",
+    "actions": [
+      [
+        "main",
+        "주요 행동"
+      ],
+      [
+        "card",
+        "카드·능력"
+      ],
+      [
+        "trade",
+        "교환·구매"
+      ],
+      [
+        "end",
+        "차례 마치기"
+      ]
+    ],
+    "twenty": true,
+    "resourceLabels": {
+      "money": "루블",
+      "gold": "금",
+      "green": "녹색 보석",
+      "purple": "보라색 보석",
+      "diamond": "다이아몬드"
+    }
+  },
+  "hellas": {
+    "id": "hellas",
+    "title": "헬라스",
+    "legal": "legalActions",
+    "apply": "act",
+    "ready": null,
+    "theme": "mediterranean",
+    "resources": [
+      "marble",
+      "rings"
+    ],
+    "draw": "drawBoard",
+    "selector": "#board",
+    "view": null,
+    "stateVar": "state",
+    "nativeSource": "assets/2026-11-16-ai-advice/hellas.js",
+    "revision": "2026-12-13-hellas-table-r1",
+    "actions": [
+      [
+        "main",
+        "주요 행동"
+      ],
+      [
+        "card",
+        "카드·능력"
+      ],
+      [
+        "trade",
+        "교환·구매"
+      ],
+      [
+        "end",
+        "차례 마치기"
+      ]
+    ],
+    "twenty": true,
+    "noScore": true
+  },
+  "barcelona": {
+    "id": "barcelona",
+    "title": "바르셀로나",
+    "legal": "legal",
+    "apply": "apply",
+    "ready": "loaded",
+    "theme": "japan",
+    "resources": [
+      "coin",
+      "cloth",
+      "stone"
+    ],
+    "draw": "drawCity",
+    "selector": "#board",
+    "view": "city",
+    "stateVar": "state",
+    "nativeSource": "assets/2026-11-27-barcelona-r2/barcelona.js",
+    "revision": "2026-12-13-barcelona-table-r1",
+    "actions": [
+      [
+        "main",
+        "주요 행동"
+      ],
+      [
+        "card",
+        "카드·능력"
+      ],
+      [
+        "trade",
+        "교환·구매"
+      ],
+      [
+        "end",
+        "차례 마치기"
+      ]
+    ],
+    "twenty": true
+  },
+  "cm": {
+    "id": "cm",
+    "title": "카롤루스 마그누스",
+    "legal": "legalActions",
+    "apply": "act",
+    "ready": null,
+    "theme": "japan",
+    "resources": [],
+    "draw": "renderBoard",
+    "selector": "#board",
+    "view": null,
+    "stateVar": "state",
+    "nativeSource": "assets/2026-11-16-ai-advice/cm.js",
+    "revision": "2026-12-13-cm-table-r1",
+    "actions": [
+      [
+        "main",
+        "주요 행동"
+      ],
+      [
+        "card",
+        "카드·능력"
+      ],
+      [
+        "trade",
+        "교환·구매"
+      ],
+      [
+        "end",
+        "차례 마치기"
+      ]
+    ],
+    "twenty": true,
+    "noScore": true,
+    "playerColors": [
+      "#b69e68",
+      "#394340",
+      "#87928d"
+    ]
+  },
+  "tkid": {
+    "id": "tkid",
+    "title": "더 킹 이즈 데드",
+    "legal": null,
+    "apply": null,
+    "ready": null,
+    "theme": "mediterranean",
+    "resources": [],
+    "draw": "renderMap",
+    "selector": "#map",
+    "view": null,
+    "stateVar": "state",
+    "nativeSource": "assets/2026-11-16-ai-advice/tkid.js",
+    "revision": "2026-12-13-tkid-table-r1",
+    "actions": [
+      [
+        "main",
+        "주요 행동"
+      ],
+      [
+        "card",
+        "카드·능력"
+      ],
+      [
+        "trade",
+        "교환·구매"
+      ],
+      [
+        "end",
+        "차례 마치기"
+      ]
+    ],
+    "twenty": true,
+    "noScore": true
+  },
+  "sweetlands": {
+    "id": "sweetlands",
+    "title": "스위트 랜드",
+    "legal": "legalActions",
+    "apply": "apply",
+    "ready": null,
+    "theme": "japan",
+    "resources": [
+      "wheat",
+      "wood",
+      "iron",
+      "gold",
+      "diamond"
+    ],
+    "draw": "renderBoard",
+    "selector": "#board",
+    "view": "table",
+    "stateVar": "state",
+    "nativeSource": "assets/2026-11-30-sweet-lands-r2/sweetlands.js",
+    "revision": "2026-12-13-sweetlands-table-r1",
+    "actions": [
+      [
+        "main",
+        "주요 행동"
+      ],
+      [
+        "card",
+        "카드·능력"
+      ],
+      [
+        "trade",
+        "교환·구매"
+      ],
+      [
+        "end",
+        "차례 마치기"
+      ]
+    ],
+    "twenty": true
+  },
+  "worldorder": {
+    "id": "worldorder",
+    "title": "월드 오더",
+    "legal": "legal",
+    "apply": "act",
+    "ready": null,
+    "theme": "space",
+    "resources": [
+      "money",
+      "energy",
+      "materials",
+      "food",
+      "goods",
+      "services",
+      "diplomacy",
+      "army"
+    ],
+    "draw": "renderMap",
+    "selector": "#board",
+    "view": "map",
+    "stateVar": "state",
+    "nativeSource": "assets/2026-12-07-choices-faction-r1/worldorder.js",
+    "revision": "2026-12-13-worldorder-table-r1",
+    "actions": [
+      [
+        "main",
+        "주요 행동"
+      ],
+      [
+        "card",
+        "카드·능력"
+      ],
+      [
+        "trade",
+        "교환·구매"
+      ],
+      [
+        "end",
+        "차례 마치기"
+      ]
+    ],
+    "twenty": true,
+    "resourceLabels": {
+      "money": "자금",
+      "goods": "소비재",
+      "army": "군대"
+    }
+  },
+  "ostia": {
+    "id": "ostia",
+    "title": "오스티아",
+    "legal": "legal",
+    "apply": "act",
+    "ready": "loaded",
+    "theme": "mediterranean",
+    "resources": [
+      "gold",
+      "wood",
+      "wheat",
+      "stone",
+      "permit"
+    ],
+    "draw": "drawBoard",
+    "selector": "#board",
+    "view": "map",
+    "stateVar": "state",
+    "nativeSource": "assets/2026-11-16-ai-advice/ostia.js",
+    "revision": "2026-12-13-ostia-table-r1",
+    "actions": [
+      [
+        "main",
+        "주요 행동"
+      ],
+      [
+        "card",
+        "카드·능력"
+      ],
+      [
+        "trade",
+        "교환·구매"
+      ],
+      [
+        "end",
+        "차례 마치기"
+      ]
+    ],
+    "twenty": true,
+    "noScore": true
+  },
+  "greenwood": {
+    "id": "greenwood",
+    "title": "그린우드",
+    "legal": "legalActions",
+    "apply": "act",
+    "ready": "ready",
+    "theme": "mediterranean",
+    "resources": [
+      "aurora",
+      "energy",
+      "spy",
+      "strength",
+      "wf",
+      "storage"
+    ],
+    "draw": "renderForest",
+    "selector": "#board",
+    "view": "forest",
+    "stateVar": "state",
+    "nativeSource": "assets/2026-12-04-greenwood-route-primal-r1/greenwood.js",
+    "revision": "2026-12-13-greenwood-table-r1",
+    "actions": [
+      [
+        "main",
+        "주요 행동"
+      ],
+      [
+        "card",
+        "카드·능력"
+      ],
+      [
+        "trade",
+        "교환·구매"
+      ],
+      [
+        "end",
+        "차례 마치기"
+      ]
+    ],
+    "twenty": true
+  },
+  "teotihuacan": {
+    "id": "teotihuacan",
+    "title": "테오티와칸",
+    "legal": "legal",
+    "apply": "act",
+    "ready": null,
+    "theme": "japan",
+    "resources": [
+      "cocoa",
+      "wood",
+      "stone",
+      "gold"
+    ],
+    "draw": "tableBoard",
+    "selector": "#board",
+    "view": null,
+    "stateVar": "state",
+    "nativeSource": "assets/2026-11-16-ai-advice/teotihuacan.js",
+    "revision": "2026-12-13-teotihuacan-table-r1",
+    "actions": [
+      [
+        "main",
+        "주요 행동"
+      ],
+      [
+        "card",
+        "카드·능력"
+      ],
+      [
+        "trade",
+        "교환·구매"
+      ],
+      [
+        "end",
+        "차례 마치기"
+      ]
+    ],
+    "twenty": true
+  },
+  "johncompany": {
+    "id": "johncompany",
+    "title": "존 컴퍼니 2판",
+    "legal": "legalActions",
+    "apply": "act",
+    "ready": "started",
+    "theme": "japan",
+    "resources": [
+      "cash",
+      "power"
+    ],
+    "draw": "renderMap",
+    "selector": "#board",
+    "view": "map",
+    "stateVar": "state",
+    "nativeSource": "assets/2026-12-13-john-company-r1/johncompany.js",
+    "revision": "2026-12-13-johncompany-table-r1",
+    "actions": [
+      [
+        "main",
+        "주요 행동"
+      ],
+      [
+        "card",
+        "카드·능력"
+      ],
+      [
+        "trade",
+        "교환·구매"
+      ],
+      [
+        "end",
+        "차례 마치기"
+      ]
+    ],
+    "twenty": true,
+    "resourceLabels": {
+      "cash": "가문 자금 (£)",
+      "power": "권력"
+    }
+  },
+  "kanban": {
+    "id": "kanban",
+    "title": "칸반 EV",
+    "legal": "actions",
+    "apply": "apply",
+    "ready": "loaded",
+    "theme": "moon",
+    "resources": [
+      "bank",
+      "books",
+      "vouchers"
+    ],
+    "draw": "renderFactory",
+    "selector": "#board",
+    "view": "factory",
+    "stateVar": "state",
+    "nativeSource": "assets/2026-12-07-choices-faction-r1/kanban.js",
+    "revision": "2026-12-13-kanban-table-r1",
+    "actions": [
+      [
+        "main",
+        "주요 행동"
+      ],
+      [
+        "card",
+        "카드·능력"
+      ],
+      [
+        "trade",
+        "교환·구매"
+      ],
+      [
+        "end",
+        "차례 마치기"
+      ]
+    ],
+    "twenty": true,
+    "resourceLabels": {
+      "bank": "잔여 시프트"
+    }
+  },
+  "northamericanrailways": {
+    "id": "northamericanrailways",
+    "title": "북미 철도",
+    "legal": "legalActions",
+    "apply": "act",
+    "ready": "started",
+    "theme": "japan",
+    "resources": [
+      "cash"
+    ],
+    "draw": "mapHTML",
+    "selector": "#board",
+    "view": "map",
+    "stateVar": "state",
+    "nativeSource": "assets/2026-12-09-nar-money-ui-r1/northamericanrailways.js",
+    "revision": "2026-12-13-northamericanrailways-table-r1",
+    "actions": [
+      [
+        "main",
+        "주요 행동"
+      ],
+      [
+        "card",
+        "카드·능력"
+      ],
+      [
+        "trade",
+        "교환·구매"
+      ],
+      [
+        "end",
+        "차례 마치기"
+      ]
+    ],
+    "twenty": true,
+    "noScore": true,
+    "resourceLabels": {
+      "cash": "현금 ($)"
+    }
+  },
+  "whitecastle": {
+    "id": "whitecastle",
+    "title": "화이트 캐슬",
+    "legal": "actions",
+    "apply": "apply",
+    "ready": "loaded",
+    "theme": "japan",
+    "resources": [
+      "coin",
+      "seal",
+      "food",
+      "iron",
+      "pearl"
+    ],
+    "draw": "tableBoard",
+    "selector": "#board",
+    "view": "table",
+    "stateVar": "state",
+    "nativeSource": "assets/2026-11-21-white-castle-action-guide/whitecastle.js",
+    "revision": "2026-12-13-whitecastle-table-r1",
+    "actions": [
+      [
+        "main",
+        "주요 행동"
+      ],
+      [
+        "card",
+        "카드·능력"
+      ],
+      [
+        "trade",
+        "교환·구매"
+      ],
+      [
+        "end",
+        "차례 마치기"
+      ]
+    ],
+    "twenty": true
+  },
+  "marcopolo": {
+    "id": "marcopolo",
+    "title": "마르코 폴로의 발자취",
+    "legal": "legalActions",
+    "apply": "act",
+    "ready": "started",
+    "theme": "mediterranean",
+    "resources": [
+      "coins",
+      "camel",
+      "pepper",
+      "silk",
+      "gold"
+    ],
+    "draw": "renderBoard",
+    "selector": "#world-map",
+    "view": "map",
+    "stateVar": "state",
+    "nativeSource": "assets/2026-12-11-marcopolo-r4/marcopolo.js",
+    "revision": "2026-12-13-marcopolo-table-r1",
+    "actions": [
+      [
+        "main",
+        "주요 행동"
+      ],
+      [
+        "card",
+        "카드·능력"
+      ],
+      [
+        "trade",
+        "교환·구매"
+      ],
+      [
+        "end",
+        "차례 마치기"
+      ]
+    ],
+    "twenty": true
+  },
+  "barrage": {
+    "id": "barrage",
+    "title": "버라지",
+    "legal": "legalActions",
+    "apply": "apply",
+    "ready": null,
+    "theme": "moon",
+    "resources": [
+      "credit",
+      "excavator",
+      "mixer",
+      "energy",
+      "workers"
+    ],
+    "draw": "renderMap",
+    "selector": "#board",
+    "view": "map",
+    "stateVar": "state",
+    "nativeSource": "assets/2026-12-11-barrage-expansions-r6/barrage.js",
+    "revision": "2026-12-13-barrage-table-r1",
+    "actions": [
+      [
+        "main",
+        "주요 행동"
+      ],
+      [
+        "card",
+        "카드·능력"
+      ],
+      [
+        "trade",
+        "교환·구매"
+      ],
+      [
+        "end",
+        "차례 마치기"
+      ]
+    ],
+    "twenty": true
+  },
+  "manila": {
+    "id": "manila",
+    "title": "마닐라",
+    "legal": "legalActions",
+    "apply": "act",
+    "ready": null,
+    "theme": "mediterranean",
+    "resources": [
+      "cash"
+    ],
+    "draw": "drawBoard",
+    "selector": "#board",
+    "view": null,
+    "stateVar": "state",
+    "nativeSource": "assets/2026-11-16-ai-advice/manila.js",
+    "revision": "2026-12-13-manila-table-r1",
+    "actions": [
+      [
+        "main",
+        "주요 행동"
+      ],
+      [
+        "card",
+        "카드·능력"
+      ],
+      [
+        "trade",
+        "교환·구매"
+      ],
+      [
+        "end",
+        "차례 마치기"
+      ]
+    ],
+    "twenty": true,
+    "noScore": true,
+    "resourceLabels": {
+      "cash": "현금 (페소)"
+    }
+  },
+  "undaunted": {
+    "id": "undaunted",
+    "title": "언던티드: 노르망디",
+    "legal": "legalActions",
+    "apply": "apply",
+    "ready": "started",
+    "theme": "japan",
+    "resources": [],
+    "draw": "renderMap",
+    "selector": "#battle-map",
+    "view": "map",
+    "stateVar": "state",
+    "nativeSource": "assets/2026-12-11-undaunted-layout-r6/undaunted.js",
+    "revision": "2026-12-13-undaunted-table-r1",
+    "actions": [
+      [
+        "main",
+        "주요 행동"
+      ],
+      [
+        "card",
+        "카드·능력"
+      ],
+      [
+        "trade",
+        "교환·구매"
+      ],
+      [
+        "end",
+        "차례 마치기"
+      ]
+    ],
+    "twenty": true
+  }
+}
