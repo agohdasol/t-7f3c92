@@ -1,0 +1,1487 @@
+{
+  "tkid": {
+    "saved": true,
+    "sameState": true,
+    "beforeState": true,
+    "afterState": true,
+    "oldErrors": [],
+    "errors": [],
+    "nav": {
+      "tabs": [
+        {
+          "kind": "personal",
+          "shown": true,
+          "mode": "common"
+        },
+        {
+          "kind": "public",
+          "shown": true,
+          "mode": "common"
+        },
+        {
+          "kind": "opponents",
+          "shown": true,
+          "mode": "common"
+        },
+        {
+          "kind": "records",
+          "shown": true,
+          "mode": "common"
+        },
+        {
+          "kind": "board",
+          "shown": true,
+          "mode": "native"
+        }
+      ],
+      "unchanged": true
+    },
+    "setupOpen": false
+  },
+  "cm": {
+    "saved": true,
+    "sameState": true,
+    "beforeState": true,
+    "afterState": true,
+    "oldErrors": [],
+    "errors": [],
+    "nav": {
+      "tabs": [
+        {
+          "kind": "personal",
+          "shown": true,
+          "mode": "common"
+        },
+        {
+          "kind": "public",
+          "shown": true,
+          "mode": "common"
+        },
+        {
+          "kind": "opponents",
+          "shown": true,
+          "mode": "common"
+        },
+        {
+          "kind": "records",
+          "shown": true,
+          "mode": "common"
+        },
+        {
+          "kind": "board",
+          "shown": true,
+          "mode": "native"
+        }
+      ],
+      "unchanged": true
+    },
+    "setupOpen": false
+  },
+  "container": {
+    "saved": true,
+    "sameState": true,
+    "beforeState": true,
+    "afterState": true,
+    "oldErrors": [],
+    "errors": [],
+    "nav": {
+      "tabs": [
+        {
+          "kind": "personal",
+          "shown": true,
+          "mode": "common"
+        },
+        {
+          "kind": "public",
+          "shown": true,
+          "mode": "common"
+        },
+        {
+          "kind": "opponents",
+          "shown": true,
+          "mode": "common"
+        },
+        {
+          "kind": "records",
+          "shown": true,
+          "mode": "common"
+        },
+        {
+          "kind": "board",
+          "shown": true,
+          "mode": "native"
+        }
+      ],
+      "unchanged": true
+    },
+    "setupOpen": false
+  },
+  "manila": {
+    "saved": true,
+    "sameState": true,
+    "beforeState": true,
+    "afterState": true,
+    "oldErrors": [],
+    "errors": [],
+    "nav": {
+      "tabs": [
+        {
+          "kind": "personal",
+          "shown": true,
+          "mode": "common"
+        },
+        {
+          "kind": "public",
+          "shown": true,
+          "mode": "common"
+        },
+        {
+          "kind": "opponents",
+          "shown": true,
+          "mode": "common"
+        },
+        {
+          "kind": "records",
+          "shown": true,
+          "mode": "native"
+        },
+        {
+          "kind": "board",
+          "shown": true,
+          "mode": "native"
+        }
+      ],
+      "unchanged": true
+    },
+    "setupOpen": false
+  },
+  "hellas": {
+    "saved": true,
+    "sameState": true,
+    "beforeState": true,
+    "afterState": true,
+    "oldErrors": [],
+    "errors": [],
+    "nav": {
+      "tabs": [
+        {
+          "kind": "personal",
+          "shown": true,
+          "mode": "common"
+        },
+        {
+          "kind": "public",
+          "shown": true,
+          "mode": "common"
+        },
+        {
+          "kind": "opponents",
+          "shown": true,
+          "mode": "common"
+        },
+        {
+          "kind": "records",
+          "shown": true,
+          "mode": "native"
+        },
+        {
+          "kind": "board",
+          "shown": true,
+          "mode": "native"
+        }
+      ],
+      "unchanged": true
+    },
+    "setupOpen": false
+  },
+  "redcathedral": {
+    "saved": true,
+    "sameState": true,
+    "beforeState": true,
+    "afterState": true,
+    "oldErrors": [],
+    "errors": [],
+    "nav": {
+      "tabs": [
+        {
+          "kind": "personal",
+          "shown": true,
+          "mode": "common"
+        },
+        {
+          "kind": "public",
+          "shown": true,
+          "mode": "common"
+        },
+        {
+          "kind": "opponents",
+          "shown": true,
+          "mode": "common"
+        },
+        {
+          "kind": "records",
+          "shown": true,
+          "mode": "native"
+        },
+        {
+          "kind": "board",
+          "shown": true,
+          "mode": "native"
+        }
+      ],
+      "unchanged": true
+    },
+    "setupOpen": false
+  },
+  "ostia": {
+    "saved": true,
+    "sameState": true,
+    "beforeState": true,
+    "afterState": true,
+    "oldErrors": [],
+    "errors": [],
+    "nav": {
+      "tabs": [
+        {
+          "kind": "personal",
+          "shown": true,
+          "mode": "common"
+        },
+        {
+          "kind": "public",
+          "shown": true,
+          "mode": "common"
+        },
+        {
+          "kind": "opponents",
+          "shown": true,
+          "mode": "common"
+        },
+        {
+          "kind": "records",
+          "shown": true,
+          "mode": "native"
+        },
+        {
+          "kind": "board",
+          "shown": true,
+          "mode": "native"
+        }
+      ],
+      "unchanged": true
+    },
+    "setupOpen": false
+  },
+  "hanami": {
+    "saved": true,
+    "sameState": true,
+    "beforeState": true,
+    "afterState": true,
+    "oldErrors": [],
+    "errors": [],
+    "nav": {
+      "tabs": [
+        {
+          "kind": "personal",
+          "shown": true,
+          "mode": "common"
+        },
+        {
+          "kind": "public",
+          "shown": true,
+          "mode": "common"
+        },
+        {
+          "kind": "opponents",
+          "shown": true,
+          "mode": "common"
+        },
+        {
+          "kind": "records",
+          "shown": true,
+          "mode": "native"
+        },
+        {
+          "kind": "board",
+          "shown": true,
+          "mode": "native"
+        }
+      ],
+      "unchanged": true
+    },
+    "setupOpen": false
+  },
+  "rebirth": {
+    "saved": true,
+    "sameState": true,
+    "beforeState": true,
+    "afterState": true,
+    "oldErrors": [],
+    "errors": [],
+    "nav": {
+      "tabs": [
+        {
+          "kind": "personal",
+          "shown": true,
+          "mode": "common"
+        },
+        {
+          "kind": "public",
+          "shown": true,
+          "mode": "common"
+        },
+        {
+          "kind": "opponents",
+          "shown": true,
+          "mode": "common"
+        },
+        {
+          "kind": "records",
+          "shown": true,
+          "mode": "native"
+        },
+        {
+          "kind": "board",
+          "shown": true,
+          "mode": "native"
+        }
+      ],
+      "unchanged": true
+    },
+    "setupOpen": false
+  },
+  "etchinstone": {
+    "saved": true,
+    "sameState": true,
+    "beforeState": true,
+    "afterState": true,
+    "oldErrors": [],
+    "errors": [],
+    "nav": {
+      "tabs": [
+        {
+          "kind": "personal",
+          "shown": true,
+          "mode": "native"
+        },
+        {
+          "kind": "public",
+          "shown": true,
+          "mode": "common"
+        },
+        {
+          "kind": "opponents",
+          "shown": true,
+          "mode": "common"
+        },
+        {
+          "kind": "records",
+          "shown": true,
+          "mode": "native"
+        },
+        {
+          "kind": "board",
+          "shown": true,
+          "mode": "native"
+        }
+      ],
+      "unchanged": true
+    },
+    "setupOpen": false
+  },
+  "teotihuacan": {
+    "saved": true,
+    "sameState": true,
+    "beforeState": true,
+    "afterState": true,
+    "oldErrors": [],
+    "errors": [],
+    "nav": {
+      "tabs": [
+        {
+          "kind": "personal",
+          "shown": true,
+          "mode": "common"
+        },
+        {
+          "kind": "public",
+          "shown": true,
+          "mode": "common"
+        },
+        {
+          "kind": "opponents",
+          "shown": true,
+          "mode": "common"
+        },
+        {
+          "kind": "records",
+          "shown": true,
+          "mode": "native"
+        },
+        {
+          "kind": "board",
+          "shown": true,
+          "mode": "native"
+        }
+      ],
+      "unchanged": true
+    },
+    "setupOpen": false
+  },
+  "stupormundi": {
+    "saved": true,
+    "sameState": true,
+    "beforeState": true,
+    "afterState": true,
+    "oldErrors": [],
+    "errors": [],
+    "nav": {
+      "tabs": [
+        {
+          "kind": "personal",
+          "shown": true,
+          "mode": "common"
+        },
+        {
+          "kind": "public",
+          "shown": true,
+          "mode": "common"
+        },
+        {
+          "kind": "opponents",
+          "shown": true,
+          "mode": "common"
+        },
+        {
+          "kind": "records",
+          "shown": true,
+          "mode": "native"
+        },
+        {
+          "kind": "board",
+          "shown": true,
+          "mode": "native"
+        }
+      ],
+      "unchanged": true
+    },
+    "setupOpen": false
+  },
+  "andromedasedge": {
+    "saved": true,
+    "sameState": true,
+    "beforeState": true,
+    "afterState": true,
+    "oldErrors": [],
+    "errors": [],
+    "nav": {
+      "tabs": [
+        {
+          "kind": "personal",
+          "shown": true,
+          "mode": "common"
+        },
+        {
+          "kind": "public",
+          "shown": true,
+          "mode": "common"
+        },
+        {
+          "kind": "opponents",
+          "shown": true,
+          "mode": "common"
+        },
+        {
+          "kind": "records",
+          "shown": true,
+          "mode": "native"
+        },
+        {
+          "kind": "board",
+          "shown": true,
+          "mode": "native"
+        }
+      ],
+      "unchanged": true
+    },
+    "setupOpen": false
+  },
+  "worldorder": {
+    "saved": true,
+    "sameState": true,
+    "beforeState": true,
+    "afterState": true,
+    "oldErrors": [],
+    "errors": [],
+    "nav": {
+      "tabs": [
+        {
+          "kind": "personal",
+          "shown": true,
+          "mode": "common"
+        },
+        {
+          "kind": "public",
+          "shown": true,
+          "mode": "common"
+        },
+        {
+          "kind": "opponents",
+          "shown": true,
+          "mode": "common"
+        },
+        {
+          "kind": "records",
+          "shown": true,
+          "mode": "native"
+        },
+        {
+          "kind": "board",
+          "shown": true,
+          "mode": "native"
+        }
+      ],
+      "unchanged": true
+    },
+    "setupOpen": false
+  },
+  "greatlibrary": {
+    "saved": true,
+    "sameState": true,
+    "beforeState": true,
+    "afterState": true,
+    "oldErrors": [],
+    "errors": [],
+    "nav": {
+      "tabs": [
+        {
+          "kind": "personal",
+          "shown": true,
+          "mode": "common"
+        },
+        {
+          "kind": "public",
+          "shown": true,
+          "mode": "common"
+        },
+        {
+          "kind": "opponents",
+          "shown": true,
+          "mode": "common"
+        },
+        {
+          "kind": "records",
+          "shown": true,
+          "mode": "native"
+        },
+        {
+          "kind": "board",
+          "shown": true,
+          "mode": "native"
+        }
+      ],
+      "unchanged": true
+    },
+    "setupOpen": false
+  },
+  "mlem": {
+    "saved": true,
+    "sameState": true,
+    "beforeState": true,
+    "afterState": true,
+    "oldErrors": [],
+    "errors": [],
+    "nav": {
+      "tabs": [
+        {
+          "kind": "personal",
+          "shown": true,
+          "mode": "common"
+        },
+        {
+          "kind": "public",
+          "shown": true,
+          "mode": "common"
+        },
+        {
+          "kind": "opponents",
+          "shown": true,
+          "mode": "common"
+        },
+        {
+          "kind": "records",
+          "shown": true,
+          "mode": "native"
+        },
+        {
+          "kind": "board",
+          "shown": true,
+          "mode": "native"
+        }
+      ],
+      "unchanged": true
+    },
+    "setupOpen": false
+  },
+  "shackleton": {
+    "saved": true,
+    "sameState": true,
+    "beforeState": true,
+    "afterState": true,
+    "oldErrors": [],
+    "errors": [],
+    "nav": {
+      "tabs": [
+        {
+          "kind": "personal",
+          "shown": true,
+          "mode": "common"
+        },
+        {
+          "kind": "public",
+          "shown": true,
+          "mode": "common"
+        },
+        {
+          "kind": "opponents",
+          "shown": true,
+          "mode": "common"
+        },
+        {
+          "kind": "records",
+          "shown": true,
+          "mode": "native"
+        },
+        {
+          "kind": "board",
+          "shown": true,
+          "mode": "native"
+        }
+      ],
+      "unchanged": true
+    },
+    "setupOpen": false
+  },
+  "bloodhunt": {
+    "saved": true,
+    "sameState": true,
+    "beforeState": true,
+    "afterState": true,
+    "oldErrors": [],
+    "errors": [],
+    "nav": {
+      "tabs": [
+        {
+          "kind": "personal",
+          "shown": true,
+          "mode": "common"
+        },
+        {
+          "kind": "public",
+          "shown": true,
+          "mode": "common"
+        },
+        {
+          "kind": "opponents",
+          "shown": true,
+          "mode": "common"
+        },
+        {
+          "kind": "records",
+          "shown": true,
+          "mode": "native"
+        },
+        {
+          "kind": "board",
+          "shown": true,
+          "mode": "native"
+        }
+      ],
+      "unchanged": true
+    },
+    "setupOpen": false
+  },
+  "whitecastle": {
+    "saved": true,
+    "sameState": true,
+    "beforeState": true,
+    "afterState": true,
+    "oldErrors": [],
+    "errors": [],
+    "nav": {
+      "tabs": [
+        {
+          "kind": "personal",
+          "shown": true,
+          "mode": "common"
+        },
+        {
+          "kind": "public",
+          "shown": true,
+          "mode": "common"
+        },
+        {
+          "kind": "opponents",
+          "shown": true,
+          "mode": "common"
+        },
+        {
+          "kind": "records",
+          "shown": true,
+          "mode": "native"
+        },
+        {
+          "kind": "board",
+          "shown": true,
+          "mode": "native"
+        }
+      ],
+      "unchanged": true
+    },
+    "setupOpen": false
+  },
+  "kanban": {
+    "saved": true,
+    "sameState": true,
+    "beforeState": true,
+    "afterState": true,
+    "oldErrors": [],
+    "errors": [],
+    "nav": {
+      "tabs": [
+        {
+          "kind": "personal",
+          "shown": true,
+          "mode": "common"
+        },
+        {
+          "kind": "public",
+          "shown": true,
+          "mode": "common"
+        },
+        {
+          "kind": "opponents",
+          "shown": true,
+          "mode": "common"
+        },
+        {
+          "kind": "records",
+          "shown": true,
+          "mode": "native"
+        },
+        {
+          "kind": "board",
+          "shown": true,
+          "mode": "native"
+        }
+      ],
+      "unchanged": true
+    },
+    "setupOpen": false
+  },
+  "gaia": {
+    "saved": true,
+    "sameState": true,
+    "beforeState": true,
+    "afterState": true,
+    "oldErrors": [],
+    "errors": [],
+    "nav": {
+      "tabs": [
+        {
+          "kind": "personal",
+          "shown": true,
+          "mode": "common"
+        },
+        {
+          "kind": "public",
+          "shown": true,
+          "mode": "common"
+        },
+        {
+          "kind": "opponents",
+          "shown": true,
+          "mode": "common"
+        },
+        {
+          "kind": "records",
+          "shown": true,
+          "mode": "native"
+        },
+        {
+          "kind": "board",
+          "shown": true,
+          "mode": "native"
+        }
+      ],
+      "unchanged": true
+    },
+    "setupOpen": false
+  },
+  "barcelona": {
+    "saved": true,
+    "sameState": true,
+    "beforeState": true,
+    "afterState": true,
+    "oldErrors": [],
+    "errors": [],
+    "nav": {
+      "tabs": [
+        {
+          "kind": "personal",
+          "shown": true,
+          "mode": "common"
+        },
+        {
+          "kind": "public",
+          "shown": true,
+          "mode": "common"
+        },
+        {
+          "kind": "opponents",
+          "shown": true,
+          "mode": "common"
+        },
+        {
+          "kind": "records",
+          "shown": true,
+          "mode": "native"
+        },
+        {
+          "kind": "board",
+          "shown": true,
+          "mode": "native"
+        }
+      ],
+      "unchanged": true
+    },
+    "setupOpen": false
+  },
+  "distilled": {
+    "saved": true,
+    "sameState": true,
+    "beforeState": true,
+    "afterState": true,
+    "oldErrors": [],
+    "errors": [],
+    "nav": {
+      "tabs": [
+        {
+          "kind": "personal",
+          "shown": true,
+          "mode": "common"
+        },
+        {
+          "kind": "public",
+          "shown": true,
+          "mode": "common"
+        },
+        {
+          "kind": "opponents",
+          "shown": true,
+          "mode": "common"
+        },
+        {
+          "kind": "records",
+          "shown": true,
+          "mode": "native"
+        },
+        {
+          "kind": "board",
+          "shown": true,
+          "mode": "native"
+        }
+      ],
+      "unchanged": true
+    },
+    "setupOpen": false
+  },
+  "nippon": {
+    "saved": true,
+    "sameState": true,
+    "beforeState": true,
+    "afterState": true,
+    "oldErrors": [],
+    "errors": [],
+    "nav": {
+      "tabs": [
+        {
+          "kind": "personal",
+          "shown": true,
+          "mode": "common"
+        },
+        {
+          "kind": "public",
+          "shown": true,
+          "mode": "common"
+        },
+        {
+          "kind": "opponents",
+          "shown": true,
+          "mode": "common"
+        },
+        {
+          "kind": "records",
+          "shown": true,
+          "mode": "native"
+        },
+        {
+          "kind": "board",
+          "shown": true,
+          "mode": "native"
+        }
+      ],
+      "unchanged": true
+    },
+    "setupOpen": false
+  },
+  "galacticcruise": {
+    "saved": true,
+    "sameState": true,
+    "beforeState": true,
+    "afterState": true,
+    "oldErrors": [],
+    "errors": [],
+    "nav": {
+      "tabs": [
+        {
+          "kind": "personal",
+          "shown": true,
+          "mode": "common"
+        },
+        {
+          "kind": "public",
+          "shown": true,
+          "mode": "common"
+        },
+        {
+          "kind": "opponents",
+          "shown": true,
+          "mode": "common"
+        },
+        {
+          "kind": "records",
+          "shown": true,
+          "mode": "native"
+        },
+        {
+          "kind": "board",
+          "shown": true,
+          "mode": "native"
+        }
+      ],
+      "unchanged": true
+    },
+    "setupOpen": false
+  },
+  "sweetlands": {
+    "saved": true,
+    "sameState": true,
+    "beforeState": true,
+    "afterState": true,
+    "oldErrors": [],
+    "errors": [],
+    "nav": {
+      "tabs": [
+        {
+          "kind": "personal",
+          "shown": true,
+          "mode": "common"
+        },
+        {
+          "kind": "public",
+          "shown": true,
+          "mode": "common"
+        },
+        {
+          "kind": "opponents",
+          "shown": true,
+          "mode": "common"
+        },
+        {
+          "kind": "records",
+          "shown": true,
+          "mode": "native"
+        },
+        {
+          "kind": "board",
+          "shown": true,
+          "mode": "native"
+        }
+      ],
+      "unchanged": true
+    },
+    "setupOpen": false
+  },
+  "barrage": {
+    "saved": true,
+    "sameState": true,
+    "beforeState": true,
+    "afterState": true,
+    "oldErrors": [],
+    "errors": [],
+    "nav": {
+      "tabs": [
+        {
+          "kind": "personal",
+          "shown": true,
+          "mode": "native"
+        },
+        {
+          "kind": "public",
+          "shown": true,
+          "mode": "native"
+        },
+        {
+          "kind": "opponents",
+          "shown": true,
+          "mode": "native"
+        },
+        {
+          "kind": "records",
+          "shown": true,
+          "mode": "native"
+        },
+        {
+          "kind": "board",
+          "shown": true,
+          "mode": "native"
+        }
+      ],
+      "unchanged": true
+    },
+    "setupOpen": false
+  },
+  "greenwood": {
+    "saved": true,
+    "sameState": true,
+    "beforeState": true,
+    "afterState": true,
+    "oldErrors": [],
+    "errors": [],
+    "nav": {
+      "tabs": [
+        {
+          "kind": "personal",
+          "shown": true,
+          "mode": "common"
+        },
+        {
+          "kind": "public",
+          "shown": true,
+          "mode": "common"
+        },
+        {
+          "kind": "opponents",
+          "shown": true,
+          "mode": "common"
+        },
+        {
+          "kind": "records",
+          "shown": true,
+          "mode": "native"
+        },
+        {
+          "kind": "board",
+          "shown": true,
+          "mode": "native"
+        }
+      ],
+      "unchanged": true
+    },
+    "setupOpen": false
+  },
+  "gangster": {
+    "saved": true,
+    "sameState": true,
+    "beforeState": true,
+    "afterState": true,
+    "oldErrors": [],
+    "errors": [],
+    "nav": {
+      "tabs": [
+        {
+          "kind": "personal",
+          "shown": true,
+          "mode": "common"
+        },
+        {
+          "kind": "public",
+          "shown": true,
+          "mode": "common"
+        },
+        {
+          "kind": "opponents",
+          "shown": true,
+          "mode": "common"
+        },
+        {
+          "kind": "records",
+          "shown": true,
+          "mode": "common"
+        },
+        {
+          "kind": "board",
+          "shown": true,
+          "mode": "native"
+        }
+      ],
+      "unchanged": true
+    },
+    "setupOpen": false
+  },
+  "deckers": {
+    "saved": true,
+    "sameState": true,
+    "beforeState": true,
+    "afterState": true,
+    "oldErrors": [
+      "Cannot read properties of null (reading 'players')",
+      "Cannot read properties of null (reading 'players')"
+    ],
+    "errors": [],
+    "nav": {
+      "tabs": [
+        {
+          "kind": "personal",
+          "shown": true,
+          "mode": "common"
+        },
+        {
+          "kind": "public",
+          "shown": true,
+          "mode": "common"
+        },
+        {
+          "kind": "opponents",
+          "shown": true,
+          "mode": "common"
+        },
+        {
+          "kind": "records",
+          "shown": true,
+          "mode": "native"
+        },
+        {
+          "kind": "board",
+          "shown": true,
+          "mode": "native"
+        }
+      ],
+      "unchanged": true
+    },
+    "setupOpen": false
+  },
+  "northamericanrailways": {
+    "saved": true,
+    "sameState": true,
+    "beforeState": true,
+    "afterState": true,
+    "oldErrors": [],
+    "errors": [],
+    "nav": {
+      "tabs": [
+        {
+          "kind": "personal",
+          "shown": true,
+          "mode": "common"
+        },
+        {
+          "kind": "public",
+          "shown": true,
+          "mode": "common"
+        },
+        {
+          "kind": "opponents",
+          "shown": true,
+          "mode": "common"
+        },
+        {
+          "kind": "records",
+          "shown": true,
+          "mode": "native"
+        },
+        {
+          "kind": "board",
+          "shown": true,
+          "mode": "native"
+        }
+      ],
+      "unchanged": true
+    },
+    "setupOpen": false
+  },
+  "seti": {
+    "saved": true,
+    "sameState": true,
+    "beforeState": true,
+    "afterState": true,
+    "oldErrors": [],
+    "errors": [],
+    "nav": {
+      "tabs": [
+        {
+          "kind": "personal",
+          "shown": true,
+          "mode": "native"
+        },
+        {
+          "kind": "public",
+          "shown": true,
+          "mode": "native"
+        },
+        {
+          "kind": "opponents",
+          "shown": true,
+          "mode": "common"
+        },
+        {
+          "kind": "records",
+          "shown": true,
+          "mode": "native"
+        },
+        {
+          "kind": "board",
+          "shown": true,
+          "mode": "native"
+        }
+      ],
+      "unchanged": true
+    },
+    "setupOpen": false
+  },
+  "marcopolo": {
+    "saved": true,
+    "sameState": true,
+    "beforeState": true,
+    "afterState": true,
+    "oldErrors": [],
+    "errors": [],
+    "nav": {
+      "tabs": [
+        {
+          "kind": "personal",
+          "shown": true,
+          "mode": "common"
+        },
+        {
+          "kind": "public",
+          "shown": true,
+          "mode": "native"
+        },
+        {
+          "kind": "opponents",
+          "shown": true,
+          "mode": "common"
+        },
+        {
+          "kind": "records",
+          "shown": true,
+          "mode": "native"
+        },
+        {
+          "kind": "board",
+          "shown": true,
+          "mode": "native"
+        }
+      ],
+      "unchanged": true
+    },
+    "setupOpen": false
+  },
+  "nusfjord": {
+    "saved": true,
+    "sameState": true,
+    "beforeState": true,
+    "afterState": true,
+    "oldErrors": [],
+    "errors": [],
+    "nav": {
+      "tabs": [
+        {
+          "kind": "personal",
+          "shown": true,
+          "mode": "native"
+        },
+        {
+          "kind": "public",
+          "shown": true,
+          "mode": "native"
+        },
+        {
+          "kind": "opponents",
+          "shown": true,
+          "mode": "common"
+        },
+        {
+          "kind": "records",
+          "shown": true,
+          "mode": "native"
+        },
+        {
+          "kind": "board",
+          "shown": true,
+          "mode": "native"
+        }
+      ],
+      "unchanged": true
+    },
+    "setupOpen": false
+  },
+  "arkham": {
+    "saved": true,
+    "sameState": true,
+    "beforeState": true,
+    "afterState": true,
+    "oldErrors": [],
+    "errors": [],
+    "nav": {
+      "tabs": [
+        {
+          "kind": "personal",
+          "shown": true,
+          "mode": "native"
+        },
+        {
+          "kind": "public",
+          "shown": true,
+          "mode": "common"
+        },
+        {
+          "kind": "opponents",
+          "shown": true,
+          "mode": "common"
+        },
+        {
+          "kind": "records",
+          "shown": true,
+          "mode": "native"
+        },
+        {
+          "kind": "board",
+          "shown": true,
+          "mode": "native"
+        }
+      ],
+      "unchanged": true
+    },
+    "setupOpen": false
+  },
+  "marvelchampions": {
+    "saved": true,
+    "sameState": true,
+    "beforeState": true,
+    "afterState": true,
+    "oldErrors": [],
+    "errors": [],
+    "nav": {
+      "tabs": [
+        {
+          "kind": "personal",
+          "shown": true,
+          "mode": "native"
+        },
+        {
+          "kind": "public",
+          "shown": true,
+          "mode": "common"
+        },
+        {
+          "kind": "opponents",
+          "shown": true,
+          "mode": "common"
+        },
+        {
+          "kind": "records",
+          "shown": true,
+          "mode": "native"
+        },
+        {
+          "kind": "board",
+          "shown": true,
+          "mode": "native"
+        }
+      ],
+      "unchanged": true
+    },
+    "setupOpen": false
+  },
+  "undaunted": {
+    "saved": true,
+    "sameState": true,
+    "beforeState": true,
+    "afterState": true,
+    "oldErrors": [],
+    "errors": [],
+    "nav": {
+      "tabs": [
+        {
+          "kind": "personal",
+          "shown": true,
+          "mode": "native"
+        },
+        {
+          "kind": "public",
+          "shown": true,
+          "mode": "native"
+        },
+        {
+          "kind": "opponents",
+          "shown": true,
+          "mode": "common"
+        },
+        {
+          "kind": "records",
+          "shown": true,
+          "mode": "native"
+        },
+        {
+          "kind": "board",
+          "shown": true,
+          "mode": "native"
+        }
+      ],
+      "unchanged": true
+    },
+    "setupOpen": false
+  },
+  "johncompany": {
+    "saved": true,
+    "sameState": true,
+    "beforeState": true,
+    "afterState": true,
+    "oldErrors": [],
+    "errors": [],
+    "nav": {
+      "tabs": [
+        {
+          "kind": "personal",
+          "shown": true,
+          "mode": "native"
+        },
+        {
+          "kind": "public",
+          "shown": true,
+          "mode": "native"
+        },
+        {
+          "kind": "opponents",
+          "shown": true,
+          "mode": "common"
+        },
+        {
+          "kind": "records",
+          "shown": true,
+          "mode": "native"
+        },
+        {
+          "kind": "board",
+          "shown": true,
+          "mode": "native"
+        }
+      ],
+      "unchanged": true
+    },
+    "setupOpen": false
+  }
+}

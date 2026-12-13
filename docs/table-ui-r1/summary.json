@@ -1,0 +1,14 @@
+{
+  "revision": "2026-12-13-table-ui-r1",
+  "games": 38,
+  "screens": 76,
+  "pageErrors": [],
+  "diagnostics": [],
+  "maxUnder12Pct": 0,
+  "maxMobileSmallTargetPct": 8,
+  "rendersPreserveState": true,
+  "saveCompatibility": 38,
+  "screenshotCount": 152,
+  "engines": "unchanged",
+  "saveFormat": "unchanged"
+}
