@@ -70,6 +70,13 @@ run(async({entry,id,page,save,open,ready})=>{
       const area=await f.locator('#board .crater-svg').boundingBox();assert(area.width>=410);
       const clipped=await f.locator('#board [data-row] .row-number').evaluateAll(nodes=>nodes.some(n=>{const r=n.getBoundingClientRect(),b=n.ownerSVGElement.getBoundingClientRect();return r.y<b.y-1||r.bottom>b.bottom+1}));assert(!clipped,'clipped row');
     }
+    if(seti&&mode!=='before'){
+      for(const expected of ['half','collapsed','half','collapsed']){
+        await tap('#v-sheet-handle');
+        assert.equal(await f.locator('#v-sheet').getAttribute('data-state'),expected);
+        assert.equal(await f.locator('#v-sheet-handle').getAttribute('aria-expanded'),String(expected==='half'));
+      }
+    }
     await tap(seti?'[data-v-tab=personal]':'[data-panel=personal]');
     await snap('personal');
     if(mode!=='before'){
