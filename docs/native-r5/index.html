@@ -2,20 +2,20 @@
 <html lang="ko">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>세티 · 섀클턴 베이스 화면 비교</title>
+<title>보드게임 26종 모바일 화면 비교</title>
 <style>
 *{box-sizing:border-box}body{margin:0;color:#edf5fb;background:#0a121d;font:16px/1.5 system-ui,sans-serif}
 main{max-width:900px;margin:auto;padding:16px}h1{font-size:22px;margin:0}p{color:#bfd2df;margin:6px 0 14px}
-nav,div{display:flex;gap:6px;margin:6px 0}a,button{flex:1;color:inherit;text-align:center;font:inherit;text-decoration:none;border-radius:6px;background:#172638;border:1px solid #4c6479;padding:8px 3px;min-height:44px;cursor:pointer}
+nav,div{display:flex;gap:6px;margin:6px 0}a,button,select{flex:1;color:inherit;text-align:center;font:inherit;text-decoration:none;border-radius:6px;background:#172638;border:1px solid #4c6479;padding:8px 3px;min-height:44px;cursor:pointer}
 [aria-current=true],[aria-pressed=true]{background:#184b4a;border-color:#74dfca}
 figure{margin:0;flex:1;min-width:0}img{display:block;width:100%;max-width:412px;margin:auto;height:auto}figcaption{text-align:center;margin:6px}
 #toggle{display:none}footer{font-size:14px;margin-top:14px}
 @media(max-width:760px){main{padding:6px}h1{font-size:18px}p{font-size:14px;margin:2px 0 6px}#toggle{display:flex}figcaption,figure:not(.current){display:none}nav,div{margin:4px 0}#toggle{position:sticky;top:0;background:#0a121d;padding:2px 0}}
 </style>
 <main>
-<h1>세티 · 섀클턴 베이스 화면 비교</h1>
+<h1>보드게임 26종 모바일 화면 비교</h1>
 <p>같은 저장을 412×740 화면에서 열었습니다. 작은 화면에서는 이전과 개선을 번갈아 눌러 비교하세요.</p>
-<nav aria-label="게임"><a id="seti" href="#seti">세티</a><a id="shackleton" href="#shackleton">섀클턴 베이스</a></nav>
+<nav aria-label="게임"><select aria-label="비교할 게임" id="game"><option value="seti">세티</option><option value="shackleton">섀클턴 베이스</option><option value="andromedasedge">안드로메다 엣지</option><option value="nippon">니폰 자이바츠</option><option value="stupormundi">스투포르 문디</option><option value="galacticcruise">갤럭틱 크루즈</option><option value="redcathedral">레드 캐서드럴</option><option value="ostia">오스티아</option><option value="gaia">가이아 프로젝트</option><option value="hellas">헬라스</option><option value="barcelona">바르셀로나</option><option value="worldorder">월드 오더</option><option value="northamericanrailways">노스 아메리칸 레일웨이즈</option><option value="whitecastle">화이트 캐슬</option><option value="teotihuacan">테오티와칸</option><option value="container">컨테이너</option><option value="cm">카롤루스 마그누스</option><option value="tkid">더 킹 이즈 데드</option><option value="sweetlands">스위트 랜드</option><option value="greenwood">그린우드</option><option value="johncompany">존 컴퍼니 2판</option><option value="kanban">칸반 EV</option><option value="marcopolo">마르코 폴로의 발자취</option><option value="barrage">버라지</option><option value="manila">마닐라</option><option value="undaunted">언던티드 노르망디</option></select></nav>
 <nav id="scenes" aria-label="상황"><button data-scene="first">첫 화면</button><button data-scene="personal">개인판</button><button data-scene="target">판 상세</button></nav>
 <div id="toggle"><button data-mode="before">이전</button><button data-mode="after">개선</button></div>
 <div>
@@ -29,17 +29,44 @@ figure{margin:0;flex:1;min-width:0}img{display:block;width:100%;max-width:412px;
 <script>
 let scene='first',mode='after';
 const el=id=>document.getElementById(id);
+const notes={
+  "andromedasedge": "작은 지도에는 타일 번호와 이름을 표시합니다. 색 점은 말이 있는 칸입니다. 한 번 눌러 확대하고 다시 누르면 해당 칸의 정보를 엽니다.",
+  "nippon": "지역의 열차와 영향력을 먼저 보여 줍니다. 지역별 확대에서 시장 수요를 보고 개인판에서 세 가지 트랙을 확인하세요.",
+  "stupormundi": "항구에는 도시와 배를 먼저 표시합니다. 도시 정보와 개인판에서 거래 조건과 동맹을 확인하세요.",
+  "galacticcruise": "장소별 행동과 연결부를 분리했습니다. 개인판에서 개발품과 발사 타워 칸을 확인하세요.",
+  "redcathedral": "성당과 시장, 도시를 함께 보고 각 판을 눌러 원래 상세 화면을 여세요.",
+  "ostia": "항구 구역을 누르면 배의 이동과 생산을 확인할 수 있습니다.",
+  "gaia": "은하 지도를 눌러 확대하고 다시 누르면 건설 가능한 행동을 확인할 수 있습니다.",
+  "hellas": "섬을 한 번 눌러 확대한 다음 원하는 칸을 누르세요. 교역과 이동 정보를 확인할 수 있습니다.",
+  "barcelona": "교차로를 한 번 눌러 확대하고 다시 눌러 선택하세요. 개인판 위쪽에 도시가 남습니다.",
+  "worldorder": "세계 지도에서 지역을 눌러 세력과 국가를 확인하세요.",
+  "northamericanrailways": "시장과 주식 거래가 겹치지 않습니다. 각 영역을 따로 스크롤할 수 있습니다.",
+  "whitecastle": "성, 주사위, 정원 위치를 유지했습니다. 개인판 상단을 끌면 더 크게 볼 수 있습니다.",
+  "teotihuacan": "행동판과 피라미드는 원래 배열 그대로입니다. 행동판 이름과 일꾼을 함께 볼 수 있습니다.",
+  "container": "항구를 한 번 눌러 확대하고 다시 눌러 목적지를 확인하세요.",
+  "cm": "영지를 한 번 눌러 확대한 뒤 영지 정보를 확인하세요.",
+  "tkid": "지도를 확대해 지역과 추종자를 확인하세요. 개인보드에서 궁정과 카드를 전환할 수 있습니다.",
+  "sweetlands": "지도를 확대하면 지형과 보상을 볼 수 있습니다. 개인판의 산업과 식량 트랙은 가로로 이동할 수 있습니다.",
+  "greenwood": "플레이어와 자원 요약을 줄였습니다. 구출팀과 손패에서 원래 카드 정보를 볼 수 있습니다.",
+  "johncompany": "인도 지도에서 지역과 주문을 확대해 보고 내 판에서 가문을 확인하세요.",
+  "kanban": "공장의 부서를 눌러 업무를 확인하세요. 개인판을 열어도 위쪽에 공장이 남습니다.",
+  "marcopolo": "여행 지도와 행동, 내 판, 계약, 상대 버튼을 한 줄에 배치했습니다.",
+  "barrage": "전체 수계를 먼저 보여 줍니다. 유역을 누르면 해당 구역이 확대됩니다. 도관의 발전값과 색은 범례에서 확인하세요.",
+  "manila": "부두를 눌러 확대하고 다시 눌러 배치 장소를 고르세요.",
+  "undaunted": "지도와 국가별 색 표시 위에 차례 안내가 겹치지 않습니다. 토큰을 한 번 눌러 확대하고 다시 누르면 병력 정보가 열립니다."
+};
+el('game').onchange=()=>location.hash=el('game').value;
 function refresh(){
- const id=location.hash==='#shackleton'?'shackleton':'seti';
- for(const game of ['seti','shackleton'])el(game).setAttribute('aria-current',String(game===id));
+ const id=Array.from(el('game').options).some(o=>o.value===location.hash.slice(1))?location.hash.slice(1):'seti';
+ el('game').value=id;
  for(const b of document.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.scene===scene||b.dataset.mode===mode));
  for(const v of ['before','after']){
   const figure=el(v),img=figure.querySelector('img');
   figure.classList.toggle('current',v===mode);
   img.src=id+'/'+v+'-'+scene+'.png';
-  img.alt=[el(id).textContent,document.querySelector('[data-scene="'+scene+'"]').textContent,figure.querySelector('figcaption').textContent].join(' · ');
+  img.alt=[el('game').selectedOptions[0].textContent,document.querySelector('[data-scene="'+scene+'"]').textContent,figure.querySelector('figcaption').textContent].join(' · ');
  }
- el('hint').textContent=id==='seti'?'화성을 한 번 눌러 확대하고 다시 누르면 궤도·착륙·위성 정보를 확인할 수 있습니다. 태양계 오른쪽의 ? 버튼에서 기호를 확인하세요.':'크레이터에서 구역 9를 누른 모습입니다. 명령 행동은 판 왼쪽 위에서 열 수 있습니다. 개인판의 위쪽을 끌어 올리면 전체 화면으로 펼쳐집니다.';
+ el('hint').textContent=notes[id]|| (id==='seti'?'행동과 정보 버튼은 한 번 누르면 반쯤 열리고 다시 누르면 접힙니다. 위로 끌면 전체 화면이 됩니다. 화성을 한 번 눌러 확대하고 다시 누르면 궤도·착륙·위성 정보를 확인할 수 있습니다. 태양계 오른쪽의 ? 버튼에서 기호를 확인하세요.':'크레이터에서 구역 9를 누른 모습입니다. 명령 행동은 판 왼쪽 위에서 열 수 있습니다. 개인판의 위쪽을 끌어 올리면 전체 화면으로 펼쳐집니다.');
 }
 for(const b of document.querySelectorAll('button'))b.onclick=()=>{scene=b.dataset.scene||scene;mode=b.dataset.mode||mode;refresh()};
 window.addEventListener('hashchange',refresh);refresh();
