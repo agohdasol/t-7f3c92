@@ -1,0 +1,956 @@
+{
+ "seti": {
+  "get": [
+   "actions",
+   "newDialog",
+   "E",
+   "D",
+   "AI",
+   "local",
+   "aiTimer",
+   "persist",
+   "render",
+   "view",
+   "speed",
+   "branch",
+   "branchUI",
+   "boardPage",
+   "canPlay",
+   "state",
+   "execute",
+   "loaded"
+  ],
+  "set": [
+   "actions",
+   "aiTimer",
+   "view",
+   "speed",
+   "branch",
+   "branchUI",
+   "boardPage",
+   "state",
+   "loaded"
+  ],
+  "native": [
+   "phaseLabel",
+   "planetHtml",
+   "alienHtml",
+   "effects",
+   "privateLog",
+   "rulesHtml",
+   "openPanel",
+   "cardHtml",
+   "personalHtml"
+  ]
+ },
+ "andromedasedge": {
+  "get": [
+   "actions",
+   "L",
+   "openSetup",
+   "E",
+   "D",
+   "AI",
+   "local",
+   "timer",
+   "persist",
+   "render",
+   "view",
+   "speed",
+   "chosenShip",
+   "chosenTile",
+   "chosenModule",
+   "state",
+   "perform"
+  ],
+  "set": [
+   "actions",
+   "timer",
+   "view",
+   "speed",
+   "chosenShip",
+   "chosenTile",
+   "chosenModule",
+   "state"
+  ],
+  "native": [
+   "phase",
+   "factionStatus",
+   "battleReportBody",
+   "openPanel",
+   "personal",
+   "marketBody"
+  ]
+ },
+ "shackleton": {
+  "get": [
+   "legal",
+   "E",
+   "D",
+   "AI",
+   "local",
+   "timer",
+   "paused",
+   "save",
+   "render",
+   "view",
+   "speed",
+   "branch",
+   "worker",
+   "buildingChoice",
+   "selectedStaff",
+   "selectedRow",
+   "page",
+   "choicePage",
+   "canAct",
+   "human",
+   "state",
+   "execute",
+   "loaded"
+  ],
+  "set": [
+   "legal",
+   "timer",
+   "paused",
+   "view",
+   "speed",
+   "branch",
+   "worker",
+   "buildingChoice",
+   "selectedStaff",
+   "selectedRow",
+   "page",
+   "choicePage",
+   "state",
+   "loaded"
+  ],
+  "native": [
+   "phaseText",
+   "rulesHTML",
+   "openPanel",
+   "personalHTML",
+   "personal"
+  ]
+ },
+ "nippon": {
+  "get": [
+   "legal",
+   "E",
+   "D",
+   "AI",
+   "local",
+   "seats",
+   "timer",
+   "paused",
+   "save",
+   "render",
+   "notes",
+   "preview",
+   "view",
+   "speed",
+   "worker",
+   "selectionStart",
+   "path",
+   "page",
+   "canPlay",
+   "state",
+   "commit"
+  ],
+  "set": [
+   "legal",
+   "timer",
+   "paused",
+   "notes",
+   "preview",
+   "view",
+   "speed",
+   "selectionStart",
+   "path",
+   "page",
+   "state"
+  ],
+  "native": [
+   "phaseText",
+   "trackHTML",
+   "rulesHTML",
+   "openPanel",
+   "personalHTML"
+  ]
+ },
+ "stupormundi": {
+  "get": [
+   "E",
+   "D",
+   "AI",
+   "local",
+   "timer",
+   "prefs",
+   "save",
+   "render",
+   "selectedCard",
+   "view",
+   "pending",
+   "selectedSlot",
+   "actionCheckpoint",
+   "page",
+   "choices",
+   "human",
+   "isHuman",
+   "state",
+   "act"
+  ],
+  "set": [
+   "timer",
+   "prefs",
+   "selectedCard",
+   "view",
+   "pending",
+   "selectedSlot",
+   "actionCheckpoint",
+   "page",
+   "choices",
+   "state"
+  ],
+  "native": [
+   "promptText",
+   "rulesHTML",
+   "openPanel"
+  ]
+ },
+ "galacticcruise": {
+  "get": [
+   "legal",
+   "E",
+   "D",
+   "AI",
+   "local",
+   "timer",
+   "paused",
+   "detailAction",
+   "save",
+   "render",
+   "notes",
+   "preview",
+   "view",
+   "speed",
+   "worker",
+   "selectionStart",
+   "path",
+   "page",
+   "canPlay",
+   "state",
+   "commit"
+  ],
+  "set": [
+   "legal",
+   "timer",
+   "paused",
+   "detailAction",
+   "notes",
+   "preview",
+   "view",
+   "speed",
+   "selectionStart",
+   "path",
+   "page",
+   "state"
+  ],
+  "native": [
+   "phaseText",
+   "openPanel",
+   "personalHTML"
+  ]
+ },
+ "gaia": {
+  "get": [
+   "legal",
+   "L",
+   "customFed",
+   "fedHexes",
+   "E",
+   "D",
+   "AI",
+   "local",
+   "seats",
+   "timer",
+   "paused",
+   "save",
+   "render",
+   "view",
+   "speed",
+   "worker",
+   "canAct",
+   "human",
+   "state",
+   "loaded"
+  ],
+  "set": [
+   "customFed",
+   "fedHexes",
+   "timer",
+   "paused",
+   "view",
+   "speed",
+   "worker",
+   "state",
+   "loaded"
+  ],
+  "native": [
+   "trackHTML",
+   "scoreHTML",
+   "shipHTML",
+   "rulesHTML",
+   "personalHTML"
+  ]
+ },
+ "container": {
+  "get": [
+   "G",
+   "AI",
+   "seats",
+   "aiTimer",
+   "aiPaused",
+   "save",
+   "render",
+   "draft",
+   "selected",
+   "helpers",
+   "human",
+   "state"
+  ],
+  "set": [
+   "aiTimer",
+   "aiPaused",
+   "draft",
+   "selected",
+   "state"
+  ],
+  "native": []
+ },
+ "redcathedral": {
+  "get": [
+   "actions",
+   "G",
+   "D",
+   "AI",
+   "local",
+   "timer",
+   "paused",
+   "save",
+   "render",
+   "preview",
+   "speed",
+   "page",
+   "canPlay",
+   "s"
+  ],
+  "set": [
+   "actions",
+   "timer",
+   "paused",
+   "preview",
+   "speed",
+   "page",
+   "s"
+  ],
+  "native": [
+   "openPanel",
+   "playerMat",
+   "scoreTrack"
+  ]
+ },
+ "hellas": {
+  "get": [
+   "G",
+   "AI",
+   "seats",
+   "timer",
+   "paused",
+   "cellDescription",
+   "save",
+   "render",
+   "portraitMap",
+   "speed",
+   "page",
+   "human",
+   "state"
+  ],
+  "set": [
+   "timer",
+   "paused",
+   "portraitMap",
+   "speed",
+   "page",
+   "state"
+  ],
+  "native": [
+   "prompt",
+   "openPanel"
+  ]
+ },
+ "barcelona": {
+  "get": [
+   "legal",
+   "E",
+   "D",
+   "AI",
+   "local",
+   "timer",
+   "paused",
+   "save",
+   "render",
+   "preview",
+   "view",
+   "speed",
+   "branch",
+   "choicePage",
+   "canAct",
+   "human",
+   "state",
+   "loaded"
+  ],
+  "set": [
+   "legal",
+   "local",
+   "timer",
+   "paused",
+   "preview",
+   "view",
+   "speed",
+   "branch",
+   "choicePage",
+   "state",
+   "loaded"
+  ],
+  "native": [
+   "phaseText",
+   "rulesHTML",
+   "openPanel",
+   "personalHTML",
+   "personal",
+   "marketHTML",
+   "tracksHTML"
+  ]
+ },
+ "cm": {
+  "get": [
+   "legal",
+   "G",
+   "AI",
+   "seats",
+   "aiTimer",
+   "aiPaused",
+   "save",
+   "render",
+   "isHuman",
+   "state"
+  ],
+  "set": [
+   "aiTimer",
+   "aiPaused",
+   "state"
+  ],
+  "native": []
+ },
+ "tkid": {
+  "get": [
+   "shortCards",
+   "shortDesc",
+   "G",
+   "AI",
+   "seats",
+   "aiTimer",
+   "aiPaused",
+   "save",
+   "render",
+   "draft",
+   "state"
+  ],
+  "set": [
+   "aiTimer",
+   "aiPaused",
+   "draft",
+   "state"
+  ],
+  "native": []
+ },
+ "sweetlands": {
+  "get": [
+   "legal",
+   "E",
+   "D",
+   "AI",
+   "local",
+   "timer",
+   "paused",
+   "describe",
+   "detailAction",
+   "save",
+   "render",
+   "notes",
+   "preview",
+   "view",
+   "speed",
+   "selectionStart",
+   "path",
+   "page",
+   "canPlay",
+   "isHuman",
+   "state"
+  ],
+  "set": [
+   "legal",
+   "timer",
+   "paused",
+   "detailAction",
+   "notes",
+   "preview",
+   "view",
+   "speed",
+   "selectionStart",
+   "path",
+   "page",
+   "state"
+  ],
+  "native": [
+   "phaseText",
+   "openPanel",
+   "cardHTML",
+   "playerBoardHTML",
+   "publicHTML",
+   "supportHTML"
+  ]
+ },
+ "worldorder": {
+  "get": [
+   "actions",
+   "CARDS",
+   "REGION",
+   "newDialog",
+   "E",
+   "AI",
+   "local",
+   "timer",
+   "persist",
+   "render",
+   "view",
+   "speed",
+   "selected",
+   "canPlay",
+   "state"
+  ],
+  "set": [
+   "actions",
+   "timer",
+   "view",
+   "speed",
+   "selected",
+   "state"
+  ],
+  "native": [
+   "openPanel",
+   "personal",
+   "marketBody",
+   "titlePhase"
+  ]
+ },
+ "ostia": {
+  "get": [
+   "actions",
+   "L",
+   "E",
+   "AI",
+   "local",
+   "timer",
+   "paused",
+   "detailAction",
+   "save",
+   "render",
+   "preview",
+   "view",
+   "speed",
+   "page",
+   "choicePage",
+   "human",
+   "state"
+  ],
+  "set": [
+   "actions",
+   "timer",
+   "paused",
+   "preview",
+   "view",
+   "speed",
+   "page",
+   "choicePage",
+   "state"
+  ],
+  "native": [
+   "prompt",
+   "scoreHTML",
+   "openPanel"
+  ]
+ },
+ "greenwood": {
+  "get": [
+   "legal",
+   "E",
+   "D",
+   "AI",
+   "local",
+   "timer",
+   "paused",
+   "save",
+   "render",
+   "preview",
+   "view",
+   "speed",
+   "page",
+   "choices",
+   "canPlay",
+   "state",
+   "ready"
+  ],
+  "set": [
+   "legal",
+   "timer",
+   "paused",
+   "preview",
+   "view",
+   "speed",
+   "page",
+   "choices",
+   "state",
+   "ready"
+  ],
+  "native": [
+   "prompt",
+   "trackHTML",
+   "forestPoint",
+   "forestNode",
+   "submarineHTML",
+   "threatsHTML",
+   "cardHTML",
+   "teamHTML"
+  ]
+ },
+ "teotihuacan": {
+  "get": [
+   "actions",
+   "G",
+   "D",
+   "AI",
+   "local",
+   "timer",
+   "settings",
+   "actionLabel",
+   "save",
+   "render",
+   "draft",
+   "selectedWorker",
+   "selectedTile",
+   "view",
+   "choicePage",
+   "state"
+  ],
+  "set": [
+   "actions",
+   "timer",
+   "settings",
+   "draft",
+   "selectedWorker",
+   "selectedTile",
+   "view",
+   "choicePage",
+   "state"
+  ],
+  "native": [
+   "phase",
+   "prompt",
+   "boardHint",
+   "templeBoard",
+   "openPanel",
+   "technologyBoard"
+  ]
+ },
+ "johncompany": {
+  "get": [
+   "actions",
+   "E",
+   "D",
+   "AI",
+   "local",
+   "timer",
+   "settings",
+   "save",
+   "render",
+   "view",
+   "pending",
+   "canPlay",
+   "state",
+   "started"
+  ],
+  "set": [
+   "actions",
+   "timer",
+   "settings",
+   "view",
+   "pending",
+   "state",
+   "started"
+  ],
+  "native": [
+   "of",
+   "cardHtml",
+   "personalHtml",
+   "companyHtml",
+   "publicHtml"
+  ]
+ },
+ "kanban": {
+  "get": [
+   "legal",
+   "E",
+   "D",
+   "AI",
+   "local",
+   "timer",
+   "paused",
+   "save",
+   "render",
+   "view",
+   "speed",
+   "branch",
+   "choices",
+   "canAct",
+   "human",
+   "state",
+   "loaded"
+  ],
+  "set": [
+   "timer",
+   "paused",
+   "view",
+   "speed",
+   "branch",
+   "state",
+   "loaded"
+  ],
+  "native": [
+   "phaseText",
+   "rulesHtml",
+   "openPanel",
+   "personalHtml"
+  ]
+ },
+ "northamericanrailways": {
+  "get": [
+   "E",
+   "D",
+   "AI",
+   "local",
+   "timer",
+   "paused",
+   "save",
+   "render",
+   "proxy",
+   "view",
+   "speed",
+   "state",
+   "started"
+  ],
+  "set": [
+   "timer",
+   "paused",
+   "proxy",
+   "view",
+   "speed",
+   "state",
+   "started"
+  ],
+  "native": [
+   "scoreHTML",
+   "companyHTML",
+   "incomeHTML",
+   "openPanel",
+   "marketHTML"
+  ]
+ },
+ "whitecastle": {
+  "get": [
+   "legal",
+   "E",
+   "D",
+   "AI",
+   "local",
+   "timer",
+   "paused",
+   "save",
+   "render",
+   "view",
+   "speed",
+   "branch",
+   "selected",
+   "canAct",
+   "human",
+   "state",
+   "loaded"
+  ],
+  "set": [
+   "timer",
+   "paused",
+   "view",
+   "speed",
+   "branch",
+   "selected",
+   "state",
+   "loaded"
+  ],
+  "native": [
+   "phaseText",
+   "actionPreview",
+   "rulesHTML",
+   "openPanel",
+   "personalHTML",
+   "personal",
+   "personalBoard",
+   "timeBoard"
+  ]
+ },
+ "marcopolo": {
+  "get": [
+   "E",
+   "D",
+   "AI",
+   "local",
+   "timer",
+   "paused",
+   "save",
+   "render",
+   "proxy",
+   "view",
+   "speed",
+   "selected",
+   "state",
+   "started"
+  ],
+  "set": [
+   "timer",
+   "paused",
+   "proxy",
+   "view",
+   "speed",
+   "selected",
+   "state",
+   "started"
+  ],
+  "native": [
+   "openPanel"
+  ]
+ },
+ "barrage": {
+  "get": [
+   "legal",
+   "E",
+   "D",
+   "AI",
+   "local",
+   "timer",
+   "paused",
+   "describe",
+   "save",
+   "render",
+   "notes",
+   "candidate",
+   "preview",
+   "pendingTurn",
+   "view",
+   "speed",
+   "path",
+   "page",
+   "canPlay",
+   "state"
+  ],
+  "set": [
+   "legal",
+   "D",
+   "timer",
+   "paused",
+   "notes",
+   "candidate",
+   "preview",
+   "pendingTurn",
+   "view",
+   "speed",
+   "path",
+   "page",
+   "state"
+  ],
+  "native": [
+   "phaseText",
+   "companyHTML",
+   "openPanel",
+   "marketHTML",
+   "actionBoardHTML"
+  ]
+ },
+ "manila": {
+  "get": [
+   "G",
+   "AI",
+   "seats",
+   "timer",
+   "paused",
+   "actionLabel",
+   "save",
+   "render",
+   "speed",
+   "page",
+   "human",
+   "state"
+  ],
+  "set": [
+   "timer",
+   "paused",
+   "speed",
+   "page",
+   "state"
+  ],
+  "native": [
+   "openPanel"
+  ]
+ },
+ "undaunted": {
+  "get": [
+   "actions",
+   "E",
+   "D",
+   "AI",
+   "local",
+   "timer",
+   "settings",
+   "actionLabel",
+   "actionInfo",
+   "save",
+   "render",
+   "view",
+   "selected",
+   "canPlay",
+   "state",
+   "started"
+  ],
+  "set": [
+   "actions",
+   "timer",
+   "settings",
+   "view",
+   "selected",
+   "state",
+   "started"
+  ],
+  "native": [
+   "armyStyle",
+   "effects"
+  ]
+ }
+}
