@@ -1,0 +1,23 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>BOARD TABLE · 모바일 화면 비교</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:24px 16px;max-width:1320px;font:16px/1.55 system-ui,sans-serif;color:#183d3b;background:#f6f7f1;word-break:keep-all}header,nav,footer{display:flex;gap:10px;flex-wrap:wrap;align-items:center}header{justify-content:space-between}header strong{letter-spacing:.16em;font-size:13px}a{color:#11685f}h1{margin:20px 0 8px;font-size:clamp(24px,5vw,38px);letter-spacing:-.045em}p{margin:8px 0 16px}select,button{font:inherit;padding:8px 12px;border:1px solid #9daea6;border-radius:7px;min-height:44px;background:white;color:#163b37;cursor:pointer}select{font-weight:bold;max-width:100%}button[aria-pressed=true]{background:#15413d;color:white}section{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}figure{margin:0}img{display:block;width:100%;border-radius:6px;box-shadow:0 3px 12px #143b3521}figcaption{padding:6px 0;font-size:14px;font-weight:bold}#stats{border-block:1px solid #bdcbc5;padding:12px 0;color:#134f4c}footer{margin:24px 0;font-size:14px}footer p{flex-basis:100%}@media(max-width:680px){body{padding:15px 10px}nav{gap:5px}button{padding:6px 8px;font-size:14px}section{grid-template-columns:1fr 1fr;gap:8px}figure:last-child{grid-column:1/-1;max-width:360px}figcaption{font-size:12px}}
+</style><header><strong>BOARD TABLE　/　R4</strong><a href="../../">게임 열기 ↗</a></header>
+<h1>스마트폰 화면 비교</h1>
+<p>같은 진행 상태에서 이전 화면과 개선 화면을 비교합니다. 이미지를 누르면 원래 크기로 볼 수 있습니다.</p>
+<nav><select aria-label="게임"></select></nav>
+<p id="stats"></p><section></section>
+<footer><a href="report.json">게임별 검사 결과 JSON</a> · <a href="../../?debug=viewport">기기 화면 크기 확인</a><p>검사 기준은 터치 입력을 켠 크롬의 삼성 인터넷 모의 환경입니다. 대상 선택 화면은 각 버전에서 확인 가능한 칸을 사용해 선택 위치가 다를 수 있습니다. 실기기에서 강제로 변환되는 색상과 설치 동작은 별도 확인이 필요합니다.</p></footer>
+<script>
+const {items,tabs,summary}={"tabs":{"board":"보드","target":"대상 선택","personal":"내 판","market":"시장","opponents":"상대 비교"},"summary":{"games":26,"restores":312,"boardTargets":520,"actionPreviews":515,"largeTargets":52,"checkedScreens":2751,"dialogs":0,"aiTurns":52,"boardMin":500,"targetMin":260,"infoMin":466,"infoMin375":487,"maxMatRatio":1.106837606837607,"minRows":8,"overlaps":0,"leaks":0,"failed":[]},"items":{"seti":["세티",173.1875,468,502],"andromedasedge":["안드로메다 엣지",173.1875,490,524],"shackleton":["섀클턴 베이스",173.1875,468,502],"nippon":["니폰: 자이바츠",141.1875,468,502],"stupormundi":["스투포르 문디",141.1875,490,524],"galacticcruise":["갤럭틱 크루즈",173.1875,468,502],"gaia":["가이아 프로젝트",173.1875,468,502],"container":["컨테이너",173.1875,466,500],"redcathedral":["레드 캐서드럴",141.1875,468,502],"hellas":["헬라스",173.1875,468,502],"barcelona":["바르셀로나",173.1875,468,502],"cm":["카롤루스 마그누스",141.1875,490,524],"tkid":["더 킹 이즈 데드",141.1875,490,524],"sweetlands":["스위트 랜드",141.1875,468,502],"worldorder":["월드 오더",141.1875,490,524],"ostia":["오스티아",173.1875,468,502],"greenwood":["그린우드",141.1875,468,502],"teotihuacan":["테오티와칸",173.1875,468,502],"johncompany":["존 컴퍼니 2판",141.1875,468,502],"kanban":["칸반 EV",173.1875,468,502],"northamericanrailways":["북미 철도",161.1875,466,500],"whitecastle":["화이트 캐슬",141.1875,468,502],"marcopolo":["마르코 폴로의 발자취",129.1875,468,502],"barrage":["버라지",141.1875,468,502],"manila":["마닐라",141.1875,466,500],"undaunted":["언던티드: 노르망디",173.1875,490,524]}};
+const select=document.querySelector('select'),nav=document.querySelector('nav');
+for(const [id,[name]]of Object.entries(items))select.add(new Option(name,id));
+let [game,tab]=location.hash.slice(1).split('/');select.value=Object.hasOwn(items,game)?game:'seti';if(!Object.hasOwn(tabs,tab))tab='board';
+for(const [key,name]of Object.entries(tabs)){const b=document.createElement('button');b.textContent=name;b.dataset.tab=key;b.onclick=()=>{tab=key;show()};nav.append(b)}
+function show(){
+ const id=select.value,[title,oldH,height,bh]=items[id];history.replaceState(null,'','#'+id+'/'+tab);
+ document.querySelector('#stats').textContent=title+'　·　내 판 본문 '+oldH+' → '+height+'px　·　기본 보드 높이 '+bh+'px　(412×740 기준)';
+ nav.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(tab===b.dataset.tab)));
+ document.querySelector('section').innerHTML=[['before','412x740','R3 이전'],['after','412x740','R4 개선'],['after','360x740','R4 작은 화면']].map(([dir,size,name])=>{const path=dir+'/'+id+'-'+size+'-'+tab+'.jpg';return '<figure><figcaption>'+name+' · '+size.replace('x','×')+'</figcaption><a href="'+path+'"><img alt="'+title+' '+tabs[tab]+' '+name+'" src="'+path+'"></a></figure>'}).join('')
+}
+select.onchange=show;show();
+</script></html>

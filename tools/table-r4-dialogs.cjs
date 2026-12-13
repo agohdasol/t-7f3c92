@@ -1,5 +1,9 @@
 const fs=require('fs'),path=require('path'),http=require('http'),{chromium}=require(process.env.PLAYWRIGHT_MODULE||path.join(path.dirname(process.execPath),'../node_modules/playwright-core'));
 const profiles=require('./table-r3-source/profiles.json'),source=fs.readFileSync('tools/table-ui-audit.js','utf8'),start=Function(source.slice(source.indexOf('async function start('),source.indexOf('async function advance('))+'return start;')(),root=path.resolve(fs.existsSync('publish/index.html')?'publish':'.'),out='work/table-ui-r4';fs.mkdirSync(out,{recursive:true});
+if(process.env.BEFORE&&!fs.existsSync(out+'/base.html')){
+ const base=require('child_process').execFileSync('git',['show','a03f291:index.html']);
+ fs.writeFileSync(out+'/base.html',base)
+}
 const server=http.createServer((req,res)=>{const n=new URL(req.url,'http://local').pathname,p=n==='/before.html'?path.resolve(out+'/base.html'):root+(n==='/'?'/index.html':n);if(!path.resolve(p).startsWith(root+path.sep)&&n!=='/before.html'||!fs.existsSync(p)){res.writeHead(404);return res.end()}res.setHeader('content-type',p.endsWith('.js')?'application/javascript':p.endsWith('.css')?'text/css':p.endsWith('.svg')?'image/svg+xml':p.endsWith('.jpg')?'image/jpeg':'text/html; charset=utf-8');res.end(fs.readFileSync(p))});
 const samsung={viewport:{width:412,height:740},deviceScaleFactor:3.5,isMobile:true,hasTouch:true,reducedMotion:'reduce',userAgent:'Mozilla/5.0 (Linux; Android 14; SM-S928N) AppleWebKit/537.36 (KHTML, like Gecko) SamsungBrowser/27.0 Chrome/125.0.0.0 Mobile Safari/537.36'};
 async function run(test,workers=3){
@@ -45,5 +49,4 @@ if(require.main===module)run(async({id,r,f,start})=>{
  return {key,ai:true};
  });
  }
-}).then(report=>{fs.writeFileSync(out+'/dialogs.json',JSON.stringify(report,null,2));if(report.failed.length)process.exitCode=1});
-
+}).then(report=>{fs.writeFileSync(out+(process.env.SITE?'/dialogs-live.json':'/dialogs.json'),JSON.stringify(report,null,2));if(report.failed.length)process.exitCode=1});
