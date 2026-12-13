@@ -1,0 +1,303 @@
+{
+  "seti": {
+    "title": "세티",
+    "engine": "SetiEngine",
+    "data": "SetiData",
+    "ai": "SetiAI",
+    "runner": "execute",
+    "legal": "actions",
+    "apply": "apply",
+    "ready": "loaded",
+    "key": "seti-save-v1",
+    "theme": "space",
+    "resources": [
+      "credit",
+      "energy",
+      "publicity",
+      "data",
+      "signalToken"
+    ],
+    "actions": [
+      [
+        "launch",
+        "발사"
+      ],
+      [
+        "orbit",
+        "궤도"
+      ],
+      [
+        "land",
+        "착륙"
+      ],
+      [
+        "scan",
+        "스캔"
+      ],
+      [
+        "analyze",
+        "분석"
+      ],
+      [
+        "play",
+        "카드"
+      ],
+      [
+        "research",
+        "기술"
+      ],
+      [
+        "pass",
+        "패스"
+      ],
+      [
+        "aux",
+        "보조"
+      ]
+    ],
+    "nativeSource": "assets/2026-12-10-seti-cards-gold-r2/seti.js"
+  },
+  "andromedasedge": {
+    "title": "안드로메다 엣지",
+    "engine": "AndromedasEdge",
+    "data": "AEData",
+    "ai": "AndromedasEdgeAI",
+    "runner": "perform",
+    "legal": "legal",
+    "apply": "act",
+    "theme": "nebula",
+    "resources": [
+      "energy",
+      "titanium",
+      "ice",
+      "nanocarbon",
+      "credit",
+      "leaders"
+    ],
+    "actions": [
+      [
+        "collect",
+        "회수"
+      ],
+      [
+        "launch",
+        "함선 발사"
+      ],
+      [
+        "return",
+        "정거장 복귀"
+      ],
+      [
+        "module",
+        "모듈"
+      ],
+      [
+        "card",
+        "전술 카드"
+      ],
+      [
+        "moon",
+        "위성"
+      ],
+      [
+        "reorder",
+        "모듈 순서"
+      ]
+    ],
+    "nativeSource": "assets/2026-12-08-card-audit-r1/andromedasedge.js"
+  },
+  "shackleton": {
+    "title": "섀클턴 베이스",
+    "engine": "Shackleton",
+    "ai": "ShackletonAI",
+    "runner": "execute",
+    "legal": "actions",
+    "apply": "apply",
+    "ready": "loaded",
+    "theme": "moon",
+    "resources": [
+      "credit",
+      "titanium",
+      "rareEarth",
+      "reputation",
+      "workers"
+    ],
+    "actions": [
+      [
+        "crater",
+        "크레이터"
+      ],
+      [
+        "command",
+        "명령"
+      ],
+      [
+        "gateway",
+        "게이트웨이"
+      ],
+      [
+        "build",
+        "건설"
+      ],
+      [
+        "project",
+        "프로젝트"
+      ],
+      [
+        "token",
+        "기업 토큰"
+      ],
+      [
+        "aux",
+        "기타"
+      ]
+    ],
+    "nativeSource": "assets/2026-11-30-shackleton-reassign-r10/shackleton.js"
+  },
+  "nippon": {
+    "title": "니폰: 자이바츠",
+    "engine": "NipponEngine",
+    "ai": "NipponAI",
+    "runner": "commit",
+    "legal": "legalActions",
+    "apply": "apply",
+    "theme": "japan",
+    "resources": [
+      "money",
+      "coal",
+      "silk",
+      "iron",
+      "workers"
+    ],
+    "actions": [
+      [
+        "hire",
+        "고용"
+      ],
+      [
+        "train",
+        "열차 제작"
+      ],
+      [
+        "research",
+        "R&D"
+      ],
+      [
+        "mine",
+        "광업"
+      ],
+      [
+        "ship",
+        "무역선"
+      ],
+      [
+        "factory",
+        "공장 건설"
+      ],
+      [
+        "produce",
+        "생산"
+      ],
+      [
+        "consolidate",
+        "결산"
+      ]
+    ],
+    "nativeSource": "assets/2026-12-07-choices-faction-r1/nippon.js"
+  },
+  "stupormundi": {
+    "title": "스투포르 문디",
+    "engine": "SMEngine",
+    "data": "SMData",
+    "ai": "SMAI",
+    "runner": "act",
+    "legal": "legal",
+    "apply": "act",
+    "theme": "mediterranean",
+    "resources": [
+      "coins",
+      "stone",
+      "grain",
+      "vp"
+    ],
+    "actions": [
+      [
+        "play",
+        "행동 카드"
+      ],
+      [
+        "sail",
+        "항해"
+      ],
+      [
+        "trade",
+        "시장"
+      ],
+      [
+        "build",
+        "성 건설"
+      ],
+      [
+        "expert",
+        "전문가"
+      ],
+      [
+        "emperor",
+        "황제"
+      ],
+      [
+        "end",
+        "차례 마치기"
+      ]
+    ],
+    "nativeSource": "assets/2026-11-18-choice-ui/stupormundi.js"
+  },
+  "galacticcruise": {
+    "title": "갤럭틱 크루즈",
+    "engine": "GalacticCruise",
+    "ai": "GalacticCruiseAI",
+    "runner": "commit",
+    "legal": "legalActions",
+    "apply": "apply",
+    "theme": "cruise",
+    "resources": [
+      "money",
+      "ads",
+      "food",
+      "oxygen",
+      "fuel",
+      "reputation"
+    ],
+    "actions": [
+      [
+        "beginAction",
+        "행동 구역"
+      ],
+      [
+        "recall",
+        "회의 소집"
+      ],
+      [
+        "blueprint",
+        "설계도"
+      ],
+      [
+        "launch",
+        "발사"
+      ],
+      [
+        "cruise",
+        "크루즈"
+      ],
+      [
+        "network",
+        "네트워크"
+      ],
+      [
+        "marketing",
+        "마케팅"
+      ]
+    ],
+    "nativeSource": "assets/2026-12-07-choices-faction-r1/galacticcruise.js"
+  }
+}

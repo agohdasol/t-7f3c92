@@ -1,0 +1,1911 @@
+{
+  "acceptance": {
+    "seti": {
+      "progress": {
+        "actions": 21,
+        "turnStates": 4,
+        "phase": "play",
+        "stateKeys": [
+          "version",
+          "options",
+          "rng",
+          "phase",
+          "start",
+          "active",
+          "current",
+          "turn",
+          "round",
+          "rotations",
+          "angles",
+          "nextProbe",
+          "main",
+          "turnEnding",
+          "turnFlags",
+          "players",
+          "queue",
+          "discard",
+          "row",
+          "stars",
+          "planets",
+          "tech",
+          "aliens",
+          "log",
+          "neutral",
+          "firstPass",
+          "passDeck",
+          "result",
+          "deck",
+          "gold"
+        ],
+        "choices": [
+          {
+            "a": {
+              "id": "launch:{}",
+              "type": "launch",
+              "label": "탐사선 발사",
+              "detail": "크레딧2 → 지구에 탐사선 배치",
+              "args": {},
+              "group": "주요 행동"
+            },
+            "title": "탐사선 발사",
+            "detail": "크레딧2 → 지구에 탐사선 배치"
+          },
+          {
+            "a": {
+              "id": "scan:{}",
+              "type": "scan",
+              "label": "신호 스캔",
+              "detail": "크레딧1 + 에너지2 → 최소 신호2",
+              "args": {},
+              "group": "주요 행동"
+            },
+            "title": "신호 스캔",
+            "detail": "크레딧1 + 에너지2 → 최소 신호2"
+          },
+          {
+            "a": {
+              "id": "research:{}",
+              "type": "research",
+              "label": "기술 개발",
+              "detail": "명성5 · 태양계 공전 + 기술1",
+              "args": {},
+              "group": "주요 행동"
+            },
+            "title": "기술 개발",
+            "detail": "명성5 · 태양계 공전 + 기술1"
+          }
+        ]
+      },
+      "errors": [],
+      "before": {
+        "pc": {
+          "W": 1440,
+          "H": 900,
+          "scrollH": 900,
+          "scrollW": 1440,
+          "textNodes": 255,
+          "minFont": 10,
+          "p10Font": 10,
+          "under12": 27,
+          "buttons": 139,
+          "smallTargetsPct": 54,
+          "graphicTopPct": 41,
+          "graphics": 1,
+          "overlays": [],
+          "tabs": 1,
+          "dialogs": 0,
+          "imgs": 0,
+          "bodyBg": "rgba(0, 0, 0, 0)",
+          "font": "Pretendard, \"Malgun Gothic\", system-ui, sans-serif",
+          "textLen": 2912,
+          "mainRegions": [
+            {
+              "id": "v-center",
+              "cls": "",
+              "width": 808,
+              "height": 756,
+              "pct": 47
+            }
+          ],
+          "commonTabs": [],
+          "sidebar": false,
+          "title": "3/5 R · 플레이어 2 | 주요 행동 1개와 보조 행동 | 플레이어 1 ★ 4 ◆ 5 ϟ 6 ♩ 4 ▤6 · 탐"
+        },
+        "mobile": {
+          "W": 375,
+          "H": 812,
+          "scrollH": 812,
+          "scrollW": 375,
+          "textNodes": 94,
+          "minFont": 10,
+          "p10Font": 11,
+          "under12": 13,
+          "buttons": 105,
+          "smallTargetsPct": 44,
+          "graphicTopPct": 30,
+          "graphics": 1,
+          "overlays": [],
+          "tabs": 1,
+          "dialogs": 0,
+          "imgs": 0,
+          "bodyBg": "rgba(0, 0, 0, 0)",
+          "font": "Pretendard, \"Malgun Gothic\", system-ui, sans-serif",
+          "textLen": 1812,
+          "mainRegions": [
+            {
+              "id": "v-center",
+              "cls": "",
+              "width": 375,
+              "height": 646,
+              "pct": 80
+            }
+          ],
+          "commonTabs": [],
+          "sidebar": false,
+          "title": "3/5 R · 플레이어 2 | ◆ 10 | ϟ 2 | ♩ 8 | ▦ 0 | ⌁ 1 | Ⅱ | ↶ | ✦ AI 추천 | 태양계 · 8개 별 구"
+        }
+      },
+      "after": {
+        "pc": {
+          "W": 1440,
+          "H": 900,
+          "scrollH": 900,
+          "scrollW": 1440,
+          "textNodes": 165,
+          "minFont": 12,
+          "p10Font": 12,
+          "under12": 0,
+          "buttons": 69,
+          "smallTargetsPct": 17,
+          "graphicTopPct": 48,
+          "graphics": 60,
+          "overlays": [],
+          "tabs": 0,
+          "dialogs": 0,
+          "imgs": 0,
+          "bodyBg": "rgb(7, 27, 43)",
+          "font": "system-ui, \"Malgun Gothic\", sans-serif",
+          "textLen": 1616,
+          "mainRegions": [],
+          "commonTabs": [],
+          "sidebar": false,
+          "title": "3R · 플레이어 2 | 주요 행동 1개와 보조 행동 | 10 | 10 | 2 | 8 | 0 | 1 | 상대 매트 | ● 플레이어 1 ·  | ",
+          "mainAreaPct": 51.8,
+          "renderMs": 9.1,
+          "renderStages": "{\"legal\":\"0.2\",\"hud\":\"1.7\",\"board\":\"4.2\",\"market\":\"4.9\",\"mat\":\"8.5\"}",
+          "errors": [],
+          "nav": [
+            "보드",
+            "내 판",
+            "시장",
+            "상대",
+            "기록"
+          ],
+          "bodyOverflow": "hidden",
+          "target": {
+            "selected": "planet:uranus",
+            "sheet": "half",
+            "transform": "translate(0 0) scale(1)"
+          },
+          "inspectionPreservesState": true
+        },
+        "mobile": {
+          "W": 375,
+          "H": 812,
+          "scrollH": 812,
+          "scrollW": 375,
+          "textNodes": 52,
+          "minFont": 12,
+          "p10Font": 12,
+          "under12": 0,
+          "buttons": 32,
+          "smallTargetsPct": 0,
+          "graphicTopPct": 70,
+          "graphics": 11,
+          "overlays": [],
+          "tabs": 0,
+          "dialogs": 0,
+          "imgs": 0,
+          "bodyBg": "rgb(7, 27, 43)",
+          "font": "system-ui, \"Malgun Gothic\", sans-serif",
+          "textLen": 402,
+          "mainRegions": [],
+          "commonTabs": [],
+          "sidebar": false,
+          "title": "3R · 플레이어 2 | 10 | 10 | 2 | 8 | 0 | 1 | 태양계 · 8개 별 구역 | − | 전체 | + | 지구 | 태양 | 1 처녀자리 ",
+          "mainAreaPct": 75.1,
+          "renderMs": 5.1,
+          "renderStages": "{\"legal\":\"0.1\",\"hud\":\"0.8\",\"board\":\"2.6\",\"market\":\"3.1\",\"mat\":\"4.4\"}",
+          "errors": [],
+          "nav": [
+            "보드",
+            "내 판",
+            "시장",
+            "상대",
+            "기록"
+          ],
+          "bodyOverflow": "hidden",
+          "target": {
+            "selected": "planet:uranus",
+            "sheet": "half",
+            "transform": "translate(-131.25 -89.69609374999996) scale(1.7)"
+          },
+          "inspectionPreservesState": true
+        }
+      },
+      "registeredGames": 36,
+      "unchangedOtherGames": [
+        "tkid",
+        "cm",
+        "container",
+        "manila",
+        "hellas",
+        "redcathedral",
+        "ostia",
+        "hanami",
+        "rebirth",
+        "etchinstone",
+        "teotihuacan",
+        "worldorder",
+        "greatlibrary",
+        "mlem",
+        "bloodhunt",
+        "whitecastle",
+        "kanban",
+        "gaia",
+        "barcelona",
+        "distilled",
+        "sweetlands",
+        "barrage",
+        "greenwood",
+        "gangster",
+        "deckers",
+        "marcopolo",
+        "nusfjord",
+        "northamericanrailways",
+        "undaunted",
+        "johncompany"
+      ],
+      "saveCompatible": true,
+      "loadedState": {
+        "phase": "play",
+        "round": 3,
+        "turn": 4
+      },
+      "interaction": {
+        "previewUnchanged": true,
+        "changed": true,
+        "undo": true,
+        "ends": false
+      },
+      "menu": {
+        "title": "게임 메뉴",
+        "open": true
+      },
+      "personalErrors": []
+    },
+    "andromedasedge": {
+      "progress": {
+        "actions": 16,
+        "turnStates": 4,
+        "phase": "post",
+        "stateKeys": [
+          "game",
+          "version",
+          "seed",
+          "rng",
+          "serial",
+          "turn",
+          "active",
+          "current",
+          "players",
+          "board",
+          "finalTurns",
+          "triggerTurn",
+          "terminus",
+          "difficulty",
+          "eventPos",
+          "eventLimit",
+          "eventPending",
+          "eventDeck",
+          "eventDiscard",
+          "raiders",
+          "raiderTypes",
+          "tacticsDeck",
+          "tacticsDiscard",
+          "moonDecks",
+          "moonDiscard",
+          "moduleDecks",
+          "market",
+          "planetDeck",
+          "discoveryPiles",
+          "supremacyTokens"
+        ],
+        "choices": [
+          {
+            "a": {
+              "type": "resolve",
+              "uid": 12,
+              "title": "위장 격침",
+              "detail": "고철 처리장의 내 함선을 원하는 만큼 전투 지역으로 이동"
+            },
+            "title": "위장 격침",
+            "detail": "고철 처리장의 내 함선을 원하는 만큼 전투 지역으로 이동"
+          },
+          {
+            "a": {
+              "type": "resolve",
+              "skip": true,
+              "title": "건너뛰기"
+            },
+            "title": "건너뛰기",
+            "detail": ""
+          }
+        ]
+      },
+      "errors": [],
+      "before": {
+        "pc": {
+          "W": 1440,
+          "H": 900,
+          "scrollH": 900,
+          "scrollW": 1440,
+          "textNodes": 273,
+          "minFont": 5.3831,
+          "p10Font": 7.3615,
+          "under12": 59,
+          "buttons": 46,
+          "smallTargetsPct": 30,
+          "graphicTopPct": 0,
+          "graphics": 16,
+          "overlays": [],
+          "tabs": 9,
+          "dialogs": 0,
+          "imgs": 0,
+          "bodyBg": "rgba(0, 0, 0, 0)",
+          "font": "Inter, \"Segoe UI\", \"Malgun Gothic\", system-ui, sans-serif",
+          "textLen": 1883,
+          "mainRegions": [],
+          "commonTabs": [],
+          "sidebar": false,
+          "title": "플레이어 2의 차례 | 한 기기에서 · 사람 2명 | 화면 가리기 | 3턴 · 플레이어 2 | 확전 | 이벤트 | · 50점 | ↶ "
+        },
+        "mobile": {
+          "W": 375,
+          "H": 812,
+          "scrollH": 812,
+          "scrollW": 375,
+          "textNodes": 234,
+          "minFont": 4.23321,
+          "p10Font": 5.42719,
+          "under12": 83,
+          "buttons": 46,
+          "smallTargetsPct": 30,
+          "graphicTopPct": 0,
+          "graphics": 15,
+          "overlays": [],
+          "tabs": 9,
+          "dialogs": 0,
+          "imgs": 0,
+          "bodyBg": "rgba(0, 0, 0, 0)",
+          "font": "Inter, \"Segoe UI\", \"Malgun Gothic\", system-ui, sans-serif",
+          "textLen": 809,
+          "mainRegions": [],
+          "commonTabs": [],
+          "sidebar": false,
+          "title": "플레이어 2의 차례 | 한 기기에서 · 사람 2명 | 화면 가리기 | 3턴 · 플레이어 2 | 확전 | 이벤트 | · 50점 | ↶ | "
+        }
+      },
+      "after": {
+        "pc": {
+          "W": 1440,
+          "H": 900,
+          "scrollH": 900,
+          "scrollW": 1440,
+          "textNodes": 193,
+          "minFont": 12,
+          "p10Font": 12,
+          "under12": 0,
+          "buttons": 72,
+          "smallTargetsPct": 18,
+          "graphicTopPct": 38,
+          "graphics": 63,
+          "overlays": [],
+          "tabs": 0,
+          "dialogs": 0,
+          "imgs": 0,
+          "bodyBg": "rgb(22, 14, 41)",
+          "font": "system-ui, \"Malgun Gothic\", sans-serif",
+          "textLen": 1404,
+          "mainRegions": [],
+          "commonTabs": [],
+          "sidebar": false,
+          "title": "3턴 · 플레이어 2 | 확전 | 이벤트 1/4 · 50점 | 2 | 1 | 1 | 1 | 1 | 0 | 1 | 상대 매트 | ● 플레이어 1 · ",
+          "mainAreaPct": 51.8,
+          "renderMs": 7.1,
+          "renderStages": "{\"legal\":\"0.1\",\"hud\":\"1.0\",\"board\":\"1.5\",\"market\":\"2.9\",\"mat\":\"5.9\"}",
+          "errors": [],
+          "nav": [
+            "보드",
+            "내 판",
+            "시장",
+            "상대",
+            "기록"
+          ],
+          "bodyOverflow": "hidden",
+          "target": {
+            "selected": "hex:0:1",
+            "sheet": "half",
+            "transform": "translate(0 0) scale(1)"
+          },
+          "inspectionPreservesState": true
+        },
+        "mobile": {
+          "W": 375,
+          "H": 812,
+          "scrollH": 812,
+          "scrollW": 375,
+          "textNodes": 93,
+          "minFont": 12,
+          "p10Font": 12,
+          "under12": 0,
+          "buttons": 46,
+          "smallTargetsPct": 0,
+          "graphicTopPct": 70,
+          "graphics": 12,
+          "overlays": [],
+          "tabs": 0,
+          "dialogs": 0,
+          "imgs": 0,
+          "bodyBg": "rgb(22, 14, 41)",
+          "font": "system-ui, \"Malgun Gothic\", sans-serif",
+          "textLen": 374,
+          "mainRegions": [],
+          "commonTabs": [],
+          "sidebar": false,
+          "title": "3턴 · 플레이어 2 | 이벤트 1/4 · 50점 | 2 | 1 | 1 | 1 | 1 | 0 | 1 | 성운 지도 · 행성·동맹 기지·성운 | ",
+          "mainAreaPct": 75.1,
+          "renderMs": 6.9,
+          "renderStages": "{\"legal\":\"0.2\",\"hud\":\"0.9\",\"board\":\"1.6\",\"market\":\"3.5\",\"mat\":\"6.1\"}",
+          "errors": [],
+          "nav": [
+            "보드",
+            "내 판",
+            "시장",
+            "상대",
+            "기록"
+          ],
+          "bodyOverflow": "hidden",
+          "target": {
+            "selected": "hex:0:1",
+            "sheet": "half",
+            "transform": "translate(61.23387096774192 -101.37805844237701) scale(1.7)"
+          },
+          "inspectionPreservesState": true
+        }
+      },
+      "registeredGames": 36,
+      "unchangedOtherGames": [
+        "tkid",
+        "cm",
+        "container",
+        "manila",
+        "hellas",
+        "redcathedral",
+        "ostia",
+        "hanami",
+        "rebirth",
+        "etchinstone",
+        "teotihuacan",
+        "worldorder",
+        "greatlibrary",
+        "mlem",
+        "bloodhunt",
+        "whitecastle",
+        "kanban",
+        "gaia",
+        "barcelona",
+        "distilled",
+        "sweetlands",
+        "barrage",
+        "greenwood",
+        "gangster",
+        "deckers",
+        "marcopolo",
+        "nusfjord",
+        "northamericanrailways",
+        "undaunted",
+        "johncompany"
+      ],
+      "saveCompatible": true,
+      "loadedState": {
+        "phase": "post",
+        "turn": 3
+      },
+      "interaction": {
+        "previewUnchanged": true,
+        "changed": true,
+        "undo": true,
+        "ends": false
+      },
+      "menu": {
+        "title": "게임 메뉴",
+        "open": true
+      },
+      "personalErrors": []
+    },
+    "shackleton": {
+      "progress": {
+        "actions": 21,
+        "turnStates": 4,
+        "phase": "main",
+        "stateKeys": [
+          "version",
+          "undermoonTrackVersion",
+          "game",
+          "seed",
+          "rng",
+          "difficulty",
+          "options",
+          "round",
+          "turn",
+          "phase",
+          "current",
+          "active",
+          "order",
+          "queue",
+          "players",
+          "sectors",
+          "energy",
+          "solarPool",
+          "panelIndex",
+          "tokens",
+          "corporations",
+          "crater",
+          "gateway",
+          "command",
+          "nextStaff",
+          "log",
+          "result",
+          "turnData",
+          "first",
+          "selectedCorporations"
+        ],
+        "choices": [
+          {
+            "a": {
+              "id": "crater:{\"worker\":\"engineer\",\"row\":\"row-4\"}",
+              "type": "crater",
+              "label": "공학자 · 5번 줄",
+              "detail": "채굴할 자원이 없습니다. · 다른 기지에 지불 0 크레딧",
+              "args": {
+                "worker": "engineer",
+                "row": "row-4"
+              },
+              "group": "크레이터"
+            },
+            "title": "공학자 · 5번 줄",
+            "detail": "채굴할 자원이 없습니다. · 다른 기지에 지불 0 크레딧"
+          },
+          {
+            "a": {
+              "id": "crater:{\"worker\":\"engineer\",\"row\":\"row-5\"}",
+              "type": "crater",
+              "label": "공학자 · 6번 줄",
+              "detail": "채굴: ⬟ 티타늄 1 · 다른 기지에 지불 0 크레딧",
+              "args": {
+                "worker": "engineer",
+                "row": "row-5"
+              },
+              "group": "크레이터"
+            },
+            "title": "공학자 · 6번 줄",
+            "detail": "채굴: ⬟ 티타늄 1 · 다른 기지에 지불 0 크레딧"
+          },
+          {
+            "a": {
+              "id": "crater:{\"worker\":\"engineer\",\"row\":\"row-6\"}",
+              "type": "crater",
+              "label": "공학자 · 7번 줄",
+              "detail": "채굴할 자원이 없습니다. · 다른 기지에 지불 0 크레딧",
+              "args": {
+                "worker": "engineer",
+                "row": "row-6"
+              },
+              "group": "크레이터"
+            },
+            "title": "공학자 · 7번 줄",
+            "detail": "채굴할 자원이 없습니다. · 다른 기지에 지불 0 크레딧"
+          }
+        ]
+      },
+      "errors": [],
+      "before": {
+        "pc": {
+          "W": 1440,
+          "H": 900,
+          "scrollH": 900,
+          "scrollW": 1440,
+          "textNodes": 177,
+          "minFont": 10.5,
+          "p10Font": 11,
+          "under12": 41,
+          "buttons": 76,
+          "smallTargetsPct": 50,
+          "graphicTopPct": 28,
+          "graphics": 7,
+          "overlays": [],
+          "tabs": 5,
+          "dialogs": 0,
+          "imgs": 18,
+          "bodyBg": "rgba(0, 0, 0, 0)",
+          "font": "system-ui, -apple-system, \"Segoe UI\", \"Malgun Gothic\", sans-",
+          "textLen": 2283,
+          "mainRegions": [],
+          "commonTabs": [],
+          "sidebar": false,
+          "title": "플레이어 2의 차례 | 한 기기에서 · 사람 3명 | 화면 가리기 | 플레이어 2 · 주요 행동 · 우주 작업자 1명 "
+        },
+        "mobile": {
+          "W": 375,
+          "H": 812,
+          "scrollH": 812,
+          "scrollW": 375,
+          "textNodes": 143,
+          "minFont": 9.3,
+          "p10Font": 9.75,
+          "under12": 32,
+          "buttons": 76,
+          "smallTargetsPct": 72,
+          "graphicTopPct": 22,
+          "graphics": 7,
+          "overlays": [],
+          "tabs": 5,
+          "dialogs": 0,
+          "imgs": 18,
+          "bodyBg": "rgba(0, 0, 0, 0)",
+          "font": "system-ui, -apple-system, \"Segoe UI\", \"Malgun Gothic\", sans-",
+          "textLen": 690,
+          "mainRegions": [],
+          "commonTabs": [],
+          "sidebar": false,
+          "title": "플레이어 2의 차례 | 한 기기에서 · 사람 3명 | 화면 가리기 | 플레이어 2 · 주요 행동 · 우주 작업자 1명 "
+        }
+      },
+      "after": {
+        "pc": {
+          "W": 1440,
+          "H": 900,
+          "scrollH": 900,
+          "scrollW": 1440,
+          "textNodes": 175,
+          "minFont": 12,
+          "p10Font": 12,
+          "under12": 0,
+          "buttons": 87,
+          "smallTargetsPct": 15,
+          "graphicTopPct": 38,
+          "graphics": 51,
+          "overlays": [],
+          "tabs": 0,
+          "dialogs": 0,
+          "imgs": 0,
+          "bodyBg": "rgb(17, 29, 40)",
+          "font": "system-ui, \"Malgun Gothic\", sans-serif",
+          "textLen": 1672,
+          "mainRegions": [],
+          "commonTabs": [],
+          "sidebar": false,
+          "title": "1R · 플레이어 2 | 주요 행동 · 우주 작업자 1명 투입 | 0 | 1 | 3 | 0 | 2 | 5 | 상대 매트 | ● 플레이어 1 ",
+          "mainAreaPct": 51.8,
+          "renderMs": 7,
+          "renderStages": "{\"legal\":\"0.6\",\"hud\":\"1.5\",\"board\":\"1.9\",\"market\":\"2.8\",\"mat\":\"6.4\"}",
+          "errors": [],
+          "nav": [
+            "보드",
+            "내 판",
+            "시장",
+            "상대",
+            "기록"
+          ],
+          "bodyOverflow": "hidden",
+          "target": {
+            "selected": "row:row-0",
+            "sheet": "half",
+            "transform": "translate(0 0) scale(1)"
+          },
+          "inspectionPreservesState": true
+        },
+        "mobile": {
+          "W": 375,
+          "H": 812,
+          "scrollH": 812,
+          "scrollW": 375,
+          "textNodes": 77,
+          "minFont": 12,
+          "p10Font": 12,
+          "under12": 0,
+          "buttons": 63,
+          "smallTargetsPct": 0,
+          "graphicTopPct": 70,
+          "graphics": 11,
+          "overlays": [],
+          "tabs": 0,
+          "dialogs": 0,
+          "imgs": 0,
+          "bodyBg": "rgb(17, 29, 40)",
+          "font": "system-ui, \"Malgun Gothic\", sans-serif",
+          "textLen": 351,
+          "mainRegions": [],
+          "commonTabs": [],
+          "sidebar": false,
+          "title": "1R · 플레이어 2 | 0 | 1 | 3 | 0 | 2 | 5 | 크레이터 · 공용 에너지 5/9 | − | 전체 | + | 1 | ▲ | 2 | ■ | 3 | ●",
+          "mainAreaPct": 75.1,
+          "renderMs": 5.9,
+          "renderStages": "{\"legal\":\"0.9\",\"hud\":\"1.5\",\"board\":\"1.9\",\"market\":\"2.8\",\"mat\":\"4.9\"}",
+          "errors": [],
+          "nav": [
+            "보드",
+            "내 판",
+            "시장",
+            "상대",
+            "기록"
+          ],
+          "bodyOverflow": "hidden",
+          "target": {
+            "selected": "row:row-0",
+            "sheet": "half",
+            "transform": "translate(-131.25 208.8) scale(1.7)"
+          },
+          "inspectionPreservesState": true
+        }
+      },
+      "registeredGames": 36,
+      "unchangedOtherGames": [
+        "tkid",
+        "cm",
+        "container",
+        "manila",
+        "hellas",
+        "redcathedral",
+        "ostia",
+        "hanami",
+        "rebirth",
+        "etchinstone",
+        "teotihuacan",
+        "worldorder",
+        "greatlibrary",
+        "mlem",
+        "bloodhunt",
+        "whitecastle",
+        "kanban",
+        "gaia",
+        "barcelona",
+        "distilled",
+        "sweetlands",
+        "barrage",
+        "greenwood",
+        "gangster",
+        "deckers",
+        "marcopolo",
+        "nusfjord",
+        "northamericanrailways",
+        "undaunted",
+        "johncompany"
+      ],
+      "saveCompatible": true,
+      "loadedState": {
+        "phase": "main",
+        "round": 1,
+        "turn": 4
+      },
+      "interaction": {
+        "previewUnchanged": true,
+        "changed": true,
+        "undo": true,
+        "ends": false
+      },
+      "menu": {
+        "title": "게임 메뉴",
+        "open": true
+      },
+      "personalErrors": []
+    },
+    "nippon": {
+      "progress": {
+        "actions": 18,
+        "turnStates": 4,
+        "phase": "turn",
+        "stateKeys": [
+          "version",
+          "seed",
+          "rng",
+          "options",
+          "initialFirst",
+          "current",
+          "round",
+          "turn",
+          "phase",
+          "serial",
+          "jobs",
+          "lockJob",
+          "action",
+          "flow",
+          "rewardQueue",
+          "finalTurnsLeft",
+          "finalConsDone",
+          "setupStep",
+          "draftIndex",
+          "log",
+          "result",
+          "players",
+          "bag",
+          "hiring",
+          "queue",
+          "availableFactories",
+          "regions",
+          "destinations",
+          "starts",
+          "initialStarts"
+        ],
+        "choices": [
+          {
+            "a": {
+              "type": "begin",
+              "kind": "factory",
+              "color": "grey",
+              "modifier": null
+            },
+            "title": "공장 건설",
+            "detail": "운송 부서 노동자 · 행동 보정 없음"
+          },
+          {
+            "a": {
+              "type": "begin",
+              "kind": "rd",
+              "color": "red",
+              "modifier": null
+            },
+            "title": "R&D",
+            "detail": "탐사 부서 노동자 · 행동 보정 없음"
+          },
+          {
+            "a": {
+              "type": "begin",
+              "kind": "rd",
+              "color": "black",
+              "modifier": null
+            },
+            "title": "R&D",
+            "detail": "에너지 부서 노동자 · 행동 보정 없음"
+          }
+        ]
+      },
+      "errors": [],
+      "before": {
+        "pc": {
+          "W": 1440,
+          "H": 900,
+          "scrollH": 933,
+          "scrollW": 1440,
+          "textNodes": 129,
+          "minFont": 10.5,
+          "p10Font": 12,
+          "under12": 6,
+          "buttons": 26,
+          "smallTargetsPct": 27,
+          "graphicTopPct": 0,
+          "graphics": 0,
+          "overlays": [],
+          "tabs": 5,
+          "dialogs": 0,
+          "imgs": 0,
+          "bodyBg": "rgb(16, 42, 49)",
+          "font": "system-ui, \"Malgun Gothic\", sans-serif",
+          "textLen": 2269,
+          "mainRegions": [],
+          "commonTabs": [],
+          "sidebar": false,
+          "title": "플레이어 1의 차례 | 한 기기에서 · 사람 3명 | 화면 가리기 | 플레이어 1 · 1라운드 | 노동자를 고용해 행동하거"
+        },
+        "mobile": {
+          "W": 375,
+          "H": 812,
+          "scrollH": 812,
+          "scrollW": 375,
+          "textNodes": 77,
+          "minFont": 8.06,
+          "p10Font": 8.45,
+          "under12": 68,
+          "buttons": 24,
+          "smallTargetsPct": 54,
+          "graphicTopPct": 0,
+          "graphics": 0,
+          "overlays": [],
+          "tabs": 5,
+          "dialogs": 0,
+          "imgs": 0,
+          "bodyBg": "rgb(16, 42, 49)",
+          "font": "system-ui, \"Malgun Gothic\", sans-serif",
+          "textLen": 1783,
+          "mainRegions": [],
+          "commonTabs": [],
+          "sidebar": false,
+          "title": "플레이어 1의 차례 | 화면 가리기 | 플레이어 1 · 1라운드 | 노동자를 고용해 행동하거나 결산하세요 · 3턴 | 되돌"
+        }
+      },
+      "after": {
+        "pc": {
+          "W": 1440,
+          "H": 900,
+          "scrollH": 900,
+          "scrollW": 1440,
+          "textNodes": 147,
+          "minFont": 12,
+          "p10Font": 12,
+          "under12": 0,
+          "buttons": 62,
+          "smallTargetsPct": 21,
+          "graphicTopPct": 48,
+          "graphics": 47,
+          "overlays": [],
+          "tabs": 0,
+          "dialogs": 0,
+          "imgs": 0,
+          "bodyBg": "rgb(236, 226, 200)",
+          "font": "system-ui, \"Malgun Gothic\", sans-serif",
+          "textLen": 1021,
+          "mainRegions": [],
+          "commonTabs": [],
+          "sidebar": false,
+          "title": "1R · 플레이어 1 | 노동자를 고용해 행동하거나 결산하세요 | 8 | 11 | 5 | 2 | 0 | 0 | 상대 매트 | ▲ 플레이어 2",
+          "mainAreaPct": 51.8,
+          "renderMs": 5.4,
+          "renderStages": "{\"legal\":\"0.1\",\"hud\":\"1.2\",\"board\":\"1.6\",\"market\":\"2.1\",\"mat\":\"4.9\"}",
+          "errors": [],
+          "nav": [
+            "보드",
+            "내 판",
+            "시장",
+            "상대",
+            "기록"
+          ],
+          "bodyOverflow": "hidden",
+          "target": {
+            "selected": "region:0",
+            "sheet": "half",
+            "transform": "translate(0 0) scale(1)"
+          },
+          "inspectionPreservesState": true
+        },
+        "mobile": {
+          "W": 375,
+          "H": 812,
+          "scrollH": 812,
+          "scrollW": 375,
+          "textNodes": 37,
+          "minFont": 12,
+          "p10Font": 12,
+          "under12": 0,
+          "buttons": 20,
+          "smallTargetsPct": 0,
+          "graphicTopPct": 70,
+          "graphics": 11,
+          "overlays": [],
+          "tabs": 0,
+          "dialogs": 0,
+          "imgs": 0,
+          "bodyBg": "rgb(236, 226, 200)",
+          "font": "system-ui, \"Malgun Gothic\", sans-serif",
+          "textLen": 357,
+          "mainRegions": [],
+          "commonTabs": [],
+          "sidebar": false,
+          "title": "1R · 플레이어 1 | 8 | 11 | 5 | 2 | 0 | 0 | 일본 산업 지도 · 1시대 | − | 전체 | + | 서부 | 도 · 렌 · 시 ",
+          "mainAreaPct": 75.1,
+          "renderMs": 2.7,
+          "renderStages": "{\"legal\":\"0.1\",\"hud\":\"0.7\",\"board\":\"0.8\",\"market\":\"1.4\",\"mat\":\"2.2\"}",
+          "errors": [],
+          "nav": [
+            "보드",
+            "내 판",
+            "시장",
+            "상대",
+            "기록"
+          ],
+          "bodyOverflow": "hidden",
+          "target": {
+            "selected": "region:0",
+            "sheet": "half",
+            "transform": "translate(53.625 -476.572) scale(1.7)"
+          },
+          "inspectionPreservesState": true
+        }
+      },
+      "registeredGames": 36,
+      "unchangedOtherGames": [
+        "tkid",
+        "cm",
+        "container",
+        "manila",
+        "hellas",
+        "redcathedral",
+        "ostia",
+        "hanami",
+        "rebirth",
+        "etchinstone",
+        "teotihuacan",
+        "worldorder",
+        "greatlibrary",
+        "mlem",
+        "bloodhunt",
+        "whitecastle",
+        "kanban",
+        "gaia",
+        "barcelona",
+        "distilled",
+        "sweetlands",
+        "barrage",
+        "greenwood",
+        "gangster",
+        "deckers",
+        "marcopolo",
+        "nusfjord",
+        "northamericanrailways",
+        "undaunted",
+        "johncompany"
+      ],
+      "saveCompatible": true,
+      "loadedState": {
+        "phase": "turn",
+        "round": 1,
+        "turn": 3
+      },
+      "interaction": {
+        "previewUnchanged": true,
+        "changed": true,
+        "undo": true,
+        "ends": false
+      },
+      "menu": {
+        "title": "게임 메뉴",
+        "open": true
+      },
+      "personalErrors": []
+    },
+    "stupormundi": {
+      "progress": {
+        "actions": 8,
+        "turnStates": 4,
+        "phase": "effect",
+        "stateKeys": [
+          "version",
+          "game",
+          "rng",
+          "options",
+          "players",
+          "round",
+          "turn",
+          "current",
+          "start",
+          "queue",
+          "prompt",
+          "phase",
+          "log",
+          "endReasons",
+          "emperor",
+          "workplaces",
+          "workEdicts",
+          "cityRewards",
+          "edictActive",
+          "edictWaiting",
+          "edictDeck",
+          "advancedDeck",
+          "cities",
+          "matchRecord",
+          "lastAction"
+        ],
+        "choices": [
+          {
+            "a": {
+              "type": "discard",
+              "id": "draw~0",
+              "label": "새 명령 버리기"
+            },
+            "title": "새 명령 버리기",
+            "detail": ""
+          },
+          {
+            "a": {
+              "type": "discard",
+              "id": "grain~1",
+              "label": "곡물 조달 버리기"
+            },
+            "title": "곡물 조달 버리기",
+            "detail": ""
+          },
+          {
+            "a": {
+              "type": "discard",
+              "id": "coins~0",
+              "label": "세금 수입 버리기"
+            },
+            "title": "세금 수입 버리기",
+            "detail": ""
+          }
+        ]
+      },
+      "errors": [],
+      "before": {
+        "pc": {
+          "W": 1440,
+          "H": 900,
+          "scrollH": 1106,
+          "scrollW": 1440,
+          "textNodes": 100,
+          "minFont": 9.92,
+          "p10Font": 11.52,
+          "under12": 31,
+          "buttons": 16,
+          "smallTargetsPct": 13,
+          "graphicTopPct": 0,
+          "graphics": 0,
+          "overlays": [],
+          "tabs": 5,
+          "dialogs": 0,
+          "imgs": 0,
+          "bodyBg": "rgba(0, 0, 0, 0)",
+          "font": "system-ui, -apple-system, \"Segoe UI\", sans-serif",
+          "textLen": 927,
+          "mainRegions": [
+            {
+              "id": "board-area",
+              "cls": "",
+              "width": 1114,
+              "height": 441,
+              "pct": 38
+            }
+          ],
+          "commonTabs": [],
+          "sidebar": false,
+          "title": "플레이어 2의 차례 | 한 기기에서 · 사람 2명 | 화면 가리기 | 1라운드 · 플레이어 2 | 추가 효과를 순서대로 해"
+        },
+        "mobile": {
+          "W": 375,
+          "H": 812,
+          "scrollH": 812,
+          "scrollW": 375,
+          "textNodes": 67,
+          "minFont": 8,
+          "p10Font": 8.8,
+          "under12": 70,
+          "buttons": 23,
+          "smallTargetsPct": 39,
+          "graphicTopPct": 0,
+          "graphics": 0,
+          "overlays": [],
+          "tabs": 6,
+          "dialogs": 0,
+          "imgs": 0,
+          "bodyBg": "rgba(0, 0, 0, 0)",
+          "font": "system-ui, -apple-system, \"Segoe UI\", sans-serif",
+          "textLen": 485,
+          "mainRegions": [
+            {
+              "id": "board-area",
+              "cls": "",
+              "width": 363,
+              "height": 246,
+              "pct": 29
+            }
+          ],
+          "commonTabs": [],
+          "sidebar": false,
+          "title": "플레이어 2의 차례 | 화면 가리기 | 1라운드 · 플레이어 2 | 추가 효과를 순서대로 해결합니다 | 저장고 | 2/3 | ↶ "
+        }
+      },
+      "after": {
+        "pc": {
+          "W": 1440,
+          "H": 900,
+          "scrollH": 900,
+          "scrollW": 1440,
+          "textNodes": 146,
+          "minFont": 12,
+          "p10Font": 12,
+          "under12": 0,
+          "buttons": 52,
+          "smallTargetsPct": 17,
+          "graphicTopPct": 48,
+          "graphics": 26,
+          "overlays": [],
+          "tabs": 0,
+          "dialogs": 0,
+          "imgs": 0,
+          "bodyBg": "rgb(217, 228, 223)",
+          "font": "system-ui, \"Malgun Gothic\", sans-serif",
+          "textLen": 888,
+          "mainRegions": [],
+          "commonTabs": [],
+          "sidebar": false,
+          "title": "1R · 플레이어 2 | 항해와 성 운영 | 7 | 1 | 1 | 0 | 상대 매트 | ● 플레이어 1 ·  | 0 | 6 | 1 | 1 |  | 손패 5",
+          "mainAreaPct": 51.8,
+          "renderMs": 12.2,
+          "renderStages": "{\"legal\":\"0.1\",\"hud\":\"3.9\",\"board\":\"4.0\",\"market\":\"4.5\",\"mat\":\"7.0\"}",
+          "errors": [],
+          "nav": [
+            "보드",
+            "내 판",
+            "시장",
+            "상대",
+            "기록"
+          ],
+          "bodyOverflow": "hidden",
+          "target": {
+            "selected": "city:0",
+            "sheet": "half",
+            "transform": "translate(0 0) scale(1)"
+          },
+          "inspectionPreservesState": true
+        },
+        "mobile": {
+          "W": 375,
+          "H": 812,
+          "scrollH": 812,
+          "scrollW": 375,
+          "textNodes": 53,
+          "minFont": 12,
+          "p10Font": 12,
+          "under12": 0,
+          "buttons": 23,
+          "smallTargetsPct": 0,
+          "graphicTopPct": 70,
+          "graphics": 9,
+          "overlays": [],
+          "tabs": 0,
+          "dialogs": 0,
+          "imgs": 0,
+          "bodyBg": "rgb(217, 228, 223)",
+          "font": "system-ui, \"Malgun Gothic\", sans-serif",
+          "textLen": 334,
+          "mainRegions": [],
+          "commonTabs": [],
+          "sidebar": false,
+          "title": "1R · 플레이어 2 | 7 | 1 | 1 | 0 | 지중해 · 시계 방향 항해 | − | 전체 | + | 로마 | 판매 4 / 구입 2 | 동맹 ",
+          "mainAreaPct": 75.1,
+          "renderMs": 10.6,
+          "renderStages": "{\"legal\":\"0.0\",\"hud\":\"2.9\",\"board\":\"3.0\",\"market\":\"3.6\",\"mat\":\"4.9\"}",
+          "errors": [],
+          "nav": [
+            "보드",
+            "내 판",
+            "시장",
+            "상대",
+            "기록"
+          ],
+          "bodyOverflow": "hidden",
+          "target": {
+            "selected": "city:0",
+            "sheet": "half",
+            "transform": "translate(-86.625 -64.662) scale(1.7)"
+          },
+          "inspectionPreservesState": true
+        }
+      },
+      "registeredGames": 36,
+      "unchangedOtherGames": [
+        "tkid",
+        "cm",
+        "container",
+        "manila",
+        "hellas",
+        "redcathedral",
+        "ostia",
+        "hanami",
+        "rebirth",
+        "etchinstone",
+        "teotihuacan",
+        "worldorder",
+        "greatlibrary",
+        "mlem",
+        "bloodhunt",
+        "whitecastle",
+        "kanban",
+        "gaia",
+        "barcelona",
+        "distilled",
+        "sweetlands",
+        "barrage",
+        "greenwood",
+        "gangster",
+        "deckers",
+        "marcopolo",
+        "nusfjord",
+        "northamericanrailways",
+        "undaunted",
+        "johncompany"
+      ],
+      "saveCompatible": true,
+      "loadedState": {
+        "phase": "effect",
+        "round": 1,
+        "turn": 2
+      },
+      "interaction": {
+        "previewUnchanged": true,
+        "changed": true,
+        "undo": true,
+        "ends": false
+      },
+      "menu": {
+        "title": "게임 메뉴",
+        "open": true
+      },
+      "personalErrors": []
+    },
+    "galacticcruise": {
+      "progress": {
+        "actions": 19,
+        "turnStates": 4,
+        "phase": "main",
+        "stateKeys": [
+          "version",
+          "seed",
+          "rng",
+          "options",
+          "initialFirst",
+          "active",
+          "current",
+          "turn",
+          "round",
+          "phase",
+          "setupIndex",
+          "setupStage",
+          "serial",
+          "log",
+          "jobs",
+          "ctx",
+          "actionStack",
+          "payment",
+          "act",
+          "launch",
+          "visit",
+          "result",
+          "pendingMeetings",
+          "endTriggered",
+          "finalRound",
+          "finalPlayersDone",
+          "finalAdvancePlayer",
+          "npc",
+          "locations",
+          "edges"
+        ],
+        "choices": [
+          {
+            "a": {
+              "type": "meeting"
+            },
+            "title": "회의 소집",
+            "detail": "네트워크 일꾼 회수·펀딩 보너스 → 내 개발품에 연결된 행동 1회"
+          },
+          {
+            "a": {
+              "type": "place",
+              "worker": "regular-0",
+              "location": 0
+            },
+            "title": "1번 장소 · 일꾼 배치",
+            "detail": "설계도 획득 / 크루즈 여행 일정 편성"
+          },
+          {
+            "a": {
+              "type": "place",
+              "worker": "regular-0",
+              "location": 1
+            },
+            "title": "2번 장소 · 일꾼 배치",
+            "detail": "저장고 보충 / 개발품 설치"
+          }
+        ]
+      },
+      "errors": [],
+      "before": {
+        "pc": {
+          "W": 1440,
+          "H": 900,
+          "scrollH": 900,
+          "scrollW": 1440,
+          "textNodes": 88,
+          "minFont": 10.2,
+          "p10Font": 11.25,
+          "under12": 27,
+          "buttons": 28,
+          "smallTargetsPct": 14,
+          "graphicTopPct": 0,
+          "graphics": 0,
+          "overlays": [],
+          "tabs": 6,
+          "dialogs": 0,
+          "imgs": 0,
+          "bodyBg": "rgba(0, 0, 0, 0)",
+          "font": "system-ui, \"Malgun Gothic\", sans-serif",
+          "textLen": 1039,
+          "mainRegions": [],
+          "commonTabs": [],
+          "sidebar": false,
+          "title": "플레이어 1의 차례 | 한 기기에서 · 사람 3명 | 화면 가리기 | 플레이어 1 · 2라운드 | 배치 · 발사 · 회의 "
+        },
+        "mobile": {
+          "W": 375,
+          "H": 812,
+          "scrollH": 812,
+          "scrollW": 375,
+          "textNodes": 66,
+          "minFont": 7.67,
+          "p10Font": 8.06,
+          "under12": 79,
+          "buttons": 28,
+          "smallTargetsPct": 43,
+          "graphicTopPct": 0,
+          "graphics": 0,
+          "overlays": [],
+          "tabs": 6,
+          "dialogs": 0,
+          "imgs": 0,
+          "bodyBg": "rgba(0, 0, 0, 0)",
+          "font": "system-ui, \"Malgun Gothic\", sans-serif",
+          "textLen": 593,
+          "mainRegions": [],
+          "commonTabs": [],
+          "sidebar": false,
+          "title": "플레이어 1의 차례 | 화면 가리기 | 플레이어 1 · 2라운드 | 배치 · 발사 · 회의 중 선택 · 3턴 | 되돌리기 | "
+        }
+      },
+      "after": {
+        "pc": {
+          "W": 1440,
+          "H": 900,
+          "scrollH": 900,
+          "scrollW": 1440,
+          "textNodes": 163,
+          "minFont": 12,
+          "p10Font": 12,
+          "under12": 0,
+          "buttons": 48,
+          "smallTargetsPct": 29,
+          "graphicTopPct": 48,
+          "graphics": 57,
+          "overlays": [],
+          "tabs": 0,
+          "dialogs": 0,
+          "imgs": 0,
+          "bodyBg": "rgb(16, 39, 44)",
+          "font": "system-ui, \"Malgun Gothic\", sans-serif",
+          "textLen": 1358,
+          "mainRegions": [],
+          "commonTabs": [],
+          "sidebar": false,
+          "title": "2R · 플레이어 1 | 배치 · 발사 · 회의 중 선택 | 5 | 10 | 2 | 1/3 | 1/2 | 2/2 | 1 | 상대 매트 | ▲ 플",
+          "mainAreaPct": 51.8,
+          "renderMs": 6.5,
+          "renderStages": "{\"legal\":\"0.1\",\"hud\":\"1.3\",\"board\":\"1.9\",\"market\":\"2.8\",\"mat\":\"5.9\"}",
+          "errors": [],
+          "nav": [
+            "보드",
+            "내 판",
+            "시장",
+            "상대",
+            "기록"
+          ],
+          "bodyOverflow": "hidden",
+          "target": {
+            "selected": "location:0",
+            "sheet": "half",
+            "transform": "translate(0 0) scale(1)"
+          },
+          "inspectionPreservesState": true
+        },
+        "mobile": {
+          "W": 375,
+          "H": 812,
+          "scrollH": 812,
+          "scrollW": 375,
+          "textNodes": 78,
+          "minFont": 12,
+          "p10Font": 12,
+          "under12": 0,
+          "buttons": 28,
+          "smallTargetsPct": 0,
+          "graphicTopPct": 70,
+          "graphics": 12,
+          "overlays": [],
+          "tabs": 0,
+          "dialogs": 0,
+          "imgs": 0,
+          "bodyBg": "rgb(16, 39, 44)",
+          "font": "system-ui, \"Malgun Gothic\", sans-serif",
+          "textLen": 469,
+          "mainRegions": [],
+          "commonTabs": [],
+          "sidebar": false,
+          "title": "2R · 플레이어 1 | 5 | 10 | 2 | 1/3 | 1/2 | 2/2 | 1 | 우주항 · 행동 구역 1–3 / 발사장 | − | 전체 | ",
+          "mainAreaPct": 75.1,
+          "renderMs": 4.6,
+          "renderStages": "{\"legal\":\"0.0\",\"hud\":\"0.8\",\"board\":\"1.5\",\"market\":\"2.0\",\"mat\":\"4.1\"}",
+          "errors": [],
+          "nav": [
+            "보드",
+            "내 판",
+            "시장",
+            "상대",
+            "기록"
+          ],
+          "bodyOverflow": "hidden",
+          "target": {
+            "selected": "location:0",
+            "sheet": "half",
+            "transform": "translate(71.05 -59.79999999999998) scale(1.7)"
+          },
+          "inspectionPreservesState": true
+        }
+      },
+      "registeredGames": 36,
+      "unchangedOtherGames": [
+        "tkid",
+        "cm",
+        "container",
+        "manila",
+        "hellas",
+        "redcathedral",
+        "ostia",
+        "hanami",
+        "rebirth",
+        "etchinstone",
+        "teotihuacan",
+        "worldorder",
+        "greatlibrary",
+        "mlem",
+        "bloodhunt",
+        "whitecastle",
+        "kanban",
+        "gaia",
+        "barcelona",
+        "distilled",
+        "sweetlands",
+        "barrage",
+        "greenwood",
+        "gangster",
+        "deckers",
+        "marcopolo",
+        "nusfjord",
+        "northamericanrailways",
+        "undaunted",
+        "johncompany"
+      ],
+      "saveCompatible": true,
+      "loadedState": {
+        "phase": "main",
+        "round": 2,
+        "turn": 3
+      },
+      "interaction": {
+        "previewUnchanged": true,
+        "changed": true,
+        "undo": true,
+        "ends": false
+      },
+      "menu": {
+        "title": "게임 메뉴",
+        "open": true
+      },
+      "personalErrors": []
+    }
+  },
+  "integrity": {
+    "games": {
+      "seti": {
+        "scripts": 15,
+        "unchangedDataEngineAI": 14,
+        "nativeUIUnchangedAfterRemovingBridge": true,
+        "themeBytes": 1689
+      },
+      "andromedasedge": {
+        "scripts": 14,
+        "unchangedDataEngineAI": 13,
+        "nativeUIUnchangedAfterRemovingBridge": true,
+        "themeBytes": 418
+      },
+      "shackleton": {
+        "scripts": 15,
+        "unchangedDataEngineAI": 14,
+        "nativeUIUnchangedAfterRemovingBridge": true,
+        "themeBytes": 4391
+      },
+      "nippon": {
+        "scripts": 9,
+        "unchangedDataEngineAI": 8,
+        "nativeUIUnchangedAfterRemovingBridge": true,
+        "themeBytes": 487
+      },
+      "stupormundi": {
+        "scripts": 7,
+        "unchangedDataEngineAI": 6,
+        "nativeUIUnchangedAfterRemovingBridge": true,
+        "themeBytes": 440
+      },
+      "galacticcruise": {
+        "scripts": 10,
+        "unchangedDataEngineAI": 9,
+        "nativeUIUnchangedAfterRemovingBridge": true,
+        "themeBytes": 392
+      }
+    },
+    "inlinePreserved": true
+  },
+  "features": {
+    "seti": {
+      "errors": [],
+      "ai": {
+        "human": 2,
+        "before": 4,
+        "after": 5,
+        "summary": true,
+        "items": 6,
+        "errors": []
+      },
+      "keyboard": {
+        "enter": true,
+        "escape": true,
+        "z": true
+      },
+      "saveMenu": {
+        "dialogs": [
+          "table-tools"
+        ],
+        "expanded": "true"
+      },
+      "technology": {
+        "targets": 12,
+        "slots": 4,
+        "hiddenSpecies": true
+      },
+      "discovery": {
+        "discovered": true,
+        "title": "외계 생명체 발견",
+        "art": true,
+        "errors": []
+      }
+    },
+    "andromedasedge": {
+      "errors": [],
+      "ai": {
+        "human": 0,
+        "before": 2,
+        "after": 2,
+        "summary": true,
+        "items": 1,
+        "errors": []
+      },
+      "keyboard": {
+        "enter": true,
+        "escape": true,
+        "z": true
+      },
+      "saveMenu": {
+        "dialogs": [
+          "table-tools"
+        ],
+        "expanded": "true"
+      },
+      "battle": {
+        "aiOnlyPopup": false,
+        "ownPopup": true,
+        "title": "참가한 전투 결과",
+        "errors": []
+      }
+    },
+    "shackleton": {
+      "errors": [],
+      "ai": {
+        "human": 2,
+        "before": 4,
+        "after": 5,
+        "summary": true,
+        "items": 5,
+        "errors": []
+      },
+      "keyboard": {
+        "enter": true,
+        "escape": true,
+        "z": true
+      },
+      "saveMenu": {
+        "dialogs": [
+          "table-tools"
+        ],
+        "expanded": "true"
+      }
+    },
+    "nippon": {
+      "errors": [],
+      "ai": {
+        "human": 1,
+        "before": 3,
+        "after": 4,
+        "summary": true,
+        "items": 3,
+        "errors": []
+      },
+      "keyboard": {
+        "enter": true,
+        "escape": true,
+        "z": true
+      },
+      "saveMenu": {
+        "dialogs": [
+          "table-tools"
+        ],
+        "expanded": "true"
+      }
+    },
+    "stupormundi": {
+      "errors": [],
+      "ai": {
+        "human": 0,
+        "before": 2,
+        "after": 4,
+        "summary": true,
+        "items": 6,
+        "errors": []
+      },
+      "keyboard": {
+        "enter": true,
+        "escape": true,
+        "z": true
+      },
+      "saveMenu": {
+        "dialogs": [
+          "table-tools"
+        ],
+        "expanded": "true"
+      }
+    },
+    "galacticcruise": {
+      "errors": [],
+      "ai": {
+        "human": 1,
+        "before": 3,
+        "after": 4,
+        "summary": true,
+        "items": 6,
+        "errors": []
+      },
+      "keyboard": {
+        "enter": true,
+        "escape": true,
+        "z": true
+      },
+      "saveMenu": {
+        "dialogs": [
+          "table-tools"
+        ],
+        "expanded": "true"
+      },
+      "drag": {
+        "preview": true,
+        "type": "build",
+        "errors": []
+      },
+      "click": {
+        "preview": true,
+        "type": "build",
+        "errors": []
+      }
+    }
+  },
+  "touch": {
+    "seti": {
+      "errors": [],
+      "tap": {
+        "selected": "planet:uranus",
+        "sheet": "half"
+      },
+      "pinch": "translate(-214.28571428571428 -323.42857142857144) scale(2.142857142857143)",
+      "unchanged": true,
+      "shellErrors": []
+    },
+    "andromedasedge": {
+      "errors": [],
+      "tap": {
+        "selected": "hex:0:1",
+        "sheet": "half"
+      },
+      "pinch": "translate(-214.28571428571428 -323.42857142857144) scale(2.142857142857143)",
+      "unchanged": true,
+      "shellErrors": []
+    },
+    "shackleton": {
+      "errors": [],
+      "tap": {
+        "selected": "row:row-0",
+        "sheet": "half"
+      },
+      "pinch": "translate(-214.28571428571428 -323.42857142857144) scale(2.142857142857143)",
+      "unchanged": true,
+      "shellErrors": []
+    },
+    "nippon": {
+      "errors": [],
+      "tap": {
+        "selected": "region:0",
+        "sheet": "half"
+      },
+      "pinch": "translate(-214.28571428571428 -323.42857142857144) scale(2.142857142857143)",
+      "unchanged": true,
+      "shellErrors": []
+    },
+    "stupormundi": {
+      "errors": [],
+      "tap": {
+        "selected": "city:0",
+        "sheet": "half"
+      },
+      "pinch": "translate(-214.28571428571428 -323.42857142857144) scale(2.142857142857143)",
+      "unchanged": true,
+      "shellErrors": []
+    },
+    "galacticcruise": {
+      "errors": [],
+      "tap": {
+        "selected": "location:0",
+        "sheet": "half"
+      },
+      "pinch": "translate(-214.28571428571428 -323.42857142857144) scale(2.142857142857143)",
+      "unchanged": true,
+      "shellErrors": []
+    }
+  },
+  "playthrough": {
+    "seti": {
+      "actions": 38,
+      "failures": [],
+      "errors": []
+    },
+    "andromedasedge": {
+      "actions": 50,
+      "failures": [],
+      "errors": []
+    },
+    "shackleton": {
+      "actions": 50,
+      "failures": [],
+      "errors": []
+    },
+    "nippon": {
+      "actions": 50,
+      "failures": [],
+      "errors": []
+    },
+    "stupormundi": {
+      "actions": 50,
+      "failures": [],
+      "errors": []
+    },
+    "galacticcruise": {
+      "actions": 50,
+      "failures": [],
+      "errors": []
+    }
+  },
+  "summary": {
+    "actions": 288,
+    "externalBundlesUnchanged": 30,
+    "nativeGameEntryPathsUnchanged": 2,
+    "inlineScriptsUnchanged": true,
+    "viewports": [
+      "1440×900",
+      "375×812"
+    ],
+    "allSavesCompatible": true
+  }
+}
