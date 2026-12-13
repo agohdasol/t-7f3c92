@@ -1,0 +1,26 @@
+{
+  "id": "./",
+  "name": "BOARD TABLE · 보드게임",
+  "short_name": "BOARD TABLE",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#132f33",
+  "background_color": "#132f33",
+  "icons": [
+    {
+      "src": "assets/2026-12-14-table-ui-r4/board-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/2026-12-14-table-ui-r4/board-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
