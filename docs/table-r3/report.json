@@ -1,0 +1,6942 @@
+{
+  "revision": "2026-12-13-table-ui-r3",
+  "testedAt": "2026-12-13T14:51:53.597Z",
+  "conditions": {
+    "pc": [
+      1440,
+      900
+    ],
+    "mobile": [
+      375,
+      812
+    ],
+    "touchEmulation": true,
+    "physicalDevice": false,
+    "firstAndThirdEngineCycle": true,
+    "svgFontUsesScreenCTM": true,
+    "syntheticSaves": true
+  },
+  "totals": {
+    "games": 26,
+    "sourceScreenshots": 312,
+    "comparisonImages": 52,
+    "testedAfterStates": 104,
+    "pageErrors": 0,
+    "renderErrors": 0,
+    "rawStringFindings": 0,
+    "saveRoundTrips": 104,
+    "minHTMLFont": 12,
+    "minSVGFont": 12,
+    "mobileSmallTargets": 0
+  },
+  "integrity": {
+    "games": {
+      "seti": {
+        "htmlByteIdentical": true,
+        "nativeScripts": 15,
+        "themeBytes": 12434,
+        "hash": "7b3bbd6c9533c994824f8ad622ee109334b286903b33d88dd08021a08048ba95"
+      },
+      "andromedasedge": {
+        "htmlByteIdentical": true,
+        "nativeScripts": 14,
+        "themeBytes": 12397,
+        "hash": "eb7c1f5cbd4b3df55cefeeb06637e47fea22f5956ef6f45a84696f6177549307"
+      },
+      "shackleton": {
+        "htmlByteIdentical": true,
+        "nativeScripts": 15,
+        "themeBytes": 12405,
+        "hash": "77f134051450c133293b1d267faf37babb65c47144a14263dbb8779864767f8e"
+      },
+      "nippon": {
+        "htmlByteIdentical": true,
+        "nativeScripts": 9,
+        "themeBytes": 3603,
+        "hash": "a70b7e06fd2a26c4b8024e478c1ad42d731013a9a61224e68ddcb5019f7b7148"
+      },
+      "stupormundi": {
+        "htmlByteIdentical": true,
+        "nativeScripts": 7,
+        "themeBytes": 4651,
+        "hash": "ef3ef80490ffa223f2288c1eb45d43e30ce00a7e87b15b28a34e78e621a0474d"
+      },
+      "galacticcruise": {
+        "htmlByteIdentical": true,
+        "nativeScripts": 10,
+        "themeBytes": 12377,
+        "hash": "49f3544fc1259e89582b03448fcae4a3b1bbde81dd5b627edc5a5f5de1dcd3f6"
+      },
+      "gaia": {
+        "htmlByteIdentical": true,
+        "nativeScripts": 10,
+        "themeBytes": 12370,
+        "hash": "102e4db5e36ff2956b57ef4f85678c2b577d30db73b52c4b69239c29704dddbb"
+      },
+      "container": {
+        "htmlByteIdentical": true,
+        "nativeScripts": 9,
+        "themeBytes": 4648,
+        "hash": "057d2e0e0003c6116c74ff110033deb81177ce0fa208d7403b3073eac9ce1939"
+      },
+      "redcathedral": {
+        "htmlByteIdentical": true,
+        "nativeScripts": 7,
+        "themeBytes": 3502,
+        "hash": "a9460164af3c6f93c016724211bbc7b38e68f7d9fee848712290da0cacea223a"
+      },
+      "hellas": {
+        "htmlByteIdentical": true,
+        "nativeScripts": 7,
+        "themeBytes": 3414,
+        "hash": "6d0261cd463729eff36fbffe1e9f380f7965b9711140b965277678a026bc5b6a"
+      },
+      "barcelona": {
+        "htmlByteIdentical": true,
+        "nativeScripts": 9,
+        "themeBytes": 3609,
+        "hash": "fdc22bf50bd552b1c413f1bc97e890cf411a8df1b500fef25341cd82f6e4f6df"
+      },
+      "cm": {
+        "htmlByteIdentical": true,
+        "nativeScripts": 9,
+        "themeBytes": 3495,
+        "hash": "e83c1cd19eb7d62775c6e3e0bd3d3243692c58a5835a488841f43f62a93aaa33"
+      },
+      "tkid": {
+        "htmlByteIdentical": true,
+        "nativeScripts": 9,
+        "themeBytes": 3289,
+        "hash": "d305d7a70d7ec65e8214a27176fd8c08f2f0c21eee09ec469fffee0024e79a1e"
+      },
+      "sweetlands": {
+        "htmlByteIdentical": true,
+        "nativeScripts": 11,
+        "themeBytes": 3493,
+        "hash": "2136961071b5dcf5a0a3ee4e868a8172c94bcf16bb6a66a97d5322594efb26fa"
+      },
+      "worldorder": {
+        "htmlByteIdentical": true,
+        "nativeScripts": 11,
+        "themeBytes": 3370,
+        "hash": "2364c02c8a9fc6a9babd9be219ae3ab5b5b2481acf79b1bb8311d1f29a5b80e1"
+      },
+      "ostia": {
+        "htmlByteIdentical": true,
+        "nativeScripts": 7,
+        "themeBytes": 4679,
+        "hash": "8209554623e7ac3f79a0ac810823d4ac29664bcf01c4a6b4749f484899ee29bc"
+      },
+      "greenwood": {
+        "htmlByteIdentical": true,
+        "nativeScripts": 10,
+        "themeBytes": 4797,
+        "hash": "633798bff120cfc1c22379ef3b799a2c4986c844d8b78438b5b7cceb2188acb3"
+      },
+      "teotihuacan": {
+        "htmlByteIdentical": true,
+        "nativeScripts": 10,
+        "themeBytes": 3547,
+        "hash": "b38cf48646202c7dd7fb211741bc8374119d1ac4f89518207089a235e2154b86"
+      },
+      "johncompany": {
+        "htmlByteIdentical": true,
+        "nativeScripts": 8,
+        "themeBytes": 4724,
+        "hash": "1b7ec4894ca3ee336e889bf47c7b1bb089645f34099b3edbdd48e50d282c7aeb"
+      },
+      "kanban": {
+        "htmlByteIdentical": true,
+        "nativeScripts": 10,
+        "themeBytes": 3760,
+        "hash": "6d5ca738776900d89994ed8b9301e25868a14012c50a5f6f34bfed1182153380"
+      },
+      "northamericanrailways": {
+        "htmlByteIdentical": true,
+        "nativeScripts": 9,
+        "themeBytes": 4379,
+        "hash": "652772d91ce30fece439a909b2e176d2e19e58fdef3ecc11b3b4c468f0160c2e"
+      },
+      "whitecastle": {
+        "htmlByteIdentical": true,
+        "nativeScripts": 10,
+        "themeBytes": 3475,
+        "hash": "28741f76d5c577cc3f8c482f7260fe77298e11d68f9a28a31f86ff5b7e137c79"
+      },
+      "marcopolo": {
+        "htmlByteIdentical": true,
+        "nativeScripts": 12,
+        "themeBytes": 3727,
+        "hash": "016abc370c2ec869c3e7ede0bd6ac9f0fcfd9927ec8248a813ce1f3187f01823"
+      },
+      "barrage": {
+        "htmlByteIdentical": true,
+        "nativeScripts": 14,
+        "themeBytes": 3817,
+        "hash": "f4d44c88c375872cd4512e7b84c466ee1482c2e636c2087bb4f7139f2ea0be01"
+      },
+      "manila": {
+        "htmlByteIdentical": true,
+        "nativeScripts": 7,
+        "themeBytes": 4740,
+        "hash": "7073ab71b6fa574089e7d1876aa3419869e59cf3f13aa833982b500be3b5f52c"
+      },
+      "undaunted": {
+        "htmlByteIdentical": true,
+        "nativeScripts": 8,
+        "themeBytes": 4843,
+        "hash": "d0c2ba53169187d410bef041f56e12772144c9b1ada95f3a5e166f93ffb9e2a1"
+      }
+    },
+    "forcedGuard": {
+      "checks": 13,
+      "passed": true
+    }
+  },
+  "forced": [
+    {
+      "game": "galacticcruise",
+      "processed": 1,
+      "changed": true,
+      "errors": []
+    }
+  ],
+  "regression": {
+    "six": {
+      "seti": {
+        "errors": [],
+        "ai": {
+          "human": 2,
+          "before": 4,
+          "after": 5,
+          "summary": true,
+          "items": 6,
+          "recent": 11,
+          "summaryOutsideBoard": true,
+          "badges": 2,
+          "errors": []
+        },
+        "keyboard": {
+          "enter": true,
+          "escape": true,
+          "z": true
+        },
+        "saveMenu": {
+          "dialogs": [
+            "table-tools"
+          ],
+          "expanded": "true"
+        },
+        "technology": {
+          "targets": 12,
+          "slots": 4,
+          "hiddenSpecies": true
+        },
+        "discovery": {
+          "discovered": true,
+          "title": "외계 생명체 발견",
+          "art": true,
+          "errors": []
+        }
+      },
+      "andromedasedge": {
+        "errors": [],
+        "ai": {
+          "human": 0,
+          "before": 1,
+          "after": 3,
+          "summary": true,
+          "items": 6,
+          "recent": 5,
+          "summaryOutsideBoard": true,
+          "badges": 2,
+          "errors": []
+        },
+        "keyboard": {
+          "enter": true,
+          "escape": true,
+          "z": true
+        },
+        "saveMenu": {
+          "dialogs": [
+            "table-tools"
+          ],
+          "expanded": "true"
+        },
+        "battle": {
+          "aiOnlyPopup": false,
+          "ownPopup": true,
+          "title": "참가한 전투 결과",
+          "errors": []
+        }
+      },
+      "shackleton": {
+        "errors": [],
+        "ai": {
+          "human": 2,
+          "before": 4,
+          "after": 6,
+          "summary": true,
+          "items": 6,
+          "recent": 8,
+          "summaryOutsideBoard": true,
+          "badges": 3,
+          "errors": []
+        },
+        "keyboard": {
+          "enter": true,
+          "escape": true,
+          "z": true
+        },
+        "saveMenu": {
+          "dialogs": [
+            "table-tools"
+          ],
+          "expanded": "true"
+        }
+      },
+      "nippon": {
+        "errors": [],
+        "ai": {
+          "human": 1,
+          "before": 3,
+          "after": 4,
+          "summary": true,
+          "items": 4,
+          "recent": 3,
+          "summaryOutsideBoard": true,
+          "badges": 1,
+          "errors": []
+        },
+        "keyboard": {
+          "enter": true,
+          "escape": true,
+          "z": true
+        },
+        "saveMenu": {
+          "dialogs": [
+            "table-tools"
+          ],
+          "expanded": "true"
+        }
+      },
+      "stupormundi": {
+        "errors": [],
+        "ai": {
+          "human": 0,
+          "before": 2,
+          "after": 4,
+          "summary": true,
+          "items": 6,
+          "recent": 2,
+          "summaryOutsideBoard": true,
+          "badges": 2,
+          "errors": []
+        },
+        "keyboard": {
+          "enter": true,
+          "escape": true,
+          "z": true
+        },
+        "saveMenu": {
+          "dialogs": [
+            "table-tools"
+          ],
+          "expanded": "true"
+        }
+      },
+      "galacticcruise": {
+        "errors": [],
+        "ai": {
+          "human": 1,
+          "before": 3,
+          "after": 4,
+          "summary": true,
+          "items": 6,
+          "recent": 3,
+          "summaryOutsideBoard": true,
+          "badges": 1,
+          "errors": []
+        },
+        "keyboard": {
+          "enter": true,
+          "escape": true,
+          "z": true
+        },
+        "saveMenu": {
+          "dialogs": [
+            "table-tools"
+          ],
+          "expanded": "true"
+        },
+        "drag": {
+          "preview": true,
+          "type": "build",
+          "errors": []
+        },
+        "click": {
+          "preview": true,
+          "type": "build",
+          "errors": []
+        }
+      }
+    },
+    "twenty": {
+      "gaia": {
+        "ai": {
+          "done": 8,
+          "pure": true,
+          "same": true,
+          "log": [
+            "수입 받기",
+            "광산 배치",
+            "턴 마치기",
+            "무역 스테이션 업그레이드",
+            "턴 마치기",
+            "무역 스테이션 업그레이드",
+            "턴 마치기",
+            "무역 스테이션 업그레이드"
+          ],
+          "diff": [],
+          "errors": []
+        },
+        "touch": {
+          "selected": "board:data-hex=9A0",
+          "pure": true,
+          "centerVisible": true,
+          "sheet": "half",
+          "transform": "translate(-146.27794743983185 -75.34731663685156) scale(1.7)"
+        },
+        "undo": {
+          "none": true
+        },
+        "keyboard": {
+          "enter": true,
+          "escape": true,
+          "dialog": true
+        },
+        "setup": {
+          "present": true,
+          "label": "은하에 진입하기",
+          "visible": true,
+          "box": [
+            18.5,
+            734.6875,
+            338,
+            46
+          ]
+        }
+      },
+      "container": {
+        "ai": {
+          "done": 8,
+          "pure": true,
+          "same": true,
+          "log": [
+            "공장 구입",
+            "생산",
+            "은행 경매",
+            "공장 화물 구매",
+            "공장 화물 구매",
+            "창고 구입",
+            "공장 구입",
+            "생산"
+          ],
+          "diff": [],
+          "errors": []
+        },
+        "touch": {
+          "selected": "ship:0",
+          "pure": true,
+          "centerVisible": true,
+          "sheet": "half",
+          "transform": "translate(19.625 -162.59599999999995) scale(1.7)"
+        },
+        "undo": {
+          "restored": true
+        },
+        "keyboard": {
+          "enter": true,
+          "escape": true,
+          "dialog": true
+        },
+        "setup": {
+          "present": true,
+          "label": "무역 시작하기 →",
+          "visible": true,
+          "box": [
+            18.5,
+            733.6875,
+            338,
+            47
+          ]
+        }
+      },
+      "redcathedral": {
+        "ai": {
+          "done": 8,
+          "pure": true,
+          "same": true,
+          "log": [
+            "4번 탑 1층 확보 · 공방 활성화 2루블 · 흰색 1",
+            "턴 마치기 →",
+            "5번 탑 1층 확보 · 공방 활성화 2루블 · 흰색 1",
+            "석재 +1",
+            "자원 받기 마치기",
+            "턴 마치기 →",
+            "1번 탑 1층 확보 · 공방 활성화 2루블 · 흰색 1",
+            "턴 마치기 →"
+          ],
+          "diff": [],
+          "errors": []
+        },
+        "touch": {
+          "selected": "die:0",
+          "pure": true,
+          "centerVisible": true,
+          "sheet": "half",
+          "transform": "translate(-110 80.572) scale(1.7)"
+        },
+        "undo": {
+          "restored": true
+        },
+        "keyboard": {
+          "enter": true,
+          "escape": true,
+          "dialog": true
+        },
+        "setup": {
+          "present": true,
+          "label": "다음 →",
+          "visible": true,
+          "box": [
+            18.5,
+            734.6875,
+            338,
+            46
+          ]
+        }
+      },
+      "hellas": {
+        "ai": {
+          "done": 8,
+          "pure": true,
+          "same": true,
+          "log": [
+            "집 + 광장",
+            "건설",
+            "건설",
+            "건설",
+            "건설",
+            "건설",
+            "건설",
+            "궁전 건설"
+          ],
+          "diff": [],
+          "errors": []
+        },
+        "touch": {
+          "selected": "board:data-cell=0",
+          "pure": true,
+          "centerVisible": true,
+          "sheet": "half",
+          "transform": "translate(60.13123798685237 11.72966281138801) scale(1.7)"
+        },
+        "undo": {
+          "restored": true
+        },
+        "keyboard": {
+          "enter": true,
+          "escape": true,
+          "dialog": true
+        },
+        "setup": {
+          "present": true,
+          "label": "다음 →",
+          "visible": true,
+          "box": [
+            18.5,
+            734.6875,
+            338,
+            46
+          ]
+        }
+      },
+      "barcelona": {
+        "ai": {
+          "done": 8,
+          "pure": true,
+          "same": true,
+          "log": [
+            "교차 지점 3-3",
+            "천 얻기",
+            "자갈 타일 배치하기",
+            "자갈 4-3",
+            "넓은 도로 건설하기",
+            "넓은 도로 · 대각선 4",
+            "행동 마치고 건물 건설",
+            "교차 지점 3-2"
+          ],
+          "diff": [],
+          "errors": []
+        },
+        "touch": {
+          "selected": "board:data-target-kind=node;data-target-id=0",
+          "pure": true,
+          "centerVisible": true,
+          "sheet": "half",
+          "transform": "translate(81.2876923076923 59.18076923076927) scale(1.7)"
+        },
+        "undo": {
+          "restored": true
+        },
+        "keyboard": {
+          "enter": true,
+          "escape": true,
+          "dialog": true
+        },
+        "setup": {
+          "present": true,
+          "label": "바르셀로나 건설 시작",
+          "visible": true,
+          "box": [
+            18.5,
+            734.6875,
+            338,
+            46
+          ]
+        }
+      },
+      "cm": {
+        "ai": {
+          "done": 8,
+          "pure": true,
+          "same": true,
+          "log": [
+            "순서 원반 4",
+            "순서 원반 3",
+            "초록 가문 기사 배치",
+            "붉은 가문 기사 배치",
+            "분홍 가문 기사 배치",
+            "황제 1칸 이동",
+            "예비 기사 보충",
+            "왕관 색 선택"
+          ],
+          "diff": [],
+          "errors": []
+        },
+        "touch": {
+          "selected": "board:data-reserve-color=0",
+          "pure": true,
+          "centerVisible": true,
+          "sheet": "half",
+          "transform": "translate(-76.53704545454542 -145.71500000000003) scale(1.7)"
+        },
+        "undo": {
+          "none": true
+        },
+        "keyboard": {
+          "enter": true,
+          "escape": true,
+          "dialog": true
+        },
+        "setup": {
+          "present": true,
+          "label": "제국으로 출발하기 →",
+          "visible": true,
+          "box": [
+            18.5,
+            734.6875,
+            338,
+            46
+          ]
+        }
+      },
+      "tkid": {
+        "ai": {
+          "done": 8,
+          "pure": true,
+          "same": true,
+          "log": [
+            "추종자 소집 · 랭커스터",
+            "추종자 소집 · 랭커스터",
+            "추종자 소집 · 노섬브리아",
+            "추종자 소집 · 에식스",
+            "추종자 소집 · 랭커스터",
+            "추종자 소집 · 랭커스터",
+            "추종자 소집 · 머리",
+            "추종자 소집 · 데번"
+          ],
+          "diff": [],
+          "errors": []
+        },
+        "touch": {
+          "selected": "board:data-region=moray",
+          "pure": true,
+          "centerVisible": true,
+          "sheet": "half",
+          "transform": "translate(-68.37833333333339 49.31666666666666) scale(1.7)"
+        },
+        "undo": {
+          "restored": true
+        },
+        "keyboard": {
+          "enter": true,
+          "escape": true,
+          "dialog": true
+        },
+        "setup": {
+          "present": true,
+          "label": "왕국에 입장하기 →",
+          "visible": true,
+          "box": [
+            18.5,
+            734.6875,
+            338,
+            46
+          ]
+        }
+      },
+      "sweetlands": {
+        "ai": {
+          "done": 8,
+          "pure": true,
+          "same": true,
+          "log": [
+            "산업 발전",
+            "야라 요거트 스월 버리기",
+            "마차 전진",
+            "마차 전진",
+            "34번 밀밭",
+            "도로 150",
+            "밀 수입 +1",
+            "로터스 체 능력"
+          ],
+          "diff": [],
+          "errors": []
+        },
+        "touch": {
+          "selected": "board:data-hex=0",
+          "pure": true,
+          "centerVisible": true,
+          "sheet": "half",
+          "transform": "translate(110.7008 30.690600000000032) scale(1.7)"
+        },
+        "undo": {
+          "restored": true
+        },
+        "keyboard": {
+          "enter": true,
+          "escape": true,
+          "dialog": true
+        },
+        "setup": {
+          "present": true,
+          "label": "왕국 만들기",
+          "visible": true,
+          "box": [
+            18.5,
+            734.6875,
+            338,
+            46
+          ]
+        }
+      },
+      "worldorder": {
+        "ai": {
+          "done": 8,
+          "pure": true,
+          "same": true,
+          "log": [
+            "군사 협정",
+            "이라크 기지 건설",
+            "중동·북아프리카 · 임시 영향력",
+            "새로운 동맹",
+            "벨라루스",
+            "유럽 · 임시 영향력",
+            "국제 무역",
+            "서비스 2개 수출"
+          ],
+          "diff": [],
+          "errors": []
+        },
+        "touch": {
+          "selected": "region:americas",
+          "pure": true,
+          "centerVisible": true,
+          "sheet": "half",
+          "transform": "translate(66.375 -54.91799999999998) scale(1.7)"
+        },
+        "undo": {
+          "restored": true
+        },
+        "keyboard": {
+          "enter": true,
+          "escape": true,
+          "dialog": true
+        },
+        "setup": {
+          "present": true,
+          "label": "게임 시작",
+          "visible": true,
+          "box": [
+            18.5,
+            713.671875,
+            338,
+            46
+          ]
+        }
+      },
+      "ostia": {
+        "ai": {
+          "done": 8,
+          "pure": true,
+          "same": true,
+          "log": [
+            "허가증 0 생산 → 항해",
+            "폰타 → 조선 구역",
+            "행동 마치기",
+            "허가증 0 생산 → 항해",
+            "폰타 → 조선 구역",
+            "행동 마치기",
+            "금 0 생산 → 무역",
+            "2칸 항해 · 허가증 2"
+          ],
+          "diff": [],
+          "errors": []
+        },
+        "touch": {
+          "selected": "node:ostia",
+          "pure": true,
+          "centerVisible": true,
+          "sheet": "half",
+          "transform": "translate(117.375 -26.10299999999998) scale(1.7)"
+        },
+        "undo": {
+          "restored": true
+        },
+        "keyboard": {
+          "enter": true,
+          "escape": true,
+          "dialog": true
+        },
+        "setup": {
+          "present": true,
+          "label": "다음 →",
+          "visible": true,
+          "box": [
+            18.5,
+            734.6875,
+            338,
+            46
+          ]
+        }
+      },
+      "greenwood": {
+        "ai": {
+          "done": 8,
+          "pure": true,
+          "same": true,
+          "log": [
+            "방어 봉쇄",
+            "1 오로라",
+            "section",
+            "밤그늘 엘프 버리기",
+            "힘 1칸 강화",
+            "동료 영입",
+            "한갓 영입",
+            "방어 봉쇄"
+          ],
+          "diff": [],
+          "errors": []
+        },
+        "touch": {
+          "selected": "node:start",
+          "pure": true,
+          "centerVisible": true,
+          "sheet": "half",
+          "transform": "translate(-162.5623140495868 -156.4748760330578) scale(1.7)"
+        },
+        "undo": {
+          "restored": true
+        },
+        "keyboard": {
+          "enter": true,
+          "escape": true,
+          "dialog": true
+        },
+        "setup": {
+          "present": true,
+          "label": "숲으로 출발",
+          "visible": true,
+          "box": [
+            18.5,
+            734.6875,
+            338,
+            46
+          ]
+        }
+      },
+      "teotihuacan": {
+        "ai": {
+          "done": 8,
+          "pure": true,
+          "same": true,
+          "log": [
+            "일꾼 2 → 건설",
+            "주요 행동",
+            "피라미드 1층 건설",
+            "신전 효과 순서",
+            "목재 받기",
+            "건설 마치기",
+            "일꾼 2 성장",
+            "턴 마치기"
+          ],
+          "diff": [],
+          "errors": []
+        },
+        "touch": {
+          "selected": "board:0",
+          "pure": true,
+          "centerVisible": true,
+          "sheet": "half",
+          "transform": "translate(-3.75 77.63100000000001) scale(1.7)"
+        },
+        "undo": {
+          "restored": true
+        },
+        "keyboard": {
+          "enter": true,
+          "escape": true,
+          "dialog": true
+        },
+        "setup": {
+          "present": true,
+          "label": "게임 시작 →",
+          "visible": true,
+          "box": [
+            18.5,
+            734.6875,
+            338,
+            46
+          ]
+        }
+      },
+      "johncompany": {
+        "ai": {
+          "done": 8,
+          "pure": true,
+          "same": true,
+          "log": [
+            "조선소 구입",
+            "벵골 서기 채용",
+            "조선소 구입",
+            "부채 1 추가 · 회사 잔고 +£5",
+            "회사 잔고 배분 시작",
+            "해운 책임자 · £3",
+            "봄베이 관구장 · £2",
+            "벵골 관구장 · £2"
+          ],
+          "diff": [],
+          "errors": []
+        },
+        "touch": {
+          "selected": "board:data-region=punjab",
+          "pure": true,
+          "centerVisible": true,
+          "sheet": "half",
+          "transform": "translate(73.18191563701629 70.11875000000002) scale(1.7)"
+        },
+        "undo": {
+          "none": true
+        },
+        "keyboard": {
+          "enter": true,
+          "escape": true,
+          "dialog": true
+        },
+        "setup": {
+          "present": true,
+          "label": "게임 시작",
+          "visible": true,
+          "box": [
+            18.5,
+            718.5,
+            338,
+            46
+          ]
+        }
+      },
+      "kanban": {
+        "ai": {
+          "done": 8,
+          "pure": true,
+          "same": true,
+          "log": [
+            "관리팀 · 2시프트",
+            "연구개발팀 · 3시프트",
+            "물류팀 · 3시프트",
+            "두 팀 교육",
+            "물류팀 교육",
+            "연구개발팀 교육",
+            "트럭 · 배터리",
+            "연구개발팀 교재 사용"
+          ],
+          "diff": [],
+          "errors": []
+        },
+        "touch": {
+          "selected": "station:0:0",
+          "pure": true,
+          "centerVisible": true,
+          "sheet": "half",
+          "transform": "translate(108.79 -136.6914) scale(1.7)"
+        },
+        "undo": {
+          "none": true
+        },
+        "keyboard": {
+          "enter": true,
+          "escape": true,
+          "dialog": true
+        },
+        "setup": {
+          "present": true,
+          "label": "공장에 입사하기",
+          "visible": true,
+          "box": [
+            18.5,
+            734.6875,
+            338,
+            46
+          ]
+        }
+      },
+      "northamericanrailways": {
+        "ai": {
+          "done": 8,
+          "pure": true,
+          "same": true,
+          "log": [
+            "4열 · 빨강 회사 주식 구입",
+            "2열 · 빨강 회사 주식 구입",
+            "allow",
+            "1열 · 초록 회사 주식 구입",
+            "1열 · 노랑 회사 주식 구입",
+            "4열 · 마이애미 → 빨강 회사",
+            "4열 · 털사 → 빨강 회사",
+            "4열 · 신시내티 → 초록 회사"
+          ],
+          "diff": [],
+          "errors": []
+        },
+        "touch": {
+          "selected": "shareColumn:0",
+          "pure": true,
+          "centerVisible": true,
+          "sheet": "half",
+          "transform": "translate(92.5125 69.709) scale(1.7)"
+        },
+        "undo": {
+          "none": true
+        },
+        "keyboard": {
+          "enter": true,
+          "escape": true,
+          "dialog": true
+        },
+        "setup": {
+          "present": true,
+          "label": "투자 시작",
+          "visible": true,
+          "box": [
+            18.5,
+            734.6875,
+            338,
+            46
+          ]
+        }
+      },
+      "whitecastle": {
+        "ai": {
+          "done": 8,
+          "pure": true,
+          "same": true,
+          "log": [
+            "흑색 2 · 등불 쪽 → 성 밖 1",
+            "가신",
+            "가신 1명 성문에 배치",
+            "가신 1 → 1층 1번 방",
+            "2 원하는 자원",
+            "1 식량 + 1 철",
+            "턴 마치기",
+            "흑색 4 · 등불 쪽 → 내 개인판 · 흑색"
+          ],
+          "diff": [],
+          "errors": []
+        },
+        "touch": {
+          "selected": "location:s0",
+          "pure": true,
+          "centerVisible": true,
+          "sheet": "half",
+          "transform": "translate(-21.599999999999994 -152.889) scale(1.7)"
+        },
+        "undo": {
+          "restored": true
+        },
+        "keyboard": {
+          "enter": true,
+          "escape": true,
+          "dialog": true
+        },
+        "setup": {
+          "present": true,
+          "label": "가문 준비 시작",
+          "visible": true,
+          "box": [
+            18.5,
+            734.6875,
+            338,
+            46
+          ]
+        }
+      },
+      "marcopolo": {
+        "ai": {
+          "done": 8,
+          "pure": true,
+          "same": true,
+          "log": [
+            "시장 · 비단",
+            "task",
+            "task",
+            "차례 마치기",
+            "시장 · 금",
+            "task",
+            "task",
+            "차례 마치기"
+          ],
+          "diff": [],
+          "errors": []
+        },
+        "touch": {
+          "selected": "board:data-city=venice",
+          "pure": true,
+          "centerVisible": true,
+          "sheet": "half",
+          "transform": "translate(125.51538461538465 14.828205128205184) scale(1.7)"
+        },
+        "undo": {
+          "restored": true
+        },
+        "keyboard": {
+          "enter": true,
+          "escape": true,
+          "dialog": true
+        },
+        "setup": {
+          "present": true,
+          "label": "여행 시작",
+          "visible": true,
+          "box": [
+            18.5,
+            734.6875,
+            338,
+            46
+          ]
+        }
+      },
+      "barrage": {
+        "ai": {
+          "done": 8,
+          "pure": true,
+          "same": true,
+          "log": [
+            "발전소 · 평원 1 발전소 2",
+            "발전소 · 평원 1 발전소 3",
+            "기초부 · 평원 3 아래쪽 댐",
+            "특허청",
+            "계약중개소",
+            "빨강 수의계약 02 · 발전량 9",
+            "발전소 · 평원 1 발전소 1",
+            "수자원 관리"
+          ],
+          "diff": [],
+          "errors": []
+        },
+        "touch": {
+          "selected": "board:data-source=0",
+          "pure": true,
+          "centerVisible": true,
+          "sheet": "half",
+          "transform": "translate(69.69576271186438 102.56639830508476) scale(1.7)"
+        },
+        "undo": {
+          "none": true
+        },
+        "keyboard": {
+          "enter": true,
+          "escape": true,
+          "dialog": true
+        },
+        "setup": {
+          "present": true,
+          "label": "회사 선택 시작",
+          "visible": true,
+          "box": [
+            18.5,
+            734.6875,
+            338,
+            46
+          ]
+        }
+      },
+      "manila": {
+        "ai": {
+          "done": 8,
+          "pure": true,
+          "same": true,
+          "log": [
+            "bid",
+            "bid",
+            "bid",
+            "bid",
+            "bid",
+            "bid",
+            "bid",
+            "bid"
+          ],
+          "diff": [],
+          "errors": []
+        },
+        "touch": {
+          "selected": "board:data-slot=port:0",
+          "pure": true,
+          "centerVisible": true,
+          "sheet": "half",
+          "transform": "translate(79.2578125 -24.451874999999973) scale(1.7)"
+        },
+        "undo": {
+          "none": true
+        },
+        "keyboard": {
+          "enter": true,
+          "escape": true,
+          "dialog": true
+        },
+        "setup": {
+          "present": true,
+          "label": "마닐라로 출발하기 →",
+          "visible": true,
+          "box": [
+            18.5,
+            734.6875,
+            338,
+            46
+          ]
+        }
+      },
+      "undaunted": {
+        "ai": {
+          "done": 8,
+          "pure": true,
+          "same": true,
+          "log": [
+            "정찰병 B · 주도권 6",
+            "정찰병 B · 주도권 6",
+            "분대장 A · 증원 2",
+            "소총수 A 증원 → 버린 카드",
+            "소총수 A 증원 → 버린 카드",
+            "분대장 B · 증원 2",
+            "소총수 B 증원 → 버린 카드",
+            "소총수 B 증원 → 버린 카드"
+          ],
+          "diff": [],
+          "errors": []
+        },
+        "touch": {
+          "selected": "board:data-map-unit=0:SB",
+          "pure": true,
+          "centerVisible": true,
+          "sheet": "half",
+          "transform": "translate(-89.49223056994822 -48.72261865284975) scale(1.7)"
+        },
+        "undo": {
+          "none": true
+        },
+        "keyboard": {
+          "enter": true,
+          "escape": true,
+          "dialog": true
+        },
+        "setup": {
+          "present": true,
+          "label": "작전 시작",
+          "visible": true,
+          "box": [
+            18.5,
+            734.6875,
+            338,
+            46
+          ]
+        }
+      }
+    }
+  },
+  "games": {
+    "seti": {
+      "title": "세티",
+      "setup": {
+        "pc": {
+          "present": true,
+          "buttons": [
+            {
+              "text": "게임 시작",
+              "visible": true,
+              "size": [
+                758,
+                46
+              ]
+            }
+          ],
+          "minFont": 12,
+          "startVisible": true
+        },
+        "mobile": {
+          "present": true,
+          "buttons": [
+            {
+              "text": "게임 시작",
+              "visible": true,
+              "size": [
+                338,
+                46
+              ]
+            }
+          ],
+          "minFont": 12,
+          "startVisible": true
+        }
+      },
+      "first": {
+        "pc": {
+          "W": 1440,
+          "H": 900,
+          "scrollH": 900,
+          "scrollW": 1440,
+          "svgTextNodes": 53,
+          "minSVGFont": 12,
+          "svgUnder11": 0,
+          "textNodes": 193,
+          "minFont": 12,
+          "p10Font": 12,
+          "under12": 0,
+          "buttons": 72,
+          "smallTargetsPct": 18,
+          "graphicTopPct": 34,
+          "graphics": 66,
+          "overlays": [],
+          "tabs": 0,
+          "dialogs": 0,
+          "imgs": 0,
+          "bodyBg": "rgb(7, 27, 43)",
+          "font": "system-ui, \"Malgun Gothic\", sans-serif",
+          "textLen": 1531,
+          "mainRegions": [],
+          "commonTabs": [],
+          "sidebar": false,
+          "title": "2R · 플레이어 1 | 주요 행동 1개와 보조 행동 | 라운드 2 | 8 | 3 | 4 | 5 | 0 | 1 | ? | 상대 매트 | ▲ 플레이어",
+          "audit": [],
+          "shellErrors": [],
+          "models": 77,
+          "saveCompatible": true
+        },
+        "mobile": {
+          "W": 375,
+          "H": 812,
+          "scrollH": 812,
+          "scrollW": 375,
+          "svgTextNodes": 19,
+          "minSVGFont": 12,
+          "svgUnder11": 0,
+          "textNodes": 46,
+          "minFont": 12,
+          "p10Font": 12,
+          "under12": 0,
+          "buttons": 37,
+          "smallTargetsPct": 0,
+          "graphicTopPct": 67,
+          "graphics": 11,
+          "overlays": [],
+          "tabs": 0,
+          "dialogs": 0,
+          "imgs": 0,
+          "bodyBg": "rgb(7, 27, 43)",
+          "font": "system-ui, \"Malgun Gothic\", sans-serif",
+          "textLen": 272,
+          "mainRegions": [],
+          "commonTabs": [],
+          "sidebar": false,
+          "title": "2R · 플레이어 1 | 주요 행동 1개와 보조 행동 | 8 | 3 | 4 | 5 | 0 | 1 | ? | 태양계 · 8개 별 구역 | − | 전체",
+          "audit": [],
+          "shellErrors": [],
+          "models": 77,
+          "saveCompatible": true
+        }
+      },
+      "third": {
+        "pc": {
+          "W": 1440,
+          "H": 900,
+          "scrollH": 900,
+          "scrollW": 1440,
+          "svgTextNodes": 54,
+          "minSVGFont": 12,
+          "svgUnder11": 0,
+          "textNodes": 179,
+          "minFont": 12,
+          "p10Font": 12,
+          "under12": 0,
+          "buttons": 72,
+          "smallTargetsPct": 19,
+          "graphicTopPct": 34,
+          "graphics": 56,
+          "overlays": [],
+          "tabs": 0,
+          "dialogs": 0,
+          "imgs": 0,
+          "bodyBg": "rgb(7, 27, 43)",
+          "font": "system-ui, \"Malgun Gothic\", sans-serif",
+          "textLen": 1335,
+          "mainRegions": [],
+          "commonTabs": [],
+          "sidebar": false,
+          "title": "3R · 플레이어 2 | 주요 행동 1개와 보조 행동 | 라운드 3 | 12 | 4 | 3 | 3 | 2 | 0 | ? | 상대 매트 | ● 플레이",
+          "audit": [],
+          "shellErrors": [],
+          "models": 76,
+          "saveCompatible": true
+        },
+        "mobile": {
+          "W": 375,
+          "H": 812,
+          "scrollH": 812,
+          "scrollW": 375,
+          "svgTextNodes": 21,
+          "minSVGFont": 12,
+          "svgUnder11": 0,
+          "textNodes": 47,
+          "minFont": 12,
+          "p10Font": 12,
+          "under12": 0,
+          "buttons": 38,
+          "smallTargetsPct": 0,
+          "graphicTopPct": 67,
+          "graphics": 11,
+          "overlays": [],
+          "tabs": 0,
+          "dialogs": 0,
+          "imgs": 0,
+          "bodyBg": "rgb(7, 27, 43)",
+          "font": "system-ui, \"Malgun Gothic\", sans-serif",
+          "textLen": 275,
+          "mainRegions": [],
+          "commonTabs": [],
+          "sidebar": false,
+          "title": "3R · 플레이어 2 | 주요 행동 1개와 보조 행동 | 12 | 4 | 3 | 3 | 2 | 0 | ? | 태양계 · 8개 별 구역 | − | 전",
+          "audit": [],
+          "shellErrors": [],
+          "models": 76,
+          "saveCompatible": true
+        }
+      },
+      "features": {
+        "errors": [],
+        "help": {
+          "open": true,
+          "pure": true,
+          "title": "구성물 도움말"
+        },
+        "longPress": {
+          "open": true,
+          "pure": true
+        },
+        "choices": {
+          "topCount": 12,
+          "hasGrouping": true
+        },
+        "preview": {
+          "present": true,
+          "pure": true,
+          "compare": true,
+          "canPlay": true
+        },
+        "zoom": {
+          "stored": 1.5,
+          "transform": null
+        },
+        "duo": true,
+        "duoVisible": true,
+        "cardsPrivate": {
+          "ownerOnly": true,
+          "publicRank": true
+        },
+        "shellErrors": []
+      },
+      "privacy": {
+        "summaryMasked": true,
+        "detailMasked": true,
+        "keyboard": true,
+        "menus": 1
+      }
+    },
+    "andromedasedge": {
+      "title": "안드로메다 엣지",
+      "setup": {
+        "pc": {
+          "present": true,
+          "buttons": [
+            {
+              "text": "게임 시작",
+              "visible": true,
+              "size": [
+                758,
+                46
+              ]
+            }
+          ],
+          "minFont": 12,
+          "startVisible": true
+        },
+        "mobile": {
+          "present": true,
+          "buttons": [
+            {
+              "text": "게임 시작",
+              "visible": true,
+              "size": [
+                338,
+                46
+              ]
+            }
+          ],
+          "minFont": 12,
+          "startVisible": true
+        }
+      },
+      "first": {
+        "pc": {
+          "W": 1440,
+          "H": 900,
+          "scrollH": 900,
+          "scrollW": 1440,
+          "svgTextNodes": 71,
+          "minSVGFont": 12,
+          "svgUnder11": 0,
+          "textNodes": 218,
+          "minFont": 12,
+          "p10Font": 12,
+          "under12": 0,
+          "buttons": 71,
+          "smallTargetsPct": 13,
+          "graphicTopPct": 27,
+          "graphics": 78,
+          "overlays": [],
+          "tabs": 0,
+          "dialogs": 0,
+          "imgs": 0,
+          "bodyBg": "rgb(22, 14, 41)",
+          "font": "system-ui, \"Malgun Gothic\", sans-serif",
+          "textLen": 1625,
+          "mainRegions": [],
+          "commonTabs": [],
+          "sidebar": false,
+          "title": "이벤트 0/4 · 플레이어 1 | 발사 또는 정거장 복귀 | 이벤트 0 / 4 | 이벤트 0/4 · 50점 | 1 | 3 | 1 | ",
+          "audit": [],
+          "shellErrors": [],
+          "models": 52,
+          "saveCompatible": true
+        },
+        "mobile": {
+          "W": 375,
+          "H": 812,
+          "scrollH": 812,
+          "scrollW": 375,
+          "svgTextNodes": 57,
+          "minSVGFont": 12,
+          "svgUnder11": 0,
+          "textNodes": 83,
+          "minFont": 12,
+          "p10Font": 12,
+          "under12": 0,
+          "buttons": 47,
+          "smallTargetsPct": 0,
+          "graphicTopPct": 67,
+          "graphics": 12,
+          "overlays": [],
+          "tabs": 0,
+          "dialogs": 0,
+          "imgs": 0,
+          "bodyBg": "rgb(22, 14, 41)",
+          "font": "system-ui, \"Malgun Gothic\", sans-serif",
+          "textLen": 285,
+          "mainRegions": [],
+          "commonTabs": [],
+          "sidebar": false,
+          "title": "이벤트 0/4 · 플레이어 1 | 발사 또는 정거장 복귀 | 1 | 3 | 1 | 1 | 1 | 0 | 1 | ? | 성운 지도 · 행성·동맹 ",
+          "audit": [],
+          "shellErrors": [],
+          "models": 52,
+          "saveCompatible": true
+        }
+      },
+      "third": {
+        "pc": {
+          "W": 1440,
+          "H": 900,
+          "scrollH": 900,
+          "scrollW": 1440,
+          "svgTextNodes": 80,
+          "minSVGFont": 12,
+          "svgUnder11": 0,
+          "textNodes": 260,
+          "minFont": 12,
+          "p10Font": 12,
+          "under12": 0,
+          "buttons": 75,
+          "smallTargetsPct": 19,
+          "graphicTopPct": 27,
+          "graphics": 80,
+          "overlays": [
+            742,
+            61
+          ],
+          "tabs": 0,
+          "dialogs": 1,
+          "imgs": 0,
+          "bodyBg": "rgb(22, 14, 41)",
+          "font": "system-ui, \"Malgun Gothic\", sans-serif",
+          "textLen": 1833,
+          "mainRegions": [],
+          "commonTabs": [],
+          "sidebar": false,
+          "title": "이벤트 0/4 · 플레이어 1 | 발사 또는 정거장 복귀 | 이벤트 0 / 4 | 이벤트 0/4 · 50점 | 23 | 0 | 2",
+          "audit": [],
+          "shellErrors": [],
+          "models": 54,
+          "saveCompatible": true
+        },
+        "mobile": {
+          "W": 375,
+          "H": 812,
+          "scrollH": 812,
+          "scrollW": 375,
+          "svgTextNodes": 62,
+          "minSVGFont": 12,
+          "svgUnder11": 0,
+          "textNodes": 112,
+          "minFont": 12,
+          "p10Font": 12,
+          "under12": 0,
+          "buttons": 46,
+          "smallTargetsPct": 0,
+          "graphicTopPct": 67,
+          "graphics": 33,
+          "overlays": [
+            291,
+            61
+          ],
+          "tabs": 0,
+          "dialogs": 1,
+          "imgs": 0,
+          "bodyBg": "rgb(22, 14, 41)",
+          "font": "system-ui, \"Malgun Gothic\", sans-serif",
+          "textLen": 445,
+          "mainRegions": [],
+          "commonTabs": [],
+          "sidebar": false,
+          "title": "이벤트 0/4 · 플레이어 1 | 발사 또는 정거장 복귀 | 23 | 0 | 2 | 3 | 0 | 1 | 4 | ? | 성운 지도 · 행성·동맹",
+          "audit": [],
+          "shellErrors": [],
+          "models": 54,
+          "saveCompatible": true
+        }
+      },
+      "features": {
+        "errors": [],
+        "help": {
+          "open": true,
+          "pure": true,
+          "title": "구성물 도움말"
+        },
+        "longPress": {
+          "open": true,
+          "pure": true
+        },
+        "choices": {
+          "topCount": 17,
+          "hasGrouping": true
+        },
+        "preview": {
+          "present": true,
+          "pure": true,
+          "compare": true,
+          "canPlay": true
+        },
+        "zoom": {
+          "stored": 1.5,
+          "transform": null
+        },
+        "duo": true,
+        "duoVisible": true,
+        "cardsPrivate": {
+          "ownerOnly": true,
+          "publicRank": true
+        },
+        "shellErrors": []
+      },
+      "privacy": {
+        "summaryMasked": true,
+        "detailMasked": true,
+        "keyboard": true,
+        "menus": 1
+      }
+    },
+    "shackleton": {
+      "title": "섀클턴 베이스",
+      "setup": {
+        "pc": {
+          "present": true,
+          "buttons": [
+            {
+              "text": "달 기지 건설 시작",
+              "visible": true,
+              "size": [
+                758,
+                46
+              ]
+            }
+          ],
+          "minFont": 12,
+          "startVisible": true
+        },
+        "mobile": {
+          "present": true,
+          "buttons": [
+            {
+              "text": "달 기지 건설 시작",
+              "visible": true,
+              "size": [
+                338,
+                46
+              ]
+            }
+          ],
+          "minFont": 12,
+          "startVisible": true
+        }
+      },
+      "first": {
+        "pc": {
+          "W": 1440,
+          "H": 900,
+          "scrollH": 900,
+          "scrollW": 1440,
+          "svgTextNodes": 74,
+          "minSVGFont": 12,
+          "svgUnder11": 0,
+          "textNodes": 180,
+          "minFont": 12,
+          "p10Font": 12,
+          "under12": 0,
+          "buttons": 86,
+          "smallTargetsPct": 6,
+          "graphicTopPct": 27,
+          "graphics": 41,
+          "overlays": [],
+          "tabs": 0,
+          "dialogs": 0,
+          "imgs": 0,
+          "bodyBg": "rgb(17, 29, 40)",
+          "font": "system-ui, \"Malgun Gothic\", sans-serif",
+          "textLen": 1649,
+          "mainRegions": [],
+          "commonTabs": [],
+          "sidebar": false,
+          "title": "1R · 플레이어 1 | 주요 행동 · 우주 작업자 1명 투입 | 라운드 1 | 0 | 8 | 1 | 1 | 0 | 6 | ? | 상대 매트 | ▲",
+          "audit": [],
+          "shellErrors": [],
+          "models": 66,
+          "saveCompatible": true
+        },
+        "mobile": {
+          "W": 375,
+          "H": 812,
+          "scrollH": 812,
+          "scrollW": 375,
+          "svgTextNodes": 51,
+          "minSVGFont": 12,
+          "svgUnder11": 0,
+          "textNodes": 76,
+          "minFont": 12,
+          "p10Font": 12,
+          "under12": 0,
+          "buttons": 66,
+          "smallTargetsPct": 0,
+          "graphicTopPct": 67,
+          "graphics": 11,
+          "overlays": [],
+          "tabs": 0,
+          "dialogs": 0,
+          "imgs": 0,
+          "bodyBg": "rgb(17, 29, 40)",
+          "font": "system-ui, \"Malgun Gothic\", sans-serif",
+          "textLen": 268,
+          "mainRegions": [],
+          "commonTabs": [],
+          "sidebar": false,
+          "title": "1R · 플레이어 1 | 주요 행동 · 우주 작업자 1명 투입 | 0 | 8 | 1 | 1 | 0 | 6 | ? | 크레이터 · 공용 에너지",
+          "audit": [],
+          "shellErrors": [],
+          "models": 66,
+          "saveCompatible": true
+        }
+      },
+      "third": {
+        "pc": {
+          "W": 1440,
+          "H": 900,
+          "scrollH": 900,
+          "scrollW": 1440,
+          "svgTextNodes": 82,
+          "minSVGFont": 12,
+          "svgUnder11": 0,
+          "textNodes": 203,
+          "minFont": 12,
+          "p10Font": 12,
+          "under12": 0,
+          "buttons": 86,
+          "smallTargetsPct": 3,
+          "graphicTopPct": 27,
+          "graphics": 56,
+          "overlays": [],
+          "tabs": 0,
+          "dialogs": 0,
+          "imgs": 0,
+          "bodyBg": "rgb(17, 29, 40)",
+          "font": "system-ui, \"Malgun Gothic\", sans-serif",
+          "textLen": 1772,
+          "mainRegions": [],
+          "commonTabs": [],
+          "sidebar": false,
+          "title": "3R · 플레이어 3 | 우주선 선택 · 역순 진행 | 라운드 3 | 24 | 0 | 2 | 0 | 11 | 0 | ? | 상대 매트 | ● 플레이",
+          "audit": [],
+          "shellErrors": [],
+          "models": 68,
+          "saveCompatible": true
+        },
+        "mobile": {
+          "W": 375,
+          "H": 812,
+          "scrollH": 812,
+          "scrollW": 375,
+          "svgTextNodes": 59,
+          "minSVGFont": 12,
+          "svgUnder11": 0,
+          "textNodes": 82,
+          "minFont": 12,
+          "p10Font": 12,
+          "under12": 0,
+          "buttons": 64,
+          "smallTargetsPct": 0,
+          "graphicTopPct": 67,
+          "graphics": 11,
+          "overlays": [],
+          "tabs": 0,
+          "dialogs": 0,
+          "imgs": 0,
+          "bodyBg": "rgb(17, 29, 40)",
+          "font": "system-ui, \"Malgun Gothic\", sans-serif",
+          "textLen": 256,
+          "mainRegions": [],
+          "commonTabs": [],
+          "sidebar": false,
+          "title": "3R · 플레이어 3 | 우주선 선택 · 역순 진행 | 24 | 0 | 2 | 0 | 11 | 0 | ? | 크레이터 · 공용 에너지 5/9",
+          "audit": [],
+          "shellErrors": [],
+          "models": 68,
+          "saveCompatible": true
+        }
+      },
+      "features": {
+        "errors": [],
+        "help": {
+          "open": true,
+          "pure": true,
+          "title": "구성물 도움말"
+        },
+        "longPress": {
+          "open": true,
+          "pure": true
+        },
+        "choices": {
+          "topCount": 24,
+          "hasGrouping": false
+        },
+        "preview": {
+          "present": true,
+          "pure": true,
+          "compare": true,
+          "canPlay": true
+        },
+        "zoom": {
+          "stored": 1.5,
+          "transform": null
+        },
+        "duo": true,
+        "duoVisible": true,
+        "cardsPrivate": {
+          "ownerOnly": true,
+          "publicRank": true
+        },
+        "shellErrors": []
+      },
+      "privacy": {
+        "summaryMasked": true,
+        "detailMasked": true,
+        "keyboard": true,
+        "menus": 1
+      }
+    },
+    "nippon": {
+      "title": "니폰: 자이바츠",
+      "setup": {
+        "pc": {
+          "present": true,
+          "buttons": [
+            {
+              "text": "자이바츠 설립",
+              "visible": true,
+              "size": [
+                758,
+                46
+              ]
+            }
+          ],
+          "minFont": 12,
+          "startVisible": true
+        },
+        "mobile": {
+          "present": true,
+          "buttons": [
+            {
+              "text": "자이바츠 설립",
+              "visible": true,
+              "size": [
+                338,
+                46
+              ]
+            }
+          ],
+          "minFont": 12,
+          "startVisible": true
+        }
+      },
+      "first": {
+        "pc": {
+          "W": 1440,
+          "H": 900,
+          "scrollH": 900,
+          "scrollW": 1440,
+          "svgTextNodes": 50,
+          "minSVGFont": 12,
+          "svgUnder11": 0,
+          "textNodes": 149,
+          "minFont": 12,
+          "p10Font": 12,
+          "under12": 0,
+          "buttons": 57,
+          "smallTargetsPct": 25,
+          "graphicTopPct": 34,
+          "graphics": 38,
+          "overlays": [],
+          "tabs": 0,
+          "dialogs": 0,
+          "imgs": 0,
+          "bodyBg": "rgb(236, 226, 200)",
+          "font": "system-ui, \"Malgun Gothic\", sans-serif",
+          "textLen": 874,
+          "mainRegions": [],
+          "commonTabs": [],
+          "sidebar": false,
+          "title": "1R · 플레이어 1 | 노동자를 고용해 행동하거나 결산하세요 | 라운드 1 | 7 | 9 | 2 | 0 | 1 | 0 | ? | 상대 매트 | ▲",
+          "audit": [],
+          "shellErrors": [],
+          "models": 37,
+          "saveCompatible": true
+        },
+        "mobile": {
+          "W": 375,
+          "H": 812,
+          "scrollH": 812,
+          "scrollW": 375,
+          "svgTextNodes": 8,
+          "minSVGFont": 12,
+          "svgUnder11": 0,
+          "textNodes": 33,
+          "minFont": 12,
+          "p10Font": 12,
+          "under12": 0,
+          "buttons": 22,
+          "smallTargetsPct": 0,
+          "graphicTopPct": 67,
+          "graphics": 11,
+          "overlays": [],
+          "tabs": 0,
+          "dialogs": 0,
+          "imgs": 0,
+          "bodyBg": "rgb(236, 226, 200)",
+          "font": "system-ui, \"Malgun Gothic\", sans-serif",
+          "textLen": 196,
+          "mainRegions": [],
+          "commonTabs": [],
+          "sidebar": false,
+          "title": "1R · 플레이어 1 | 노동자를 고용해 행동하거나 결산하세요 | 7 | 9 | 2 | 0 | 1 | 0 | ? | 일본 산업 지도 · 1시",
+          "audit": [],
+          "shellErrors": [],
+          "models": 37,
+          "saveCompatible": true
+        }
+      },
+      "third": {
+        "pc": {
+          "W": 1440,
+          "H": 900,
+          "scrollH": 900,
+          "scrollW": 1440,
+          "svgTextNodes": 54,
+          "minSVGFont": 12,
+          "svgUnder11": 0,
+          "textNodes": 177,
+          "minFont": 12,
+          "p10Font": 12,
+          "under12": 0,
+          "buttons": 51,
+          "smallTargetsPct": 27,
+          "graphicTopPct": 34,
+          "graphics": 53,
+          "overlays": [
+            428,
+            61
+          ],
+          "tabs": 0,
+          "dialogs": 1,
+          "imgs": 0,
+          "bodyBg": "rgb(236, 226, 200)",
+          "font": "system-ui, \"Malgun Gothic\", sans-serif",
+          "textLen": 996,
+          "mainRegions": [],
+          "commonTabs": [],
+          "sidebar": false,
+          "title": "3R · 플레이어 1 | 노동자를 고용해 행동하거나 결산하세요 | 라운드 3 | 25 | 1 | 0 | 2 | 2 | 5 | ? | 상대 매트 | ",
+          "audit": [],
+          "shellErrors": [],
+          "models": 29,
+          "saveCompatible": true
+        },
+        "mobile": {
+          "W": 375,
+          "H": 812,
+          "scrollH": 812,
+          "scrollW": 375,
+          "svgTextNodes": 10,
+          "minSVGFont": 12,
+          "svgUnder11": 0,
+          "textNodes": 35,
+          "minFont": 12,
+          "p10Font": 12,
+          "under12": 0,
+          "buttons": 22,
+          "smallTargetsPct": 0,
+          "graphicTopPct": 67,
+          "graphics": 11,
+          "overlays": [],
+          "tabs": 0,
+          "dialogs": 0,
+          "imgs": 0,
+          "bodyBg": "rgb(236, 226, 200)",
+          "font": "system-ui, \"Malgun Gothic\", sans-serif",
+          "textLen": 210,
+          "mainRegions": [],
+          "commonTabs": [],
+          "sidebar": false,
+          "title": "3R · 플레이어 1 | 노동자를 고용해 행동하거나 결산하세요 | 25 | 1 | 0 | 2 | 2 | 5 | ? | 일본 산업 지도 · 3",
+          "audit": [],
+          "shellErrors": [],
+          "models": 29,
+          "saveCompatible": true
+        }
+      },
+      "features": {
+        "errors": [],
+        "help": {
+          "open": true,
+          "pure": true,
+          "title": "구성물 도움말"
+        },
+        "longPress": {
+          "open": true,
+          "pure": true
+        },
+        "choices": {
+          "topCount": 3,
+          "hasGrouping": true
+        },
+        "preview": {
+          "present": true,
+          "pure": true,
+          "compare": true,
+          "canPlay": true
+        },
+        "zoom": {
+          "stored": 1.5,
+          "transform": null
+        },
+        "duo": true,
+        "duoVisible": true,
+        "cardsPrivate": {
+          "ownerOnly": true,
+          "publicRank": true
+        },
+        "shellErrors": []
+      },
+      "privacy": {
+        "summaryMasked": true,
+        "detailMasked": true,
+        "keyboard": true,
+        "menus": 1
+      }
+    },
+    "stupormundi": {
+      "title": "스투포르 문디",
+      "setup": {
+        "pc": {
+          "present": true,
+          "buttons": [
+            {
+              "text": "게임 시작 →",
+              "visible": true,
+              "size": [
+                758,
+                46
+              ]
+            }
+          ],
+          "minFont": 12,
+          "startVisible": true
+        },
+        "mobile": {
+          "present": true,
+          "buttons": [
+            {
+              "text": "게임 시작 →",
+              "visible": true,
+              "size": [
+                338,
+                46
+              ]
+            }
+          ],
+          "minFont": 12,
+          "startVisible": true
+        }
+      },
+      "first": {
+        "pc": {
+          "W": 1440,
+          "H": 900,
+          "scrollH": 900,
+          "scrollW": 1440,
+          "svgTextNodes": 69,
+          "minSVGFont": 12,
+          "svgUnder11": 0,
+          "textNodes": 162,
+          "minFont": 12,
+          "p10Font": 12,
+          "under12": 0,
+          "buttons": 49,
+          "smallTargetsPct": 8,
+          "graphicTopPct": 34,
+          "graphics": 31,
+          "overlays": [],
+          "tabs": 0,
+          "dialogs": 0,
+          "imgs": 0,
+          "bodyBg": "rgb(217, 228, 223)",
+          "font": "system-ui, \"Malgun Gothic\", sans-serif",
+          "textLen": 942,
+          "mainRegions": [],
+          "commonTabs": [],
+          "sidebar": false,
+          "title": "1R · 플레이어 1 | 항해와 성 운영 | 라운드 1 | 6 | 1 | 1 | 0 | ? | 상대 매트 | ▲ 플레이어 2 ·  | 0 |  | 손패",
+          "audit": [],
+          "shellErrors": [],
+          "models": 28,
+          "saveCompatible": true
+        },
+        "mobile": {
+          "W": 375,
+          "H": 812,
+          "scrollH": 812,
+          "scrollW": 375,
+          "svgTextNodes": 22,
+          "minSVGFont": 12,
+          "svgUnder11": 0,
+          "textNodes": 44,
+          "minFont": 12,
+          "p10Font": 12,
+          "under12": 0,
+          "buttons": 23,
+          "smallTargetsPct": 0,
+          "graphicTopPct": 67,
+          "graphics": 9,
+          "overlays": [],
+          "tabs": 0,
+          "dialogs": 0,
+          "imgs": 0,
+          "bodyBg": "rgb(217, 228, 223)",
+          "font": "system-ui, \"Malgun Gothic\", sans-serif",
+          "textLen": 208,
+          "mainRegions": [],
+          "commonTabs": [],
+          "sidebar": false,
+          "title": "1R · 플레이어 1 | 항해와 성 운영 | 6 | 1 | 1 | 0 | ? | 지중해 · 시계 방향 항해 | − | 전체 | + | 로마 | 판매 4",
+          "audit": [],
+          "shellErrors": [],
+          "models": 28,
+          "saveCompatible": true
+        }
+      },
+      "third": {
+        "pc": {
+          "W": 1440,
+          "H": 900,
+          "scrollH": 900,
+          "scrollW": 1440,
+          "svgTextNodes": 74,
+          "minSVGFont": 12,
+          "svgUnder11": 0,
+          "textNodes": 180,
+          "minFont": 12,
+          "p10Font": 12,
+          "under12": 0,
+          "buttons": 48,
+          "smallTargetsPct": 10,
+          "graphicTopPct": 34,
+          "graphics": 44,
+          "overlays": [
+            264,
+            61
+          ],
+          "tabs": 0,
+          "dialogs": 1,
+          "imgs": 0,
+          "bodyBg": "rgb(217, 228, 223)",
+          "font": "system-ui, \"Malgun Gothic\", sans-serif",
+          "textLen": 1085,
+          "mainRegions": [],
+          "commonTabs": [],
+          "sidebar": false,
+          "title": "3R · 플레이어 1 | 항해와 성 운영 | 라운드 3 | 0 | 2 | 1 | 7 | ? | 상대 매트 | ▲ 플레이어 2 ·  | 3 |  | 손패",
+          "audit": [],
+          "shellErrors": [],
+          "models": 29,
+          "saveCompatible": true
+        },
+        "mobile": {
+          "W": 375,
+          "H": 812,
+          "scrollH": 812,
+          "scrollW": 375,
+          "svgTextNodes": 22,
+          "minSVGFont": 12,
+          "svgUnder11": 0,
+          "textNodes": 45,
+          "minFont": 12,
+          "p10Font": 12,
+          "under12": 0,
+          "buttons": 24,
+          "smallTargetsPct": 0,
+          "graphicTopPct": 67,
+          "graphics": 9,
+          "overlays": [],
+          "tabs": 0,
+          "dialogs": 0,
+          "imgs": 0,
+          "bodyBg": "rgb(217, 228, 223)",
+          "font": "system-ui, \"Malgun Gothic\", sans-serif",
+          "textLen": 237,
+          "mainRegions": [],
+          "commonTabs": [],
+          "sidebar": false,
+          "title": "3R · 플레이어 1 | 항해와 성 운영 | 0 | 2 | 1 | 7 | ? | 지중해 · 시계 방향 항해 | − | 전체 | + | 로마 | 판매 4",
+          "audit": [],
+          "shellErrors": [],
+          "models": 29,
+          "saveCompatible": true
+        }
+      },
+      "features": {
+        "errors": [],
+        "help": {
+          "open": true,
+          "pure": true,
+          "title": "구성물 도움말"
+        },
+        "longPress": {
+          "open": true,
+          "pure": true
+        },
+        "choices": {
+          "topCount": 6,
+          "hasGrouping": false
+        },
+        "preview": {
+          "present": true,
+          "pure": true,
+          "compare": true,
+          "canPlay": true
+        },
+        "zoom": {
+          "stored": 1.5,
+          "transform": null
+        },
+        "duo": true,
+        "duoVisible": true,
+        "cardsPrivate": {
+          "ownerOnly": true,
+          "publicRank": true
+        },
+        "shellErrors": []
+      },
+      "privacy": {
+        "summaryMasked": true,
+        "detailMasked": true,
+        "keyboard": true,
+        "menus": 1
+      }
+    },
+    "galacticcruise": {
+      "title": "갤럭틱 크루즈",
+      "setup": {
+        "pc": {
+          "present": true,
+          "buttons": [
+            {
+              "text": "크루즈 회사 설립",
+              "visible": true,
+              "size": [
+                758,
+                46
+              ]
+            }
+          ],
+          "minFont": 12,
+          "startVisible": true
+        },
+        "mobile": {
+          "present": true,
+          "buttons": [
+            {
+              "text": "크루즈 회사 설립",
+              "visible": true,
+              "size": [
+                338,
+                46
+              ]
+            }
+          ],
+          "minFont": 12,
+          "startVisible": true
+        }
+      },
+      "first": {
+        "pc": {
+          "W": 1440,
+          "H": 900,
+          "scrollH": 900,
+          "scrollW": 1440,
+          "svgTextNodes": 69,
+          "minSVGFont": 12,
+          "svgUnder11": 0,
+          "textNodes": 183,
+          "minFont": 12,
+          "p10Font": 12,
+          "under12": 0,
+          "buttons": 48,
+          "smallTargetsPct": 19,
+          "graphicTopPct": 34,
+          "graphics": 54,
+          "overlays": [],
+          "tabs": 0,
+          "dialogs": 0,
+          "imgs": 0,
+          "bodyBg": "rgb(16, 39, 44)",
+          "font": "system-ui, \"Malgun Gothic\", sans-serif",
+          "textLen": 1481,
+          "mainRegions": [],
+          "commonTabs": [],
+          "sidebar": false,
+          "title": "1R · 플레이어 1 | 배치 · 발사 · 회의 중 선택 | 라운드 1 | 5 | 10 | 2 | 1/2 | 1/3 | 1/2 | 1 | ? | 상",
+          "audit": [],
+          "shellErrors": [],
+          "models": 30,
+          "saveCompatible": true
+        },
+        "mobile": {
+          "W": 375,
+          "H": 812,
+          "scrollH": 812,
+          "scrollW": 375,
+          "svgTextNodes": 44,
+          "minSVGFont": 12,
+          "svgUnder11": 0,
+          "textNodes": 78,
+          "minFont": 12,
+          "p10Font": 12,
+          "under12": 0,
+          "buttons": 30,
+          "smallTargetsPct": 0,
+          "graphicTopPct": 67,
+          "graphics": 14,
+          "overlays": [],
+          "tabs": 0,
+          "dialogs": 0,
+          "imgs": 0,
+          "bodyBg": "rgb(16, 39, 44)",
+          "font": "system-ui, \"Malgun Gothic\", sans-serif",
+          "textLen": 463,
+          "mainRegions": [],
+          "commonTabs": [],
+          "sidebar": false,
+          "title": "1R · 플레이어 1 | 배치 · 발사 · 회의 중 선택 | 5 | 10 | 2 | 1/2 | 1/3 | 1/2 | 1 | ? | 우주항 · 행",
+          "audit": [],
+          "shellErrors": [],
+          "models": 30,
+          "saveCompatible": true
+        }
+      },
+      "third": {
+        "pc": {
+          "W": 1440,
+          "H": 900,
+          "scrollH": 900,
+          "scrollW": 1440,
+          "svgTextNodes": 77,
+          "minSVGFont": 12,
+          "svgUnder11": 0,
+          "textNodes": 175,
+          "minFont": 12,
+          "p10Font": 12,
+          "under12": 0,
+          "buttons": 49,
+          "smallTargetsPct": 14,
+          "graphicTopPct": 34,
+          "graphics": 47,
+          "overlays": [],
+          "tabs": 0,
+          "dialogs": 0,
+          "imgs": 0,
+          "bodyBg": "rgb(16, 39, 44)",
+          "font": "system-ui, \"Malgun Gothic\", sans-serif",
+          "textLen": 1310,
+          "mainRegions": [],
+          "commonTabs": [],
+          "sidebar": false,
+          "title": "3R · 플레이어 1 | 배치 · 발사 · 회의 중 선택 | 라운드 3 | 4 | 3 | 4 | 2/2 | 3/3 | 2/2 | 0 | ? | 상대",
+          "audit": [],
+          "shellErrors": [],
+          "models": 31,
+          "saveCompatible": true
+        },
+        "mobile": {
+          "W": 375,
+          "H": 812,
+          "scrollH": 812,
+          "scrollW": 375,
+          "svgTextNodes": 44,
+          "minSVGFont": 12,
+          "svgUnder11": 0,
+          "textNodes": 78,
+          "minFont": 12,
+          "p10Font": 12,
+          "under12": 0,
+          "buttons": 30,
+          "smallTargetsPct": 0,
+          "graphicTopPct": 67,
+          "graphics": 14,
+          "overlays": [],
+          "tabs": 0,
+          "dialogs": 0,
+          "imgs": 0,
+          "bodyBg": "rgb(16, 39, 44)",
+          "font": "system-ui, \"Malgun Gothic\", sans-serif",
+          "textLen": 412,
+          "mainRegions": [],
+          "commonTabs": [],
+          "sidebar": false,
+          "title": "3R · 플레이어 1 | 배치 · 발사 · 회의 중 선택 | 4 | 3 | 4 | 2/2 | 3/3 | 2/2 | 0 | ? | 우주항 · 행동",
+          "audit": [],
+          "shellErrors": [],
+          "models": 31,
+          "saveCompatible": true
+        }
+      },
+      "features": {
+        "errors": [],
+        "help": {
+          "open": true,
+          "pure": true,
+          "title": "구성물 도움말"
+        },
+        "longPress": {
+          "open": true,
+          "pure": true
+        },
+        "choices": {
+          "topCount": 12,
+          "hasGrouping": true
+        },
+        "preview": {
+          "present": true,
+          "pure": true,
+          "compare": true,
+          "canPlay": true
+        },
+        "zoom": {
+          "stored": 1.5,
+          "transform": null
+        },
+        "duo": true,
+        "duoVisible": true,
+        "cardsPrivate": {
+          "ownerOnly": true,
+          "publicRank": true
+        },
+        "shellErrors": []
+      },
+      "privacy": {
+        "summaryMasked": true,
+        "detailMasked": true,
+        "keyboard": true,
+        "menus": 1
+      }
+    },
+    "gaia": {
+      "title": "가이아 프로젝트",
+      "setup": {
+        "pc": {
+          "present": true,
+          "buttons": [
+            {
+              "text": "은하에 진입하기",
+              "visible": true,
+              "size": [
+                758,
+                46
+              ]
+            }
+          ],
+          "minFont": 12,
+          "startVisible": true
+        },
+        "mobile": {
+          "present": true,
+          "buttons": [
+            {
+              "text": "은하에 진입하기",
+              "visible": true,
+              "size": [
+                338,
+                46
+              ]
+            }
+          ],
+          "minFont": 12,
+          "startVisible": true
+        }
+      },
+      "first": {
+        "pc": {
+          "W": 1440,
+          "H": 900,
+          "scrollH": 900,
+          "scrollW": 1440,
+          "svgTextNodes": 48,
+          "minSVGFont": 12,
+          "svgUnder11": 0,
+          "textNodes": 190,
+          "minFont": 12,
+          "p10Font": 12,
+          "under12": 0,
+          "buttons": 232,
+          "smallTargetsPct": 3,
+          "graphicTopPct": 34,
+          "graphics": 19,
+          "overlays": [],
+          "tabs": 0,
+          "dialogs": 0,
+          "imgs": 0,
+          "bodyBg": "rgb(7, 27, 43)",
+          "font": "system-ui, \"Malgun Gothic\", sans-serif",
+          "textLen": 1238,
+          "mainRegions": [],
+          "commonTabs": [],
+          "sidebar": false,
+          "title": "1R · 플레이어 1 | 무역 스테이션 업그레이드 | 라운드 1 | 10 | 15/30 | 7/15 | 4/15 | 1 | ? | 상대 매트",
+          "audit": [],
+          "shellErrors": [],
+          "models": 219,
+          "saveCompatible": true
+        },
+        "mobile": {
+          "W": 375,
+          "H": 812,
+          "scrollH": 812,
+          "scrollW": 375,
+          "svgTextNodes": 9,
+          "minSVGFont": 12,
+          "svgUnder11": 0,
+          "textNodes": 34,
+          "minFont": 12,
+          "p10Font": 12,
+          "under12": 0,
+          "buttons": 221,
+          "smallTargetsPct": 0,
+          "graphicTopPct": 67,
+          "graphics": 10,
+          "overlays": [],
+          "tabs": 0,
+          "dialogs": 0,
+          "imgs": 0,
+          "bodyBg": "rgb(7, 27, 43)",
+          "font": "system-ui, \"Malgun Gothic\", sans-serif",
+          "textLen": 177,
+          "mainRegions": [],
+          "commonTabs": [],
+          "sidebar": false,
+          "title": "1R · 플레이어 1 | 무역 스테이션 업그레이드 | 10 | 15/30 | 7/15 | 4/15 | 1 | ? | 가이아 프로젝트 · ",
+          "audit": [],
+          "shellErrors": [],
+          "models": 219,
+          "saveCompatible": true
+        }
+      },
+      "third": {
+        "pc": {
+          "W": 1440,
+          "H": 900,
+          "scrollH": 900,
+          "scrollW": 1440,
+          "svgTextNodes": 53,
+          "minSVGFont": 12,
+          "svgUnder11": 0,
+          "textNodes": 193,
+          "minFont": 12,
+          "p10Font": 12,
+          "under12": 0,
+          "buttons": 231,
+          "smallTargetsPct": 3,
+          "graphicTopPct": 34,
+          "graphics": 19,
+          "overlays": [],
+          "tabs": 0,
+          "dialogs": 0,
+          "imgs": 0,
+          "bodyBg": "rgb(7, 27, 43)",
+          "font": "system-ui, \"Malgun Gothic\", sans-serif",
+          "textLen": 1166,
+          "mainRegions": [],
+          "commonTabs": [],
+          "sidebar": false,
+          "title": "3R · 플레이어 1 | 테라포밍 1레벨 | 라운드 3 | 4 | 1/30 | 4/15 | 10/15 | 0 | ? | 상대 매트 | ▲ 플레이",
+          "audit": [],
+          "shellErrors": [],
+          "models": 219,
+          "saveCompatible": true
+        },
+        "mobile": {
+          "W": 375,
+          "H": 812,
+          "scrollH": 812,
+          "scrollW": 375,
+          "svgTextNodes": 14,
+          "minSVGFont": 12,
+          "svgUnder11": 0,
+          "textNodes": 39,
+          "minFont": 12,
+          "p10Font": 12,
+          "under12": 0,
+          "buttons": 221,
+          "smallTargetsPct": 0,
+          "graphicTopPct": 67,
+          "graphics": 10,
+          "overlays": [],
+          "tabs": 0,
+          "dialogs": 0,
+          "imgs": 0,
+          "bodyBg": "rgb(7, 27, 43)",
+          "font": "system-ui, \"Malgun Gothic\", sans-serif",
+          "textLen": 177,
+          "mainRegions": [],
+          "commonTabs": [],
+          "sidebar": false,
+          "title": "3R · 플레이어 1 | 테라포밍 1레벨 | 4 | 1/30 | 4/15 | 10/15 | 0 | ? | 가이아 프로젝트 · 판을 눌러 ",
+          "audit": [],
+          "shellErrors": [],
+          "models": 219,
+          "saveCompatible": true
+        }
+      },
+      "features": {
+        "errors": [],
+        "help": {
+          "open": true,
+          "pure": true,
+          "title": "구성물 도움말"
+        },
+        "longPress": {
+          "open": true,
+          "pure": true
+        },
+        "choices": {
+          "topCount": 24,
+          "hasGrouping": true
+        },
+        "preview": {
+          "present": true,
+          "pure": true,
+          "compare": true,
+          "canPlay": true
+        },
+        "zoom": {
+          "stored": 1.5,
+          "transform": null
+        },
+        "duo": true,
+        "duoVisible": true,
+        "cardsPrivate": {
+          "ownerOnly": true,
+          "publicRank": true
+        },
+        "shellErrors": []
+      },
+      "privacy": {
+        "summaryMasked": true,
+        "detailMasked": true,
+        "keyboard": true,
+        "menus": 1
+      }
+    },
+    "container": {
+      "title": "컨테이너",
+      "setup": {
+        "pc": {
+          "present": true,
+          "buttons": [
+            {
+              "text": "무역 시작하기 →",
+              "visible": true,
+              "size": [
+                758,
+                47
+              ]
+            }
+          ],
+          "minFont": 12,
+          "startVisible": true
+        },
+        "mobile": {
+          "present": true,
+          "buttons": [
+            {
+              "text": "무역 시작하기 →",
+              "visible": true,
+              "size": [
+                338,
+                47
+              ]
+            }
+          ],
+          "minFont": 12,
+          "startVisible": true
+        }
+      },
+      "first": {
+        "pc": {
+          "W": 1440,
+          "H": 900,
+          "scrollH": 900,
+          "scrollW": 1440,
+          "svgTextNodes": 45,
+          "minSVGFont": 12,
+          "svgUnder11": 0,
+          "textNodes": 135,
+          "minFont": 12,
+          "p10Font": 12,
+          "under12": 0,
+          "buttons": 50,
+          "smallTargetsPct": 14,
+          "graphicTopPct": 34,
+          "graphics": 31,
+          "overlays": [],
+          "tabs": 0,
+          "dialogs": 0,
+          "imgs": 0,
+          "bodyBg": "rgb(217, 228, 223)",
+          "font": "system-ui, \"Malgun Gothic\", sans-serif",
+          "textLen": 960,
+          "mainRegions": [],
+          "commonTabs": [],
+          "sidebar": false,
+          "title": "1턴 · 플레이어 1 | 대출 | 차례 1 | 20 | 0 | ? | 상대 매트 | ▲ 플레이어 2 |  | 공장 1 · 창고 0 · 화물 ",
+          "audit": [],
+          "shellErrors": [],
+          "models": 20,
+          "saveCompatible": true
+        },
+        "mobile": {
+          "W": 375,
+          "H": 812,
+          "scrollH": 812,
+          "scrollW": 375,
+          "svgTextNodes": 28,
+          "minSVGFont": 12,
+          "svgUnder11": 0,
+          "textNodes": 50,
+          "minFont": 12,
+          "p10Font": 12,
+          "under12": 0,
+          "buttons": 26,
+          "smallTargetsPct": 0,
+          "graphicTopPct": 67,
+          "graphics": 7,
+          "overlays": [],
+          "tabs": 0,
+          "dialogs": 0,
+          "imgs": 0,
+          "bodyBg": "rgb(217, 228, 223)",
+          "font": "system-ui, \"Malgun Gothic\", sans-serif",
+          "textLen": 259,
+          "mainRegions": [],
+          "commonTabs": [],
+          "sidebar": false,
+          "title": "1턴 · 플레이어 1 | 대출 | 20 | 0 | ? | 항구 창고 · 공개 가격과 선박 적재 | − | 전체 | + | 플레이어 1 항구 | ",
+          "audit": [],
+          "shellErrors": [],
+          "models": 18,
+          "saveCompatible": true
+        }
+      },
+      "third": {
+        "pc": {
+          "W": 1440,
+          "H": 900,
+          "scrollH": 900,
+          "scrollW": 1440,
+          "svgTextNodes": 45,
+          "minSVGFont": 12,
+          "svgUnder11": 0,
+          "textNodes": 135,
+          "minFont": 12,
+          "p10Font": 12,
+          "under12": 0,
+          "buttons": 50,
+          "smallTargetsPct": 14,
+          "graphicTopPct": 34,
+          "graphics": 31,
+          "overlays": [],
+          "tabs": 0,
+          "dialogs": 0,
+          "imgs": 0,
+          "bodyBg": "rgb(217, 228, 223)",
+          "font": "system-ui, \"Malgun Gothic\", sans-serif",
+          "textLen": 960,
+          "mainRegions": [],
+          "commonTabs": [],
+          "sidebar": false,
+          "title": "3턴 · 플레이어 3 | 대출 | 차례 3 | 20 | 0 | ? | 상대 매트 | ● 플레이어 1 |  | 공장 2 · 창고 0 · 화물 ",
+          "audit": [],
+          "shellErrors": [],
+          "models": 20,
+          "saveCompatible": true
+        },
+        "mobile": {
+          "W": 375,
+          "H": 812,
+          "scrollH": 812,
+          "scrollW": 375,
+          "svgTextNodes": 28,
+          "minSVGFont": 12,
+          "svgUnder11": 0,
+          "textNodes": 50,
+          "minFont": 12,
+          "p10Font": 12,
+          "under12": 0,
+          "buttons": 26,
+          "smallTargetsPct": 0,
+          "graphicTopPct": 67,
+          "graphics": 7,
+          "overlays": [],
+          "tabs": 0,
+          "dialogs": 0,
+          "imgs": 0,
+          "bodyBg": "rgb(217, 228, 223)",
+          "font": "system-ui, \"Malgun Gothic\", sans-serif",
+          "textLen": 259,
+          "mainRegions": [],
+          "commonTabs": [],
+          "sidebar": false,
+          "title": "3턴 · 플레이어 3 | 대출 | 20 | 0 | ? | 항구 창고 · 공개 가격과 선박 적재 | − | 전체 | + | 플레이어 1 항구 | ",
+          "audit": [],
+          "shellErrors": [],
+          "models": 18,
+          "saveCompatible": true
+        }
+      },
+      "features": {
+        "errors": [],
+        "help": {
+          "open": true,
+          "pure": true,
+          "title": "구성물 도움말"
+        },
+        "longPress": {
+          "open": true,
+          "pure": true
+        },
+        "choices": {
+          "topCount": 10,
+          "hasGrouping": true
+        },
+        "preview": {
+          "present": true,
+          "pure": true,
+          "compare": true,
+          "canPlay": true
+        },
+        "zoom": {
+          "stored": 1.5,
+          "transform": null
+        },
+        "duo": true,
+        "duoVisible": true,
+        "cardsPrivate": {
+          "ownerOnly": true,
+          "publicRank": true
+        },
+        "shellErrors": []
+      },
+      "privacy": {
+        "summaryMasked": true,
+        "detailMasked": true,
+        "keyboard": true,
+        "menus": 1
+      }
+    },
+    "redcathedral": {
+      "title": "레드 캐서드럴",
+      "setup": {
+        "pc": {
+          "present": true,
+          "buttons": [
+            {
+              "text": "다음 →",
+              "visible": true,
+              "size": [
+                758,
+                46
+              ]
+            }
+          ],
+          "minFont": 12,
+          "startVisible": true
+        },
+        "mobile": {
+          "present": true,
+          "buttons": [
+            {
+              "text": "다음 →",
+              "visible": true,
+              "size": [
+                338,
+                46
+              ]
+            }
+          ],
+          "minFont": 12,
+          "startVisible": true
+        }
+      },
+      "first": {
+        "pc": {
+          "W": 1440,
+          "H": 900,
+          "scrollH": 900,
+          "scrollW": 1440,
+          "svgTextNodes": 100,
+          "minSVGFont": 12,
+          "svgUnder11": 0,
+          "textNodes": 198,
+          "minFont": 12,
+          "p10Font": 12,
+          "under12": 0,
+          "buttons": 55,
+          "smallTargetsPct": 9,
+          "graphicTopPct": 34,
+          "graphics": 80,
+          "overlays": [],
+          "tabs": 0,
+          "dialogs": 0,
+          "imgs": 0,
+          "bodyBg": "rgb(236, 226, 200)",
+          "font": "system-ui, \"Malgun Gothic\", sans-serif",
+          "textLen": 1367,
+          "mainRegions": [],
+          "commonTabs": [],
+          "sidebar": false,
+          "title": "1턴 · 플레이어 1 | 1번 탑 1층 확보 · 무료 · 공방 뒷면 · 빨강 | 차례 1 | 0 | 3 | 0 | 0 | 0 | 0 | 0 | ",
+          "audit": [],
+          "shellErrors": [],
+          "models": 32,
+          "saveCompatible": true
+        },
+        "mobile": {
+          "W": 375,
+          "H": 812,
+          "scrollH": 812,
+          "scrollW": 375,
+          "svgTextNodes": 14,
+          "minSVGFont": 12,
+          "svgUnder11": 0,
+          "textNodes": 44,
+          "minFont": 12,
+          "p10Font": 12,
+          "under12": 0,
+          "buttons": 50,
+          "smallTargetsPct": 0,
+          "graphicTopPct": 67,
+          "graphics": 62,
+          "overlays": [],
+          "tabs": 0,
+          "dialogs": 0,
+          "imgs": 0,
+          "bodyBg": "rgb(236, 226, 200)",
+          "font": "system-ui, \"Malgun Gothic\", sans-serif",
+          "textLen": 204,
+          "mainRegions": [],
+          "commonTabs": [],
+          "sidebar": false,
+          "title": "1턴 · 플레이어 1 | 1번 탑 1층 확보 · 무료 · 공방 뒷면 · 빨강 | 0 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | ?",
+          "audit": [],
+          "shellErrors": [],
+          "models": 32,
+          "saveCompatible": true
+        }
+      },
+      "third": {
+        "pc": {
+          "W": 1440,
+          "H": 900,
+          "scrollH": 900,
+          "scrollW": 1440,
+          "svgTextNodes": 102,
+          "minSVGFont": 12,
+          "svgUnder11": 0,
+          "textNodes": 200,
+          "minFont": 12,
+          "p10Font": 12,
+          "under12": 0,
+          "buttons": 55,
+          "smallTargetsPct": 9,
+          "graphicTopPct": 34,
+          "graphics": 80,
+          "overlays": [],
+          "tabs": 0,
+          "dialogs": 0,
+          "imgs": 0,
+          "bodyBg": "rgb(236, 226, 200)",
+          "font": "system-ui, \"Malgun Gothic\", sans-serif",
+          "textLen": 1371,
+          "mainRegions": [],
+          "commonTabs": [],
+          "sidebar": false,
+          "title": "3턴 · 플레이어 3 | 1번 탑 1층 확보 · 무료 · 공방 뒷면 · 빨강 | 차례 3 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | ",
+          "audit": [],
+          "shellErrors": [],
+          "models": 32,
+          "saveCompatible": true
+        },
+        "mobile": {
+          "W": 375,
+          "H": 812,
+          "scrollH": 812,
+          "scrollW": 375,
+          "svgTextNodes": 16,
+          "minSVGFont": 12,
+          "svgUnder11": 0,
+          "textNodes": 46,
+          "minFont": 12,
+          "p10Font": 12,
+          "under12": 0,
+          "buttons": 50,
+          "smallTargetsPct": 0,
+          "graphicTopPct": 67,
+          "graphics": 62,
+          "overlays": [],
+          "tabs": 0,
+          "dialogs": 0,
+          "imgs": 0,
+          "bodyBg": "rgb(236, 226, 200)",
+          "font": "system-ui, \"Malgun Gothic\", sans-serif",
+          "textLen": 208,
+          "mainRegions": [],
+          "commonTabs": [],
+          "sidebar": false,
+          "title": "3턴 · 플레이어 3 | 1번 탑 1층 확보 · 무료 · 공방 뒷면 · 빨강 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | ?",
+          "audit": [],
+          "shellErrors": [],
+          "models": 32,
+          "saveCompatible": true
+        }
+      },
+      "features": {
+        "errors": [],
+        "help": {
+          "open": true,
+          "pure": true,
+          "title": "구성물 도움말"
+        },
+        "longPress": {
+          "open": true,
+          "pure": true
+        },
+        "choices": {
+          "topCount": 19,
+          "hasGrouping": true
+        },
+        "preview": {
+          "present": true,
+          "pure": true,
+          "compare": true,
+          "canPlay": true
+        },
+        "zoom": {
+          "stored": 1.5,
+          "transform": null
+        },
+        "duo": true,
+        "duoVisible": true,
+        "cardsPrivate": {
+          "ownerOnly": true,
+          "publicRank": true
+        },
+        "shellErrors": []
+      },
+      "privacy": {
+        "summaryMasked": true,
+        "detailMasked": true,
+        "keyboard": true,
+        "menus": 1
+      }
+    },
+    "hellas": {
+      "title": "헬라스",
+      "setup": {
+        "pc": {
+          "present": true,
+          "buttons": [
+            {
+              "text": "다음 →",
+              "visible": true,
+              "size": [
+                758,
+                46
+              ]
+            }
+          ],
+          "minFont": 12,
+          "startVisible": true
+        },
+        "mobile": {
+          "present": true,
+          "buttons": [
+            {
+              "text": "다음 →",
+              "visible": true,
+              "size": [
+                338,
+                46
+              ]
+            }
+          ],
+          "minFont": 12,
+          "startVisible": true
+        }
+      },
+      "first": {
+        "pc": {
+          "W": 1440,
+          "H": 900,
+          "scrollH": 900,
+          "scrollW": 1440,
+          "svgTextNodes": 49,
+          "minSVGFont": 12,
+          "svgUnder11": 0,
+          "textNodes": 116,
+          "minFont": 12,
+          "p10Font": 12,
+          "under12": 0,
+          "buttons": 126,
+          "smallTargetsPct": 2,
+          "graphicTopPct": 34,
+          "graphics": 22,
+          "overlays": [],
+          "tabs": 0,
+          "dialogs": 0,
+          "imgs": 0,
+          "bodyBg": "rgb(217, 228, 223)",
+          "font": "system-ui, \"Malgun Gothic\", sans-serif",
+          "textLen": 563,
+          "mainRegions": [],
+          "commonTabs": [],
+          "sidebar": false,
+          "title": "1R · 플레이어 1 | 행동을 선택하세요 | 라운드 1 | 10 | 0 | ? | 상대 매트 | ▲ 플레이어 2 |  | 집 12 · 궁전",
+          "audit": [],
+          "shellErrors": [],
+          "models": 106,
+          "saveCompatible": true
+        },
+        "mobile": {
+          "W": 375,
+          "H": 812,
+          "scrollH": 812,
+          "scrollW": 375,
+          "svgTextNodes": 18,
+          "minSVGFont": 12,
+          "svgUnder11": 0,
+          "textNodes": 37,
+          "minFont": 12,
+          "p10Font": 12,
+          "under12": 0,
+          "buttons": 122,
+          "smallTargetsPct": 0,
+          "graphicTopPct": 67,
+          "graphics": 7,
+          "overlays": [],
+          "tabs": 0,
+          "dialogs": 0,
+          "imgs": 0,
+          "bodyBg": "rgb(217, 228, 223)",
+          "font": "system-ui, \"Malgun Gothic\", sans-serif",
+          "textLen": 139,
+          "mainRegions": [],
+          "commonTabs": [],
+          "sidebar": false,
+          "title": "1R · 플레이어 1 | 행동을 선택하세요 | 10 | 0 | ? | 헬라스 · 판을 눌러 비용과 결과 확인 | − | 전체 | + | ◇ | ",
+          "audit": [],
+          "shellErrors": [],
+          "models": 106,
+          "saveCompatible": true
+        }
+      },
+      "third": {
+        "pc": {
+          "W": 1440,
+          "H": 900,
+          "scrollH": 900,
+          "scrollW": 1440,
+          "svgTextNodes": 88,
+          "minSVGFont": 12,
+          "svgUnder11": 0,
+          "textNodes": 155,
+          "minFont": 12,
+          "p10Font": 12,
+          "under12": 0,
+          "buttons": 126,
+          "smallTargetsPct": 2,
+          "graphicTopPct": 34,
+          "graphics": 22,
+          "overlays": [],
+          "tabs": 0,
+          "dialogs": 0,
+          "imgs": 0,
+          "bodyBg": "rgb(217, 228, 223)",
+          "font": "system-ui, \"Malgun Gothic\", sans-serif",
+          "textLen": 644,
+          "mainRegions": [],
+          "commonTabs": [],
+          "sidebar": false,
+          "title": "3R · 플레이어 1 | 행동을 선택하세요 | 라운드 3 | 15 | 4 | ? | 상대 매트 | ▲ 플레이어 2 |  | 집 4 · 궁전 ",
+          "audit": [],
+          "shellErrors": [],
+          "models": 106,
+          "saveCompatible": true
+        },
+        "mobile": {
+          "W": 375,
+          "H": 812,
+          "scrollH": 812,
+          "scrollW": 375,
+          "svgTextNodes": 57,
+          "minSVGFont": 12,
+          "svgUnder11": 0,
+          "textNodes": 76,
+          "minFont": 12,
+          "p10Font": 12,
+          "under12": 0,
+          "buttons": 122,
+          "smallTargetsPct": 0,
+          "graphicTopPct": 67,
+          "graphics": 7,
+          "overlays": [],
+          "tabs": 0,
+          "dialogs": 0,
+          "imgs": 0,
+          "bodyBg": "rgb(217, 228, 223)",
+          "font": "system-ui, \"Malgun Gothic\", sans-serif",
+          "textLen": 228,
+          "mainRegions": [],
+          "commonTabs": [],
+          "sidebar": false,
+          "title": "3R · 플레이어 1 | 행동을 선택하세요 | 15 | 4 | ? | 헬라스 · 판을 눌러 비용과 결과 확인 | − | 전체 | + | 3 | ",
+          "audit": [],
+          "shellErrors": [],
+          "models": 106,
+          "saveCompatible": true
+        }
+      },
+      "features": {
+        "errors": [],
+        "help": {
+          "open": true,
+          "pure": true,
+          "title": "구성물 도움말"
+        },
+        "longPress": {
+          "open": true,
+          "pure": true
+        },
+        "choices": {
+          "topCount": 13,
+          "hasGrouping": false
+        },
+        "preview": {
+          "present": true,
+          "pure": true,
+          "compare": true,
+          "canPlay": true
+        },
+        "zoom": {
+          "stored": 1.5,
+          "transform": null
+        },
+        "duo": true,
+        "duoVisible": true,
+        "cardsPrivate": {
+          "ownerOnly": true,
+          "publicRank": true
+        },
+        "shellErrors": []
+      },
+      "privacy": {
+        "summaryMasked": true,
+        "detailMasked": true,
+        "keyboard": true,
+        "menus": 1
+      }
+    },
+    "barcelona": {
+      "title": "바르셀로나",
+      "setup": {
+        "pc": {
+          "present": true,
+          "buttons": [
+            {
+              "text": "바르셀로나 건설 시작",
+              "visible": true,
+              "size": [
+                758,
+                46
+              ]
+            }
+          ],
+          "minFont": 12,
+          "startVisible": true
+        },
+        "mobile": {
+          "present": true,
+          "buttons": [
+            {
+              "text": "바르셀로나 건설 시작",
+              "visible": true,
+              "size": [
+                338,
+                46
+              ]
+            }
+          ],
+          "minFont": 12,
+          "startVisible": true
+        }
+      },
+      "first": {
+        "pc": {
+          "W": 1440,
+          "H": 900,
+          "scrollH": 900,
+          "scrollW": 1440,
+          "svgTextNodes": 95,
+          "minSVGFont": 12,
+          "svgUnder11": 0,
+          "textNodes": 176,
+          "minFont": 12,
+          "p10Font": 12,
+          "under12": 0,
+          "buttons": 130,
+          "smallTargetsPct": 2,
+          "graphicTopPct": 34,
+          "graphics": 27,
+          "overlays": [],
+          "tabs": 0,
+          "dialogs": 0,
+          "imgs": 0,
+          "bodyBg": "rgb(236, 226, 200)",
+          "font": "system-ui, \"Malgun Gothic\", sans-serif",
+          "textLen": 1331,
+          "mainRegions": [],
+          "commonTabs": [],
+          "sidebar": false,
+          "title": "1R · 플레이어 1 | 시민 2명을 밝은 교차 지점에 배치 | 라운드 1 | 0 | 1 | 1 | 0 | ? | 상대 매트 | ▲ 플레이어",
+          "audit": [],
+          "shellErrors": [],
+          "models": 112,
+          "saveCompatible": true
+        },
+        "mobile": {
+          "W": 375,
+          "H": 812,
+          "scrollH": 812,
+          "scrollW": 375,
+          "svgTextNodes": 67,
+          "minSVGFont": 12,
+          "svgUnder11": 0,
+          "textNodes": 88,
+          "minFont": 12,
+          "p10Font": 12,
+          "under12": 0,
+          "buttons": 116,
+          "smallTargetsPct": 0,
+          "graphicTopPct": 62,
+          "graphics": 9,
+          "overlays": [],
+          "tabs": 0,
+          "dialogs": 0,
+          "imgs": 0,
+          "bodyBg": "rgb(236, 226, 200)",
+          "font": "system-ui, \"Malgun Gothic\", sans-serif",
+          "textLen": 312,
+          "mainRegions": [],
+          "commonTabs": [],
+          "sidebar": false,
+          "title": "1R · 플레이어 1 | 시민 2명을 밝은 교차 지점에 배치 | 0 | 1 | 1 | 0 | ? | 바르셀로나 · 판을 눌러 비용과 ",
+          "audit": [],
+          "shellErrors": [],
+          "models": 112,
+          "saveCompatible": true
+        }
+      },
+      "third": {
+        "pc": {
+          "W": 1440,
+          "H": 900,
+          "scrollH": 900,
+          "scrollW": 1440,
+          "svgTextNodes": 100,
+          "minSVGFont": 12,
+          "svgUnder11": 0,
+          "textNodes": 181,
+          "minFont": 12,
+          "p10Font": 12,
+          "under12": 0,
+          "buttons": 130,
+          "smallTargetsPct": 2,
+          "graphicTopPct": 34,
+          "graphics": 27,
+          "overlays": [],
+          "tabs": 0,
+          "dialogs": 0,
+          "imgs": 0,
+          "bodyBg": "rgb(236, 226, 200)",
+          "font": "system-ui, \"Malgun Gothic\", sans-serif",
+          "textLen": 1344,
+          "mainRegions": [],
+          "commonTabs": [],
+          "sidebar": false,
+          "title": "3R · 플레이어 1 | 시민 2명을 밝은 교차 지점에 배치 | 라운드 3 | 18 | 3 | 1 | 0 | ? | 상대 매트 | ▲ 플레이",
+          "audit": [],
+          "shellErrors": [],
+          "models": 112,
+          "saveCompatible": true
+        },
+        "mobile": {
+          "W": 375,
+          "H": 812,
+          "scrollH": 812,
+          "scrollW": 375,
+          "svgTextNodes": 75,
+          "minSVGFont": 12,
+          "svgUnder11": 0,
+          "textNodes": 96,
+          "minFont": 12,
+          "p10Font": 12,
+          "under12": 0,
+          "buttons": 116,
+          "smallTargetsPct": 0,
+          "graphicTopPct": 62,
+          "graphics": 9,
+          "overlays": [],
+          "tabs": 0,
+          "dialogs": 0,
+          "imgs": 0,
+          "bodyBg": "rgb(236, 226, 200)",
+          "font": "system-ui, \"Malgun Gothic\", sans-serif",
+          "textLen": 336,
+          "mainRegions": [],
+          "commonTabs": [],
+          "sidebar": false,
+          "title": "3R · 플레이어 1 | 시민 2명을 밝은 교차 지점에 배치 | 18 | 3 | 1 | 0 | ? | 바르셀로나 · 판을 눌러 비용과",
+          "audit": [],
+          "shellErrors": [],
+          "models": 112,
+          "saveCompatible": true
+        }
+      },
+      "features": {
+        "errors": [],
+        "help": {
+          "open": true,
+          "pure": true,
+          "title": "구성물 도움말"
+        },
+        "longPress": {
+          "open": true,
+          "pure": true
+        },
+        "choices": {
+          "topCount": 24,
+          "hasGrouping": true
+        },
+        "preview": {
+          "present": true,
+          "pure": true,
+          "compare": true,
+          "canPlay": true
+        },
+        "zoom": {
+          "stored": 1.5,
+          "transform": null
+        },
+        "duo": true,
+        "duoVisible": true,
+        "cardsPrivate": {
+          "ownerOnly": true,
+          "publicRank": true
+        },
+        "shellErrors": []
+      },
+      "privacy": {
+        "summaryMasked": true,
+        "detailMasked": true,
+        "keyboard": true,
+        "menus": 1
+      }
+    },
+    "cm": {
+      "title": "카롤루스 마그누스",
+      "setup": {
+        "pc": {
+          "present": true,
+          "buttons": [
+            {
+              "text": "제국으로 출발하기 →",
+              "visible": true,
+              "size": [
+                758,
+                46
+              ]
+            }
+          ],
+          "minFont": 12,
+          "startVisible": true
+        },
+        "mobile": {
+          "present": true,
+          "buttons": [
+            {
+              "text": "제국으로 출발하기 →",
+              "visible": true,
+              "size": [
+                338,
+                46
+              ]
+            }
+          ],
+          "minFont": 12,
+          "startVisible": true
+        }
+      },
+      "first": {
+        "pc": {
+          "W": 1440,
+          "H": 900,
+          "scrollH": 900,
+          "scrollW": 1440,
+          "svgTextNodes": 120,
+          "minSVGFont": 12,
+          "svgUnder11": 0,
+          "textNodes": 183,
+          "minFont": 12,
+          "p10Font": 12,
+          "under12": 0,
+          "buttons": 38,
+          "smallTargetsPct": 8,
+          "graphicTopPct": 34,
+          "graphics": 10,
+          "overlays": [],
+          "tabs": 0,
+          "dialogs": 0,
+          "imgs": 0,
+          "bodyBg": "rgb(236, 226, 200)",
+          "font": "system-ui, \"Malgun Gothic\", sans-serif",
+          "textLen": 923,
+          "mainRegions": [],
+          "commonTabs": [],
+          "sidebar": false,
+          "title": "1R · 플레이어 1 | 순서 원반 1 | 라운드 1 | ? | 상대 매트 | ▲ 플레이어 2 |  | 궁정 0 / 0 / 0 / 0",
+          "audit": [],
+          "shellErrors": [],
+          "models": 22,
+          "saveCompatible": true
+        },
+        "mobile": {
+          "W": 375,
+          "H": 812,
+          "scrollH": 812,
+          "scrollW": 375,
+          "svgTextNodes": 8,
+          "minSVGFont": 12,
+          "svgUnder11": 0,
+          "textNodes": 25,
+          "minFont": 12,
+          "p10Font": 12,
+          "under12": 0,
+          "buttons": 38,
+          "smallTargetsPct": 0,
+          "graphicTopPct": 67,
+          "graphics": 5,
+          "overlays": [],
+          "tabs": 0,
+          "dialogs": 0,
+          "imgs": 0,
+          "bodyBg": "rgb(236, 226, 200)",
+          "font": "system-ui, \"Malgun Gothic\", sans-serif",
+          "textLen": 126,
+          "mainRegions": [],
+          "commonTabs": [],
+          "sidebar": false,
+          "title": "1R · 플레이어 1 | 순서 원반 1 | ? | 카롤루스 마그누스 · 판을 눌러 비용과 결과 확인 | − | 전체 | + | 카롤루",
+          "audit": [],
+          "shellErrors": [],
+          "models": 22,
+          "saveCompatible": true
+        }
+      },
+      "third": {
+        "pc": {
+          "W": 1440,
+          "H": 900,
+          "scrollH": 900,
+          "scrollW": 1440,
+          "svgTextNodes": 117,
+          "minSVGFont": 12,
+          "svgUnder11": 0,
+          "textNodes": 181,
+          "minFont": 12,
+          "p10Font": 12,
+          "under12": 0,
+          "buttons": 40,
+          "smallTargetsPct": 13,
+          "graphicTopPct": 34,
+          "graphics": 10,
+          "overlays": [],
+          "tabs": 0,
+          "dialogs": 0,
+          "imgs": 0,
+          "bodyBg": "rgb(236, 226, 200)",
+          "font": "system-ui, \"Malgun Gothic\", sans-serif",
+          "textLen": 903,
+          "mainRegions": [],
+          "commonTabs": [],
+          "sidebar": false,
+          "title": "3R · 플레이어 1 | 순서 원반 1 | 라운드 3 | ? | 상대 매트 | ▲ 플레이어 2 |  | 궁정 3 / 1 / 0 / 0",
+          "audit": [],
+          "shellErrors": [],
+          "models": 21,
+          "saveCompatible": true
+        },
+        "mobile": {
+          "W": 375,
+          "H": 812,
+          "scrollH": 812,
+          "scrollW": 375,
+          "svgTextNodes": 11,
+          "minSVGFont": 12,
+          "svgUnder11": 0,
+          "textNodes": 30,
+          "minFont": 12,
+          "p10Font": 12,
+          "under12": 0,
+          "buttons": 39,
+          "smallTargetsPct": 0,
+          "graphicTopPct": 67,
+          "graphics": 5,
+          "overlays": [],
+          "tabs": 0,
+          "dialogs": 0,
+          "imgs": 0,
+          "bodyBg": "rgb(236, 226, 200)",
+          "font": "system-ui, \"Malgun Gothic\", sans-serif",
+          "textLen": 156,
+          "mainRegions": [],
+          "commonTabs": [],
+          "sidebar": false,
+          "title": "3R · 플레이어 1 | 순서 원반 1 | ? | 카롤루스 마그누스 · 판을 눌러 비용과 결과 확인 | − | 전체 | + | 카롤루",
+          "audit": [],
+          "shellErrors": [],
+          "models": 21,
+          "saveCompatible": true
+        }
+      },
+      "features": {
+        "errors": [],
+        "help": {
+          "open": true,
+          "pure": true,
+          "title": "구성물 도움말"
+        },
+        "longPress": {
+          "open": true,
+          "pure": true
+        },
+        "choices": {
+          "topCount": 5,
+          "hasGrouping": false
+        },
+        "preview": {
+          "present": true,
+          "pure": true,
+          "compare": true,
+          "canPlay": true
+        },
+        "zoom": {
+          "stored": 1.5,
+          "transform": null
+        },
+        "duo": true,
+        "duoVisible": true,
+        "cardsPrivate": {
+          "ownerOnly": true,
+          "publicRank": true
+        },
+        "shellErrors": []
+      },
+      "privacy": {
+        "summaryMasked": true,
+        "detailMasked": true,
+        "keyboard": true,
+        "menus": 1
+      }
+    },
+    "tkid": {
+      "title": "더 킹 이즈 데드",
+      "setup": {
+        "pc": {
+          "present": true,
+          "buttons": [
+            {
+              "text": "왕국에 입장하기 →",
+              "visible": true,
+              "size": [
+                758,
+                46
+              ]
+            }
+          ],
+          "minFont": 12,
+          "startVisible": true
+        },
+        "mobile": {
+          "present": true,
+          "buttons": [
+            {
+              "text": "왕국에 입장하기 →",
+              "visible": true,
+              "size": [
+                338,
+                46
+              ]
+            }
+          ],
+          "minFont": 12,
+          "startVisible": true
+        }
+      },
+      "first": {
+        "pc": {
+          "W": 1440,
+          "H": 900,
+          "scrollH": 900,
+          "scrollW": 1440,
+          "svgTextNodes": 62,
+          "minSVGFont": 12,
+          "svgUnder11": 0,
+          "textNodes": 145,
+          "minFont": 12,
+          "p10Font": 12,
+          "under12": 0,
+          "buttons": 57,
+          "smallTargetsPct": 7,
+          "graphicTopPct": 34,
+          "graphics": 26,
+          "overlays": [],
+          "tabs": 0,
+          "dialogs": 0,
+          "imgs": 0,
+          "bodyBg": "rgb(217, 228, 223)",
+          "font": "system-ui, \"Malgun Gothic\", sans-serif",
+          "textLen": 1083,
+          "mainRegions": [],
+          "commonTabs": [],
+          "sidebar": false,
+          "title": "플레이어 1 | 스코틀랜드 지원 | 권력 투쟁 0 | ? | 상대 매트 | ▲ 플레이어 2 |  | 추종자 2 / 0 / 0 · 손패",
+          "audit": [],
+          "shellErrors": [],
+          "models": 40,
+          "saveCompatible": true
+        },
+        "mobile": {
+          "W": 375,
+          "H": 812,
+          "scrollH": 812,
+          "scrollW": 375,
+          "svgTextNodes": 44,
+          "minSVGFont": 12,
+          "svgUnder11": 0,
+          "textNodes": 62,
+          "minFont": 12,
+          "p10Font": 12,
+          "under12": 0,
+          "buttons": 49,
+          "smallTargetsPct": 0,
+          "graphicTopPct": 67,
+          "graphics": 5,
+          "overlays": [],
+          "tabs": 0,
+          "dialogs": 0,
+          "imgs": 0,
+          "bodyBg": "rgb(217, 228, 223)",
+          "font": "system-ui, \"Malgun Gothic\", sans-serif",
+          "textLen": 261,
+          "mainRegions": [],
+          "commonTabs": [],
+          "sidebar": false,
+          "title": "플레이어 1 | 스코틀랜드 지원 | ? | 더 킹 이즈 데드 · 판을 눌러 비용과 결과 확인 | − | 전체 | + | NORTH S",
+          "audit": [],
+          "shellErrors": [],
+          "models": 40,
+          "saveCompatible": true
+        }
+      },
+      "third": {
+        "pc": {
+          "W": 1440,
+          "H": 900,
+          "scrollH": 900,
+          "scrollW": 1440,
+          "svgTextNodes": 56,
+          "minSVGFont": 12,
+          "svgUnder11": 0,
+          "textNodes": 128,
+          "minFont": 12,
+          "p10Font": 12,
+          "under12": 0,
+          "buttons": 46,
+          "smallTargetsPct": 9,
+          "graphicTopPct": 34,
+          "graphics": 22,
+          "overlays": [],
+          "tabs": 0,
+          "dialogs": 0,
+          "imgs": 0,
+          "bodyBg": "rgb(217, 228, 223)",
+          "font": "system-ui, \"Malgun Gothic\", sans-serif",
+          "textLen": 876,
+          "mainRegions": [],
+          "commonTabs": [],
+          "sidebar": false,
+          "title": "플레이어 1 | 스코틀랜드 지원 | 권력 투쟁 3 | ? | 상대 매트 | ▲ 플레이어 2 |  | 추종자 2 / 3 / 2 · 손패",
+          "audit": [],
+          "shellErrors": [],
+          "models": 26,
+          "saveCompatible": true
+        },
+        "mobile": {
+          "W": 375,
+          "H": 812,
+          "scrollH": 812,
+          "scrollW": 375,
+          "svgTextNodes": 38,
+          "minSVGFont": 12,
+          "svgUnder11": 0,
+          "textNodes": 56,
+          "minFont": 12,
+          "p10Font": 12,
+          "under12": 0,
+          "buttons": 40,
+          "smallTargetsPct": 0,
+          "graphicTopPct": 67,
+          "graphics": 5,
+          "overlays": [],
+          "tabs": 0,
+          "dialogs": 0,
+          "imgs": 0,
+          "bodyBg": "rgb(217, 228, 223)",
+          "font": "system-ui, \"Malgun Gothic\", sans-serif",
+          "textLen": 249,
+          "mainRegions": [],
+          "commonTabs": [],
+          "sidebar": false,
+          "title": "플레이어 1 | 스코틀랜드 지원 | ? | 더 킹 이즈 데드 · 판을 눌러 비용과 결과 확인 | − | 전체 | + | NORTH S",
+          "audit": [],
+          "shellErrors": [],
+          "models": 26,
+          "saveCompatible": true
+        }
+      },
+      "features": {
+        "errors": [],
+        "help": {
+          "open": true,
+          "pure": true,
+          "title": "구성물 도움말"
+        },
+        "longPress": {
+          "open": true,
+          "pure": true
+        },
+        "choices": {
+          "topCount": 9,
+          "hasGrouping": false
+        },
+        "preview": {
+          "present": true,
+          "pure": true,
+          "compare": true,
+          "canPlay": true
+        },
+        "zoom": {
+          "stored": 1.5,
+          "transform": null
+        },
+        "duo": true,
+        "duoVisible": true,
+        "cardsPrivate": {
+          "ownerOnly": true,
+          "publicRank": true
+        },
+        "shellErrors": []
+      },
+      "privacy": {
+        "summaryMasked": true,
+        "detailMasked": true,
+        "keyboard": true,
+        "menus": 1
+      }
+    },
+    "sweetlands": {
+      "title": "스위트 랜드",
+      "setup": {
+        "pc": {
+          "present": true,
+          "buttons": [
+            {
+              "text": "왕국 만들기",
+              "visible": true,
+              "size": [
+                758,
+                46
+              ]
+            }
+          ],
+          "minFont": 12,
+          "startVisible": true
+        },
+        "mobile": {
+          "present": true,
+          "buttons": [
+            {
+              "text": "왕국 만들기",
+              "visible": true,
+              "size": [
+                338,
+                46
+              ]
+            }
+          ],
+          "minFont": 12,
+          "startVisible": true
+        }
+      },
+      "first": {
+        "pc": {
+          "W": 1440,
+          "H": 900,
+          "scrollH": 900,
+          "scrollW": 1440,
+          "svgTextNodes": 164,
+          "minSVGFont": 12,
+          "svgUnder11": 0,
+          "textNodes": 319,
+          "minFont": 12,
+          "p10Font": 12,
+          "under12": 0,
+          "buttons": 101,
+          "smallTargetsPct": 6,
+          "graphicTopPct": 34,
+          "graphics": 35,
+          "overlays": [],
+          "tabs": 0,
+          "dialogs": 0,
+          "imgs": 0,
+          "bodyBg": "rgb(236, 226, 200)",
+          "font": "system-ui, \"Malgun Gothic\", sans-serif",
+          "textLen": 1712,
+          "mainRegions": [],
+          "commonTabs": [],
+          "sidebar": false,
+          "title": "1R · 플레이어 1 | 공용판 행동 · 시민 사용 · 기술 · 패스 | 라운드 1 | 0 | 7 | 12 | 7 | 19 | 2 | ? | 상",
+          "audit": [],
+          "shellErrors": [],
+          "models": 78,
+          "saveCompatible": true
+        },
+        "mobile": {
+          "W": 375,
+          "H": 812,
+          "scrollH": 812,
+          "scrollW": 375,
+          "svgTextNodes": 71,
+          "minSVGFont": 12,
+          "svgUnder11": 0,
+          "textNodes": 98,
+          "minFont": 12,
+          "p10Font": 12,
+          "under12": 0,
+          "buttons": 72,
+          "smallTargetsPct": 0,
+          "graphicTopPct": 67,
+          "graphics": 11,
+          "overlays": [],
+          "tabs": 0,
+          "dialogs": 0,
+          "imgs": 0,
+          "bodyBg": "rgb(236, 226, 200)",
+          "font": "system-ui, \"Malgun Gothic\", sans-serif",
+          "textLen": 373,
+          "mainRegions": [],
+          "commonTabs": [],
+          "sidebar": false,
+          "title": "1R · 플레이어 1 | 공용판 행동 · 시민 사용 · 기술 · 패스 | 0 | 7 | 12 | 7 | 19 | 2 | ? | 스위트 랜드 ",
+          "audit": [],
+          "shellErrors": [],
+          "models": 59,
+          "saveCompatible": true
+        }
+      },
+      "third": {
+        "pc": {
+          "W": 1440,
+          "H": 900,
+          "scrollH": 900,
+          "scrollW": 1440,
+          "svgTextNodes": 164,
+          "minSVGFont": 12,
+          "svgUnder11": 0,
+          "textNodes": 288,
+          "minFont": 12,
+          "p10Font": 12,
+          "under12": 0,
+          "buttons": 93,
+          "smallTargetsPct": 4,
+          "graphicTopPct": 34,
+          "graphics": 22,
+          "overlays": [],
+          "tabs": 0,
+          "dialogs": 0,
+          "imgs": 0,
+          "bodyBg": "rgb(236, 226, 200)",
+          "font": "system-ui, \"Malgun Gothic\", sans-serif",
+          "textLen": 1244,
+          "mainRegions": [],
+          "commonTabs": [],
+          "sidebar": false,
+          "title": "3R · 플레이어 2 | 라운드 지원 수입 | 라운드 3 | 5 | 2 | 3 | 1 | 5 | 1 | ? | 상대 매트 | ● 플레이어 1 ·  | ",
+          "audit": [],
+          "shellErrors": [],
+          "models": 73,
+          "saveCompatible": true
+        },
+        "mobile": {
+          "W": 375,
+          "H": 812,
+          "scrollH": 812,
+          "scrollW": 375,
+          "svgTextNodes": 70,
+          "minSVGFont": 12,
+          "svgUnder11": 0,
+          "textNodes": 94,
+          "minFont": 12,
+          "p10Font": 12,
+          "under12": 0,
+          "buttons": 70,
+          "smallTargetsPct": 0,
+          "graphicTopPct": 67,
+          "graphics": 12,
+          "overlays": [],
+          "tabs": 0,
+          "dialogs": 0,
+          "imgs": 0,
+          "bodyBg": "rgb(236, 226, 200)",
+          "font": "system-ui, \"Malgun Gothic\", sans-serif",
+          "textLen": 351,
+          "mainRegions": [],
+          "commonTabs": [],
+          "sidebar": false,
+          "title": "3R · 플레이어 2 | 라운드 지원 수입 | 5 | 2 | 3 | 1 | 5 | 1 | ? | 스위트 랜드 · 판을 눌러 비용과 결과 확인",
+          "audit": [],
+          "shellErrors": [],
+          "models": 54,
+          "saveCompatible": true
+        }
+      },
+      "features": {
+        "errors": [],
+        "help": {
+          "open": true,
+          "pure": true,
+          "title": "구성물 도움말"
+        },
+        "longPress": {
+          "open": true,
+          "pure": true
+        },
+        "choices": {
+          "topCount": 9,
+          "hasGrouping": true
+        },
+        "preview": {
+          "present": true,
+          "pure": true,
+          "compare": true,
+          "canPlay": true
+        },
+        "zoom": {
+          "stored": 1.5,
+          "transform": null
+        },
+        "duo": true,
+        "duoVisible": true,
+        "cardsPrivate": {
+          "ownerOnly": true,
+          "publicRank": true
+        },
+        "shellErrors": []
+      },
+      "privacy": {
+        "summaryMasked": true,
+        "detailMasked": true,
+        "keyboard": true,
+        "menus": 1
+      }
+    },
+    "worldorder": {
+      "title": "월드 오더",
+      "setup": {
+        "pc": {
+          "present": true,
+          "buttons": [
+            {
+              "text": "게임 시작",
+              "visible": true,
+              "size": [
+                758,
+                46
+              ]
+            }
+          ],
+          "minFont": 12,
+          "startVisible": true
+        },
+        "mobile": {
+          "present": true,
+          "buttons": [
+            {
+              "text": "게임 시작",
+              "visible": true,
+              "size": [
+                338,
+                46
+              ]
+            }
+          ],
+          "minFont": 12,
+          "startVisible": true
+        }
+      },
+      "first": {
+        "pc": {
+          "W": 1440,
+          "H": 900,
+          "scrollH": 900,
+          "scrollW": 1440,
+          "svgTextNodes": 45,
+          "minSVGFont": 12,
+          "svgUnder11": 0,
+          "textNodes": 143,
+          "minFont": 12,
+          "p10Font": 12,
+          "under12": 0,
+          "buttons": 39,
+          "smallTargetsPct": 10,
+          "graphicTopPct": 34,
+          "graphics": 37,
+          "overlays": [],
+          "tabs": 0,
+          "dialogs": 0,
+          "imgs": 0,
+          "bodyBg": "rgb(7, 27, 43)",
+          "font": "system-ui, \"Malgun Gothic\", sans-serif",
+          "textLen": 967,
+          "mainRegions": [],
+          "commonTabs": [],
+          "sidebar": false,
+          "title": "1R · 플레이어 2 | 사용할 카드 선택 | 라운드 1 | 8 | 25 | 1 | 1 | 3 | 3 | 4 | 4 | 2 | ? | 상대 매트 | ● 플레이",
+          "audit": [],
+          "shellErrors": [],
+          "models": 19,
+          "saveCompatible": true
+        },
+        "mobile": {
+          "W": 375,
+          "H": 812,
+          "scrollH": 812,
+          "scrollW": 375,
+          "svgTextNodes": 21,
+          "minSVGFont": 12,
+          "svgUnder11": 0,
+          "textNodes": 48,
+          "minFont": 12,
+          "p10Font": 12,
+          "under12": 0,
+          "buttons": 24,
+          "smallTargetsPct": 0,
+          "graphicTopPct": 67,
+          "graphics": 14,
+          "overlays": [],
+          "tabs": 0,
+          "dialogs": 0,
+          "imgs": 0,
+          "bodyBg": "rgb(7, 27, 43)",
+          "font": "system-ui, \"Malgun Gothic\", sans-serif",
+          "textLen": 184,
+          "mainRegions": [],
+          "commonTabs": [],
+          "sidebar": false,
+          "title": "1R · 플레이어 2 | 사용할 카드 선택 | 8 | 25 | 1 | 1 | 3 | 3 | 4 | 4 | 2 | ? | 세계 지도 · 외교와 영향력 | −",
+          "audit": [],
+          "shellErrors": [],
+          "models": 19,
+          "saveCompatible": true
+        }
+      },
+      "third": {
+        "pc": {
+          "W": 1440,
+          "H": 900,
+          "scrollH": 900,
+          "scrollW": 1440,
+          "svgTextNodes": 45,
+          "minSVGFont": 12,
+          "svgUnder11": 0,
+          "textNodes": 134,
+          "minFont": 12,
+          "p10Font": 12,
+          "under12": 0,
+          "buttons": 36,
+          "smallTargetsPct": 11,
+          "graphicTopPct": 34,
+          "graphics": 39,
+          "overlays": [],
+          "tabs": 0,
+          "dialogs": 0,
+          "imgs": 0,
+          "bodyBg": "rgb(7, 27, 43)",
+          "font": "system-ui, \"Malgun Gothic\", sans-serif",
+          "textLen": 956,
+          "mainRegions": [],
+          "commonTabs": [],
+          "sidebar": false,
+          "title": "3R · 플레이어 2 | 행동 순서 선택 | 라운드 3 | 17 | 87 | 2 | 2 | 3 | 1 | 2 | 6 | 4 | ? | 상대 매트 | ● 플레이",
+          "audit": [],
+          "shellErrors": [],
+          "models": 19,
+          "saveCompatible": true
+        },
+        "mobile": {
+          "W": 375,
+          "H": 812,
+          "scrollH": 812,
+          "scrollW": 375,
+          "svgTextNodes": 21,
+          "minSVGFont": 12,
+          "svgUnder11": 0,
+          "textNodes": 48,
+          "minFont": 12,
+          "p10Font": 12,
+          "under12": 0,
+          "buttons": 24,
+          "smallTargetsPct": 0,
+          "graphicTopPct": 67,
+          "graphics": 14,
+          "overlays": [],
+          "tabs": 0,
+          "dialogs": 0,
+          "imgs": 0,
+          "bodyBg": "rgb(7, 27, 43)",
+          "font": "system-ui, \"Malgun Gothic\", sans-serif",
+          "textLen": 186,
+          "mainRegions": [],
+          "commonTabs": [],
+          "sidebar": false,
+          "title": "3R · 플레이어 2 | 행동 순서 선택 | 17 | 87 | 2 | 2 | 3 | 1 | 2 | 6 | 4 | ? | 세계 지도 · 외교와 영향력 | −",
+          "audit": [],
+          "shellErrors": [],
+          "models": 19,
+          "saveCompatible": true
+        }
+      },
+      "features": {
+        "errors": [],
+        "help": {
+          "open": true,
+          "pure": true,
+          "title": "구성물 도움말"
+        },
+        "longPress": {
+          "open": true,
+          "pure": true
+        },
+        "choices": {
+          "topCount": 9,
+          "hasGrouping": false
+        },
+        "preview": {
+          "present": true,
+          "pure": true,
+          "compare": true,
+          "canPlay": true
+        },
+        "zoom": {
+          "stored": 1.5,
+          "transform": null
+        },
+        "duo": true,
+        "duoVisible": true,
+        "cardsPrivate": {
+          "ownerOnly": true,
+          "publicRank": true
+        },
+        "shellErrors": []
+      },
+      "privacy": {
+        "summaryMasked": true,
+        "detailMasked": true,
+        "keyboard": true,
+        "menus": 1
+      }
+    },
+    "ostia": {
+      "title": "오스티아",
+      "setup": {
+        "pc": {
+          "present": true,
+          "buttons": [
+            {
+              "text": "다음 →",
+              "visible": true,
+              "size": [
+                758,
+                46
+              ]
+            }
+          ],
+          "minFont": 12,
+          "startVisible": true
+        },
+        "mobile": {
+          "present": true,
+          "buttons": [
+            {
+              "text": "다음 →",
+              "visible": true,
+              "size": [
+                338,
+                46
+              ]
+            }
+          ],
+          "minFont": 12,
+          "startVisible": true
+        }
+      },
+      "first": {
+        "pc": {
+          "W": 1440,
+          "H": 900,
+          "scrollH": 900,
+          "scrollW": 1440,
+          "svgTextNodes": 48,
+          "minSVGFont": 12,
+          "svgUnder11": 0,
+          "textNodes": 102,
+          "minFont": 12,
+          "p10Font": 12,
+          "under12": 0,
+          "buttons": 55,
+          "smallTargetsPct": 5,
+          "graphicTopPct": 34,
+          "graphics": 23,
+          "overlays": [],
+          "tabs": 0,
+          "dialogs": 0,
+          "imgs": 0,
+          "bodyBg": "rgb(217, 228, 223)",
+          "font": "system-ui, \"Malgun Gothic\", sans-serif",
+          "textLen": 636,
+          "mainRegions": [],
+          "commonTabs": [],
+          "sidebar": false,
+          "title": "1R · 플레이어 1 | 항구 구역을 누르면 생산·분배 후 행동합니다. | 라운드 1 | 2 | 2 | 2 | 2 | 2 | ? | 상대 매",
+          "audit": [],
+          "shellErrors": [],
+          "models": 35,
+          "saveCompatible": true
+        },
+        "mobile": {
+          "W": 375,
+          "H": 812,
+          "scrollH": 812,
+          "scrollW": 375,
+          "svgTextNodes": 20,
+          "minSVGFont": 12,
+          "svgUnder11": 0,
+          "textNodes": 42,
+          "minFont": 12,
+          "p10Font": 12,
+          "under12": 0,
+          "buttons": 45,
+          "smallTargetsPct": 0,
+          "graphicTopPct": 67,
+          "graphics": 10,
+          "overlays": [],
+          "tabs": 0,
+          "dialogs": 0,
+          "imgs": 0,
+          "bodyBg": "rgb(217, 228, 223)",
+          "font": "system-ui, \"Malgun Gothic\", sans-serif",
+          "textLen": 212,
+          "mainRegions": [],
+          "commonTabs": [],
+          "sidebar": false,
+          "title": "1R · 플레이어 1 | 항구 구역을 누르면 생산·분배 후 행동합니다. | 2 | 2 | 2 | 2 | 2 | ? | 지중해 · 도시 항",
+          "audit": [],
+          "shellErrors": [],
+          "models": 35,
+          "saveCompatible": true
+        }
+      },
+      "third": {
+        "pc": {
+          "W": 1440,
+          "H": 900,
+          "scrollH": 900,
+          "scrollW": 1440,
+          "svgTextNodes": 48,
+          "minSVGFont": 12,
+          "svgUnder11": 0,
+          "textNodes": 102,
+          "minFont": 12,
+          "p10Font": 12,
+          "under12": 0,
+          "buttons": 55,
+          "smallTargetsPct": 5,
+          "graphicTopPct": 34,
+          "graphics": 23,
+          "overlays": [],
+          "tabs": 0,
+          "dialogs": 0,
+          "imgs": 0,
+          "bodyBg": "rgb(217, 228, 223)",
+          "font": "system-ui, \"Malgun Gothic\", sans-serif",
+          "textLen": 636,
+          "mainRegions": [],
+          "commonTabs": [],
+          "sidebar": false,
+          "title": "3R · 플레이어 1 | 항구 구역을 누르면 생산·분배 후 행동합니다. | 라운드 3 | 6 | 0 | 4 | 2 | 0 | ? | 상대 매",
+          "audit": [],
+          "shellErrors": [],
+          "models": 35,
+          "saveCompatible": true
+        },
+        "mobile": {
+          "W": 375,
+          "H": 812,
+          "scrollH": 812,
+          "scrollW": 375,
+          "svgTextNodes": 20,
+          "minSVGFont": 12,
+          "svgUnder11": 0,
+          "textNodes": 42,
+          "minFont": 12,
+          "p10Font": 12,
+          "under12": 0,
+          "buttons": 45,
+          "smallTargetsPct": 0,
+          "graphicTopPct": 67,
+          "graphics": 10,
+          "overlays": [],
+          "tabs": 0,
+          "dialogs": 0,
+          "imgs": 0,
+          "bodyBg": "rgb(217, 228, 223)",
+          "font": "system-ui, \"Malgun Gothic\", sans-serif",
+          "textLen": 212,
+          "mainRegions": [],
+          "commonTabs": [],
+          "sidebar": false,
+          "title": "3R · 플레이어 1 | 항구 구역을 누르면 생산·분배 후 행동합니다. | 6 | 0 | 4 | 2 | 0 | ? | 지중해 · 도시 항",
+          "audit": [],
+          "shellErrors": [],
+          "models": 35,
+          "saveCompatible": true
+        }
+      },
+      "features": {
+        "errors": [],
+        "help": {
+          "open": true,
+          "pure": true,
+          "title": "구성물 도움말"
+        },
+        "longPress": {
+          "open": true,
+          "pure": true
+        },
+        "choices": {
+          "topCount": 6,
+          "hasGrouping": false
+        },
+        "preview": {
+          "present": true,
+          "pure": true,
+          "compare": true,
+          "canPlay": true
+        },
+        "zoom": {
+          "stored": 1.5,
+          "transform": null
+        },
+        "duo": true,
+        "duoVisible": true,
+        "cardsPrivate": {
+          "ownerOnly": true,
+          "publicRank": true
+        },
+        "shellErrors": []
+      },
+      "privacy": {
+        "summaryMasked": true,
+        "detailMasked": true,
+        "keyboard": true,
+        "menus": 1
+      }
+    },
+    "greenwood": {
+      "title": "그린우드",
+      "setup": {
+        "pc": {
+          "present": true,
+          "buttons": [
+            {
+              "text": "숲으로 출발",
+              "visible": true,
+              "size": [
+                758,
+                46
+              ]
+            }
+          ],
+          "minFont": 12,
+          "startVisible": true
+        },
+        "mobile": {
+          "present": true,
+          "buttons": [
+            {
+              "text": "숲으로 출발",
+              "visible": true,
+              "size": [
+                338,
+                46
+              ]
+            }
+          ],
+          "minFont": 12,
+          "startVisible": true
+        }
+      },
+      "first": {
+        "pc": {
+          "W": 1440,
+          "H": 900,
+          "scrollH": 900,
+          "scrollW": 1440,
+          "svgTextNodes": 37,
+          "minSVGFont": 12,
+          "svgUnder11": 0,
+          "textNodes": 197,
+          "minFont": 12,
+          "p10Font": 12,
+          "under12": 0,
+          "buttons": 59,
+          "smallTargetsPct": 5,
+          "graphicTopPct": 34,
+          "graphics": 55,
+          "overlays": [],
+          "tabs": 0,
+          "dialogs": 0,
+          "imgs": 0,
+          "bodyBg": "rgb(217, 228, 223)",
+          "font": "system-ui, \"Malgun Gothic\", sans-serif",
+          "textLen": 1157,
+          "mainRegions": [],
+          "commonTabs": [],
+          "sidebar": false,
+          "title": "1R · 플레이어 1 | 지난 라운드와 다른 황혼 행동을 봉쇄하세요 | 라운드 1 | 5 | 0 | 2 | 1 | 0 | 0 | 0/2 | ? | ",
+          "audit": [],
+          "shellErrors": [],
+          "models": 41,
+          "saveCompatible": true
+        },
+        "mobile": {
+          "W": 375,
+          "H": 812,
+          "scrollH": 812,
+          "scrollW": 375,
+          "svgTextNodes": 17,
+          "minSVGFont": 12,
+          "svgUnder11": 0,
+          "textNodes": 41,
+          "minFont": 12,
+          "p10Font": 12,
+          "under12": 0,
+          "buttons": 50,
+          "smallTargetsPct": 0,
+          "graphicTopPct": 67,
+          "graphics": 12,
+          "overlays": [],
+          "tabs": 0,
+          "dialogs": 0,
+          "imgs": 0,
+          "bodyBg": "rgb(217, 228, 223)",
+          "font": "system-ui, \"Malgun Gothic\", sans-serif",
+          "textLen": 171,
+          "mainRegions": [],
+          "commonTabs": [],
+          "sidebar": false,
+          "title": "1R · 플레이어 1 | 지난 라운드와 다른 황혼 행동을 봉쇄하세요 | 5 | 0 | 2 | 1 | 0 | 0 | 0/2 | ? | 숲 · 연구",
+          "audit": [],
+          "shellErrors": [],
+          "models": 41,
+          "saveCompatible": true
+        }
+      },
+      "third": {
+        "pc": {
+          "W": 1440,
+          "H": 900,
+          "scrollH": 900,
+          "scrollW": 1440,
+          "svgTextNodes": 43,
+          "minSVGFont": 12,
+          "svgUnder11": 0,
+          "textNodes": 205,
+          "minFont": 12,
+          "p10Font": 12,
+          "under12": 0,
+          "buttons": 68,
+          "smallTargetsPct": 6,
+          "graphicTopPct": 34,
+          "graphics": 56,
+          "overlays": [],
+          "tabs": 0,
+          "dialogs": 0,
+          "imgs": 0,
+          "bodyBg": "rgb(217, 228, 223)",
+          "font": "system-ui, \"Malgun Gothic\", sans-serif",
+          "textLen": 1790,
+          "mainRegions": [],
+          "commonTabs": [],
+          "sidebar": false,
+          "title": "3R · 플레이어 3 | 원하는 카드를 버리고 손패를 보충하세요 | 라운드 3 | 19 | 3 | 2 | 1 | 2 | 3 | 1/3 | ? | 상",
+          "audit": [],
+          "shellErrors": [],
+          "models": 50,
+          "saveCompatible": true
+        },
+        "mobile": {
+          "W": 375,
+          "H": 812,
+          "scrollH": 812,
+          "scrollW": 375,
+          "svgTextNodes": 21,
+          "minSVGFont": 12,
+          "svgUnder11": 0,
+          "textNodes": 46,
+          "minFont": 12,
+          "p10Font": 12,
+          "under12": 0,
+          "buttons": 55,
+          "smallTargetsPct": 0,
+          "graphicTopPct": 67,
+          "graphics": 12,
+          "overlays": [],
+          "tabs": 0,
+          "dialogs": 0,
+          "imgs": 0,
+          "bodyBg": "rgb(217, 228, 223)",
+          "font": "system-ui, \"Malgun Gothic\", sans-serif",
+          "textLen": 191,
+          "mainRegions": [],
+          "commonTabs": [],
+          "sidebar": false,
+          "title": "3R · 플레이어 3 | 원하는 카드를 버리고 손패를 보충하세요 | 19 | 3 | 2 | 1 | 2 | 3 | 1/3 | ? | 숲 · 연구 ",
+          "audit": [],
+          "shellErrors": [],
+          "models": 50,
+          "saveCompatible": true
+        }
+      },
+      "features": {
+        "errors": [],
+        "help": {
+          "open": true,
+          "pure": true,
+          "title": "구성물 도움말"
+        },
+        "longPress": {
+          "open": true,
+          "pure": true
+        },
+        "choices": {
+          "topCount": 4,
+          "hasGrouping": false
+        },
+        "preview": {
+          "present": true,
+          "pure": true,
+          "compare": true,
+          "canPlay": true
+        },
+        "zoom": {
+          "stored": 1.5,
+          "transform": null
+        },
+        "duo": true,
+        "duoVisible": true,
+        "cardsPrivate": {
+          "ownerOnly": true,
+          "publicRank": true
+        },
+        "shellErrors": []
+      },
+      "privacy": {
+        "summaryMasked": true,
+        "detailMasked": true,
+        "keyboard": true,
+        "menus": 1
+      }
+    },
+    "teotihuacan": {
+      "title": "테오티와칸",
+      "setup": {
+        "pc": {
+          "present": true,
+          "buttons": [
+            {
+              "text": "게임 시작 →",
+              "visible": true,
+              "size": [
+                758,
+                46
+              ]
+            }
+          ],
+          "minFont": 12,
+          "startVisible": true
+        },
+        "mobile": {
+          "present": true,
+          "buttons": [
+            {
+              "text": "게임 시작 →",
+              "visible": true,
+              "size": [
+                338,
+                46
+              ]
+            }
+          ],
+          "minFont": 12,
+          "startVisible": true
+        }
+      },
+      "first": {
+        "pc": {
+          "W": 1440,
+          "H": 900,
+          "scrollH": 900,
+          "scrollW": 1440,
+          "svgTextNodes": 60,
+          "minSVGFont": 12,
+          "svgUnder11": 0,
+          "textNodes": 186,
+          "minFont": 12,
+          "p10Font": 12,
+          "under12": 0,
+          "buttons": 48,
+          "smallTargetsPct": 6,
+          "graphicTopPct": 34,
+          "graphics": 18,
+          "overlays": [],
+          "tabs": 0,
+          "dialogs": 0,
+          "imgs": 0,
+          "bodyBg": "rgb(236, 226, 200)",
+          "font": "system-ui, \"Malgun Gothic\", sans-serif",
+          "textLen": 1120,
+          "mainRegions": [],
+          "commonTabs": [],
+          "sidebar": false,
+          "title": "1R · 플레이어 1 | 일꾼을 고른 뒤 밝은 행동판을 누르거나 드래그하세요. | 라운드 1 | 일식 0/11 | 0 | 8 | ",
+          "audit": [],
+          "shellErrors": [],
+          "models": 30,
+          "saveCompatible": true
+        },
+        "mobile": {
+          "W": 375,
+          "H": 812,
+          "scrollH": 812,
+          "scrollW": 375,
+          "svgTextNodes": 36,
+          "minSVGFont": 12,
+          "svgUnder11": 0,
+          "textNodes": 58,
+          "minFont": 12,
+          "p10Font": 12,
+          "under12": 0,
+          "buttons": 43,
+          "smallTargetsPct": 0,
+          "graphicTopPct": 67,
+          "graphics": 12,
+          "overlays": [],
+          "tabs": 0,
+          "dialogs": 0,
+          "imgs": 0,
+          "bodyBg": "rgb(236, 226, 200)",
+          "font": "system-ui, \"Malgun Gothic\", sans-serif",
+          "textLen": 205,
+          "mainRegions": [],
+          "commonTabs": [],
+          "sidebar": false,
+          "title": "1R · 플레이어 1 | 일꾼을 고른 뒤 밝은 행동판을 누르거나 드래그하세요. | 0 | 8 | 1 | 2 | 4 | ? | 테오티와칸 ",
+          "audit": [],
+          "shellErrors": [],
+          "models": 30,
+          "saveCompatible": true
+        }
+      },
+      "third": {
+        "pc": {
+          "W": 1440,
+          "H": 900,
+          "scrollH": 900,
+          "scrollW": 1440,
+          "svgTextNodes": 60,
+          "minSVGFont": 12,
+          "svgUnder11": 0,
+          "textNodes": 188,
+          "minFont": 12,
+          "p10Font": 12,
+          "under12": 0,
+          "buttons": 49,
+          "smallTargetsPct": 6,
+          "graphicTopPct": 34,
+          "graphics": 18,
+          "overlays": [],
+          "tabs": 0,
+          "dialogs": 0,
+          "imgs": 0,
+          "bodyBg": "rgb(236, 226, 200)",
+          "font": "system-ui, \"Malgun Gothic\", sans-serif",
+          "textLen": 1120,
+          "mainRegions": [],
+          "commonTabs": [],
+          "sidebar": false,
+          "title": "3R · 플레이어 1 | 일꾼을 고른 뒤 밝은 행동판을 누르거나 드래그하세요. | 라운드 3 | 일식 2/11 | 9 | 5 | ",
+          "audit": [],
+          "shellErrors": [],
+          "models": 31,
+          "saveCompatible": true
+        },
+        "mobile": {
+          "W": 375,
+          "H": 812,
+          "scrollH": 812,
+          "scrollW": 375,
+          "svgTextNodes": 36,
+          "minSVGFont": 12,
+          "svgUnder11": 0,
+          "textNodes": 58,
+          "minFont": 12,
+          "p10Font": 12,
+          "under12": 0,
+          "buttons": 44,
+          "smallTargetsPct": 0,
+          "graphicTopPct": 67,
+          "graphics": 12,
+          "overlays": [],
+          "tabs": 0,
+          "dialogs": 0,
+          "imgs": 0,
+          "bodyBg": "rgb(236, 226, 200)",
+          "font": "system-ui, \"Malgun Gothic\", sans-serif",
+          "textLen": 205,
+          "mainRegions": [],
+          "commonTabs": [],
+          "sidebar": false,
+          "title": "3R · 플레이어 1 | 일꾼을 고른 뒤 밝은 행동판을 누르거나 드래그하세요. | 9 | 5 | 2 | 0 | 1 | ? | 테오티와칸 ",
+          "audit": [],
+          "shellErrors": [],
+          "models": 31,
+          "saveCompatible": true
+        }
+      },
+      "features": {
+        "errors": [],
+        "help": {
+          "open": true,
+          "pure": true,
+          "title": "구성물 도움말"
+        },
+        "longPress": {
+          "open": true,
+          "pure": true
+        },
+        "choices": {
+          "topCount": 6,
+          "hasGrouping": true
+        },
+        "preview": {
+          "present": true,
+          "pure": true,
+          "compare": true,
+          "canPlay": true
+        },
+        "zoom": {
+          "stored": 1.5,
+          "transform": null
+        },
+        "duo": true,
+        "duoVisible": true,
+        "cardsPrivate": {
+          "ownerOnly": true,
+          "publicRank": true
+        },
+        "shellErrors": []
+      },
+      "privacy": {
+        "summaryMasked": true,
+        "detailMasked": true,
+        "keyboard": true,
+        "menus": 1
+      }
+    },
+    "johncompany": {
+      "title": "존 컴퍼니 2판",
+      "setup": {
+        "pc": {
+          "present": true,
+          "buttons": [
+            {
+              "text": "게임 시작",
+              "visible": true,
+              "size": [
+                758,
+                46
+              ]
+            }
+          ],
+          "minFont": 12,
+          "startVisible": true
+        },
+        "mobile": {
+          "present": true,
+          "buttons": [
+            {
+              "text": "게임 시작",
+              "visible": true,
+              "size": [
+                338,
+                46
+              ]
+            }
+          ],
+          "minFont": 12,
+          "startVisible": true
+        }
+      },
+      "first": {
+        "pc": {
+          "W": 1440,
+          "H": 900,
+          "scrollH": 900,
+          "scrollW": 1440,
+          "svgTextNodes": 82,
+          "minSVGFont": 12,
+          "svgUnder11": 0,
+          "textNodes": 160,
+          "minFont": 12,
+          "p10Font": 12,
+          "under12": 0,
+          "buttons": 55,
+          "smallTargetsPct": 5,
+          "graphicTopPct": 28,
+          "graphics": 18,
+          "overlays": [],
+          "tabs": 1,
+          "dialogs": 0,
+          "imgs": 0,
+          "bodyBg": "rgb(236, 226, 200)",
+          "font": "system-ui, \"Malgun Gothic\", sans-serif",
+          "textLen": 957,
+          "mainRegions": [],
+          "commonTabs": [],
+          "sidebar": false,
+          "title": "1턴 · 사람 3 | 봄베이 서기 채용 | 차례 1 · 종료 5차례 | 0 | 8 | 1 | ? | 상대 매트 | ● 사람 1 ·  | 0 | ",
+          "audit": [],
+          "shellErrors": [],
+          "models": 45,
+          "saveCompatible": true
+        },
+        "mobile": {
+          "W": 375,
+          "H": 812,
+          "scrollH": 812,
+          "scrollW": 375,
+          "svgTextNodes": 42,
+          "minSVGFont": 12,
+          "svgUnder11": 0,
+          "textNodes": 62,
+          "minFont": 12,
+          "p10Font": 12,
+          "under12": 0,
+          "buttons": 44,
+          "smallTargetsPct": 0,
+          "graphicTopPct": 65,
+          "graphics": 8,
+          "overlays": [],
+          "tabs": 1,
+          "dialogs": 0,
+          "imgs": 0,
+          "bodyBg": "rgb(236, 226, 200)",
+          "font": "system-ui, \"Malgun Gothic\", sans-serif",
+          "textLen": 258,
+          "mainRegions": [],
+          "commonTabs": [],
+          "sidebar": false,
+          "title": "1턴 · 사람 3 | 봄베이 서기 채용 | 0 | 8 | 1 | ? | 존 컴퍼니 2판 · 판을 눌러 비용과 결과 확인 | − | 전체 | ",
+          "audit": [],
+          "shellErrors": [],
+          "models": 45,
+          "saveCompatible": true
+        }
+      },
+      "third": {
+        "pc": {
+          "W": 1440,
+          "H": 900,
+          "scrollH": 900,
+          "scrollW": 1440,
+          "svgTextNodes": 82,
+          "minSVGFont": 12,
+          "svgUnder11": 0,
+          "textNodes": 170,
+          "minFont": 12,
+          "p10Font": 12,
+          "under12": 0,
+          "buttons": 58,
+          "smallTargetsPct": 7,
+          "graphicTopPct": 28,
+          "graphics": 21,
+          "overlays": [],
+          "tabs": 1,
+          "dialogs": 0,
+          "imgs": 0,
+          "bodyBg": "rgb(236, 226, 200)",
+          "font": "system-ui, \"Malgun Gothic\", sans-serif",
+          "textLen": 1069,
+          "mainRegions": [],
+          "commonTabs": [],
+          "sidebar": false,
+          "title": "3턴 · 사람 3 | 0점 저택으로 은퇴 | 차례 3 · 종료 5차례 | 2 | 2 | 1 | ? | 상대 매트 | ● 사람 1 ·  | 6",
+          "audit": [],
+          "shellErrors": [],
+          "models": 46,
+          "saveCompatible": true
+        },
+        "mobile": {
+          "W": 375,
+          "H": 812,
+          "scrollH": 812,
+          "scrollW": 375,
+          "svgTextNodes": 42,
+          "minSVGFont": 12,
+          "svgUnder11": 0,
+          "textNodes": 63,
+          "minFont": 12,
+          "p10Font": 12,
+          "under12": 0,
+          "buttons": 45,
+          "smallTargetsPct": 0,
+          "graphicTopPct": 65,
+          "graphics": 8,
+          "overlays": [],
+          "tabs": 1,
+          "dialogs": 0,
+          "imgs": 0,
+          "bodyBg": "rgb(236, 226, 200)",
+          "font": "system-ui, \"Malgun Gothic\", sans-serif",
+          "textLen": 264,
+          "mainRegions": [],
+          "commonTabs": [],
+          "sidebar": false,
+          "title": "3턴 · 사람 3 | 0점 저택으로 은퇴 | 2 | 2 | 1 | ? | 존 컴퍼니 2판 · 판을 눌러 비용과 결과 확인 | − | 전체",
+          "audit": [],
+          "shellErrors": [],
+          "models": 46,
+          "saveCompatible": true
+        }
+      },
+      "features": {
+        "errors": [],
+        "help": {
+          "open": true,
+          "pure": true,
+          "title": "구성물 도움말"
+        },
+        "longPress": {
+          "open": true,
+          "pure": true
+        },
+        "choices": {
+          "topCount": 12,
+          "hasGrouping": false
+        },
+        "preview": {
+          "present": true,
+          "pure": true,
+          "compare": true,
+          "canPlay": true
+        },
+        "zoom": {
+          "stored": 1.5,
+          "transform": null
+        },
+        "duo": true,
+        "duoVisible": true,
+        "cardsPrivate": {
+          "ownerOnly": true,
+          "publicRank": true
+        },
+        "shellErrors": []
+      },
+      "privacy": {
+        "summaryMasked": true,
+        "detailMasked": true,
+        "keyboard": true,
+        "menus": 1
+      }
+    },
+    "kanban": {
+      "title": "칸반 EV",
+      "setup": {
+        "pc": {
+          "present": true,
+          "buttons": [
+            {
+              "text": "공장에 입사하기",
+              "visible": true,
+              "size": [
+                758,
+                46
+              ]
+            }
+          ],
+          "minFont": 12,
+          "startVisible": true
+        },
+        "mobile": {
+          "present": true,
+          "buttons": [
+            {
+              "text": "공장에 입사하기",
+              "visible": true,
+              "size": [
+                338,
+                46
+              ]
+            }
+          ],
+          "minFont": 12,
+          "startVisible": true
+        }
+      },
+      "first": {
+        "pc": {
+          "W": 1440,
+          "H": 900,
+          "scrollH": 900,
+          "scrollW": 1440,
+          "svgTextNodes": 58,
+          "minSVGFont": 12,
+          "svgUnder11": 0,
+          "textNodes": 131,
+          "minFont": 12,
+          "p10Font": 12,
+          "under12": 0,
+          "buttons": 39,
+          "smallTargetsPct": 8,
+          "graphicTopPct": 34,
+          "graphics": 29,
+          "overlays": [],
+          "tabs": 1,
+          "dialogs": 0,
+          "imgs": 0,
+          "bodyBg": "rgb(17, 29, 40)",
+          "font": "system-ui, \"Malgun Gothic\", sans-serif",
+          "textLen": 820,
+          "mainRegions": [],
+          "commonTabs": [],
+          "sidebar": false,
+          "title": "7턴 · 플레이어 1 | 업무 공간 선택 | 근무일 1 | 15 | 0 | 0 | 2 | ? | 상대 매트 | ▲ 플레이어 2 ·  | 15 |  | ",
+          "audit": [],
+          "shellErrors": [],
+          "models": 18,
+          "saveCompatible": true
+        },
+        "mobile": {
+          "W": 375,
+          "H": 812,
+          "scrollH": 812,
+          "scrollW": 375,
+          "svgTextNodes": 31,
+          "minSVGFont": 12,
+          "svgUnder11": 0,
+          "textNodes": 52,
+          "minFont": 12,
+          "p10Font": 12,
+          "under12": 0,
+          "buttons": 31,
+          "smallTargetsPct": 0,
+          "graphicTopPct": 67,
+          "graphics": 9,
+          "overlays": [],
+          "tabs": 1,
+          "dialogs": 0,
+          "imgs": 0,
+          "bodyBg": "rgb(17, 29, 40)",
+          "font": "system-ui, \"Malgun Gothic\", sans-serif",
+          "textLen": 257,
+          "mainRegions": [],
+          "commonTabs": [],
+          "sidebar": false,
+          "title": "7턴 · 플레이어 1 | 업무 공간 선택 | 15 | 0 | 0 | 2 | ? | 공장 · 연구·조립·디자인·물류·관리 | − | 전체 | + | ",
+          "audit": [],
+          "shellErrors": [],
+          "models": 18,
+          "saveCompatible": true
+        }
+      },
+      "third": {
+        "pc": {
+          "W": 1440,
+          "H": 900,
+          "scrollH": 900,
+          "scrollW": 1440,
+          "svgTextNodes": 43,
+          "minSVGFont": 12,
+          "svgUnder11": 0,
+          "textNodes": 118,
+          "minFont": 12,
+          "p10Font": 12,
+          "under12": 0,
+          "buttons": 32,
+          "smallTargetsPct": 9,
+          "graphicTopPct": 34,
+          "graphics": 34,
+          "overlays": [
+            423,
+            61
+          ],
+          "tabs": 1,
+          "dialogs": 1,
+          "imgs": 0,
+          "bodyBg": "rgb(17, 29, 40)",
+          "font": "system-ui, \"Malgun Gothic\", sans-serif",
+          "textLen": 725,
+          "mainRegions": [],
+          "commonTabs": [],
+          "sidebar": false,
+          "title": "22턴 · 플레이어 1 | 업무 공간 선택 | 근무일 3 | 11 | 1 | 1 | 2 | ? | 상대 매트 | ▲ 플레이어 2 ·  | 20 | ",
+          "audit": [],
+          "shellErrors": [],
+          "models": 15,
+          "saveCompatible": true
+        },
+        "mobile": {
+          "W": 375,
+          "H": 812,
+          "scrollH": 812,
+          "scrollW": 375,
+          "svgTextNodes": 31,
+          "minSVGFont": 12,
+          "svgUnder11": 0,
+          "textNodes": 52,
+          "minFont": 12,
+          "p10Font": 12,
+          "under12": 0,
+          "buttons": 31,
+          "smallTargetsPct": 0,
+          "graphicTopPct": 67,
+          "graphics": 9,
+          "overlays": [],
+          "tabs": 1,
+          "dialogs": 0,
+          "imgs": 0,
+          "bodyBg": "rgb(17, 29, 40)",
+          "font": "system-ui, \"Malgun Gothic\", sans-serif",
+          "textLen": 267,
+          "mainRegions": [],
+          "commonTabs": [],
+          "sidebar": false,
+          "title": "22턴 · 플레이어 1 | 업무 공간 선택 | 11 | 1 | 1 | 2 | ? | 공장 · 연구·조립·디자인·물류·관리 | − | 전체 | +",
+          "audit": [],
+          "shellErrors": [],
+          "models": 15,
+          "saveCompatible": true
+        }
+      },
+      "features": {
+        "errors": [],
+        "help": {
+          "open": true,
+          "pure": true,
+          "title": "구성물 도움말"
+        },
+        "longPress": {
+          "open": true,
+          "pure": true
+        },
+        "choices": {
+          "topCount": 5,
+          "hasGrouping": true
+        },
+        "preview": {
+          "present": true,
+          "pure": true,
+          "compare": true,
+          "canPlay": true
+        },
+        "zoom": {
+          "stored": 1.5,
+          "transform": null
+        },
+        "duo": true,
+        "duoVisible": true,
+        "cardsPrivate": {
+          "ownerOnly": true,
+          "publicRank": true
+        },
+        "shellErrors": []
+      },
+      "privacy": {
+        "summaryMasked": true,
+        "detailMasked": true,
+        "keyboard": true,
+        "menus": 1
+      }
+    },
+    "northamericanrailways": {
+      "title": "북미 철도",
+      "setup": {
+        "pc": {
+          "present": true,
+          "buttons": [
+            {
+              "text": "투자 시작",
+              "visible": true,
+              "size": [
+                758,
+                46
+              ]
+            }
+          ],
+          "minFont": 12,
+          "startVisible": true
+        },
+        "mobile": {
+          "present": true,
+          "buttons": [
+            {
+              "text": "투자 시작",
+              "visible": true,
+              "size": [
+                338,
+                46
+              ]
+            }
+          ],
+          "minFont": 12,
+          "startVisible": true
+        }
+      },
+      "first": {
+        "pc": {
+          "W": 1440,
+          "H": 900,
+          "scrollH": 900,
+          "scrollW": 1440,
+          "svgTextNodes": 74,
+          "minSVGFont": 12,
+          "svgUnder11": 0,
+          "textNodes": 106,
+          "minFont": 12,
+          "p10Font": 12,
+          "under12": 0,
+          "buttons": 30,
+          "smallTargetsPct": 10,
+          "graphicTopPct": 48,
+          "graphics": 11,
+          "overlays": [],
+          "tabs": 0,
+          "dialogs": 0,
+          "imgs": 0,
+          "bodyBg": "rgb(236, 226, 200)",
+          "font": "system-ui, \"Malgun Gothic\", sans-serif",
+          "textLen": 602,
+          "mainRegions": [],
+          "commonTabs": [],
+          "sidebar": false,
+          "title": "1R · 사람 1 | 1열 · 파랑 회사 주식 설립 | 라운드 1 | $17 | ? | 상대 매트 | ▲ 사람 2 |  | 보유 0주 |  | ",
+          "audit": [],
+          "shellErrors": [],
+          "models": 13,
+          "saveCompatible": true
+        },
+        "mobile": {
+          "W": 375,
+          "H": 812,
+          "scrollH": 812,
+          "scrollW": 375,
+          "svgTextNodes": 34,
+          "minSVGFont": 12,
+          "svgUnder11": 0,
+          "textNodes": 53,
+          "minFont": 12,
+          "p10Font": 12,
+          "under12": 0,
+          "buttons": 29,
+          "smallTargetsPct": 0,
+          "graphicTopPct": 67,
+          "graphics": 6,
+          "overlays": [],
+          "tabs": 0,
+          "dialogs": 0,
+          "imgs": 0,
+          "bodyBg": "rgb(236, 226, 200)",
+          "font": "system-ui, \"Malgun Gothic\", sans-serif",
+          "textLen": 324,
+          "mainRegions": [],
+          "commonTabs": [],
+          "sidebar": false,
+          "title": "1R · 사람 1 | 1열 · 파랑 회사 주식 설립 | $17 | ? | 주식 시장 · 도시 시장 · 회사별 보유 도시 | −",
+          "audit": [],
+          "shellErrors": [],
+          "models": 13,
+          "saveCompatible": true
+        }
+      },
+      "third": {
+        "pc": {
+          "W": 1440,
+          "H": 900,
+          "scrollH": 900,
+          "scrollW": 1440,
+          "svgTextNodes": 86,
+          "minSVGFont": 12,
+          "svgUnder11": 0,
+          "textNodes": 118,
+          "minFont": 12,
+          "p10Font": 12,
+          "under12": 0,
+          "buttons": 30,
+          "smallTargetsPct": 10,
+          "graphicTopPct": 48,
+          "graphics": 11,
+          "overlays": [],
+          "tabs": 0,
+          "dialogs": 0,
+          "imgs": 0,
+          "bodyBg": "rgb(236, 226, 200)",
+          "font": "system-ui, \"Malgun Gothic\", sans-serif",
+          "textLen": 682,
+          "mainRegions": [],
+          "commonTabs": [],
+          "sidebar": false,
+          "title": "3R · 사람 3 | 1열 · 빨강 회사 주식 가격 제안 | 라운드 3 | $7 | ? | 상대 매트 | ● 사람 1 |  | 보유 2주",
+          "audit": [],
+          "shellErrors": [],
+          "models": 13,
+          "saveCompatible": true
+        },
+        "mobile": {
+          "W": 375,
+          "H": 812,
+          "scrollH": 812,
+          "scrollW": 375,
+          "svgTextNodes": 34,
+          "minSVGFont": 12,
+          "svgUnder11": 0,
+          "textNodes": 52,
+          "minFont": 12,
+          "p10Font": 12,
+          "under12": 0,
+          "buttons": 29,
+          "smallTargetsPct": 0,
+          "graphicTopPct": 67,
+          "graphics": 6,
+          "overlays": [],
+          "tabs": 0,
+          "dialogs": 0,
+          "imgs": 0,
+          "bodyBg": "rgb(236, 226, 200)",
+          "font": "system-ui, \"Malgun Gothic\", sans-serif",
+          "textLen": 341,
+          "mainRegions": [],
+          "commonTabs": [],
+          "sidebar": false,
+          "title": "3R · 사람 3 | 1열 · 빨강 회사 주식 가격 제안 | $7 | ? | 주식 시장 · 도시 시장 · 회사별 보유 도시",
+          "audit": [],
+          "shellErrors": [],
+          "models": 13,
+          "saveCompatible": true
+        }
+      },
+      "features": {
+        "errors": [],
+        "help": {
+          "open": true,
+          "pure": true,
+          "title": "구성물 도움말"
+        },
+        "longPress": {
+          "open": true,
+          "pure": true
+        },
+        "choices": {
+          "topCount": 4,
+          "hasGrouping": false
+        },
+        "preview": {
+          "present": true,
+          "pure": true,
+          "compare": true,
+          "canPlay": true
+        },
+        "zoom": {
+          "stored": 1.5,
+          "transform": null
+        },
+        "duo": true,
+        "duoVisible": true,
+        "cardsPrivate": {
+          "ownerOnly": true,
+          "publicRank": true
+        },
+        "shellErrors": []
+      },
+      "privacy": {
+        "summaryMasked": true,
+        "detailMasked": true,
+        "keyboard": true,
+        "menus": 1
+      }
+    },
+    "whitecastle": {
+      "title": "화이트 캐슬",
+      "setup": {
+        "pc": {
+          "present": true,
+          "buttons": [
+            {
+              "text": "가문 준비 시작",
+              "visible": true,
+              "size": [
+                758,
+                46
+              ]
+            }
+          ],
+          "minFont": 12,
+          "startVisible": true
+        },
+        "mobile": {
+          "present": true,
+          "buttons": [
+            {
+              "text": "가문 준비 시작",
+              "visible": true,
+              "size": [
+                338,
+                46
+              ]
+            }
+          ],
+          "minFont": 12,
+          "startVisible": true
+        }
+      },
+      "first": {
+        "pc": {
+          "W": 1440,
+          "H": 900,
+          "scrollH": 900,
+          "scrollW": 1440,
+          "svgTextNodes": 51,
+          "minSVGFont": 12,
+          "svgUnder11": 0,
+          "textNodes": 148,
+          "minFont": 12,
+          "p10Font": 12,
+          "under12": 0,
+          "buttons": 48,
+          "smallTargetsPct": 8,
+          "graphicTopPct": 34,
+          "graphics": 21,
+          "overlays": [],
+          "tabs": 0,
+          "dialogs": 0,
+          "imgs": 0,
+          "bodyBg": "rgb(236, 226, 200)",
+          "font": "system-ui, \"Malgun Gothic\", sans-serif",
+          "textLen": 750,
+          "mainRegions": [],
+          "commonTabs": [],
+          "sidebar": false,
+          "title": "1R · 플레이어 1 | 다리 양끝의 주사위를 고르거나 끌어 놓으세요. | 라운드 1 | 0 | 4 | 1 | 2 | 2 | 1 | ? | 상대",
+          "audit": [],
+          "shellErrors": [],
+          "models": 25,
+          "saveCompatible": true
+        },
+        "mobile": {
+          "W": 375,
+          "H": 812,
+          "scrollH": 812,
+          "scrollW": 375,
+          "svgTextNodes": 20,
+          "minSVGFont": 12,
+          "svgUnder11": 0,
+          "textNodes": 46,
+          "minFont": 12,
+          "p10Font": 12,
+          "under12": 0,
+          "buttons": 42,
+          "smallTargetsPct": 0,
+          "graphicTopPct": 67,
+          "graphics": 11,
+          "overlays": [],
+          "tabs": 0,
+          "dialogs": 0,
+          "imgs": 0,
+          "bodyBg": "rgb(236, 226, 200)",
+          "font": "system-ui, \"Malgun Gothic\", sans-serif",
+          "textLen": 234,
+          "mainRegions": [],
+          "commonTabs": [],
+          "sidebar": false,
+          "title": "1R · 플레이어 1 | 다리 양끝의 주사위를 고르거나 끌어 놓으세요. | 0 | 4 | 1 | 2 | 2 | 1 | ? | 화이트 캐슬 ·",
+          "audit": [],
+          "shellErrors": [],
+          "models": 25,
+          "saveCompatible": true
+        }
+      },
+      "third": {
+        "pc": {
+          "W": 1440,
+          "H": 900,
+          "scrollH": 900,
+          "scrollW": 1440,
+          "svgTextNodes": 66,
+          "minSVGFont": 12,
+          "svgUnder11": 0,
+          "textNodes": 166,
+          "minFont": 12,
+          "p10Font": 12,
+          "under12": 0,
+          "buttons": 49,
+          "smallTargetsPct": 10,
+          "graphicTopPct": 34,
+          "graphics": 21,
+          "overlays": [],
+          "tabs": 0,
+          "dialogs": 0,
+          "imgs": 0,
+          "bodyBg": "rgb(236, 226, 200)",
+          "font": "system-ui, \"Malgun Gothic\", sans-serif",
+          "textLen": 804,
+          "mainRegions": [],
+          "commonTabs": [],
+          "sidebar": false,
+          "title": "3R · 플레이어 1 | 다리 양끝의 주사위를 고르거나 끌어 놓으세요. | 라운드 3 | 2 | 5 | 2 | 3 | 7 | 1 | ? | 상대",
+          "audit": [],
+          "shellErrors": [],
+          "models": 25,
+          "saveCompatible": true
+        },
+        "mobile": {
+          "W": 375,
+          "H": 812,
+          "scrollH": 812,
+          "scrollW": 375,
+          "svgTextNodes": 35,
+          "minSVGFont": 12,
+          "svgUnder11": 0,
+          "textNodes": 62,
+          "minFont": 12,
+          "p10Font": 12,
+          "under12": 0,
+          "buttons": 43,
+          "smallTargetsPct": 0,
+          "graphicTopPct": 67,
+          "graphics": 11,
+          "overlays": [],
+          "tabs": 0,
+          "dialogs": 0,
+          "imgs": 0,
+          "bodyBg": "rgb(236, 226, 200)",
+          "font": "system-ui, \"Malgun Gothic\", sans-serif",
+          "textLen": 276,
+          "mainRegions": [],
+          "commonTabs": [],
+          "sidebar": false,
+          "title": "3R · 플레이어 1 | 다리 양끝의 주사위를 고르거나 끌어 놓으세요. | 2 | 5 | 2 | 3 | 7 | 1 | ? | 화이트 캐슬 ·",
+          "audit": [],
+          "shellErrors": [],
+          "models": 25,
+          "saveCompatible": true
+        }
+      },
+      "features": {
+        "errors": [],
+        "help": {
+          "open": true,
+          "pure": true,
+          "title": "구성물 도움말"
+        },
+        "longPress": {
+          "open": true,
+          "pure": true
+        },
+        "choices": {
+          "topCount": 12,
+          "hasGrouping": true
+        },
+        "preview": {
+          "present": true,
+          "pure": true,
+          "compare": true,
+          "canPlay": true
+        },
+        "zoom": {
+          "stored": 1.5,
+          "transform": null
+        },
+        "duo": true,
+        "duoVisible": true,
+        "cardsPrivate": {
+          "ownerOnly": true,
+          "publicRank": true
+        },
+        "shellErrors": []
+      },
+      "privacy": {
+        "summaryMasked": true,
+        "detailMasked": true,
+        "keyboard": true,
+        "menus": 1
+      }
+    },
+    "marcopolo": {
+      "title": "마르코 폴로의 발자취",
+      "setup": {
+        "pc": {
+          "present": true,
+          "buttons": [
+            {
+              "text": "여행 시작",
+              "visible": true,
+              "size": [
+                758,
+                46
+              ]
+            }
+          ],
+          "minFont": 12,
+          "startVisible": true
+        },
+        "mobile": {
+          "present": true,
+          "buttons": [
+            {
+              "text": "여행 시작",
+              "visible": true,
+              "size": [
+                338,
+                46
+              ]
+            }
+          ],
+          "minFont": 12,
+          "startVisible": true
+        }
+      },
+      "first": {
+        "pc": {
+          "W": 1440,
+          "H": 900,
+          "scrollH": 900,
+          "scrollW": 1440,
+          "svgTextNodes": 70,
+          "minSVGFont": 12,
+          "svgUnder11": 0,
+          "textNodes": 150,
+          "minFont": 12,
+          "p10Font": 12,
+          "under12": 0,
+          "buttons": 53,
+          "smallTargetsPct": 8,
+          "graphicTopPct": 34,
+          "graphics": 27,
+          "overlays": [],
+          "tabs": 1,
+          "dialogs": 0,
+          "imgs": 0,
+          "bodyBg": "rgb(217, 228, 223)",
+          "font": "system-ui, \"Malgun Gothic\", sans-serif",
+          "textLen": 1485,
+          "mainRegions": [],
+          "commonTabs": [],
+          "sidebar": false,
+          "title": "1R · 플레이어 1 | 동전 5개 받기 | 라운드 1 | 0 | 7 | 2 | 0 | 0 | 0 | ? | 상대 매트 | ▲ 플레이어 2 ·  | 0",
+          "audit": [],
+          "shellErrors": [],
+          "models": 49,
+          "saveCompatible": true
+        },
+        "mobile": {
+          "W": 375,
+          "H": 812,
+          "scrollH": 812,
+          "scrollW": 375,
+          "svgTextNodes": 44,
+          "minSVGFont": 12,
+          "svgUnder11": 0,
+          "textNodes": 68,
+          "minFont": 12,
+          "p10Font": 12,
+          "under12": 0,
+          "buttons": 42,
+          "smallTargetsPct": 0,
+          "graphicTopPct": 67,
+          "graphics": 11,
+          "overlays": [],
+          "tabs": 1,
+          "dialogs": 0,
+          "imgs": 0,
+          "bodyBg": "rgb(217, 228, 223)",
+          "font": "system-ui, \"Malgun Gothic\", sans-serif",
+          "textLen": 291,
+          "mainRegions": [],
+          "commonTabs": [],
+          "sidebar": false,
+          "title": "1R · 플레이어 1 | 동전 5개 받기 | 0 | 7 | 2 | 0 | 0 | 0 | ? | 마르코 폴로의 발자취 · 판을 눌러 비용과 결",
+          "audit": [],
+          "shellErrors": [],
+          "models": 49,
+          "saveCompatible": true
+        }
+      },
+      "third": {
+        "pc": {
+          "W": 1440,
+          "H": 900,
+          "scrollH": 900,
+          "scrollW": 1440,
+          "svgTextNodes": 70,
+          "minSVGFont": 12,
+          "svgUnder11": 0,
+          "textNodes": 147,
+          "minFont": 12,
+          "p10Font": 12,
+          "under12": 0,
+          "buttons": 50,
+          "smallTargetsPct": 8,
+          "graphicTopPct": 34,
+          "graphics": 29,
+          "overlays": [],
+          "tabs": 1,
+          "dialogs": 0,
+          "imgs": 0,
+          "bodyBg": "rgb(217, 228, 223)",
+          "font": "system-ui, \"Malgun Gothic\", sans-serif",
+          "textLen": 1464,
+          "mainRegions": [],
+          "commonTabs": [],
+          "sidebar": false,
+          "title": "3R · 플레이어 1 | 동전 0 · 낙타 1 | 라운드 3 | 27 | 9 | 4 | 1 | 0 | 0 | ? | 상대 매트 | ● 플레이어 1 ",
+          "audit": [],
+          "shellErrors": [],
+          "models": 49,
+          "saveCompatible": true
+        },
+        "mobile": {
+          "W": 375,
+          "H": 812,
+          "scrollH": 812,
+          "scrollW": 375,
+          "svgTextNodes": 44,
+          "minSVGFont": 12,
+          "svgUnder11": 0,
+          "textNodes": 68,
+          "minFont": 12,
+          "p10Font": 12,
+          "under12": 0,
+          "buttons": 42,
+          "smallTargetsPct": 0,
+          "graphicTopPct": 67,
+          "graphics": 11,
+          "overlays": [],
+          "tabs": 1,
+          "dialogs": 0,
+          "imgs": 0,
+          "bodyBg": "rgb(217, 228, 223)",
+          "font": "system-ui, \"Malgun Gothic\", sans-serif",
+          "textLen": 304,
+          "mainRegions": [],
+          "commonTabs": [],
+          "sidebar": false,
+          "title": "3R · 플레이어 1 | 동전 0 · 낙타 1 | 27 | 9 | 4 | 1 | 0 | 0 | ? | 마르코 폴로의 발자취 · 판을 눌러 비",
+          "audit": [],
+          "shellErrors": [],
+          "models": 49,
+          "saveCompatible": true
+        }
+      },
+      "features": {
+        "errors": [],
+        "help": {
+          "open": true,
+          "pure": true,
+          "title": "구성물 도움말"
+        },
+        "longPress": {
+          "open": true,
+          "pure": true
+        },
+        "choices": {
+          "topCount": 13,
+          "hasGrouping": false
+        },
+        "preview": {
+          "present": true,
+          "pure": true,
+          "compare": true,
+          "canPlay": true
+        },
+        "zoom": {
+          "stored": 1.5,
+          "transform": null
+        },
+        "duo": true,
+        "duoVisible": true,
+        "cardsPrivate": {
+          "ownerOnly": true,
+          "publicRank": true
+        },
+        "shellErrors": []
+      },
+      "privacy": {
+        "summaryMasked": true,
+        "detailMasked": true,
+        "keyboard": true,
+        "menus": 1
+      }
+    },
+    "barrage": {
+      "title": "버라지",
+      "setup": {
+        "pc": {
+          "present": true,
+          "buttons": [
+            {
+              "text": "회사 선택 시작",
+              "visible": true,
+              "size": [
+                758,
+                46
+              ]
+            }
+          ],
+          "minFont": 12,
+          "startVisible": true
+        },
+        "mobile": {
+          "present": true,
+          "buttons": [
+            {
+              "text": "회사 선택 시작",
+              "visible": true,
+              "size": [
+                338,
+                46
+              ]
+            }
+          ],
+          "minFont": 12,
+          "startVisible": true
+        }
+      },
+      "first": {
+        "pc": {
+          "W": 1440,
+          "H": 900,
+          "scrollH": 900,
+          "scrollW": 1440,
+          "svgTextNodes": 109,
+          "minSVGFont": 12,
+          "svgUnder11": 0,
+          "textNodes": 189,
+          "minFont": 12,
+          "p10Font": 12,
+          "under12": 0,
+          "buttons": 104,
+          "smallTargetsPct": 6,
+          "graphicTopPct": 34,
+          "graphics": 33,
+          "overlays": [],
+          "tabs": 1,
+          "dialogs": 0,
+          "imgs": 0,
+          "bodyBg": "rgb(17, 29, 40)",
+          "font": "system-ui, \"Malgun Gothic\", sans-serif",
+          "textLen": 1432,
+          "mainRegions": [],
+          "commonTabs": [],
+          "sidebar": false,
+          "title": "1R · 플레이어 1 | 엔지니어 배치 · 건설 또는 관리 행동 | 라운드 1 | 10 | 6 | 6 | 4 | 0 | 12 | ? | 상대 매",
+          "audit": [],
+          "shellErrors": [],
+          "models": 80,
+          "saveCompatible": true
+        },
+        "mobile": {
+          "W": 375,
+          "H": 812,
+          "scrollH": 812,
+          "scrollW": 375,
+          "svgTextNodes": 16,
+          "minSVGFont": 12,
+          "svgUnder11": 0,
+          "textNodes": 42,
+          "minFont": 12,
+          "p10Font": 12,
+          "under12": 0,
+          "buttons": 97,
+          "smallTargetsPct": 0,
+          "graphicTopPct": 67,
+          "graphics": 11,
+          "overlays": [],
+          "tabs": 1,
+          "dialogs": 0,
+          "imgs": 0,
+          "bodyBg": "rgb(17, 29, 40)",
+          "font": "system-ui, \"Malgun Gothic\", sans-serif",
+          "textLen": 219,
+          "mainRegions": [],
+          "commonTabs": [],
+          "sidebar": false,
+          "title": "1R · 플레이어 1 | 엔지니어 배치 · 건설 또는 관리 행동 | 10 | 6 | 6 | 4 | 0 | 12 | ? | 버라지 · 판을 눌",
+          "audit": [],
+          "shellErrors": [],
+          "models": 80,
+          "saveCompatible": true
+        }
+      },
+      "third": {
+        "pc": {
+          "W": 1440,
+          "H": 900,
+          "scrollH": 900,
+          "scrollW": 1440,
+          "svgTextNodes": 109,
+          "minSVGFont": 12,
+          "svgUnder11": 0,
+          "textNodes": 186,
+          "minFont": 12,
+          "p10Font": 12,
+          "under12": 0,
+          "buttons": 100,
+          "smallTargetsPct": 4,
+          "graphicTopPct": 34,
+          "graphics": 36,
+          "overlays": [],
+          "tabs": 1,
+          "dialogs": 0,
+          "imgs": 0,
+          "bodyBg": "rgb(17, 29, 40)",
+          "font": "system-ui, \"Malgun Gothic\", sans-serif",
+          "textLen": 1307,
+          "mainRegions": [],
+          "commonTabs": [],
+          "sidebar": false,
+          "title": "3R · 플레이어 2 | 기계류 1대 선택 | 라운드 3 | 13 | 5 | 2 | 2 | 0 | 12 | ? | 상대 매트 | ● 플레이어 1 ·",
+          "audit": [],
+          "shellErrors": [],
+          "models": 81,
+          "saveCompatible": true
+        },
+        "mobile": {
+          "W": 375,
+          "H": 812,
+          "scrollH": 812,
+          "scrollW": 375,
+          "svgTextNodes": 16,
+          "minSVGFont": 12,
+          "svgUnder11": 0,
+          "textNodes": 40,
+          "minFont": 12,
+          "p10Font": 12,
+          "under12": 0,
+          "buttons": 96,
+          "smallTargetsPct": 0,
+          "graphicTopPct": 67,
+          "graphics": 11,
+          "overlays": [],
+          "tabs": 1,
+          "dialogs": 0,
+          "imgs": 0,
+          "bodyBg": "rgb(17, 29, 40)",
+          "font": "system-ui, \"Malgun Gothic\", sans-serif",
+          "textLen": 195,
+          "mainRegions": [],
+          "commonTabs": [],
+          "sidebar": false,
+          "title": "3R · 플레이어 2 | 기계류 1대 선택 | 13 | 5 | 2 | 2 | 0 | 12 | ? | 버라지 · 판을 눌러 비용과 결과 확인 | ",
+          "audit": [],
+          "shellErrors": [],
+          "models": 81,
+          "saveCompatible": true
+        }
+      },
+      "features": {
+        "errors": [],
+        "help": {
+          "open": true,
+          "pure": true,
+          "title": "구성물 도움말"
+        },
+        "longPress": {
+          "open": true,
+          "pure": true
+        },
+        "choices": {
+          "topCount": 18,
+          "hasGrouping": true
+        },
+        "preview": {
+          "present": true,
+          "pure": true,
+          "compare": true,
+          "canPlay": true
+        },
+        "zoom": {
+          "stored": 1.5,
+          "transform": null
+        },
+        "duo": true,
+        "duoVisible": true,
+        "cardsPrivate": {
+          "ownerOnly": true,
+          "publicRank": true
+        },
+        "shellErrors": []
+      },
+      "privacy": {
+        "summaryMasked": true,
+        "detailMasked": true,
+        "keyboard": true,
+        "menus": 1
+      }
+    },
+    "manila": {
+      "title": "마닐라",
+      "setup": {
+        "pc": {
+          "present": true,
+          "buttons": [
+            {
+              "text": "마닐라로 출발하기 →",
+              "visible": true,
+              "size": [
+                758,
+                46
+              ]
+            }
+          ],
+          "minFont": 12,
+          "startVisible": true
+        },
+        "mobile": {
+          "present": true,
+          "buttons": [
+            {
+              "text": "마닐라로 출발하기 →",
+              "visible": true,
+              "size": [
+                338,
+                46
+              ]
+            }
+          ],
+          "minFont": 12,
+          "startVisible": true
+        }
+      },
+      "first": {
+        "pc": {
+          "W": 1440,
+          "H": 900,
+          "scrollH": 900,
+          "scrollW": 1440,
+          "svgTextNodes": 72,
+          "minSVGFont": 12,
+          "svgUnder11": 0,
+          "textNodes": 167,
+          "minFont": 12,
+          "p10Font": 12,
+          "under12": 0,
+          "buttons": 30,
+          "smallTargetsPct": 13,
+          "graphicTopPct": 34,
+          "graphics": 11,
+          "overlays": [],
+          "tabs": 0,
+          "dialogs": 0,
+          "imgs": 0,
+          "bodyBg": "rgb(217, 228, 223)",
+          "font": "system-ui, \"Malgun Gothic\", sans-serif",
+          "textLen": 922,
+          "mainRegions": [],
+          "commonTabs": [],
+          "sidebar": false,
+          "title": "0R · 플레이어 1 | 경매 패스 | 라운드 0 | 30 | ? | 상대 매트 | ▲ 플레이어 2 |  | 손패 0장 |  | 30 | 현금 | 3 | ",
+          "audit": [],
+          "shellErrors": [],
+          "models": 11,
+          "saveCompatible": true
+        },
+        "mobile": {
+          "W": 375,
+          "H": 812,
+          "scrollH": 812,
+          "scrollW": 375,
+          "svgTextNodes": 27,
+          "minSVGFont": 12,
+          "svgUnder11": 0,
+          "textNodes": 49,
+          "minFont": 12,
+          "p10Font": 12,
+          "under12": 0,
+          "buttons": 28,
+          "smallTargetsPct": 0,
+          "graphicTopPct": 67,
+          "graphics": 6,
+          "overlays": [],
+          "tabs": 0,
+          "dialogs": 0,
+          "imgs": 0,
+          "bodyBg": "rgb(217, 228, 223)",
+          "font": "system-ui, \"Malgun Gothic\", sans-serif",
+          "textLen": 248,
+          "mainRegions": [],
+          "commonTabs": [],
+          "sidebar": false,
+          "title": "0R · 플레이어 1 | 경매 패스 | 30 | ? | 마닐라 · 판을 눌러 비용과 결과 확인 | − | 전체 | + | MANILA | 0",
+          "audit": [],
+          "shellErrors": [],
+          "models": 11,
+          "saveCompatible": true
+        }
+      },
+      "third": {
+        "pc": {
+          "W": 1440,
+          "H": 900,
+          "scrollH": 900,
+          "scrollW": 1440,
+          "svgTextNodes": 91,
+          "minSVGFont": 12,
+          "svgUnder11": 0,
+          "textNodes": 186,
+          "minFont": 12,
+          "p10Font": 12,
+          "under12": 0,
+          "buttons": 34,
+          "smallTargetsPct": 12,
+          "graphicTopPct": 34,
+          "graphics": 11,
+          "overlays": [],
+          "tabs": 0,
+          "dialogs": 0,
+          "imgs": 0,
+          "bodyBg": "rgb(217, 228, 223)",
+          "font": "system-ui, \"Malgun Gothic\", sans-serif",
+          "textLen": 1004,
+          "mainRegions": [],
+          "commonTabs": [],
+          "sidebar": false,
+          "title": "3R · 플레이어 4 | 남은 배치 포기 | 라운드 3 | 7 | ? | 상대 매트 | ● 플레이어 1 |  | 손패 0장 |  | 23 | 현금 | ",
+          "audit": [],
+          "shellErrors": [],
+          "models": 14,
+          "saveCompatible": true
+        },
+        "mobile": {
+          "W": 375,
+          "H": 812,
+          "scrollH": 812,
+          "scrollW": 375,
+          "svgTextNodes": 44,
+          "minSVGFont": 12,
+          "svgUnder11": 0,
+          "textNodes": 63,
+          "minFont": 12,
+          "p10Font": 12,
+          "under12": 0,
+          "buttons": 31,
+          "smallTargetsPct": 0,
+          "graphicTopPct": 67,
+          "graphics": 6,
+          "overlays": [],
+          "tabs": 0,
+          "dialogs": 0,
+          "imgs": 0,
+          "bodyBg": "rgb(217, 228, 223)",
+          "font": "system-ui, \"Malgun Gothic\", sans-serif",
+          "textLen": 267,
+          "mainRegions": [],
+          "commonTabs": [],
+          "sidebar": false,
+          "title": "3R · 플레이어 4 | 남은 배치 포기 | 7 | ? | 마닐라 · 판을 눌러 비용과 결과 확인 | − | 전체 | + | MANILA",
+          "audit": [],
+          "shellErrors": [],
+          "models": 14,
+          "saveCompatible": true
+        }
+      },
+      "features": {
+        "errors": [],
+        "help": {
+          "open": true,
+          "pure": true,
+          "title": "구성물 도움말"
+        },
+        "longPress": {
+          "open": true,
+          "pure": true
+        },
+        "choices": {
+          "topCount": 2,
+          "hasGrouping": false
+        },
+        "preview": {
+          "present": true,
+          "pure": true,
+          "compare": true,
+          "canPlay": true
+        },
+        "zoom": {
+          "stored": 1.5,
+          "transform": null
+        },
+        "duo": true,
+        "duoVisible": true,
+        "cardsPrivate": {
+          "ownerOnly": true,
+          "publicRank": true
+        },
+        "shellErrors": []
+      },
+      "privacy": {
+        "summaryMasked": true,
+        "detailMasked": true,
+        "keyboard": true,
+        "menus": 1
+      }
+    },
+    "undaunted": {
+      "title": "언던티드: 노르망디",
+      "setup": {
+        "pc": {
+          "present": true,
+          "buttons": [
+            {
+              "text": "작전 시작",
+              "visible": true,
+              "size": [
+                758,
+                46
+              ]
+            }
+          ],
+          "minFont": 12,
+          "startVisible": true
+        },
+        "mobile": {
+          "present": true,
+          "buttons": [
+            {
+              "text": "작전 시작",
+              "visible": true,
+              "size": [
+                338,
+                46
+              ]
+            }
+          ],
+          "minFont": 12,
+          "startVisible": true
+        }
+      },
+      "first": {
+        "pc": {
+          "W": 1440,
+          "H": 900,
+          "scrollH": 900,
+          "scrollW": 1440,
+          "svgTextNodes": 32,
+          "minSVGFont": 12,
+          "svgUnder11": 0,
+          "textNodes": 115,
+          "minFont": 12,
+          "p10Font": 12,
+          "under12": 0,
+          "buttons": 43,
+          "smallTargetsPct": 7,
+          "graphicTopPct": 54,
+          "graphics": 71,
+          "overlays": [],
+          "tabs": 1,
+          "dialogs": 0,
+          "imgs": 0,
+          "bodyBg": "rgb(236, 226, 200)",
+          "font": "system-ui, \"Malgun Gothic\", sans-serif",
+          "textLen": 1117,
+          "mainRegions": [],
+          "commonTabs": [],
+          "sidebar": false,
+          "title": "1R · 플레이어 1 | 전장의 혼란 · 주도권 1 | 라운드 1 | ● 미군 · ● 독일군 | 0 | ? | 상대 매트 | ▲ 플레",
+          "audit": [],
+          "shellErrors": [],
+          "models": 24,
+          "saveCompatible": true
+        },
+        "mobile": {
+          "W": 375,
+          "H": 812,
+          "scrollH": 812,
+          "scrollW": 375,
+          "svgTextNodes": 20,
+          "minSVGFont": 12,
+          "svgUnder11": 0,
+          "textNodes": 38,
+          "minFont": 12,
+          "p10Font": 12,
+          "under12": 0,
+          "buttons": 32,
+          "smallTargetsPct": 0,
+          "graphicTopPct": 67,
+          "graphics": 52,
+          "overlays": [],
+          "tabs": 1,
+          "dialogs": 0,
+          "imgs": 0,
+          "bodyBg": "rgb(236, 226, 200)",
+          "font": "system-ui, \"Malgun Gothic\", sans-serif",
+          "textLen": 156,
+          "mainRegions": [],
+          "commonTabs": [],
+          "sidebar": false,
+          "title": "1R · 플레이어 1 | 전장의 혼란 · 주도권 1 | 0 | ? | 언던티드: 노르망디 · 판을 눌러 비용과 결과 확인 | ",
+          "audit": [],
+          "shellErrors": [],
+          "models": 24,
+          "saveCompatible": true
+        }
+      },
+      "third": {
+        "pc": {
+          "W": 1440,
+          "H": 900,
+          "scrollH": 900,
+          "scrollW": 1440,
+          "svgTextNodes": 32,
+          "minSVGFont": 12,
+          "svgUnder11": 0,
+          "textNodes": 115,
+          "minFont": 12,
+          "p10Font": 12,
+          "under12": 0,
+          "buttons": 43,
+          "smallTargetsPct": 7,
+          "graphicTopPct": 54,
+          "graphics": 72,
+          "overlays": [],
+          "tabs": 1,
+          "dialogs": 0,
+          "imgs": 0,
+          "bodyBg": "rgb(236, 226, 200)",
+          "font": "system-ui, \"Malgun Gothic\", sans-serif",
+          "textLen": 1320,
+          "mainRegions": [],
+          "commonTabs": [],
+          "sidebar": false,
+          "title": "3R · 플레이어 1 | 소총수 A · 주도권 5 | 라운드 3 | ● 미군 · ● 독일군 | 0 | ? | 상대 매트 | ▲ 플레이",
+          "audit": [],
+          "shellErrors": [],
+          "models": 24,
+          "saveCompatible": true
+        },
+        "mobile": {
+          "W": 375,
+          "H": 812,
+          "scrollH": 812,
+          "scrollW": 375,
+          "svgTextNodes": 20,
+          "minSVGFont": 12,
+          "svgUnder11": 0,
+          "textNodes": 38,
+          "minFont": 12,
+          "p10Font": 12,
+          "under12": 0,
+          "buttons": 32,
+          "smallTargetsPct": 0,
+          "graphicTopPct": 67,
+          "graphics": 53,
+          "overlays": [],
+          "tabs": 1,
+          "dialogs": 0,
+          "imgs": 0,
+          "bodyBg": "rgb(236, 226, 200)",
+          "font": "system-ui, \"Malgun Gothic\", sans-serif",
+          "textLen": 155,
+          "mainRegions": [],
+          "commonTabs": [],
+          "sidebar": false,
+          "title": "3R · 플레이어 1 | 소총수 A · 주도권 5 | 0 | ? | 언던티드: 노르망디 · 판을 눌러 비용과 결과 확인 | −",
+          "audit": [],
+          "shellErrors": [],
+          "models": 24,
+          "saveCompatible": true
+        }
+      },
+      "features": {
+        "errors": [],
+        "help": {
+          "open": true,
+          "pure": true,
+          "title": "구성물 도움말"
+        },
+        "longPress": {
+          "open": true,
+          "pure": true
+        },
+        "choices": {
+          "topCount": 4,
+          "hasGrouping": false
+        },
+        "preview": {
+          "present": true,
+          "pure": true,
+          "compare": true,
+          "canPlay": true
+        },
+        "zoom": {
+          "stored": 1.5,
+          "transform": null
+        },
+        "duo": true,
+        "duoVisible": true,
+        "cardsPrivate": {
+          "ownerOnly": true,
+          "publicRank": true
+        },
+        "shellErrors": []
+      },
+      "privacy": {
+        "summaryMasked": true,
+        "detailMasked": true,
+        "keyboard": true,
+        "menus": 1
+      }
+    }
+  },
+  "assets": [
+    {
+      "path": "index.html",
+      "bytes": 208822,
+      "sha256": "5e9c7e0ebc0a688de13e815a0264bcb6fd6f8ef0c366eca9b1e2ca5c2794c1a5"
+    },
+    {
+      "path": "assets/2026-12-13-table-ui-r3/table-ui.js",
+      "bytes": 324415,
+      "sha256": "5f5900a6b4db8aebe7abcfdc715d13fa18a3cbd9eada1a6dae37039b3589d781"
+    },
+    {
+      "path": "assets/2026-12-13-table-ui-r3/table-ui.css",
+      "bytes": 47014,
+      "sha256": "3ca9b2e0bb7beac97675968efd7c5a07b6f2148da03afc009946102a4b228f73"
+    },
+    {
+      "path": "assets/2026-12-13-table-ui-r3/table-icons.svg",
+      "bytes": 18347,
+      "sha256": "a19a1c26d0dd8c767d85fc3943ef6cb99dcd977fe636f2cfc3b57522fff607b5"
+    },
+    {
+      "path": "assets/2026-12-13-seti-table-r2/seti.js",
+      "bytes": 752813,
+      "sha256": "1c789d40725e225a58b038f8884c2088b04764524b70092713c402d1bdd6a970"
+    },
+    {
+      "path": "assets/2026-12-13-seti-table-r2/theme.svg",
+      "bytes": 12434,
+      "sha256": "7b3bbd6c9533c994824f8ad622ee109334b286903b33d88dd08021a08048ba95"
+    },
+    {
+      "path": "assets/2026-12-13-andromedasedge-table-r2/andromedasedge.js",
+      "bytes": 493865,
+      "sha256": "5b8643bf1f1a62ea9c25d999abb482942f6da18b54fa712586f3d8da9a38618d"
+    },
+    {
+      "path": "assets/2026-12-13-andromedasedge-table-r2/theme.svg",
+      "bytes": 12397,
+      "sha256": "eb7c1f5cbd4b3df55cefeeb06637e47fea22f5956ef6f45a84696f6177549307"
+    },
+    {
+      "path": "assets/2026-12-13-shackleton-table-r2/shackleton.js",
+      "bytes": 631144,
+      "sha256": "6e2518b407e80b0d1ede9e1b7f5d348ba9fe2ee9a1c1b2c1a850d8ac5730022b"
+    },
+    {
+      "path": "assets/2026-12-13-shackleton-table-r2/theme.svg",
+      "bytes": 12405,
+      "sha256": "77f134051450c133293b1d267faf37babb65c47144a14263dbb8779864767f8e"
+    },
+    {
+      "path": "assets/2026-12-13-nippon-table-r2/nippon.js",
+      "bytes": 206506,
+      "sha256": "9bc5019cc7d379c820bd3c80e4248ddd7b188c78cf43c10ebf1ef8482e469835"
+    },
+    {
+      "path": "assets/2026-12-13-nippon-table-r2/theme.svg",
+      "bytes": 3603,
+      "sha256": "a70b7e06fd2a26c4b8024e478c1ad42d731013a9a61224e68ddcb5019f7b7148"
+    },
+    {
+      "path": "assets/2026-12-13-stupormundi-table-r2/stupormundi.js",
+      "bytes": 183872,
+      "sha256": "0f8688b201c5b8227a579f8223a26c724d11a4b31ea3f4a1f39c029a87d5aef2"
+    },
+    {
+      "path": "assets/2026-12-13-stupormundi-table-r2/theme.svg",
+      "bytes": 4651,
+      "sha256": "ef3ef80490ffa223f2288c1eb45d43e30ce00a7e87b15b28a34e78e621a0474d"
+    },
+    {
+      "path": "assets/2026-12-13-galacticcruise-table-r2/galacticcruise.js",
+      "bytes": 391142,
+      "sha256": "44568c1e1e04c42ffc5a5e3f93d7d3bb0f37aafdc9d3edebe0ffcf3829a62ab2"
+    },
+    {
+      "path": "assets/2026-12-13-galacticcruise-table-r2/theme.svg",
+      "bytes": 12377,
+      "sha256": "49f3544fc1259e89582b03448fcae4a3b1bbde81dd5b627edc5a5f5de1dcd3f6"
+    },
+    {
+      "path": "assets/2026-12-13-gaia-table-r2/gaia.js",
+      "bytes": 420125,
+      "sha256": "31e1763c569da77ef2a499f8acf9eeb3ceb001a36e11124fedce05f1e76d5b59"
+    },
+    {
+      "path": "assets/2026-12-13-gaia-table-r2/theme.svg",
+      "bytes": 12370,
+      "sha256": "102e4db5e36ff2956b57ef4f85678c2b577d30db73b52c4b69239c29704dddbb"
+    },
+    {
+      "path": "assets/2026-12-13-container-table-r2/container.js",
+      "bytes": 340895,
+      "sha256": "bf7c2c3029c1d9bcec04293615bf124507695d3133bfe69b6c57e767294f461e"
+    },
+    {
+      "path": "assets/2026-12-13-container-table-r2/theme.svg",
+      "bytes": 4648,
+      "sha256": "057d2e0e0003c6116c74ff110033deb81177ce0fa208d7403b3073eac9ce1939"
+    },
+    {
+      "path": "assets/2026-12-13-redcathedral-table-r2/redcathedral.js",
+      "bytes": 235902,
+      "sha256": "6029df90658a0681cdf2ee3e173f9c51b651296a8835598be71aff30bb7b1bfa"
+    },
+    {
+      "path": "assets/2026-12-13-redcathedral-table-r2/theme.svg",
+      "bytes": 3502,
+      "sha256": "a9460164af3c6f93c016724211bbc7b38e68f7d9fee848712290da0cacea223a"
+    },
+    {
+      "path": "assets/2026-12-13-hellas-table-r2/hellas.js",
+      "bytes": 159108,
+      "sha256": "7796d95f8e4ced222dadbca007b6f11962c42df2c7430c21bae7e3ec4fb06cce"
+    },
+    {
+      "path": "assets/2026-12-13-hellas-table-r2/theme.svg",
+      "bytes": 3414,
+      "sha256": "6d0261cd463729eff36fbffe1e9f380f7965b9711140b965277678a026bc5b6a"
+    },
+    {
+      "path": "assets/2026-12-13-barcelona-table-r2/barcelona.js",
+      "bytes": 154405,
+      "sha256": "0d341705ae48fab619d8422c28b3168d935fa639ab513d70cda16444c7e4e517"
+    },
+    {
+      "path": "assets/2026-12-13-barcelona-table-r2/theme.svg",
+      "bytes": 3609,
+      "sha256": "fdc22bf50bd552b1c413f1bc97e890cf411a8df1b500fef25341cd82f6e4f6df"
+    },
+    {
+      "path": "assets/2026-12-13-cm-table-r2/cm.js",
+      "bytes": 210005,
+      "sha256": "610333fde1ae2fc5d0d6802443464e7018037b551af515a74d98e996b3aed08e"
+    },
+    {
+      "path": "assets/2026-12-13-cm-table-r2/theme.svg",
+      "bytes": 3495,
+      "sha256": "e83c1cd19eb7d62775c6e3e0bd3d3243692c58a5835a488841f43f62a93aaa33"
+    },
+    {
+      "path": "assets/2026-12-13-tkid-table-r2/tkid.js",
+      "bytes": 232248,
+      "sha256": "14ee08fcf46b9157f213764c43d4118dc1377e7d74a34d18c2889d2d3ec23e41"
+    },
+    {
+      "path": "assets/2026-12-13-tkid-table-r2/theme.svg",
+      "bytes": 3289,
+      "sha256": "d305d7a70d7ec65e8214a27176fd8c08f2f0c21eee09ec469fffee0024e79a1e"
+    },
+    {
+      "path": "assets/2026-12-13-sweetlands-table-r2/sweetlands.js",
+      "bytes": 302546,
+      "sha256": "b41871f1f6aee429af9d6ef92eac51f174f226849a402c6fa750977a10d10c21"
+    },
+    {
+      "path": "assets/2026-12-13-sweetlands-table-r2/theme.svg",
+      "bytes": 3493,
+      "sha256": "2136961071b5dcf5a0a3ee4e868a8172c94bcf16bb6a66a97d5322594efb26fa"
+    },
+    {
+      "path": "assets/2026-12-13-worldorder-table-r2/worldorder.js",
+      "bytes": 245077,
+      "sha256": "b4486c339e77fee77c43dd185391999aecb67254ff720070229fae076629f3aa"
+    },
+    {
+      "path": "assets/2026-12-13-worldorder-table-r2/theme.svg",
+      "bytes": 3370,
+      "sha256": "2364c02c8a9fc6a9babd9be219ae3ab5b5b2481acf79b1bb8311d1f29a5b80e1"
+    },
+    {
+      "path": "assets/2026-12-13-ostia-table-r2/ostia.js",
+      "bytes": 169626,
+      "sha256": "79294e6199c1572822e0d229980a72ae573f07056a04a8070cdd12dfae7b02b7"
+    },
+    {
+      "path": "assets/2026-12-13-ostia-table-r2/theme.svg",
+      "bytes": 4679,
+      "sha256": "8209554623e7ac3f79a0ac810823d4ac29664bcf01c4a6b4749f484899ee29bc"
+    },
+    {
+      "path": "assets/2026-12-13-greenwood-table-r2/greenwood.js",
+      "bytes": 410415,
+      "sha256": "1f63974b359b7f613a17f3a9c80af6554cf2787c96ed499a2c9f0b560ef35f76"
+    },
+    {
+      "path": "assets/2026-12-13-greenwood-table-r2/theme.svg",
+      "bytes": 4797,
+      "sha256": "633798bff120cfc1c22379ef3b799a2c4986c844d8b78438b5b7cceb2188acb3"
+    },
+    {
+      "path": "assets/2026-12-13-teotihuacan-table-r2/teotihuacan.js",
+      "bytes": 309746,
+      "sha256": "a242282dcdc71b201505222cc30704d1c910892ebd388f3a68dbd3961413a46c"
+    },
+    {
+      "path": "assets/2026-12-13-teotihuacan-table-r2/theme.svg",
+      "bytes": 3547,
+      "sha256": "b38cf48646202c7dd7fb211741bc8374119d1ac4f89518207089a235e2154b86"
+    },
+    {
+      "path": "assets/2026-12-13-johncompany-table-r2/johncompany.js",
+      "bytes": 278317,
+      "sha256": "b01e14de96ca2bbbc9333f3347414b9a761c26dcf3ed8380e72f186b1a6c182f"
+    },
+    {
+      "path": "assets/2026-12-13-johncompany-table-r2/theme.svg",
+      "bytes": 4724,
+      "sha256": "1b7ec4894ca3ee336e889bf47c7b1bb089645f34099b3edbdd48e50d282c7aeb"
+    },
+    {
+      "path": "assets/2026-12-13-kanban-table-r2/kanban.js",
+      "bytes": 176634,
+      "sha256": "0bf70a8d1a4f20fa509a1ad24d69c62ecceb044c7a9494b7bbe8be0214985f78"
+    },
+    {
+      "path": "assets/2026-12-13-kanban-table-r2/theme.svg",
+      "bytes": 3760,
+      "sha256": "6d5ca738776900d89994ed8b9301e25868a14012c50a5f6f34bfed1182153380"
+    },
+    {
+      "path": "assets/2026-12-13-northamericanrailways-table-r2/northamericanrailways.js",
+      "bytes": 137298,
+      "sha256": "5b820b4e284bb2e9d43fc92ef1dcfe283c3089aeaffeb5d3ce3ec274bfb3d393"
+    },
+    {
+      "path": "assets/2026-12-13-northamericanrailways-table-r2/theme.svg",
+      "bytes": 4379,
+      "sha256": "652772d91ce30fece439a909b2e176d2e19e58fdef3ecc11b3b4c468f0160c2e"
+    },
+    {
+      "path": "assets/2026-12-13-whitecastle-table-r2/whitecastle.js",
+      "bytes": 288571,
+      "sha256": "4cccf9295aac4804f2afd4191c11f0b7cac97e4ae023dde8a47f709d6f8b4a2e"
+    },
+    {
+      "path": "assets/2026-12-13-whitecastle-table-r2/theme.svg",
+      "bytes": 3475,
+      "sha256": "28741f76d5c577cc3f8c482f7260fe77298e11d68f9a28a31f86ff5b7e137c79"
+    },
+    {
+      "path": "assets/2026-12-13-marcopolo-table-r2/marcopolo.js",
+      "bytes": 170459,
+      "sha256": "5effc0ec06fd81e6088b1b56b94332dd6aefe48f81a211cefa4343b03e02370a"
+    },
+    {
+      "path": "assets/2026-12-13-marcopolo-table-r2/theme.svg",
+      "bytes": 3727,
+      "sha256": "016abc370c2ec869c3e7ede0bd6ac9f0fcfd9927ec8248a813ce1f3187f01823"
+    },
+    {
+      "path": "assets/2026-12-13-barrage-table-r2/barrage.js",
+      "bytes": 342408,
+      "sha256": "e09a4df5030a26b2c03cb4918fdb0ab122ca019df2dbcb26649489895a024492"
+    },
+    {
+      "path": "assets/2026-12-13-barrage-table-r2/theme.svg",
+      "bytes": 3817,
+      "sha256": "f4d44c88c375872cd4512e7b84c466ee1482c2e636c2087bb4f7139f2ea0be01"
+    },
+    {
+      "path": "assets/2026-12-13-manila-table-r2/manila.js",
+      "bytes": 134846,
+      "sha256": "f4b1b9f1ab3b18f3fd0584cf0410c0ef2cc67294771cc55dfdbfb5dce5143112"
+    },
+    {
+      "path": "assets/2026-12-13-manila-table-r2/theme.svg",
+      "bytes": 4740,
+      "sha256": "7073ab71b6fa574089e7d1876aa3419869e59cf3f13aa833982b500be3b5f52c"
+    },
+    {
+      "path": "assets/2026-12-13-undaunted-table-r2/undaunted.js",
+      "bytes": 178037,
+      "sha256": "9cb21bae2e3767088833c905f085055c183295f9c45252d99163303d1f64b7ac"
+    },
+    {
+      "path": "assets/2026-12-13-undaunted-table-r2/theme.svg",
+      "bytes": 4843,
+      "sha256": "d0c2ba53169187d410bef041f56e12772144c9b1ada95f3a5e166f93ffb9e2a1"
+    }
+  ]
+}

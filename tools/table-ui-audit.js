@@ -20,7 +20,7 @@ const METRICS = () => {
   const d=document, W=innerWidth, H=innerHeight;
   const vis=e=>{const r=e.getBoundingClientRect();const s=getComputedStyle(e);return r.width>0&&r.height>0&&s.visibility!=='hidden'&&s.display!=='none'&&r.bottom>0&&r.top<H&&r.right>0&&r.left<W;};
   const texts=[]; const tw=d.createTreeWalker(d.body,NodeFilter.SHOW_TEXT);
-  while(tw.nextNode()){const t=tw.currentNode; if(!t.textContent.trim())continue; const el=t.parentElement; if(!el||!vis(el))continue; texts.push(parseFloat(getComputedStyle(el).fontSize));}
+  while(tw.nextNode()){const t=tw.currentNode; if(!t.textContent.trim())continue; const el=t.parentElement; if(!el||!vis(el))continue; let font=parseFloat(getComputedStyle(el).fontSize);if(el instanceof SVGElement){const m=el.getScreenCTM?.();if(m)font*=Math.hypot(m.c,m.d);}texts.push(Math.round(font*1000)/1000);}
   const btns=[...d.querySelectorAll('button,[role=button],a,summary,input,select,[data-site],[data-cell]')].filter(vis);
   const small=btns.filter(b=>{const r=b.getBoundingClientRect();return Math.min(r.width,r.height)<44;}).length;
   const graphics=[...d.querySelectorAll('svg,canvas')].filter(vis).map(e=>{const r=e.getBoundingClientRect();const w=Math.max(0,Math.min(r.right,W)-Math.max(r.left,0)),h=Math.max(0,Math.min(r.bottom,H)-Math.max(r.top,0));return w*h;}).sort((a,b)=>b-a);
@@ -30,9 +30,9 @@ const METRICS = () => {
   const bodyBg=getComputedStyle(d.body).backgroundColor, font=getComputedStyle(d.body).fontFamily.slice(0,60);
   const imgs=[...d.querySelectorAll('img')].filter(vis).length;
   const textLen=(d.body.innerText||'').length;
-  const sorted=texts.slice().sort((a,b)=>a-b);
+  const svgFonts=[...d.querySelectorAll('svg text')].filter(vis).map(el=>{const m=el.getScreenCTM();return Math.round(parseFloat(getComputedStyle(el).fontSize)*(m?Math.hypot(m.c,m.d):1)*1000)/1000;});const sorted=texts.slice().sort((a,b)=>a-b);
   return {W,H,scrollH:d.scrollingElement.scrollHeight,scrollW:d.scrollingElement.scrollWidth,
-    textNodes:texts.length, minFont:sorted[0]||0, p10Font:sorted[Math.floor(sorted.length*0.1)]||0, under12:texts.length?Math.round(100*texts.filter(f=>f<12).length/texts.length):0,
+    svgTextNodes:svgFonts.length,minSVGFont:Math.min(...svgFonts),svgUnder11:svgFonts.filter(f=>f<11).length,textNodes:texts.length, minFont:sorted[0]||0, p10Font:sorted[Math.floor(sorted.length*0.1)]||0, under12:texts.length?Math.round(100*texts.filter(f=>f<12).length/texts.length):0,
     buttons:btns.length, smallTargetsPct:btns.length?Math.round(100*small/btns.length):0,
     graphicTopPct: graphics.length?Math.round(100*graphics[0]/(W*H)):0, graphics:graphics.length,
     overlays, tabs, dialogs, imgs, bodyBg, font, textLen,
