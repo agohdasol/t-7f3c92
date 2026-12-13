@@ -1,5 +1,5 @@
 {
-  "revision": "2026-12-13-map-display-r1",
+  "revision": "2026-12-13-map-display-r2",
   "nativeLayoutsRestored": 38,
   "viewportChecks": 76,
   "failures": [],
@@ -68,6 +68,69 @@
       "game": "andromedasedge",
       "width": 414,
       "allVisible": true,
+      "errors": []
+    },
+    {
+      "game": "deckers",
+      "width": 375,
+      "allVisible": true,
+      "zoomThenFit": true,
+      "errors": []
+    },
+    {
+      "game": "deckers",
+      "width": 390,
+      "allVisible": true,
+      "zoomThenFit": true,
+      "errors": []
+    },
+    {
+      "game": "deckers",
+      "width": 414,
+      "allVisible": true,
+      "zoomThenFit": true,
+      "errors": []
+    },
+    {
+      "game": "undaunted",
+      "width": 375,
+      "allVisible": true,
+      "zoomThenFit": true,
+      "errors": []
+    },
+    {
+      "game": "undaunted",
+      "width": 390,
+      "allVisible": true,
+      "zoomThenFit": true,
+      "errors": []
+    },
+    {
+      "game": "undaunted",
+      "width": 414,
+      "allVisible": true,
+      "zoomThenFit": true,
+      "errors": []
+    },
+    {
+      "game": "johncompany",
+      "width": 375,
+      "allVisible": true,
+      "zoomThenFit": true,
+      "errors": []
+    },
+    {
+      "game": "johncompany",
+      "width": 390,
+      "allVisible": true,
+      "zoomThenFit": true,
+      "errors": []
+    },
+    {
+      "game": "johncompany",
+      "width": 414,
+      "allVisible": true,
+      "zoomThenFit": true,
       "errors": []
     }
   ],
