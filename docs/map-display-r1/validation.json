@@ -1,0 +1,99 @@
+{
+  "revision": "2026-12-13-map-display-r1",
+  "nativeLayoutsRestored": 38,
+  "viewportChecks": 76,
+  "failures": [],
+  "statePreserved": true,
+  "rotation": {
+    "cases": 12,
+    "heightSamples": 252,
+    "errors": []
+  },
+  "mapFit": [
+    {
+      "game": "seti",
+      "width": 375,
+      "allVisible": true,
+      "starRegions": 8,
+      "sheet": "collapsed",
+      "errors": []
+    },
+    {
+      "game": "seti",
+      "width": 390,
+      "allVisible": true,
+      "starRegions": 8,
+      "sheet": "collapsed",
+      "errors": []
+    },
+    {
+      "game": "seti",
+      "width": 414,
+      "allVisible": true,
+      "starRegions": 8,
+      "sheet": "collapsed",
+      "errors": []
+    },
+    {
+      "game": "tkid",
+      "width": 375,
+      "allVisible": true,
+      "errors": []
+    },
+    {
+      "game": "tkid",
+      "width": 390,
+      "allVisible": true,
+      "errors": []
+    },
+    {
+      "game": "tkid",
+      "width": 414,
+      "allVisible": true,
+      "errors": []
+    },
+    {
+      "game": "andromedasedge",
+      "width": 375,
+      "allVisible": true,
+      "errors": []
+    },
+    {
+      "game": "andromedasedge",
+      "width": 390,
+      "allVisible": true,
+      "errors": []
+    },
+    {
+      "game": "andromedasedge",
+      "width": 414,
+      "allVisible": true,
+      "errors": []
+    }
+  ],
+  "catalog": [
+    {
+      "width": 1440,
+      "height": 900,
+      "catalog": 38,
+      "visible": 28,
+      "hidden": 10,
+      "orderAndNamesMatch": true,
+      "johnCompanySearchAndLaunch": true,
+      "hiddenUpdatesMatch": true,
+      "errors": []
+    },
+    {
+      "width": 375,
+      "height": 812,
+      "catalog": 38,
+      "visible": 28,
+      "hidden": 10,
+      "orderAndNamesMatch": true,
+      "johnCompanySearchAndLaunch": true,
+      "hiddenUpdatesMatch": true,
+      "errors": []
+    }
+  ],
+  "scope": "기본 구성·초기 대표 진행. 모든 후반 상황이나 카드·확장 조합의 전수 검사가 아님."
+}
