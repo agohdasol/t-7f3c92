@@ -283,7 +283,9 @@ function drawStar(g){
   // Each row stays legible if a mobile browser lightens the SVG background.
   const count=Math.max(star.capacity,star.markers.length);
   const pitch=Math.min((w-6/scale)/count,detail?15:15/scale);
-  const radius=Math.min(detail?5.5:5.2/scale,pitch*.35,line*.30);
+  // Scale the markers and their outlines together, keeping the sector's hit area and slot centers.
+  const markerScale=.8;
+  const radius=markerScale*Math.min(detail?5.5:5.2/scale,pitch*.35,line*.30);
   const start=pt.x-(count-1)*pitch/2;
   for(let i=0;i<count;i++){
     const occupied=i<star.markers.length,cx=start+i*pitch;
@@ -291,10 +293,10 @@ function drawStar(g){
       // A dark under-stroke behind the bright ring. Leave the middle transparent.
       const arc='a'+radius+' '+radius+' 0 1 0 ';
       add('path',{class:'v-slot-edge',d:'M'+(cx-radius)+' '+cy+arc+(2*radius)+' 0'+arc+(-2*radius)+' 0Z',
-        fill:'none',stroke:'#04121e','stroke-width':3,'vector-effect':'non-scaling-stroke','pointer-events':'none'});
+        fill:'none',stroke:'#04121e','stroke-width':3*markerScale,'vector-effect':'non-scaling-stroke','pointer-events':'none'});
     }
     add('circle',{class:'v-signal',cx,cy,r:radius,fill:occupied?st.players[star.markers[i]].color:'none',
-      stroke:occupied?'#04121e':'#e2f5ff','stroke-width':occupied?1:1.5,
+      stroke:occupied?'#04121e':'#e2f5ff','stroke-width':markerScale*(occupied?1:1.5),
       'vector-effect':'non-scaling-stroke','pointer-events':'none'});
   }
 
