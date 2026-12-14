@@ -38,6 +38,7 @@ function prepare(id,info){
    const guard="!e.target.closest('#mobile-table,#mobile-panel')||e.target.closest('[data-ai-advice]')";
    replace(guard,guard+"||e.target.closest('.compact-actions,.compact-bar')");
  }
+ if(id==='andromedasedge')require('./andromeda.cjs')(info,replace);
  require('./pilots.cjs')(id,info,replace);
 }
 const handlers={
@@ -103,6 +104,13 @@ const handlers={
    if(p?.textContent.includes('◉'))p.textContent=p.textContent.replace('◉','루블').replace('▤','허가증');
  },
  andromedasedge(){
+   const legend=one('.board-key[open]');
+   if(legend&&!one('.ae-map-key',legend)){
+     const ui=window.AEBoardUI;
+     const facilities={civilization:'도시',science:'천문대',industry:'공장',commerce:'우주항',supremacy:'오벨리스크'};
+     const badges=Object.entries(facilities).map(([key,name])=>ui.developmentIcon(key)+' '+name);
+     legend.insertAdjacentHTML('beforeend','<p class="ae-map-key">'+badges.join('　')+'</p><p>약탈자 함선 · 붉은 테두리와 종류별 아이콘<br>'+Array.from({length:10},(_,i)=>ui.raiderIcon('r'+(i+1))).join(' ')+'</p>');
+   }
    const notice=one('#notice-dialog[open][data-battle-tile]:not([data-battle-tile=""])');
    document.body.classList.toggle('battle-peek',!!notice);
    for(const el of all('.starmap [data-region]'))el.classList.toggle('battle-site',el.dataset.region===notice?.dataset.battleTile);

@@ -127,10 +127,6 @@ html body #drawer:not([hidden]){transform:none!important;left:0!important;right:
 #surface .network:not(.native-detail) [data-node]>text:first-of-type{transform:translateY(16px)}
 /* game: worldorder */
 html body #board .countries-line{display:none!important}
-/* game: andromedasedge */
-body:is(.native-peek,.overview-peek,.battle-peek) #board .starmap:not(.native-detail) .hex:has(.tile-bonus-resources) .tile-number{display:none}
-body:is(.native-peek,.overview-peek,.battle-peek) #board .starmap:not(.native-detail) .hex:has(.tile-bonus-resources) .region-name{top:32%}
-body:is(.native-peek,.overview-peek,.battle-peek) #board .starmap:not(.native-detail) .hex .tile-bonus-resources{top:69%;line-height:12px}
 /* game: barcelona */
 html body #dock #all-actions{display:none}
 html body #dock .dock-heading{gap:4px}

@@ -1,0 +1,74 @@
+/* The map is isolated from the desktop renderer. */
+@media(max-width:760px){
+#board.map {overflow:hidden!important}
+#board.map .starmap{
+  width:99.6%;height:100%;aspect-ratio:auto;touch-action:none;user-select:none;container-type:size;
+}
+#board.map .hex {
+  --shape:polygon(50% 0,100% var(--tip),100% calc(100% - var(--tip)),50% 100%,0 calc(100% - var(--tip)),0 var(--tip));
+  display:flex;align-items:center;justify-content:center;flex-direction:column;gap:0;
+  clip-path:var(--shape);padding:0!important;width:16.6%;border:0;min-height:44px;
+  background:transparent;color:#fff;line-height:1;white-space:nowrap;
+}
+#board.map .hex::before,#board.map .hex::after{clip-path:var(--shape)}
+#board.map .hex::before {inset:.35px;background:var(--owner,var(--rim,#577087))}
+#board.map .hex::after {inset:1.55px;background:linear-gradient(160deg,var(--region),#0d1a30 95%)}
+#board.map .hex.developed::after{inset:3px}
+#board.map .hex.valid:not(.developed)::before{background:#81e5da}
+#board.map .hex.unavailable{opacity:.91}
+#board.map .hex:is(.viewed,.battle-site,.r51-location)::after{inset:3px;background:#59421b}
+#board.map .hex:is(.viewed,.battle-site,.r51-location,:focus-visible)::before{background:#ffe276}
+#board.map .hex .face,#board.map .hex .ae-band{
+  display:flex;position:static;align-items:center;justify-content:center;
+  flex:none;height:var(--step);width:100%;gap:1px;pointer-events:none;
+}
+#board.map .hex .face .icon,#board.map .planet-building>span:not(.ae-building-icon){display:none}
+#board.map .hex .face .region-name{
+  position:static;display:block;width:auto;max-width:calc(100% - 4px);white-space:nowrap;
+  font-size:12px;line-height:14px;font-weight:700;letter-spacing:-.95px;
+  overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 2px #020815;
+}
+#board.map .hex[data-bands="2"] .region-name{max-width:80%}
+#board.map .hex .tile-number{font-size:12px;box-shadow:none;margin:0;padding:0 1px 0 0;min-width:0;background:none;color:#ffe5a2}
+#board.map .hex.empty{opacity:1}
+#board.map .hex.empty::after{background:#0d1c2d}
+#board.map .hex.empty .region-name{color:#9ab3c9;font-weight:500}
+#board.map .hex.empty .tile-number{color:inherit}
+#board.map .hex .ae-band :is(.piece,.moon-stack,.planet-building,.tile-damage,.tile-bonus-resources){
+  display:inline-flex;flex:none;gap:0;position:static;transform:none;translate:none;
+  align-items:center;justify-content:center;color:#fff;background:#08172a;
+  margin:0;padding:0 1px;width:auto;height:14px;min-width:0;border-radius:4px;
+  font-size:12px!important;line-height:1;letter-spacing:0;text-shadow:none;
+}
+#board.map .hex .ae-band :is(span,b){font-size:12px!important;line-height:1;white-space:nowrap}
+#board.map .ae-band .leader-piece:only-child{margin-right:26%!important}
+#board.map .ae-band .planet-building:has(+.moon-stack){margin-left:18%!important}
+#board.map .ae-band .moon-stack:only-child{margin-left:38%!important}
+#board.map .hex .ae-band .piece{box-shadow:inset 0 0 0 1px var(--piece);color:var(--piece);min-width:21px}
+#board.map .ae-band .piece b{color:#fff}
+#board.map .hex .ae-band .moon-stack{color:#cbeafe}
+#board.map .hex .ae-band .tile-damage{color:#ffcc77}
+#board.map .hex .ae-band :is(.ae-building-icon,.ae-raider-icon,.fleet-mark,.ae-resource-icon,svg){
+  display:inline-flex;align-items:center;justify-content:center;width:12px;height:12px;flex:none;
+}
+#board.map .hex .ae-band .planet-building{background:none;color:#e0eaff}
+#board.map .hex .ae-band .planet-building.tile-development{background:var(--piece);color:#06192c}
+#board.map .hex .ae-band .planet-building :is(.ae-building-icon,svg){width:14px;height:14px}
+#board.map .hex .ae-band .tile-bonus-resources{color:#ffe49c;border:0;min-width:0}
+#board.map .hex .ae-band .tile-bonus-item{display:inline-flex;align-items:center}
+#board.map .hex.empty .face{height:15px}
+#turn-bar>div:first-child{min-width:0}
+#phase-title,#turn-phase{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#resource-strip>button{padding:2px!important}
+#resource-strip{gap:1px!important}
+html body[data-compact-game=andromedasedge] #dock.compact-dock:not(.compact-open):has(.compact-actions [data-compact-group]):not(:has(.compact-card:not([data-compact-group]),.compact-card:nth-child(6))){--dock-size:102px!important}
+html body[data-compact-game=andromedasedge] #dock.compact-dock:not(.compact-open) .compact-actions:not(:has(button:not([data-compact-group]))):has(button:nth-child(3)):not(:has(button:nth-child(6))){
+  grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);
+  grid-template-rows:49px;grid-template-columns:none;height:52px;flex:0 0 52px;
+}
+html body[data-compact-game=andromedasedge] #dock#dock.compact-dock:not(.compact-open) .compact-actions button[data-compact-group] b{
+  font-size:12px!important;white-space:normal!important;line-height:16px!important;max-height:32px!important;word-break:keep-all
+}
+.board-key .ae-building-icon,.board-key .ae-raider-icon{display:inline-flex;width:18px;height:18px;vertical-align:middle}
+.board-key svg{width:100%;height:100%}
+}
