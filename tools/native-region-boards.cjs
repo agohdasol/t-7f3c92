@@ -145,5 +145,31 @@ run(async({id,entry,save,page,open,ready})=>{
    for(const view of ['market','cities','cathedral']){
     await tap('#board-tabs [data-view='+view+']');assert(await f.locator('#'+view+'-view:visible').count());
    }
+   for(const [w,h]of sizes){
+    await resize(w,h);
+    const issues=await f.evaluate(()=>{
+      const G=RedCathedral,s=ChoiceOverviewScope.read();
+      return G.cards(s).filter(c=>{
+        const el=document.querySelector('#cathedral [data-card="'+c.id+'"]');
+        const reward=el.querySelector('.section-reward'),tile=el.querySelector('.section-workshop');
+        const [p,m]=reward.querySelectorAll('b');
+        const extra=Number(!c.built&&s.foreman===c.tower&&s.guilds.some(g=>g.id==='foremen'));
+        if(!reward.offsetWidth||reward.querySelectorAll('svg').length!==2||+p.textContent!==c.rp+extra||+m.textContent!==c.money)return true;
+        if(!c.workshop)return !!tile;
+        return !tile?.offsetWidth||!tile.firstElementChild.getBoundingClientRect().width||
+          !tile.title.includes(G.D.workshopName(c.workshop))||
+          tile.getBoundingClientRect().bottom>reward.getBoundingClientRect().top+1;
+      }).map(c=>c.id);
+    });
+    assert.deepEqual(issues,[]);
+   }
+   await resize(360,740);
+   await tap('#cathedral .section:has(.section-workshop) .section-workshop');
+   assert(await f.locator('#panel:visible').count());
+   assert.match(await f.locator('#panel-content').innerText(),/공방/);
+   await page.locator('#table-popup-close').click({timeout:2000});
+   await tap('#board-tabs [data-view=overview]');
+   assert.equal(await f.locator('#cathedral .section-reward:visible').count(),0);
+   assert(await f.locator('#cathedral .section-workshop:visible').count());
  }
 });
