@@ -128,9 +128,10 @@ module.exports=function pilots(id,info,replace){
  info.sharedFrom=info.replace.length;
  patch(/svg\.querySelectorAll\('\[data-v-star\]'\)\.forEach\(g=>\{[\s\S]*?\n    \}\);/,
    "svg.querySelectorAll('[data-v-star]').forEach("+drawStar.toString()+");");
- // The actions drawer changes the viewport before the selected star is centered.
- patch('const pt=starPoint(k);centerMap(pt.x,pt.y)','focusBoard();const pt=starPoint(k);centerMap(pt.x,pt.y)');
- patch('색칠된 원은 해당 플레이어가 놓은 신호입니다.', '색칠된 원은 플레이어가 놓은 신호이고 빈 원은 남은 칸입니다.');
+ // A tap selects the sector and opens its actions. Keep manual zoom and pan intact.
+ patch('if(innerWidth<1280){const pt=starPoint(k);centerMap(pt.x,pt.y)}','');
+ patch('aria-label="통합 태양계와 8개 별 구역">', 'aria-label="통합 태양계와 8개 별 구역"><defs><linearGradient id="v-sector-bg" x2="0" y2="1"><stop stop-color="#112e44"/><stop offset="1" stop-color="#081c2c"/></linearGradient></defs>');
+ patch('색칠된 원은 해당 플레이어가 놓은 신호입니다.', '색칠된 원은 플레이어가 놓은 신호이고 빈 원은 남은 칸입니다. 원 아래에는 현재 구역 승리 보상이 표시됩니다. 보라색 글씨는 보라색 흔적, ★는 승점입니다.');
  patch("const button=a=>'<button class=\"v-choice\"",`const actionText=root.setiChoiceText=${actionText.toString()};
  const button=a=>'<button class="v-choice"`);
  patch("><b>'+esc(a.label)+'</b>'+(a.detail?", "><b>'+esc(actionText(a)).replace(/^(공개 카드 버리기|카드 버리기)/,'<span class=\"discard-label\">$1</span>')+'</b>'+(a.detail&&!actionText(a).includes(a.detail)?");
@@ -248,11 +249,11 @@ function focus(e){
   }
 }
 
-// Serialized inside focusBoard so tapping a star keeps the same sector and zoom target.
+// Serialized inside focusBoard. The sector cards also serve as the scan targets.
 function drawStar(g){
   const k=+g.dataset.vStar,st=s(),star=st.stars[k],pt=starPoint(k);
   const cropped=port.clientHeight<260&&!detail;
-  let w=k===2||k===6?152:212,h=detail?118:106;
+  let w=k===2||k===6?152:212,h=detail?118:Math.max(106,44/scale);
   if(cropped){
     // With the drawer open, put four names and signal rows on either side of the disc.
     const width=Math.max(52,Math.min(88,(port.clientWidth-440*scale)/2-10));
@@ -268,40 +269,57 @@ function drawStar(g){
     set(el,attrs);g.append(el);return el;
   }
   g.replaceChildren();
-  if(!cropped&&h*scale<44){
-    const hh=45/scale,ww=Math.max(45/scale,w);
-    add('rect',{x:pt.x-ww/2,y:Math.max(0,Math.min(760-hh,pt.y-hh/2)),width:ww,height:hh,opacity:0});
-  }
   add('rect',{x:pt.x-w/2,y:pt.y-h/2,width:w,height:h,rx:10,stroke:colors[star.color]});
   const fit=t=>{
-    if(t.getComputedTextLength()>w-8)set(t,{textLength:w-8,lengthAdjust:'spacingAndGlyphs'});
+    const width=t.getComputedTextLength();
+    // Fit the entire line so adjacent reward spans keep their spacing.
+    if(width>w-8)set(t,{transform:'translate('+pt.x+' 0) scale('+((w-8)/width)+' 1) translate('+(-pt.x)+' 0)'});
   };
-  const label=D.starName(star.name),lead=!cropped&&h*scale>=62;
-  const heading=text(g,pt.x,pt.y-(detail?31:lead?27:h*.12),label,'v-star-name');
-  let cy=pt.y+(detail?-7:lead?0:h*.21);
-  if(!lead&&h>=font*3.45&&label.includes(' ')&&heading.getComputedTextLength()>w-8){
-    const [first,...rest]=label.split(' ');
-    heading.textContent=first;set(heading,{y:pt.y-font*.74});
-    fit(text(g,pt.x,pt.y+font*.35,rest.join(' '),'v-star-name'));
-    cy=pt.y+font*1.08;
-  }
-  fit(heading);
-  // Signals are chronological. Keep extra signals visible until the sector is scored.
+  const lead=!cropped&&h*scale>=72;
+  const line=h*(lead ? .24 : .295),cy=pt.y-(lead?line/2:0);
+  const baseline=cy+font*.34;
+  fit(text(g,pt.x,baseline-line,D.starName(star.name),'v-star-name'));
+
+  // Each row stays legible if a mobile browser lightens the SVG background.
   const count=Math.max(star.capacity,star.markers.length);
   const pitch=Math.min((w-6/scale)/count,detail?15:15/scale);
-  const radius=Math.min(detail?5.5:5.2/scale,pitch*.36);
+  const radius=Math.min(detail?5.5:5.2/scale,pitch*.35,line*.30);
+  const start=pt.x-(count-1)*pitch/2;
   for(let i=0;i<count;i++){
-    const occupied=i<star.markers.length;
-    add('circle',{class:'v-signal',cx:pt.x+(i-(count-1)/2)*pitch,cy,r:radius,
-      fill:occupied?st.players[star.markers[i]].color:'none',stroke:occupied?'none':'#b9cddd',
-      'stroke-width':1.25,'vector-effect':'non-scaling-stroke','pointer-events':'none'});
+    const occupied=i<star.markers.length,cx=start+i*pitch;
+    if(!occupied){
+      // A dark under-stroke behind the bright ring. Leave the middle transparent.
+      const arc='a'+radius+' '+radius+' 0 1 0 ';
+      add('path',{class:'v-slot-edge',d:'M'+(cx-radius)+' '+cy+arc+(2*radius)+' 0'+arc+(-2*radius)+' 0Z',
+        fill:'none',stroke:'#04121e','stroke-width':3,'vector-effect':'non-scaling-stroke','pointer-events':'none'});
+    }
+    add('circle',{class:'v-signal',cx,cy,r:radius,fill:occupied?st.players[star.markers[i]].color:'none',
+      stroke:occupied?'#04121e':'#e2f5ff','stroke-width':occupied?1:1.5,
+      'vector-effect':'non-scaling-stroke','pointer-events':'none'});
   }
+
+  const cfg=D.sectors[star.name],rewards=star.winners.length?cfg.repeatWinBonus:cfg.firstWinBonus;
+  const full=D.rewardText(rewards);
+  const reward=text(g,pt.x,baseline+line,'','v-sector-reward');
+  function showReward(compact){
+    reward.replaceChildren();
+    rewards.forEach((r,i)=>{
+      const span=document.createElementNS(svg.namespaceURI,'tspan');
+      const short=r.type==='vp'?'★'+r.amount:'흔적 '+(r.amount??1);
+      const separator=compact&&w*scale<65?' ':' · ';
+      span.textContent=(i?separator:'')+(compact?short:D.rewardText([r]));
+      span.setAttribute('class',r.type==='vp'?'v-sector-vp':'v-sector-trace');
+      reward.append(span);
+    });
+  }
+  showReward(false);
+  if(reward.getComputedTextLength()>(w-8)*1.12)showReward(true);
+  fit(reward);
+  // Never append to the previous description when pinch zoom redraws the same group.
+  if(!g.dataset.baseLabel)g.dataset.baseLabel=g.getAttribute('aria-label');
+  g.setAttribute('aria-label',g.dataset.baseLabel+' · 승리 보상 '+full);
   if(lead){
     const win=leader(star);
-    fit(text(g,pt.x,pt.y+(detail?20:36),'우세 '+(win===undefined?'없음':name(win))));
-  }
-  if(detail){
-    const cfg=D.sectors[star.name];
-    fit(text(g,pt.x,pt.y+44,D.rewardText(star.winners.length?cfg.repeatWinBonus:cfg.firstWinBonus)));
+    fit(text(g,pt.x,baseline+line*2,'우세 '+(win===undefined?'없음':name(win))));
   }
 }

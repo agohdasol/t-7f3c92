@@ -22,3 +22,19 @@
 }
 #v-layout .v-computer-slots button{background:#83d6ee;color:#0c2131;font-weight:700;border-style:solid}
 #v-layout .v-computer-slots button small{color:inherit;font-size:12px}
+
+/* Keep signal tracks, names and rewards readable even over a lightened sector. */
+#v-layout #v-solar .v-star {color-scheme:only dark}
+#v-layout #v-solar .v-star rect {fill:url(#v-sector-bg) #0d2436}
+#v-layout #v-solar .v-star text {
+  paint-order:stroke fill;stroke:#04121e;stroke-width:2px;stroke-linejoin:round;vector-effect:non-scaling-stroke;
+}
+#v-layout #v-solar .v-sector-trace {fill:#e1c0ff}
+#v-layout #v-solar .v-sector-vp {fill:#ffe095}
+
+/* Four 44px tracks plus the disc legend must still fit above the half sheet. */
+@media (max-width:760px) and (orientation:portrait) {
+  #v-layout #v-sheet[data-state=half] {
+    max-height:max(180px, calc(100dvh - 378px - env(safe-area-inset-top) - env(safe-area-inset-bottom)));
+  }
+}
