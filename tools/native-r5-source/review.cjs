@@ -39,6 +39,8 @@ function prepare(id,info){
    replace(guard,guard+"||e.target.closest('.compact-actions,.compact-bar')");
  }
  if(id==='andromedasedge')require('./andromeda.cjs')(info,replace);
+ if(id==='worldorder')require('./worldorder.cjs')(info,replace);
+ if(id==='nippon')require('./nippon.cjs')(info,replace);
  require('./pilots.cjs')(id,info,replace);
 }
 const handlers={
