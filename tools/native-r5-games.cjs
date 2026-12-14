@@ -1,7 +1,7 @@
 const fs=require('fs'),{run}=require('./native-r5-check.cjs'),assert=require('assert/strict');
 const games=require('./native-r5-source/games.json');
 if(!process.argv[2])process.argv.push(...Object.keys(games));
-const out=process.env.CAPTURE_R51?'docs/native-r51':'work/r5/review';
+const out=process.env.CAPTURE_R52?'docs/native-r52':process.env.CAPTURE_R51?'docs/native-r51':'work/r5/review';
 process.env.REPORT=process.env.REPORT||'review';
 function measure(){
   const cuts=new WeakMap(),root={left:0,top:0,right:innerWidth,bottom:innerHeight};
@@ -80,7 +80,7 @@ run(async({id,entry,page,save,open,ready,site})=>{
    }
   },sel);
   if(!pt)return false;
-  await page.touchscreen.tap(...pt);await wait(240);return true
+  await page.touchscreen.tap(...pt);await wait(id==='shackleton'?385:240);return true
  }
  const fresh=async()=>{
    await page.evaluate(async([id,raw])=>{const a=SoloShelf;await a.store.flush();a.storage.setItem(a.catalog[id].key,raw);await a.store.flush()},[id,raw]);
@@ -100,12 +100,67 @@ run(async({id,entry,page,save,open,ready,site})=>{
    }
  };
  await fresh();await snap('board');
+ if(id==='shackleton'){
+   row.crater=await f.evaluate(()=>{
+     const svg=document.querySelector('.crater-svg'),get=el=>el.getBoundingClientRect();
+     const pieces=[...svg.querySelectorAll('[data-sector] polygon,[data-sector] text,[data-row] circle:not(.hit),[data-row] .row-number,[data-token],.building-size,[data-sector] rect')];
+     const collisions=[],buttons=['moon-gateway','moon-key','moon-actions'];
+     for(const id of buttons){
+       const b=get(document.getElementById(id));if(Math.min(b.width,b.height)<44)throw Error(id+' small');
+       for(const p of pieces){const r=get(p);
+         if(r.width&&r.height&&b.left<r.right&&r.left<b.right&&r.top<b.bottom&&b.top<r.bottom)collisions.push([id,p.outerHTML.slice(0,65)]);
+       }
+     }
+     return {collisions,scale:+svg.dataset.unit,buttons:[...document.querySelectorAll('#views button')].map(b=>b.textContent)};
+   });
+   assert.deepEqual(row.crater.buttons,['행동','기업','프로젝트']);
+   assert.deepEqual(row.crater.collisions,[]);
+   // R5.1 fit: the 18px note reduced the visible area to 392px / 277px.
+   assert(row.crater.scale>=(phase==='first'?392:277)/492);
+   assert.equal(await f.locator('#moon-fit,#views [data-view=base]').count(),0);
+ }
+ if(id==='seti'){
+   row.solar=await f.evaluate(()=>{
+     const all=q=>[...document.querySelectorAll('#v-solar '+q)];
+     const font=n=>parseFloat(getComputedStyle(n).fontSize)*n.getScreenCTM().d;
+     const glyphs=all('.terrain-glyph'),labels=all('[data-v-planet] text:first-of-type');
+     const minFont=Math.min(...labels.map(font));
+     return {planets:labels.length,icons:glyphs.length,minIcon:Math.min(...glyphs.map(font)),
+       discs:all('.physical-disc-cell').length,maxPlanet:Math.max(...all('.disc-planet').map(n=>n.getBoundingClientRect().width/minFont)),
+       probes:all('.v-probe').length,numbered:all('.v-probe text').filter(n=>n.getBoundingClientRect().height&&n.textContent).length,
+       sectors:all('.v-star').filter(n=>n.textContent.includes('구역')).length,legend:document.querySelector('#v-disc-key').textContent};
+   });
+   const t=row.solar;assert(t.planets>=8&&t.minIcon>=12&&t.maxPlanet<=1.5&&t.discs===32&&t.probes===t.numbered&&t.sectors===8&&t.legend.includes('고정'),JSON.stringify(t));
+ }
+
  if(id==='andromedasedge'&&phase==='late')assert(await f.locator('#notice-dialog[open]').count()&&await f.locator('#board .battle-site').count(),'battle location');
  if(id==='gaia')assert(await f.locator('[data-r51-symbol]>circle:first-child').evaluateAll(nodes=>nodes.length>0&&nodes.every(n=>n.getBoundingClientRect().width>=14)),'planet width');
  if(id==='johncompany')assert(await f.locator('[data-sea] .sea-power').evaluateAll(nodes=>nodes.length===3&&nodes.every(n=>getComputedStyle(n).visibility==='visible')),'naval strength');
  await dismiss();
+ const getDock=async(category=false)=>f.evaluate(category=>{
+    const bar=document.querySelector(category?'#panel.compact-category header':'.compact-bar,#v-sheet-handle');
+    const panel=bar.closest('.compact-dock,dialog');
+    const area=panel.getBoundingClientRect();
+    const cards=[...panel.querySelectorAll(category?'.choices-list button':'.compact-card')].filter(n=>n.offsetHeight);
+    const rects=cards.map(n=>n.getBoundingClientRect());
+    const shown=cards.filter((n,i)=>{
+      const r=rects[i];
+      return r.top>=area.top-.1&&r.bottom<=Math.min(area.bottom,innerHeight)+.1&&r.left>=0&&r.right<=innerWidth&&[r.top+2,r.bottom-2].every(y=>n.contains(document.elementFromPoint(r.x+r.width/2,y)));
+    });
+    return {header:bar.offsetHeight,gap:rects.length?Math.round((rects[0].top-area.top)*10)/10:0,card:Math.max(0,...cards.map(n=>n.offsetHeight)),total:cards.length,shown:shown.length,legal:ChoiceOverviewScope.all().length};
+ },category);
+ row.dock=await getDock();
+ if(['johncompany','andromedasedge'].includes(id)){
+    if(id==='andromedasedge'&&phase==='late')await snap('actions');
+    if(await hit('[data-compact-group]')){
+      await snap('category');row.inner=await getDock(id==='andromedasedge');
+      if(!await hit(id==='andromedasedge'?'#panel header .category-back':'.compact-back'))row.backMiss=true;
+      await fresh();await dismiss();
+    }else row.categoryMiss=true;
+ }
  if(!await hit(cfg.personal))row.personalMiss=cfg.personal;
  await snap('personal');
+ if(id==='shackleton')assert.equal(await f.locator('#panel-content .gateway-status').count(),0);
  await fresh();await dismiss();
  const sel=cfg.inspect;
  if(!await hit(sel)){
@@ -135,8 +190,11 @@ run(async({id,entry,page,save,open,ready,site})=>{
    const title=await f.locator('[data-overview-row] b').first().textContent();
    await input.fill(title.slice(0,4));await wait(75);
    if(!await hit('#choice-overview [data-overview-row]'))row.searchMiss=true;
-   await snap('preview');
-   if(before!==await f.evaluate(()=>JSON.stringify(ChoiceOverviewScope.read())))row.mutated=true;
+   await snap(id==='seti'?'executed':'preview');
+   if(id==='seti'){
+     if(before===await f.evaluate(()=>JSON.stringify(ChoiceOverviewScope.read()))||await f.locator('#choice-overview[open],[data-v-confirm]').count())row.executeMiss=true;
+     if(!await hit('#undo')||before!==await f.evaluate(()=>JSON.stringify(ChoiceOverviewScope.read())))row.undoMiss=true;
+   }else if(before!==await f.evaluate(()=>JSON.stringify(ChoiceOverviewScope.read())))row.mutated=true;
    row.highlight=await f.locator('.r51-location').count();
    if(['andromedasedge','whitecastle','gaia','barcelona','nusfjord','northamericanrailways'].includes(id)&&!row.highlight)row.highlightMiss=true;
  }
@@ -146,6 +204,11 @@ run(async({id,entry,page,save,open,ready,site})=>{
  for(const [id,report]of Object.entries(results))for(const phase of phases){
  const r=report[phase];if(!r)continue;
  for(const [scene,m]of Object.entries(r)){
+  if(scene==='dock'||scene==='inner'){
+    if(m.header>44||m.gap>48||m.card>64||m.shown<Math.min(4,m.total)||!m.total&&m.legal){
+      console.log(id,phase,scene,JSON.stringify(m));process.exitCode=1;
+    }
+  }
   if(m?.texts&&(m.small.length||m.tiny.length||m.overlaps.length))console.log(id,phase,scene,m.small.length,m.tiny.length,m.overlaps.length);
   if(!process.env.PROBE&&(scene.endsWith('Miss')||scene==='mutated'||(m?.texts!=null&&(!m.texts||m.small.length||m.tiny.length||m.overlaps.length))))process.exitCode=1;
  }

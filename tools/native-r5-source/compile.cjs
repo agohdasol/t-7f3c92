@@ -1,14 +1,15 @@
 // Generate stand-alone native revisions. No shared layout, network requests or boot dependency.
 const fs=require('node:fs'),path=require('node:path');
 process.chdir(path.join(__dirname,'../..'));
-const dir='assets/2026-12-14-native-r51/';
+const dir='assets/2026-12-14-native-r52/';
 const games=require('./games.json');
 function install(games,id,info,css,apply,extra){
   // Some offline game-state tools only create window.SOLO_GAMES when extracting the engine.
   if(typeof location==='undefined'||typeof URLSearchParams==='undefined'||typeof matchMedia!=='function')return;
   if(new URLSearchParams(location.search).get('ui')==='before')return;
   let doc=games[id];
-  if(info.replace&&matchMedia('(max-width:760px)').matches)for(const [from,to] of info.replace){
+  const patches=matchMedia('(max-width:760px)').matches?info.replace:info.replace?.slice(info.sharedFrom??Infinity);
+  for(const [from,to] of patches||[]){
     if(!doc.includes(from))throw Error(id+' map layout changed');
     doc=doc.replace(from,()=>to);
   }
@@ -19,10 +20,10 @@ fs.mkdirSync(dir,{recursive:true});
 let index=fs.readFileSync('index.html','utf8');
 for(const [id,{source,style='',...info}]of Object.entries(games)){
   const original=fs.readFileSync(source,'utf8');
-  const css=fs.readFileSync(path.join(__dirname,'mobile.css'),'utf8').replaceAll('BOARD',info.board||'#board')+'\n@media(max-width:760px){\n'+style.replaceAll('body.native-peek','body:is(.native-peek,.overview-peek)')+'\n'+(require('./review.cjs').styles[id]||'')+'\n}';
+  const css=fs.readFileSync(path.join(__dirname,'mobile.css'),'utf8').replaceAll('BOARD',info.board||'#board')+'\n@media(max-width:760px){\n'+style.replaceAll('body.native-peek','body:is(.native-peek,.overview-peek)')+'\n'+(require('./review.cjs').styles[id]||'')+['pilots.css','compact.css'].map(n=>fs.readFileSync(path.join(__dirname,n),'utf8')).join('\n')+'\n}';
   require('./review.cjs').prepare(id,info);
   const file=dir+id+'.js';
-  fs.writeFileSync(file,original.trimEnd()+'\n;('+install.toString()+')(window.SOLO_GAMES,'+JSON.stringify(id)+','+JSON.stringify(info)+','+JSON.stringify(css)+','+(['seti','shackleton'].includes(id)?'()=>{}':improve.toString())+','+require('./review.cjs').script(id)+');\n');
+  fs.writeFileSync(file,original.trimEnd()+'\n;('+install.toString()+')(window.SOLO_GAMES,'+JSON.stringify(id)+','+JSON.stringify(info)+','+JSON.stringify(css)+','+(['seti','shackleton'].includes(id)?'()=>{}':improve.toString())+','+'id=>{('+require('./review.cjs').script(id)+')(id);('+require('./compact.cjs').toString()+')(id)}'+');\n');
   index=index.replaceAll('assets/2026-12-14-native-r5/'+id+'.js',file).replaceAll(source+(id==='seti'?'?tap=2':''),file);
   if(!index.includes(file))throw Error('Script path missing for '+id);
 }
