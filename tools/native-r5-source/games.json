@@ -46,7 +46,7 @@
     "nav": "#bottom-nav",
     "board": "#table",
     "personal": "[data-panel=personal]",
-    "inspect": "[data-view=cathedral]",
+    "inspect": "#table .board-lens[data-view=cathedral]",
     "key": "색 주사위의 숫자는 시장에서 이동할 칸 수입니다. 성당의 깃발은 구역 소유자를 나타냅니다.|개인판의 창고 칸에 운송할 자원을 둡니다.",
     "style": "#table .table-edition,.market-city-art,.city-silhouette,.board-view header span{display:none}\n#table[data-view=overview] .board-arena .board-view{display:flex;flex-direction:column;align-items:stretch}\n#table[data-view=overview] .board-view header{display:flex;height:auto;min-height:22px;flex:0 0 auto;padding:2px 4px}\n#table[data-view=overview] .board-view header b{padding:0!important;white-space:nowrap}\n#table[data-view=overview] :is(.market-space,.guild-label,.season,.wheel-direction,.tower-label,.ornament,.tower-city,.territory-label,.city>*,.map-specialist,.city small,.section .cost,.section .floor,.city .contractors){visibility:hidden}\n#table[data-view=overview] .market-space .space-number{visibility:visible;position:static;display:block;font-size:12px!important;line-height:1.15}\n#table[data-view=overview] #cities .city{display:none}\n#table[data-view=overview] .mat-interior :is(.contractor-rack,.ornament-rack,.reserve-flags,.empty-bench,.action-reminders){display:none}\n#table[data-view=overview] .board-lens::after{display:none}\n#table .board-arena .board-view .board-lens{overflow:hidden}\n#table .mat-header{min-height:16px}#table .mat-header *{line-height:1.15}\nbody.native-peek #table{height:calc(45dvh - 58px)!important;overflow:auto!important}\nbody.native-peek #table .board-arena{min-height:190px}\n#table[data-view=overview] .market-surface :is(.scoring-track,.season-wheel,.guild-corners){display:none!important}\n#table[data-view=overview] .market-surface{width:calc(100% - 4px);height:calc(100% - 4px);display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:1fr 1fr;gap:2px}\n#table[data-view=overview] #market button.market-space{visibility:visible;position:static;transform:none;translate:none;inset:auto;min-height:0!important;min-width:0!important;width:100%!important;height:auto!important;padding:1px;display:flex;align-items:center;justify-content:center}\n#table[data-view=overview] #market .market-space>:not(.space-number){display:none}\n#table[data-view=overview] #cities{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:2px}\n#table[data-view=overview] #cities .moscow-roads,#table[data-view=overview] #cities .map-specialist{display:none}\n#table[data-view=overview] #cities button.city{display:block;position:static;transform:none;translate:none;min-height:0!important;min-width:0!important;width:auto;height:auto;padding:2px}\n#table[data-view=overview] #cities button.city b{visibility:visible;position:static;font-size:12px}\n#table[data-view=overview] .tower button.section{min-width:0!important;min-height:0!important}\n#table[data-view=overview] .player-mat button{min-width:0!important;min-height:0!important}\n#table[data-view=overview] .mat-interior :is(.reserve-flags,.ornament-rack){display:flex;gap:2px;position:static}\n#table[data-view=overview] #personal-board .mat-workshops{display:flex;flex-direction:column;justify-content:center;gap:0;min-width:44px}\n#table[data-view=overview] #personal-board .mat-workshops button{width:44px!important;min-width:44px!important;height:44px!important;min-height:44px!important}\n#table[data-view=overview] #personal-board{min-height:176px!important;height:176px!important;flex-basis:176px!important}\n#table[data-view=overview] #personal-board .player-mat{min-height:172px!important}\n#table[data-view=overview] #players .mat-interior{display:none}\n#table[data-view=overview] #players{min-height:50px!important;height:50px!important;flex-basis:50px!important}\n#table[data-view=overview] #cities{align-content:center}\n#table[data-view=overview] .board-arena{min-height:161px}\n#table[data-view=overview]{overflow:auto}\n#table[data-view=overview] #players .mat-open{min-height:44px!important}\n#table[data-view=overview] #cities .city{border-radius:5px;line-height:1.15}\n#table[data-view=overview] #cities-view>header{flex:0 0 22px;height:22px}\n#table[data-view=overview] #cities{padding:0;min-height:0}\n#table[data-view=overview] #cities .city b{margin:0;line-height:1.12}\n#table[data-view=overview] #cities button.city{margin:0;padding:2px 3px}\n#table[data-view=overview] #personal-board .mat-ornament{position:static;line-height:1.1}"
   },
@@ -64,7 +64,7 @@
     "name": "가이아 프로젝트",
     "nav": ".bottom",
     "personal": "[data-panel=personal]",
-    "inspect": "[data-hex]",
+    "inspect": "[data-hex]:has(.planet)",
     "layer": "#galaxy-svg",
     "svg": "#galaxy-svg",
     "zoom": 5.5,
@@ -89,7 +89,7 @@
     "name": "바르셀로나",
     "nav": ".bottom",
     "personal": "[data-panel=personal]",
-    "inspect": "[data-target-kind]",
+    "inspect": "[data-target-kind=node][data-target-id=\"12\"]",
     "layer": "#board svg",
     "svg": "#board svg",
     "zoom": 4.5,
@@ -109,7 +109,7 @@
     "name": "노스 아메리칸 레일웨이즈",
     "nav": "#views",
     "personal": "[data-view=score]",
-    "inspect": "[data-view=companies]",
+    "inspect": "[data-stock]",
     "key": "색은 철도 회사를 구분합니다. 주식은 보유 지분, 달러는 현금입니다.|회사 탭에서 회사 자금과 노선을 확인할 수 있습니다.",
     "style": "html,body{height:100%;overflow:hidden}\nbody main{display:flex;flex-direction:column;height:100dvh;overflow:hidden;gap:5px;padding:5px;box-sizing:border-box}\nbody main>*{flex:none;margin:0!important}\nbody main #board{flex:1 1 auto;overflow:auto;min-height:0}\n#board .panel,.seat{padding:5px}\nbody main #seats{display:flex;overflow-x:auto;gap:4px}\n#seats .seat{flex:1 0 86px}\nbody main .dock{position:static;max-height:34dvh;overflow:auto;padding:6px;box-shadow:none}\nbody main .dock>header{margin-bottom:3px}\nbody main .dock #choices{max-height:21dvh}\n#local-turn-bar{padding:2px 55px 2px 6px}\n.market-layout .panel summary{padding:6px}\n.turnbar{padding:1px!important}\n.mast>div small{display:none}\nbody main .mast{min-height:44px;flex-wrap:nowrap;padding-right:50px}\nbody main .mast h1{font-size:15px;margin:0}\n#board .market-layout .panel>p{margin:3px 0}"
   },
@@ -157,7 +157,7 @@
     "svg": "#mobile-board svg",
     "zoom": 2.7,
     "key": "영지의 색 큐브는 기사, 탑은 지배 세력을 표시합니다. 점선은 황제의 이동 경로입니다.",
-    "decor": "CAROLVS|TERRITORY|THE EMPEROR|MAGNVS",
+    "decor": "CAROLVS|TERRITORY|THE EMPEROR|MAGNVS|FIVE CLANS",
     "style": "#mobile-board svg .route-line{stroke-width:1px}"
   },
   "tkid": {
@@ -191,7 +191,7 @@
     "name": "그린우드",
     "nav": ".bottom",
     "personal": "[data-seat=\"0\"]",
-    "inspect": "[data-panel=hand]",
+    "inspect": "#board [data-node]",
     "svg": "#board svg",
     "key": "연결선은 이동할 수 있는 길입니다. 번호 원은 플레이어의 위치입니다.|연구와 빛정령은 경유지입니다. 타워와 구출 칸은 눌러 자세히 볼 수 있습니다.",
     "style": "#seats{display:flex;overflow:auto;gap:5px}#seats .seat{flex:1 0 118px;padding:6px}\n#resources{gap:4px}#local-turn-bar{padding:4px 54px 4px 8px}\n#board svg{touch-action:pan-x pan-y}"
@@ -283,5 +283,40 @@
     "svg": "#map > svg",
     "secondary": "^[0-9]+$",
     "style": "#app:has(#local-turn-bar:not([hidden])) .workspace{margin-top:48px}\n#app #local-turn-bar:not([hidden]){top:54px;left:3px;right:3px;margin:0;padding:1px 6px;box-shadow:none}\n#app #local-turn-bar span{display:none}\n#app #local-turn-bar strong{margin:0}\n#map-viewport{overflow:auto}\n#army-legend{font-size:12px}\n#map .unit-art{overflow:visible}\n#map svg:not(.native-detail) .unit-info-layer .unit-name-background{display:none}\n#map svg.native-detail .unit-info-layer .unit-name-background{display:block}\n#map .tile-caption{display:none}\n#map .native-detail .tile-caption{display:block}\n#map>svg:not(.native-detail) .unit-overlay [data-unit-squad]{transform:translate(-22px,-27px);paint-order:stroke;stroke:#fff;stroke-width:6}\n#map .native-detail .unit-overlay .unit-stat{transform:translateY(4px)}"
+  },
+  "deckers": {
+    "source": "assets/2026-12-07-deckers-r1/deckers.js",
+    "name": "덱커스",
+    "key": "○ 프로그램 · ▣ 시스템|● 검정 SMC · ◯ 회색 SMC|숫자가 있는 원은 덱커 아바타입니다. 밑줄은 닫힌 노드입니다.",
+    "nav": ".bottom",
+    "board": "#surface",
+    "panel": "#no-panel",
+    "layer": "#surface .network",
+    "svg": "#surface .network",
+    "zoom": 2.25,
+    "personal": "[data-panel=profile]",
+    "inspect": "[data-node=b1]",
+    "seats": "#players button"
+  },
+  "nusfjord": {
+    "source": "assets/2026-12-11-nusfjord-r4/nusfjord.js",
+    "name": "누스피요르드",
+    "key": "항구의 빈 건물 칸은 종료 시 칸마다 −1점입니다.|숲은 이웃한 두 칸을 차지합니다. 선박의 칸 수만큼 어획 트랙을 채웁니다.|★ 승점 · ⚑ 선 플레이어",
+    "nav": "#views",
+    "personal": "#views [data-view=harbor]",
+    "inspect": "#board [data-ship-info]",
+    "seats": ".nf-players button"
+  },
+  "seti": {
+    "source": "assets/2026-12-14-seti-native-r5/seti.js",
+    "name": "세티",
+    "personal": "[data-v-tab=personal]",
+    "inspect": "[data-v-planet=mars] .v-planet"
+  },
+  "shackleton": {
+    "source": "assets/2026-12-14-shackleton-native-r5/shackleton.js",
+    "name": "섀클턴 베이스",
+    "personal": "[data-panel=personal]",
+    "inspect": "#board [data-sector=\"0,-1\"] polygon"
   }
 }

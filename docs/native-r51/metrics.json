@@ -1,0 +1,3475 @@
+{
+  "andromedasedge": {
+    "errors": [],
+    "dialogs": [],
+    "first": {
+      "board": {
+        "texts": 106,
+        "small": [],
+        "svg": [],
+        "targets": 47,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "personal": {
+        "texts": 73,
+        "small": [],
+        "svg": [],
+        "targets": 30,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "zoom": {
+        "texts": 95,
+        "small": [],
+        "svg": [],
+        "targets": 30,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "target": {
+        "texts": 71,
+        "small": [],
+        "svg": [],
+        "targets": 34,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "choices": {
+        "texts": 7,
+        "small": [],
+        "svg": [],
+        "targets": 5,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "list": {
+        "open": true,
+        "top": 333,
+        "rows": 42,
+        "groups": 4
+      },
+      "preview": {
+        "texts": 11,
+        "small": [],
+        "svg": [],
+        "targets": 7,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "highlight": 1,
+      "dialogs": 0
+    },
+    "late": {
+      "board": {
+        "texts": 22,
+        "small": [],
+        "svg": [],
+        "targets": 1,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "personal": {
+        "texts": 85,
+        "small": [],
+        "svg": [],
+        "targets": 30,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "zoom": {
+        "texts": 91,
+        "small": [],
+        "svg": [],
+        "targets": 32,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "target": {
+        "texts": 81,
+        "small": [],
+        "svg": [],
+        "targets": 32,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "choices": {
+        "texts": 9,
+        "small": [],
+        "svg": [],
+        "targets": 7,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "list": {
+        "open": true,
+        "top": 333,
+        "rows": 20,
+        "groups": 6
+      },
+      "preview": {
+        "texts": 11,
+        "small": [],
+        "svg": [],
+        "targets": 7,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "highlight": 1,
+      "dialogs": 0
+    }
+  },
+  "nippon": {
+    "errors": [],
+    "dialogs": [],
+    "first": {
+      "board": {
+        "texts": 99,
+        "small": [],
+        "svg": [],
+        "targets": 28,
+        "tiny": [],
+        "overlaps": [],
+        "edge": [
+          "공장 0 · 1/6명 · 영향 0점"
+        ]
+      },
+      "personal": {
+        "texts": 115,
+        "small": [],
+        "svg": [],
+        "targets": 5,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "target": {
+        "texts": 94,
+        "small": [],
+        "svg": [],
+        "targets": 14,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "choices": {
+        "texts": 8,
+        "small": [],
+        "svg": [],
+        "targets": 6,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "list": {
+        "open": true,
+        "top": 333,
+        "rows": 14,
+        "groups": 5
+      },
+      "preview": {
+        "texts": 11,
+        "small": [],
+        "svg": [],
+        "targets": 7,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "highlight": 0,
+      "dialogs": 0
+    },
+    "late": {
+      "board": {
+        "texts": 100,
+        "small": [],
+        "svg": [],
+        "targets": 27,
+        "tiny": [],
+        "overlaps": [],
+        "edge": [
+          "공장 3 · 3/6명 · 영향 0점"
+        ]
+      },
+      "personal": {
+        "texts": 115,
+        "small": [],
+        "svg": [],
+        "targets": 5,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "target": {
+        "texts": 93,
+        "small": [],
+        "svg": [],
+        "targets": 14,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "choices": {
+        "texts": 10,
+        "small": [],
+        "svg": [],
+        "targets": 5,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "list": {
+        "open": true,
+        "top": 333,
+        "rows": 7,
+        "groups": 0
+      },
+      "preview": {
+        "texts": 8,
+        "small": [],
+        "svg": [],
+        "targets": 4,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "highlight": 0,
+      "dialogs": 0
+    }
+  },
+  "stupormundi": {
+    "errors": [],
+    "dialogs": [],
+    "first": {
+      "board": {
+        "texts": 56,
+        "small": [],
+        "svg": [],
+        "targets": 24,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "personal": {
+        "texts": 30,
+        "small": [],
+        "svg": [],
+        "targets": 7,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "target": {
+        "texts": 69,
+        "small": [],
+        "svg": [],
+        "targets": 30,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "choices": {
+        "texts": 9,
+        "small": [],
+        "svg": [],
+        "targets": 7,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "list": {
+        "open": true,
+        "top": 333,
+        "rows": 6,
+        "groups": 0
+      },
+      "preview": {
+        "texts": 7,
+        "small": [],
+        "svg": [],
+        "targets": 4,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "highlight": 1,
+      "dialogs": 0
+    },
+    "late": {
+      "board": {
+        "texts": 52,
+        "small": [],
+        "svg": [],
+        "targets": 21,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "personal": {
+        "texts": 28,
+        "small": [],
+        "svg": [],
+        "targets": 7,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "target": {
+        "texts": 31,
+        "small": [],
+        "svg": [],
+        "targets": 7,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "choices": {
+        "texts": 6,
+        "small": [],
+        "svg": [],
+        "targets": 4,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "list": {
+        "open": true,
+        "top": 333,
+        "rows": 3,
+        "groups": 0
+      },
+      "preview": {
+        "texts": 7,
+        "small": [],
+        "svg": [],
+        "targets": 4,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "highlight": 1,
+      "dialogs": 0
+    }
+  },
+  "galacticcruise": {
+    "errors": [],
+    "dialogs": [],
+    "first": {
+      "board": {
+        "texts": 81,
+        "small": [],
+        "svg": [],
+        "targets": 42,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "personal": {
+        "texts": 70,
+        "small": [],
+        "svg": [],
+        "targets": 31,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "target": {
+        "texts": 87,
+        "small": [],
+        "svg": [],
+        "targets": 47,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "choices": {
+        "texts": 8,
+        "small": [],
+        "svg": [],
+        "targets": 7,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "list": {
+        "open": true,
+        "top": 333,
+        "rows": 51,
+        "groups": 7
+      },
+      "preview": {
+        "texts": 9,
+        "small": [],
+        "svg": [],
+        "targets": 5,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "highlight": 0,
+      "dialogs": 0
+    },
+    "late": {
+      "board": {
+        "texts": 86,
+        "small": [],
+        "svg": [],
+        "targets": 42,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "personal": {
+        "texts": 74,
+        "small": [],
+        "svg": [],
+        "targets": 30,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "target": {
+        "texts": 3,
+        "small": [],
+        "svg": [],
+        "targets": 1,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "choices": {
+        "texts": 9,
+        "small": [],
+        "svg": [],
+        "targets": 5,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "list": {
+        "open": true,
+        "top": 333,
+        "rows": 11,
+        "groups": 0
+      },
+      "preview": {
+        "texts": 8,
+        "small": [],
+        "svg": [],
+        "targets": 4,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "highlight": 0,
+      "dialogs": 0
+    }
+  },
+  "redcathedral": {
+    "errors": [],
+    "dialogs": [],
+    "first": {
+      "board": {
+        "texts": 112,
+        "small": [],
+        "svg": [],
+        "targets": 31,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "personal": {
+        "texts": 97,
+        "small": [],
+        "svg": [],
+        "targets": 15,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "target": {
+        "texts": 118,
+        "small": [],
+        "svg": [],
+        "targets": 38,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "choices": {
+        "texts": 9,
+        "small": [],
+        "svg": [],
+        "targets": 7,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "list": {
+        "open": true,
+        "top": 333,
+        "rows": 359,
+        "groups": 14
+      },
+      "preview": {
+        "texts": 11,
+        "small": [],
+        "svg": [],
+        "targets": 8,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "highlight": 1,
+      "dialogs": 0
+    },
+    "late": {
+      "board": {
+        "texts": 114,
+        "small": [],
+        "svg": [],
+        "targets": 31,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "personal": {
+        "texts": 99,
+        "small": [],
+        "svg": [],
+        "targets": 15,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "target": {
+        "texts": 120,
+        "small": [],
+        "svg": [],
+        "targets": 38,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "choices": {
+        "texts": 9,
+        "small": [],
+        "svg": [],
+        "targets": 7,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "list": {
+        "open": true,
+        "top": 333,
+        "rows": 392,
+        "groups": 14
+      },
+      "preview": {
+        "texts": 11,
+        "small": [],
+        "svg": [],
+        "targets": 8,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "highlight": 1,
+      "dialogs": 0
+    }
+  },
+  "ostia": {
+    "errors": [],
+    "dialogs": [],
+    "first": {
+      "board": {
+        "texts": 58,
+        "small": [],
+        "svg": [],
+        "targets": 18,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "personal": {
+        "texts": 77,
+        "small": [],
+        "svg": [],
+        "targets": 10,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "target": {
+        "texts": 65,
+        "small": [],
+        "svg": [],
+        "targets": 19,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "choices": {
+        "texts": 9,
+        "small": [],
+        "svg": [],
+        "targets": 7,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "list": {
+        "open": true,
+        "top": 333,
+        "rows": 6,
+        "groups": 0
+      },
+      "preview": {
+        "texts": 7,
+        "small": [],
+        "svg": [],
+        "targets": 4,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "highlight": 1,
+      "dialogs": 0
+    },
+    "late": {
+      "board": {
+        "texts": 59,
+        "small": [],
+        "svg": [],
+        "targets": 18,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "personal": {
+        "texts": 78,
+        "small": [],
+        "svg": [],
+        "targets": 10,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "target": {
+        "texts": 81,
+        "small": [],
+        "svg": [],
+        "targets": 44,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "choices": {
+        "texts": 7,
+        "small": [],
+        "svg": [],
+        "targets": 5,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "list": {
+        "open": true,
+        "top": 333,
+        "rows": 4,
+        "groups": 0
+      },
+      "preview": {
+        "texts": 7,
+        "small": [],
+        "svg": [],
+        "targets": 4,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "highlight": 1,
+      "dialogs": 0
+    }
+  },
+  "gaia": {
+    "errors": [],
+    "dialogs": [],
+    "first": {
+      "board": {
+        "texts": 110,
+        "small": [],
+        "svg": [],
+        "targets": 24,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "personal": {
+        "texts": 84,
+        "small": [],
+        "svg": [],
+        "targets": 5,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "zoom": {
+        "texts": 50,
+        "small": [],
+        "svg": [],
+        "targets": 44,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "target": {
+        "texts": 50,
+        "small": [],
+        "svg": [],
+        "targets": 44,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "choices": {
+        "texts": 8,
+        "small": [],
+        "svg": [],
+        "targets": 7,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "list": {
+        "open": true,
+        "top": 333,
+        "rows": 41,
+        "groups": 6
+      },
+      "preview": {
+        "texts": 11,
+        "small": [],
+        "svg": [],
+        "targets": 6,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "highlight": 1,
+      "dialogs": 0
+    },
+    "late": {
+      "board": {
+        "texts": 110,
+        "small": [],
+        "svg": [],
+        "targets": 24,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "personal": {
+        "texts": 84,
+        "small": [],
+        "svg": [],
+        "targets": 5,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "zoom": {
+        "texts": 52,
+        "small": [],
+        "svg": [],
+        "targets": 44,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "target": {
+        "texts": 52,
+        "small": [],
+        "svg": [],
+        "targets": 44,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "choices": {
+        "texts": 8,
+        "small": [],
+        "svg": [],
+        "targets": 6,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "list": {
+        "open": true,
+        "top": 333,
+        "rows": 30,
+        "groups": 5
+      },
+      "preview": {
+        "texts": 9,
+        "small": [],
+        "svg": [],
+        "targets": 5,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "highlight": 2,
+      "dialogs": 0
+    }
+  },
+  "hellas": {
+    "errors": [],
+    "dialogs": [],
+    "first": {
+      "board": {
+        "texts": 45,
+        "small": [],
+        "svg": [],
+        "targets": 10,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "personal": {
+        "texts": 31,
+        "small": [],
+        "svg": [],
+        "targets": 8,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "zoom": {
+        "texts": 36,
+        "small": [],
+        "svg": [],
+        "targets": 26,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "target": {
+        "texts": 12,
+        "small": [],
+        "svg": [],
+        "targets": 9,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "choices": {
+        "texts": 9,
+        "small": [],
+        "svg": [],
+        "targets": 7,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "list": {
+        "open": true,
+        "top": 333,
+        "rows": 13,
+        "groups": 7
+      },
+      "preview": {
+        "texts": 12,
+        "small": [],
+        "svg": [],
+        "targets": 7,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "highlight": 0,
+      "dialogs": 0
+    },
+    "late": {
+      "board": {
+        "texts": 79,
+        "small": [],
+        "svg": [],
+        "targets": 10,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "personal": {
+        "texts": 65,
+        "small": [],
+        "svg": [],
+        "targets": 8,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "zoom": {
+        "texts": 41,
+        "small": [],
+        "svg": [],
+        "targets": 26,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "target": {
+        "texts": 14,
+        "small": [],
+        "svg": [],
+        "targets": 9,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "choices": {
+        "texts": 9,
+        "small": [],
+        "svg": [],
+        "targets": 7,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "list": {
+        "open": true,
+        "top": 333,
+        "rows": 13,
+        "groups": 7
+      },
+      "preview": {
+        "texts": 12,
+        "small": [],
+        "svg": [],
+        "targets": 7,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "highlight": 0,
+      "dialogs": 0
+    }
+  },
+  "barcelona": {
+    "errors": [],
+    "dialogs": [],
+    "first": {
+      "board": {
+        "texts": 85,
+        "small": [],
+        "svg": [],
+        "targets": 19,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "personal": {
+        "texts": 68,
+        "small": [],
+        "svg": [],
+        "targets": 5,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "zoom": {
+        "texts": 49,
+        "small": [],
+        "svg": [],
+        "targets": 40,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "target": {
+        "texts": 87,
+        "small": [],
+        "svg": [],
+        "targets": 22,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "choices": {
+        "texts": 8,
+        "small": [],
+        "svg": [],
+        "targets": 6,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "list": {
+        "open": true,
+        "top": 333,
+        "rows": 50,
+        "groups": 5
+      },
+      "preview": {
+        "texts": 12,
+        "small": [],
+        "svg": [],
+        "targets": 7,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "highlight": 1,
+      "dialogs": 0
+    },
+    "late": {
+      "board": {
+        "texts": 83,
+        "small": [],
+        "svg": [],
+        "targets": 19,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "personal": {
+        "texts": 65,
+        "small": [],
+        "svg": [],
+        "targets": 5,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "zoom": {
+        "texts": 49,
+        "small": [],
+        "svg": [],
+        "targets": 39,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "target": {
+        "texts": 82,
+        "small": [],
+        "svg": [],
+        "targets": 20,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "choices": {
+        "texts": 8,
+        "small": [],
+        "svg": [],
+        "targets": 6,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "list": {
+        "open": true,
+        "top": 333,
+        "rows": 48,
+        "groups": 5
+      },
+      "preview": {
+        "texts": 12,
+        "small": [],
+        "svg": [],
+        "targets": 7,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "highlight": 1,
+      "dialogs": 0
+    }
+  },
+  "worldorder": {
+    "errors": [],
+    "dialogs": [],
+    "first": {
+      "board": {
+        "texts": 120,
+        "small": [],
+        "svg": [],
+        "targets": 27,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "personal": {
+        "texts": 91,
+        "small": [],
+        "svg": [],
+        "targets": 8,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "target": {
+        "texts": 79,
+        "small": [],
+        "svg": [],
+        "targets": 8,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "choices": {
+        "texts": 10,
+        "small": [],
+        "svg": [],
+        "targets": 5,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "list": {
+        "open": true,
+        "top": 333,
+        "rows": 9,
+        "groups": 0
+      },
+      "preview": {
+        "texts": 8,
+        "small": [],
+        "svg": [],
+        "targets": 4,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "highlight": 0,
+      "dialogs": 0
+    },
+    "late": {
+      "board": {
+        "texts": 128,
+        "small": [],
+        "svg": [],
+        "targets": 29,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "personal": {
+        "texts": 97,
+        "small": [],
+        "svg": [],
+        "targets": 8,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "target": {
+        "texts": 80,
+        "small": [],
+        "svg": [],
+        "targets": 8,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "choices": {
+        "texts": 5,
+        "small": [],
+        "svg": [],
+        "targets": 3,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "list": {
+        "open": true,
+        "top": 333,
+        "rows": 2,
+        "groups": 0
+      },
+      "preview": {
+        "texts": 7,
+        "small": [],
+        "svg": [],
+        "targets": 4,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "highlight": 0,
+      "dialogs": 0
+    }
+  },
+  "northamericanrailways": {
+    "errors": [],
+    "dialogs": [],
+    "first": {
+      "board": {
+        "texts": 44,
+        "small": [],
+        "svg": [],
+        "targets": 15,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "personal": {
+        "texts": 38,
+        "small": [],
+        "svg": [],
+        "targets": 14,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "target": {
+        "texts": 42,
+        "small": [],
+        "svg": [],
+        "targets": 11,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "choices": {
+        "texts": 10,
+        "small": [],
+        "svg": [],
+        "targets": 5,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "list": {
+        "open": true,
+        "top": 333,
+        "rows": 4,
+        "groups": 0
+      },
+      "preview": {
+        "texts": 8,
+        "small": [],
+        "svg": [],
+        "targets": 4,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "highlight": 1,
+      "dialogs": 0
+    },
+    "late": {
+      "board": {
+        "texts": 50,
+        "small": [],
+        "svg": [],
+        "targets": 15,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "personal": {
+        "texts": 45,
+        "small": [],
+        "svg": [],
+        "targets": 14,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "target": {
+        "texts": 41,
+        "small": [],
+        "svg": [],
+        "targets": 10,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "choices": {
+        "texts": 9,
+        "small": [],
+        "svg": [],
+        "targets": 4,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "list": {
+        "open": true,
+        "top": 333,
+        "rows": 4,
+        "groups": 0
+      },
+      "preview": {
+        "texts": 8,
+        "small": [],
+        "svg": [],
+        "targets": 4,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "highlight": 1,
+      "dialogs": 0
+    }
+  },
+  "whitecastle": {
+    "errors": [],
+    "dialogs": [],
+    "first": {
+      "board": {
+        "texts": 92,
+        "small": [],
+        "svg": [],
+        "targets": 45,
+        "tiny": [],
+        "overlaps": [],
+        "edge": [
+          "플레이어 1 · 시작 조합 2 · 시",
+          "다리 양끝의 주사위를 고르거나 끌어 "
+        ]
+      },
+      "personal": {
+        "texts": 82,
+        "small": [],
+        "svg": [],
+        "targets": 35,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "target": {
+        "texts": 54,
+        "small": [],
+        "svg": [],
+        "targets": 27,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "choices": {
+        "texts": 9,
+        "small": [],
+        "svg": [],
+        "targets": 7,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "list": {
+        "open": true,
+        "top": 333,
+        "rows": 49,
+        "groups": 7
+      },
+      "preview": {
+        "texts": 11,
+        "small": [],
+        "svg": [],
+        "targets": 7,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "highlight": 2,
+      "dialogs": 0
+    },
+    "late": {
+      "board": {
+        "texts": 93,
+        "small": [],
+        "svg": [],
+        "targets": 45,
+        "tiny": [],
+        "overlaps": [],
+        "edge": [
+          "플레이어 1 · 3라운드 시작 · 주",
+          "다리 양끝의 주사위를 고르거나 끌어 "
+        ]
+      },
+      "personal": {
+        "texts": 93,
+        "small": [],
+        "svg": [],
+        "targets": 36,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "target": {
+        "texts": 55,
+        "small": [],
+        "svg": [],
+        "targets": 27,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "choices": {
+        "texts": 9,
+        "small": [],
+        "svg": [],
+        "targets": 7,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "list": {
+        "open": true,
+        "top": 333,
+        "rows": 51,
+        "groups": 7
+      },
+      "preview": {
+        "texts": 11,
+        "small": [],
+        "svg": [],
+        "targets": 7,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "highlight": 2,
+      "dialogs": 0
+    }
+  },
+  "teotihuacan": {
+    "errors": [],
+    "dialogs": [],
+    "first": {
+      "board": {
+        "texts": 68,
+        "small": [],
+        "svg": [],
+        "targets": 26,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "personal": {
+        "texts": 50,
+        "small": [],
+        "svg": [],
+        "targets": 12,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "target": {
+        "texts": 69,
+        "small": [],
+        "svg": [],
+        "targets": 27,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "choices": {
+        "texts": 9,
+        "small": [],
+        "svg": [],
+        "targets": 7,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "list": {
+        "open": true,
+        "top": 333,
+        "rows": 9,
+        "groups": 0
+      },
+      "preview": {
+        "texts": 9,
+        "small": [],
+        "svg": [],
+        "targets": 6,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "highlight": 1,
+      "dialogs": 0
+    },
+    "late": {
+      "board": {
+        "texts": 68,
+        "small": [],
+        "svg": [],
+        "targets": 26,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "personal": {
+        "texts": 50,
+        "small": [],
+        "svg": [],
+        "targets": 12,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "target": {
+        "texts": 69,
+        "small": [],
+        "svg": [],
+        "targets": 27,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "choices": {
+        "texts": 9,
+        "small": [],
+        "svg": [],
+        "targets": 7,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "list": {
+        "open": true,
+        "top": 333,
+        "rows": 9,
+        "groups": 0
+      },
+      "preview": {
+        "texts": 9,
+        "small": [],
+        "svg": [],
+        "targets": 6,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "highlight": 1,
+      "dialogs": 0
+    }
+  },
+  "container": {
+    "errors": [],
+    "dialogs": [],
+    "first": {
+      "board": {
+        "texts": 38,
+        "small": [],
+        "svg": [],
+        "targets": 11,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "personal": {
+        "texts": 43,
+        "small": [],
+        "svg": [],
+        "targets": 13,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "zoom": {
+        "texts": 32,
+        "small": [],
+        "svg": [],
+        "targets": 16,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "target": {
+        "texts": 35,
+        "small": [],
+        "svg": [],
+        "targets": 17,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "choices": {
+        "texts": 9,
+        "small": [],
+        "svg": [],
+        "targets": 7,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "list": {
+        "open": true,
+        "top": 333,
+        "rows": 24,
+        "groups": 9
+      },
+      "preview": {
+        "texts": 8,
+        "small": [],
+        "svg": [],
+        "targets": 5,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "highlight": 1,
+      "dialogs": 0
+    },
+    "late": {
+      "board": {
+        "texts": 38,
+        "small": [],
+        "svg": [],
+        "targets": 11,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "personal": {
+        "texts": 43,
+        "small": [],
+        "svg": [],
+        "targets": 13,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "zoom": {
+        "texts": 31,
+        "small": [],
+        "svg": [],
+        "targets": 16,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "target": {
+        "texts": 36,
+        "small": [],
+        "svg": [],
+        "targets": 17,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "choices": {
+        "texts": 9,
+        "small": [],
+        "svg": [],
+        "targets": 7,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "list": {
+        "open": true,
+        "top": 333,
+        "rows": 21,
+        "groups": 9
+      },
+      "preview": {
+        "texts": 8,
+        "small": [],
+        "svg": [],
+        "targets": 5,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "highlight": 1,
+      "dialogs": 0
+    }
+  },
+  "cm": {
+    "errors": [],
+    "dialogs": [],
+    "first": {
+      "board": {
+        "texts": 107,
+        "small": [],
+        "svg": [],
+        "targets": 10,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "personal": {
+        "texts": 84,
+        "small": [],
+        "svg": [],
+        "targets": 6,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "zoom": {
+        "texts": 36,
+        "small": [],
+        "svg": [],
+        "targets": 14,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "target": {
+        "texts": 33,
+        "small": [],
+        "svg": [],
+        "targets": 6,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "choices": {
+        "texts": 8,
+        "small": [],
+        "svg": [],
+        "targets": 6,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "list": {
+        "open": true,
+        "top": 333,
+        "rows": 5,
+        "groups": 0
+      },
+      "preview": {
+        "texts": 7,
+        "small": [],
+        "svg": [],
+        "targets": 4,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "highlight": 0,
+      "dialogs": 0
+    },
+    "late": {
+      "board": {
+        "texts": 101,
+        "small": [],
+        "svg": [],
+        "targets": 10,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "personal": {
+        "texts": 80,
+        "small": [],
+        "svg": [],
+        "targets": 6,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "zoom": {
+        "texts": 38,
+        "small": [],
+        "svg": [],
+        "targets": 15,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "target": {
+        "texts": 33,
+        "small": [],
+        "svg": [],
+        "targets": 6,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "choices": {
+        "texts": 6,
+        "small": [],
+        "svg": [],
+        "targets": 4,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "list": {
+        "open": true,
+        "top": 333,
+        "rows": 3,
+        "groups": 0
+      },
+      "preview": {
+        "texts": 7,
+        "small": [],
+        "svg": [],
+        "targets": 4,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "highlight": 0,
+      "dialogs": 0
+    }
+  },
+  "tkid": {
+    "errors": [],
+    "dialogs": [],
+    "first": {
+      "board": {
+        "texts": 50,
+        "small": [],
+        "svg": [],
+        "targets": 11,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "personal": {
+        "texts": 33,
+        "small": [],
+        "svg": [],
+        "targets": 6,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "zoom": {
+        "texts": 24,
+        "small": [],
+        "svg": [],
+        "targets": 16,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "target": {
+        "texts": 14,
+        "small": [],
+        "svg": [],
+        "targets": 7,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "choices": {
+        "texts": 9,
+        "small": [],
+        "svg": [],
+        "targets": 5,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "list": {
+        "open": true,
+        "top": 333,
+        "rows": 9,
+        "groups": 0
+      },
+      "preview": {
+        "texts": 8,
+        "small": [],
+        "svg": [],
+        "targets": 4,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "highlight": 0,
+      "dialogs": 0
+    },
+    "late": {
+      "board": {
+        "texts": 44,
+        "small": [],
+        "svg": [],
+        "targets": 11,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "personal": {
+        "texts": 31,
+        "small": [],
+        "svg": [],
+        "targets": 6,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "zoom": {
+        "texts": 22,
+        "small": [],
+        "svg": [],
+        "targets": 13,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "target": {
+        "texts": 14,
+        "small": [],
+        "svg": [],
+        "targets": 7,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "choices": {
+        "texts": 9,
+        "small": [],
+        "svg": [],
+        "targets": 5,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "list": {
+        "open": true,
+        "top": 333,
+        "rows": 4,
+        "groups": 0
+      },
+      "preview": {
+        "texts": 8,
+        "small": [],
+        "svg": [],
+        "targets": 4,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "highlight": 0,
+      "dialogs": 0
+    }
+  },
+  "sweetlands": {
+    "errors": [],
+    "dialogs": [],
+    "first": {
+      "board": {
+        "texts": 68,
+        "small": [],
+        "svg": [],
+        "targets": 25,
+        "tiny": [],
+        "overlaps": [],
+        "edge": [
+          "엘린 마카롱 · 도시 0 · 산업 0"
+        ]
+      },
+      "personal": {
+        "texts": 104,
+        "small": [],
+        "svg": [],
+        "targets": 34,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "zoom": {
+        "texts": 76,
+        "small": [],
+        "svg": [],
+        "targets": 54,
+        "tiny": [],
+        "overlaps": [],
+        "edge": [
+          "엘린 마카롱 · 도시 0 · 산업 0"
+        ]
+      },
+      "target": {
+        "texts": 33,
+        "small": [],
+        "svg": [],
+        "targets": 30,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "choices": {
+        "texts": 9,
+        "small": [],
+        "svg": [],
+        "targets": 7,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "list": {
+        "open": true,
+        "top": 333,
+        "rows": 32,
+        "groups": 24
+      },
+      "preview": {
+        "texts": 9,
+        "small": [],
+        "svg": [],
+        "targets": 5,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "highlight": 1,
+      "dialogs": 0
+    },
+    "late": {
+      "board": {
+        "texts": 64,
+        "small": [],
+        "svg": [],
+        "targets": 23,
+        "tiny": [],
+        "overlaps": [],
+        "edge": [
+          "엘린 마카롱 · 도시 0 · 산업 1"
+        ]
+      },
+      "personal": {
+        "texts": 106,
+        "small": [],
+        "svg": [],
+        "targets": 34,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "zoom": {
+        "texts": 61,
+        "small": [],
+        "svg": [],
+        "targets": 47,
+        "tiny": [],
+        "overlaps": [],
+        "edge": [
+          "엘린 마카롱 · 도시 0 · 산업 1"
+        ]
+      },
+      "target": {
+        "texts": 25,
+        "small": [],
+        "svg": [],
+        "targets": 27,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "choices": {
+        "texts": 11,
+        "small": [],
+        "svg": [],
+        "targets": 5,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "list": {
+        "open": true,
+        "top": 333,
+        "rows": 7,
+        "groups": 0
+      },
+      "preview": {
+        "texts": 8,
+        "small": [],
+        "svg": [],
+        "targets": 4,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "highlight": 1,
+      "dialogs": 0
+    }
+  },
+  "greenwood": {
+    "errors": [],
+    "dialogs": [],
+    "first": {
+      "board": {
+        "texts": 47,
+        "small": [],
+        "svg": [],
+        "targets": 14,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "personal": {
+        "texts": 50,
+        "small": [],
+        "svg": [],
+        "targets": 13,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "target": {
+        "texts": 16,
+        "small": [],
+        "svg": [],
+        "targets": 7,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "choices": {
+        "texts": 7,
+        "small": [],
+        "svg": [],
+        "targets": 5,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "list": {
+        "open": true,
+        "top": 333,
+        "rows": 4,
+        "groups": 0
+      },
+      "preview": {
+        "texts": 7,
+        "small": [],
+        "svg": [],
+        "targets": 4,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "highlight": 0,
+      "dialogs": 0
+    },
+    "late": {
+      "board": {
+        "texts": 49,
+        "small": [],
+        "svg": [],
+        "targets": 14,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "personal": {
+        "texts": 54,
+        "small": [],
+        "svg": [],
+        "targets": 13,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "target": {
+        "texts": 16,
+        "small": [],
+        "svg": [],
+        "targets": 7,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "choices": {
+        "texts": 8,
+        "small": [],
+        "svg": [],
+        "targets": 7,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "list": {
+        "open": true,
+        "top": 333,
+        "rows": 10,
+        "groups": 0
+      },
+      "preview": {
+        "texts": 7,
+        "small": [],
+        "svg": [],
+        "targets": 4,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "highlight": 0,
+      "dialogs": 0
+    }
+  },
+  "johncompany": {
+    "errors": [],
+    "dialogs": [],
+    "first": {
+      "board": {
+        "texts": 55,
+        "small": [],
+        "svg": [],
+        "targets": 16,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "personal": {
+        "texts": 39,
+        "small": [],
+        "svg": [],
+        "targets": 14,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "zoom": {
+        "texts": 35,
+        "small": [],
+        "svg": [],
+        "targets": 26,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "target": {
+        "texts": 18,
+        "small": [],
+        "svg": [],
+        "targets": 11,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "choices": {
+        "texts": 10,
+        "small": [],
+        "svg": [],
+        "targets": 5,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "list": {
+        "open": true,
+        "top": 333,
+        "rows": 12,
+        "groups": 0
+      },
+      "preview": {
+        "texts": 8,
+        "small": [],
+        "svg": [],
+        "targets": 4,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "highlight": 0,
+      "dialogs": 0
+    },
+    "late": {
+      "board": {
+        "texts": 56,
+        "small": [],
+        "svg": [],
+        "targets": 16,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "personal": {
+        "texts": 40,
+        "small": [],
+        "svg": [],
+        "targets": 14,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "zoom": {
+        "texts": 36,
+        "small": [],
+        "svg": [],
+        "targets": 26,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "target": {
+        "texts": 18,
+        "small": [],
+        "svg": [],
+        "targets": 11,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "choices": {
+        "texts": 10,
+        "small": [],
+        "svg": [],
+        "targets": 5,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "list": {
+        "open": true,
+        "top": 333,
+        "rows": 4,
+        "groups": 0
+      },
+      "preview": {
+        "texts": 10,
+        "small": [],
+        "svg": [],
+        "targets": 5,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "highlight": 0,
+      "dialogs": 0
+    }
+  },
+  "kanban": {
+    "errors": [],
+    "dialogs": [],
+    "first": {
+      "board": {
+        "texts": 64,
+        "small": [],
+        "svg": [],
+        "targets": 21,
+        "tiny": [],
+        "overlaps": [],
+        "edge": [
+          "플레이어 1 · 디자인 개량 · 다음"
+        ]
+      },
+      "personal": {
+        "texts": 75,
+        "small": [],
+        "svg": [],
+        "targets": 9,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "target": {
+        "texts": 39,
+        "small": [],
+        "svg": [],
+        "targets": 10,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "choices": {
+        "texts": 10,
+        "small": [],
+        "svg": [],
+        "targets": 5,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "list": {
+        "open": true,
+        "top": 333,
+        "rows": 10,
+        "groups": 0
+      },
+      "preview": {
+        "texts": 10,
+        "small": [],
+        "svg": [],
+        "targets": 5,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "highlight": 2,
+      "dialogs": 0
+    },
+    "late": {
+      "board": {
+        "texts": 64,
+        "small": [],
+        "svg": [],
+        "targets": 21,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "personal": {
+        "texts": 75,
+        "small": [],
+        "svg": [],
+        "targets": 9,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "target": {
+        "texts": 37,
+        "small": [],
+        "svg": [],
+        "targets": 8,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "choices": {
+        "texts": 4,
+        "small": [],
+        "svg": [],
+        "targets": 1,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "list": {
+        "open": true,
+        "top": 333,
+        "rows": 0,
+        "groups": 0
+      },
+      "dialogs": 0
+    }
+  },
+  "marcopolo": {
+    "errors": [],
+    "dialogs": [],
+    "first": {
+      "board": {
+        "texts": 29,
+        "small": [],
+        "svg": [],
+        "targets": 19,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "personal": {
+        "texts": 36,
+        "small": [],
+        "svg": [],
+        "targets": 18,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "target": {
+        "texts": 31,
+        "small": [],
+        "svg": [],
+        "targets": 19,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "choices": {
+        "texts": 9,
+        "small": [],
+        "svg": [],
+        "targets": 7,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "list": {
+        "open": true,
+        "top": 333,
+        "rows": 13,
+        "groups": 6
+      },
+      "preview": {
+        "texts": 9,
+        "small": [],
+        "svg": [],
+        "targets": 5,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "highlight": 0,
+      "dialogs": 0
+    },
+    "late": {
+      "board": {
+        "texts": 28,
+        "small": [],
+        "svg": [],
+        "targets": 19,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "personal": {
+        "texts": 37,
+        "small": [],
+        "svg": [],
+        "targets": 19,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "target": {
+        "texts": 30,
+        "small": [],
+        "svg": [],
+        "targets": 19,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "choices": {
+        "texts": 7,
+        "small": [],
+        "svg": [],
+        "targets": 3,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "list": {
+        "open": true,
+        "top": 333,
+        "rows": 2,
+        "groups": 0
+      },
+      "preview": {
+        "texts": 8,
+        "small": [],
+        "svg": [],
+        "targets": 4,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "highlight": 0,
+      "dialogs": 0
+    }
+  },
+  "barrage": {
+    "errors": [],
+    "dialogs": [],
+    "first": {
+      "board": {
+        "texts": 45,
+        "small": [],
+        "svg": [],
+        "targets": 36,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "personal": {
+        "texts": 43,
+        "small": [],
+        "svg": [],
+        "targets": 30,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "target": {
+        "texts": 34,
+        "small": [],
+        "svg": [],
+        "targets": 26,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "choices": {
+        "texts": 9,
+        "small": [],
+        "svg": [],
+        "targets": 7,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "list": {
+        "open": true,
+        "top": 333,
+        "rows": 91,
+        "groups": 6
+      },
+      "preview": {
+        "texts": 12,
+        "small": [],
+        "svg": [],
+        "targets": 7,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "highlight": 1,
+      "dialogs": 0
+    },
+    "late": {
+      "board": {
+        "texts": 41,
+        "small": [],
+        "svg": [],
+        "targets": 34,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "personal": {
+        "texts": 45,
+        "small": [],
+        "svg": [],
+        "targets": 32,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "target": {
+        "texts": 30,
+        "small": [],
+        "svg": [],
+        "targets": 24,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "choices": {
+        "texts": 7,
+        "small": [],
+        "svg": [],
+        "targets": 3,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "list": {
+        "open": true,
+        "top": 333,
+        "rows": 2,
+        "groups": 0
+      },
+      "preview": {
+        "texts": 8,
+        "small": [],
+        "svg": [],
+        "targets": 4,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "highlight": 0,
+      "dialogs": 0
+    }
+  },
+  "manila": {
+    "errors": [],
+    "dialogs": [],
+    "first": {
+      "board": {
+        "texts": 50,
+        "small": [],
+        "svg": [],
+        "targets": 9,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "personal": {
+        "texts": 42,
+        "small": [],
+        "svg": [],
+        "targets": 11,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "zoom": {
+        "texts": 38,
+        "small": [],
+        "svg": [],
+        "targets": 11,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "target": {
+        "texts": 23,
+        "small": [],
+        "svg": [],
+        "targets": 10,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "choices": {
+        "texts": 6,
+        "small": [],
+        "svg": [],
+        "targets": 3,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "list": {
+        "open": true,
+        "top": 333,
+        "rows": 2,
+        "groups": 0
+      },
+      "preview": {
+        "texts": 8,
+        "small": [],
+        "svg": [],
+        "targets": 4,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "highlight": 0,
+      "dialogs": 0
+    },
+    "late": {
+      "board": {
+        "texts": 63,
+        "small": [],
+        "svg": [],
+        "targets": 9,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "personal": {
+        "texts": 47,
+        "small": [],
+        "svg": [],
+        "targets": 11,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "zoom": {
+        "texts": 46,
+        "small": [],
+        "svg": [],
+        "targets": 13,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "target": {
+        "texts": 5,
+        "small": [],
+        "svg": [],
+        "targets": 1,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "choices": {
+        "texts": 11,
+        "small": [],
+        "svg": [],
+        "targets": 5,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "list": {
+        "open": true,
+        "top": 333,
+        "rows": 11,
+        "groups": 0
+      },
+      "preview": {
+        "texts": 8,
+        "small": [],
+        "svg": [],
+        "targets": 4,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "highlight": 0,
+      "dialogs": 0
+    }
+  },
+  "undaunted": {
+    "errors": [],
+    "dialogs": [],
+    "first": {
+      "board": {
+        "texts": 35,
+        "small": [],
+        "svg": [],
+        "targets": 17,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "personal": {
+        "texts": 36,
+        "small": [],
+        "svg": [],
+        "targets": 15,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "zoom": {
+        "texts": 40,
+        "small": [],
+        "svg": [],
+        "targets": 17,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "target": {
+        "texts": 17,
+        "small": [],
+        "svg": [],
+        "targets": 4,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "choices": {
+        "texts": 7,
+        "small": [],
+        "svg": [],
+        "targets": 5,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "list": {
+        "open": true,
+        "top": 333,
+        "rows": 4,
+        "groups": 0
+      },
+      "preview": {
+        "texts": 7,
+        "small": [],
+        "svg": [],
+        "targets": 4,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "highlight": 0,
+      "dialogs": 0
+    },
+    "late": {
+      "board": {
+        "texts": 35,
+        "small": [],
+        "svg": [],
+        "targets": 17,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "personal": {
+        "texts": 38,
+        "small": [],
+        "svg": [],
+        "targets": 15,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "zoom": {
+        "texts": 31,
+        "small": [],
+        "svg": [],
+        "targets": 17,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "target": {
+        "texts": 12,
+        "small": [],
+        "svg": [],
+        "targets": 6,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "choices": {
+        "texts": 7,
+        "small": [],
+        "svg": [],
+        "targets": 5,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "list": {
+        "open": true,
+        "top": 333,
+        "rows": 4,
+        "groups": 0
+      },
+      "preview": {
+        "texts": 8,
+        "small": [],
+        "svg": [],
+        "targets": 5,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "highlight": 0,
+      "dialogs": 0
+    }
+  },
+  "deckers": {
+    "errors": [],
+    "dialogs": [],
+    "first": {
+      "board": {
+        "texts": 52,
+        "small": [],
+        "svg": [],
+        "targets": 18,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "personal": {
+        "texts": 45,
+        "small": [],
+        "svg": [],
+        "targets": 4,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "zoom": {
+        "texts": 34,
+        "small": [],
+        "svg": [],
+        "targets": 34,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "target": {
+        "texts": 17,
+        "small": [],
+        "svg": [],
+        "targets": 14,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "choices": {
+        "texts": 4,
+        "small": [],
+        "svg": [],
+        "targets": 2,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "list": {
+        "open": true,
+        "top": 333,
+        "rows": 1,
+        "groups": 0
+      },
+      "preview": {
+        "texts": 7,
+        "small": [],
+        "svg": [],
+        "targets": 4,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "highlight": 0,
+      "dialogs": 0
+    },
+    "late": {
+      "board": {
+        "texts": 53,
+        "small": [],
+        "svg": [],
+        "targets": 19,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "personal": {
+        "texts": 45,
+        "small": [],
+        "svg": [],
+        "targets": 4,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "zoom": {
+        "texts": 35,
+        "small": [],
+        "svg": [],
+        "targets": 35,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "target": {
+        "texts": 17,
+        "small": [],
+        "svg": [],
+        "targets": 14,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "choices": {
+        "texts": 5,
+        "small": [],
+        "svg": [],
+        "targets": 3,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "list": {
+        "open": true,
+        "top": 333,
+        "rows": 2,
+        "groups": 0
+      },
+      "preview": {
+        "texts": 7,
+        "small": [],
+        "svg": [],
+        "targets": 4,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "highlight": 0,
+      "dialogs": 0
+    }
+  },
+  "nusfjord": {
+    "errors": [],
+    "dialogs": [],
+    "first": {
+      "board": {
+        "texts": 79,
+        "small": [],
+        "svg": [],
+        "targets": 17,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "personal": {
+        "texts": 92,
+        "small": [],
+        "svg": [],
+        "targets": 10,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "target": {
+        "texts": 77,
+        "small": [],
+        "svg": [],
+        "targets": 14,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "choices": {
+        "texts": 10,
+        "small": [],
+        "svg": [],
+        "targets": 5,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "list": {
+        "open": true,
+        "top": 333,
+        "rows": 9,
+        "groups": 0
+      },
+      "preview": {
+        "texts": 8,
+        "small": [],
+        "svg": [],
+        "targets": 4,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "highlight": 1,
+      "dialogs": 0
+    },
+    "late": {
+      "board": {
+        "texts": 81,
+        "small": [],
+        "svg": [],
+        "targets": 19,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "personal": {
+        "texts": 95,
+        "small": [],
+        "svg": [],
+        "targets": 13,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "target": {
+        "texts": 79,
+        "small": [],
+        "svg": [],
+        "targets": 16,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "choices": {
+        "texts": 10,
+        "small": [],
+        "svg": [],
+        "targets": 5,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "list": {
+        "open": true,
+        "top": 333,
+        "rows": 9,
+        "groups": 0
+      },
+      "preview": {
+        "texts": 8,
+        "small": [],
+        "svg": [],
+        "targets": 4,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "highlight": 1,
+      "dialogs": 0
+    }
+  },
+  "seti": {
+    "errors": [],
+    "dialogs": [],
+    "first": {
+      "board": {
+        "texts": 63,
+        "small": [],
+        "svg": [],
+        "targets": 25,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "personal": {
+        "texts": 64,
+        "small": [],
+        "svg": [],
+        "targets": 32,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "zoom": {
+        "texts": 52,
+        "small": [],
+        "svg": [],
+        "targets": 57,
+        "tiny": [],
+        "overlaps": [],
+        "edge": [
+          "7 시리우스 A",
+          "우세 없음",
+          "남은 신호 6",
+          "보라색 흔적 1"
+        ]
+      },
+      "target": {
+        "texts": 66,
+        "small": [],
+        "svg": [],
+        "targets": 27,
+        "tiny": [],
+        "overlaps": [],
+        "edge": [
+          "해왕성"
+        ]
+      },
+      "choices": {
+        "texts": 7,
+        "small": [],
+        "svg": [],
+        "targets": 5,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "list": {
+        "open": true,
+        "top": 333,
+        "rows": 19,
+        "groups": 4
+      },
+      "preview": {
+        "texts": 9,
+        "small": [],
+        "svg": [],
+        "targets": 5,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "highlight": 1,
+      "dialogs": 0
+    },
+    "late": {
+      "board": {
+        "texts": 63,
+        "small": [],
+        "svg": [],
+        "targets": 25,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "personal": {
+        "texts": 64,
+        "small": [],
+        "svg": [],
+        "targets": 32,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "zoom": {
+        "texts": 55,
+        "small": [],
+        "svg": [],
+        "targets": 57,
+        "tiny": [],
+        "overlaps": [],
+        "edge": [
+          "3 처녀자리 61",
+          "남은 신호 6",
+          "보라색 흔적 1",
+          "4 화가자리 베타",
+          "우세 없음",
+          "남은 신호 5"
+        ]
+      },
+      "target": {
+        "texts": 71,
+        "small": [],
+        "svg": [],
+        "targets": 30,
+        "tiny": [],
+        "overlaps": [],
+        "edge": [
+          "우세 플레이어 3",
+          "남은 신호 3"
+        ]
+      },
+      "choices": {
+        "texts": 7,
+        "small": [],
+        "svg": [],
+        "targets": 5,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "list": {
+        "open": true,
+        "top": 333,
+        "rows": 18,
+        "groups": 4
+      },
+      "preview": {
+        "texts": 9,
+        "small": [],
+        "svg": [],
+        "targets": 5,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "highlight": 0,
+      "dialogs": 0
+    }
+  },
+  "shackleton": {
+    "errors": [],
+    "dialogs": [],
+    "first": {
+      "board": {
+        "texts": 117,
+        "small": [],
+        "svg": [],
+        "targets": 22,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "personal": {
+        "texts": 87,
+        "small": [],
+        "svg": [],
+        "targets": 5,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "zoom": {
+        "texts": 74,
+        "small": [],
+        "svg": [],
+        "targets": 41,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "target": {
+        "texts": 30,
+        "small": [],
+        "svg": [],
+        "targets": 21,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "choices": {
+        "texts": 8,
+        "small": [],
+        "svg": [],
+        "targets": 6,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "list": {
+        "open": true,
+        "top": 333,
+        "rows": 102,
+        "groups": 5
+      },
+      "preview": {
+        "texts": 12,
+        "small": [],
+        "svg": [],
+        "targets": 7,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "highlight": 1,
+      "dialogs": 0
+    },
+    "late": {
+      "board": {
+        "texts": 116,
+        "small": [],
+        "svg": [],
+        "targets": 22,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "personal": {
+        "texts": 87,
+        "small": [],
+        "svg": [],
+        "targets": 5,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "zoom": {
+        "texts": 67,
+        "small": [],
+        "svg": [],
+        "targets": 33,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "target": {
+        "texts": 34,
+        "small": [],
+        "svg": [],
+        "targets": 23,
+        "tiny": [],
+        "overlaps": [],
+        "edge": [
+          "2"
+        ]
+      },
+      "choices": {
+        "texts": 11,
+        "small": [],
+        "svg": [],
+        "targets": 5,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "list": {
+        "open": true,
+        "top": 333,
+        "rows": 4,
+        "groups": 0
+      },
+      "preview": {
+        "texts": 12,
+        "small": [],
+        "svg": [],
+        "targets": 6,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "highlight": 0,
+      "dialogs": 0
+    }
+  }
+}
