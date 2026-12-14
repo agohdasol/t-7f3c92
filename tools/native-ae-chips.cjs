@@ -19,6 +19,7 @@ run(async({page,entry,open,ready,site})=>{
     for(const [width,height] of [[412,740],[375,812],[360,740],[320,740]]){
       await page.setViewportSize({width,height});
       const versions=['after'];
+      if(phase!=='first')versions.push('depleted');
       if(phase==='four'&&width===412)versions.unshift('before');
       if(phase==='four'&&[360,412].includes(width))versions.push('mixed','overflow');
       for(const version of versions){
@@ -27,6 +28,11 @@ run(async({page,entry,open,ready,site})=>{
         await page.evaluate(async ([id,state,version])=>{
           // Stress only disposable copies. Keep the legal four-player fixture intact.
           const place=(s,at)=>Object.assign(s,{status:'region',at});
+          if(version==='depleted'){
+            for(const t of state.board)if(t.kind==='planet'||t.kind==='nebula')t.moons=[];
+            // Keep a single satellite for comparison on the same map.
+            state.board.find(t=>t.id==='0:1').moons=['m33'];
+          }
           if(version==='overflow')for(const p of state.players)for(const s of p.ships)place(s,'2:2');
           if(version==='mixed'){
             for(const [i,s] of state.players[0].ships.entries())if(i===1||i===2||i>=6)place(s,'0:3');
@@ -46,6 +52,15 @@ run(async({page,entry,open,ready,site})=>{
         assert.equal(await f.evaluate(()=>ChoiceOverviewScope.read().turn),state.turn);
         const key=phase+'-'+width+'-'+version;
         const capture=name=>page.screenshot({path:out+key+name+'.png',scale:'css',animations:'disabled'});
+        if(version==='depleted'){
+          await capture('');
+          const depleted=entry[key]=await map.evaluate(inspect,await f.evaluate(()=>ChoiceOverviewScope.read()));
+          assert.deepEqual(depleted.errors,[]);
+          assert.equal(await map.locator('.ae-instant').count(),state.board.filter(t=>t.kind==='planet').length-1);
+          await tap(phase==='four'?'.starmap [data-region="2:2"]':'.starmap [data-region="0:3"]');
+          assert.match(await f.locator('#panel-content').innerText(),/위성 소진 · 발사 즉시 보상/);
+          continue;
+        }
         if(version==='mixed'){
           await capture('');
           const mixed=await map.evaluate(inspect,await f.evaluate(()=>ChoiceOverviewScope.read()));
@@ -158,6 +173,7 @@ function inspect(map,state){
       prev=dots[0];
     }
     const moon=one('.ae-top-moon'),top=window.AndromedasEdge.D.moons[t.moons[0]];
+    check('instant',one('.ae-instant')?.textContent,t.kind==='planet'&&!t.moons.length?'즉시 O':undefined);
     check('top moon',!!moon,!!top);
     if(moon&&top){
       const icons=all(moon,'[data-resource]');
@@ -165,13 +181,17 @@ function inspect(map,state){
       if(top.choice)result.choices++;
       check('reward',icons.map(i=>i.dataset.resource),Object.entries(top.resources).flatMap(([k,n])=>Array(n).fill(k)));
       check('choice',moon.classList.contains('ae-either'),top.choice);
+      for(const part of [moon,...all(moon,'.ae-resource-icon,svg')]){
+        const css=getComputedStyle(part);
+        if(css.backgroundColor!=='rgba(0, 0, 0, 0)'||css.backgroundImage!=='none'||css.boxShadow!=='none'||parseFloat(css.borderWidth)>0)error('moon reward background');
+      }
       if(moon.textContent.trim()||box.right-rect(moon).right>6||icons.some(i=>!i.querySelector('svg')))error('reward icons');
     }
     const title=one('.region-name'),number=rect(one('.tile-number'));
     if(title.scrollWidth>title.clientWidth||parseFloat(getComputedStyle(title).fontSize)<12)error('title truncated');
     if(number.left<box.left+box.width/2||number.top<box.top+box.height/2||number.width>14)error('number');
     if(one('.raider-piece')&&!one('.ae-ships').lastElementChild.matches('.raider-piece'))error('raider order');
-    for(const badge of many('.tile-number,.region-name,.ae-dot,.fleet-piece,.raider-piece,.ae-top-moon,.planet-building,.tile-damage,.tile-bonus-resources,.ae-ships>.ae-more')){
+    for(const badge of many('.tile-number,.region-name,.ae-dot,.fleet-piece,.raider-piece,.ae-top-moon,.ae-instant,.planet-building,.tile-damage,.tile-bonus-resources,.ae-ships>.ae-more')){
       const b=rect(badge);
       const margin=Math.min(b.left-box.left,box.right-b.right);
       const inset=Math.max(0,tip*(1-2*margin/box.width));

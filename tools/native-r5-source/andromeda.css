@@ -48,7 +48,7 @@
   box-sizing:border-box;flex:none;position:static;margin:0;padding:0;transform:none;translate:none;
   font-size:12px;line-height:1;letter-spacing:0;text-shadow:none;
 }
-#board.map .hex .ae-band>:is(.ae-leaders,.ae-center,.ae-top-moon){
+#board.map .hex .ae-band>:is(.ae-leaders,.ae-center,.ae-top-moon,.ae-instant){
   display:flex;position:absolute;align-items:center;justify-content:center;
 }
 #board.map .hex .ae-band .ae-leaders{
@@ -76,8 +76,13 @@
 #board.map .ae-band .tile-damage{color:#ffcc77}
 #board.map .hex .ae-band .ae-top-moon{
   top:calc(var(--head) + 15px);right:4px;flex-direction:column;gap:1px;
-  background:#08172a!important;border-radius:3px;color-scheme:only light;forced-color-adjust:none;
+  background:transparent!important;
 }
+#board.map .hex .ae-band .ae-instant{
+  top:calc(var(--head) + 15px);right:3px;color:#ffe294;font-weight:700;
+  white-space:nowrap;letter-spacing:-.6px;transform:scaleX(.86);transform-origin:right;
+}
+#board.map .hex .ae-band:has(.ae-instant) .ae-center{left:11px}
 #board.map .ae-band .ae-resource-icon,#board.map .ae-band .ae-resource-icon svg{
   display:block;width:10px;height:10px;color:var(--res)!important;
 }
@@ -146,6 +151,7 @@
 }
 /* Retain both lower corners on narrow screens. */
 @container(max-width:340px){
+  #board.map .hex .ae-band:has(.ae-ships) .ae-instant{right:2px;transform:scaleX(.68)}
   #board.map .hex .face .region-name{flex:none;max-width:118%;transform:scaleX(.84)}
   #board.map .hex.empty .face{top:12px;height:12px}
   #board.map .hex.empty .region-name{height:12px;line-height:12px}

@@ -1,6 +1,7 @@
 // Mobile rendering only. Reuse the game's native pieces, actions and tile inspector.
 module.exports=function prepareMap(info,replace){
   info.key='왼쪽 색 점 하나는 지도자 한 명입니다. 같은 플레이어의 점은 한 줄에, 다른 플레이어의 점은 다음 줄에 표시합니다.|오른쪽은 맨 위 위성의 보상입니다. 빗금으로 나뉜 보상은 하나만 고르고, 나머지는 모두 받습니다. 중앙의 괄호는 추가 자원입니다.|가운데와 아래쪽의 함선은 모양으로 종류를, 색으로 소유자를 구분합니다. 같은 종류는 1척이면 아이콘 하나, 2척이면 두 개로 표시합니다. 3척부터는 아이콘 옆에 수량이 표시됩니다. 붉은 아이콘은 약탈자입니다. 위쪽 범례에 약탈자 이름이 표시됩니다. 범례를 누르면 능력과 보상을 확인할 수 있습니다.|오른쪽 아래 숫자는 타일 번호입니다. +숫자는 더 있는 항목의 수입니다.|왼쪽 아래 아이콘은 건설 가능한 개발 시설입니다. 지은 시설과 타일 테두리는 소유자 색이며 ⚠ 표시는 손상입니다.|타일을 누르면 위성 수, 보상과 함선 내역을 확인할 수 있습니다. 두 손가락으로 확대·축소합니다.';
+  info.key+='|즉시 O는 위성이 소진된 행성입니다. 이곳에 발사하면 해당 행성의 자원 1개를 즉시 받습니다.';
   replace('tile.q + tile.r / 2 + 0.51','tile.q + tile.r / 2 + 0.5');
   replace("$('raider-legend').innerHTML='<b>약탈자 ⓘ</b><span class=\"toolbar-raider-types\">'+raiderTypes.map(id=>'<span>'+boardUI.raiderIcon(id)+'<span>'+esc(D.raiders[id].name)+'</span></span>').join('')+'</span>';",'mountGalaxy.legend();');
   info.inspect='.starmap [data-region]';
@@ -179,7 +180,7 @@ function galaxy(){
       return {x:(b.left-rect.left)/scale,r:(b.right-rect.left)/scale,
         y:(b.top-rect.top)/scale,b:(b.bottom-rect.top)/scale};
     }
-    const obstacles=all(el,'.ae-dot,.ae-center,.ae-top-moon,.tile-development-plan,.tile-number').map(bounds);
+    const obstacles=all(el,'.ae-dot,.ae-center,.ae-top-moon,.ae-instant,.tile-development-plan,.tile-number').map(bounds);
     const rows=[];
     for(let y=bounds(el.querySelector('.face')).b+.5;y+12<h;y++){
       const inset=Math.max(2,w/2*(1-(h-y-12)/tip)+1);
@@ -275,6 +276,7 @@ function galaxy(){
     const center=[tile.development&&building,tile.damage?group('tile-damage','⚠'):null,bonus].filter(Boolean);
     if(center.length)band.append(group('ae-center',...center));
     if(tile.moons.length)band.append(moonReward(tile.moons[0]));
+    else if(tile.kind==='planet'&&E.tileDef(tile).resource)band.append(group('ae-instant','즉시 O'));
 
     const ships=fleet(tile);
     const fleetBox=group('ae-ships');
