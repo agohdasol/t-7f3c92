@@ -282,10 +282,12 @@ function drawStar(g){
 
   // Each row stays legible if a mobile browser lightens the SVG background.
   const count=Math.max(star.capacity,star.markers.length);
-  const pitch=Math.min((w-6/scale)/count,detail?15:15/scale);
-  // Scale the markers and their outlines together, keeping the sector's hit area and slot centers.
+  const slotWidth=Math.min((w-6/scale)/count,detail?15:15/scale);
   const markerScale=.8;
-  const radius=markerScale*Math.min(detail?5.5:5.2/scale,pitch*.35,line*.30);
+  const radius=markerScale*Math.min(detail?5.5:5.2/scale,slotWidth*.35,line*.30);
+  // Keep the marker diameter fixed and reduce only the space between adjacent circles.
+  const diameter=2*radius;
+  const pitch=diameter+(slotWidth-diameter)*.7;
   const start=pt.x-(count-1)*pitch/2;
   for(let i=0;i<count;i++){
     const occupied=i<star.markers.length,cx=start+i*pitch;
