@@ -1,0 +1,304 @@
+/* game: whitecastle shackleton */
+html body .turn-bar{display:flex;align-items:center;gap:4px}
+html body .turn-bar>div:first-child{flex:1 1 0;min-width:0;overflow:hidden}
+html body .turn-bar>:not(:first-child){flex:none}
+html body .turn-bar :is(#phase-title,#turn-title){display:block;width:100%;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.35}
+/* game: shackleton */
+html body #views:has(#moon-fit){display:flex;gap:2px;overflow:auto}
+html body #views button{flex:1;min-width:44px;white-space:normal;word-break:keep-all;font-size:12px;padding:1px}
+#views #moon-actions{flex:1.3}
+html body #board .crater-surface{top:18px;height:calc(100% - 18px)!important}
+#board .crater-wrap::before{content:"바깥 숫자 · 다른 기지 1개당 지불할 크레딧";display:block;position:absolute;inset:0 0 auto;text-align:center;font-size:12px;line-height:18px;color:#d9e7f6}
+html body #board .crater-svg.compact .sector-power{display:none}
+html body #board .crater-svg.compact .row-number{paint-order:stroke;stroke:#122235;stroke-width:3}
+body:has(#choice-overview[open]) #board{position:fixed!important;inset:52px 0 55dvh!important;width:100%!important;height:auto!important;z-index:55;background:#132738}
+/* game: redcathedral */
+#table[data-view=overview] .board-view [data-r51-tile]{pointer-events:none}
+#table[data-view=overview] #market .market-space{visibility:visible;position:static;transform:none;translate:none;min-height:0;min-width:0;width:100%;height:auto;padding:1px;display:grid;place-items:center}
+#table[data-view=overview] #cities .city{display:block;position:static;transform:none;translate:none;min-height:0;min-width:0;width:auto;height:auto;padding:2px 3px;margin:0}
+#table[data-view=overview] #cities .city b{visibility:visible;position:static;font-size:12px}
+#table[data-view=overview] #cities-view{display:grid;grid-template-rows:22px 1fr;position:relative}
+#table[data-view=overview] #cities-view header{position:static;transform:none;height:22px;align-items:center}
+#table[data-view=overview] #cities{position:static;inset:auto;width:100%;height:100%;flex:1;align-content:space-evenly;overflow:hidden}
+#table[data-view=overview] .board-arena{min-height:190px}
+#table[data-view=overview] .board-view>.board-lens{z-index:10;inset:0;position:absolute;width:100%;height:100%;padding:0}
+#table[data-view=overview] #players{min-height:64px!important}
+#table[data-view=overview] #personal-board{min-height:194px!important}
+#table[data-view=overview] #personal-board .player-mat{min-height:192px!important}
+:is(#table #personal-board,#panel) .mat-workshops .mat-workshop{display:flex;flex-direction:column;gap:1px;align-items:center;justify-content:center;padding:0;overflow:hidden}
+:is(#table #personal-board,#panel) .mat-workshop :is(.slot-price,.slot-die,.resource){position:static;transform:none;line-height:16px;width:auto;min-width:18px;height:16px;font-size:12px;margin:0;display:block}
+:is(#table,#panel) .inventory-rail{min-height:28px;height:28px}
+:is(#table,#panel) .inventory-slot{display:flex;flex-direction:column;align-items:center;justify-content:space-between;min-height:27px}
+:is(#table,#panel) .inventory-rail .inventory-slot>*{position:static;transform:none;margin:0;max-height:12px;line-height:12px}
+#table[data-view=cathedral] #cathedral{min-height:330px;min-width:275px;overflow:auto}
+#table[data-view=cathedral] .tower{min-width:44px}
+#table[data-view=cathedral] .section{min-height:44px!important;min-width:44px!important}
+#table[data-view=cathedral] .tower-hit{display:none}
+/* game: gaia */
+html body #seats button{display:grid;grid-template-columns:minmax(0,1fr);gap:0;height:auto;padding:2px 4px;line-height:1.2}
+html body #seats button :is(.seat-name,.seat-score,.seat-stats){width:100%;position:static;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;grid-column:1;grid-row:auto;text-align:left;max-width:none}
+#galaxy-svg .coordinate{display:none}
+#galaxy-svg:not(.native-detail) [data-hex]:has([data-r51-symbol])>:not(.hex-space,[data-r51-symbol],title){display:none}
+#board #r51-hint{display:none}
+body.r51-detail #board #r51-hint{display:block;position:absolute;bottom:0;left:0;right:0;text-align:center;background:#0b2336e8;padding:5px;pointer-events:none;font-size:13px}
+#map-controls #r51-home{font-size:12px;padding:0}
+#map-controls #r51-home[hidden]{display:none}
+#board #galaxy-svg [data-r51-symbol] text{opacity:1!important}
+/* game: andromedasedge */
+body.battle-peek #notice-dialog[open]{position:fixed!important;inset:auto 0 0!important;width:100%!important;max-width:none!important;box-sizing:border-box;margin:0!important;height:55dvh!important;max-height:55dvh!important;border-radius:14px 14px 0 0;overflow:auto}
+body.battle-peek #notice-dialog::backdrop{backdrop-filter:none!important;background:transparent!important}
+body.battle-peek #board{position:fixed!important;inset:54px 0 55dvh!important;z-index:51!important;height:auto!important;background:#0a172b}
+body.battle-peek #board .battle-site .face{background:#74441b!important;box-shadow:inset 0 0 0 4px #ffd261}
+body.battle-peek #board .battle-site{filter:drop-shadow(0 0 3px #ffa000);background:#fbd063!important;color:#fff}
+#notice-dialog:has(.battle-report) [data-notice-confirm]:last-child{position:sticky;bottom:0}
+/* game: barcelona */
+html body main .table .city .board-heading{display:none}
+html body .city:has(#board svg) #views{flex:none}
+html body .city #board svg{width:100%;height:100%;max-width:100%;max-height:100%}
+html body .city #board{min-height:0;align-items:center}
+html body #resources button{padding:0 2px}
+html body .table .city #views button{padding:1px 3px}
+html body .city #board svg:not(.native-detail) [data-target-kind=node] text{visibility:hidden!important}
+/* game: sweetlands */
+html body .industry-board .industry-rows{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:1px;width:100%;min-width:0}
+html body .industry-board .industry-cell{min-width:0;padding:1px 0;overflow-wrap:anywhere}
+html body .industry-board .industry-cell span{white-space:normal;max-width:100%}
+html body .industry-board .rabbit-row,html body .industry-board .food-rows{grid-template-columns:repeat(13,minmax(0,1fr));min-width:0}
+/* game: worldorder */
+html body #board .interest-countries{display:none}
+#board [data-region]{overflow:auto;word-break:keep-all}
+/* game: container cm tkid manila barcelona hellas sweetlands */
+body:is(.native-peek,.overview-peek) :is(#mobile-board,#board):has(svg){overflow:hidden!important;min-width:0!important;margin:0!important;padding:2px!important;box-sizing:border-box}
+body:is(.native-peek,.overview-peek) :is(#mobile-board,#board)>svg{display:block;width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;max-width:100%!important;max-height:100%!important}
+/* game: ostia */
+body:is(.native-peek,.overview-peek) #board .harbor-board{display:grid;place-items:center;overflow:hidden;min-height:0;height:100%;width:100%}
+body:is(.native-peek,.overview-peek) #board .harbor-wheel:not(.native-detail){height:100%!important;width:min(100%,calc(45dvh - 60px))!important;min-width:0!important;min-height:0!important}
+body:is(.native-peek,.overview-peek) #board .harbor-wheel:not(.native-detail) .harbor-sector{height:25%;width:31%;overflow:hidden}
+body:is(.native-peek,.overview-peek) .harbor-sector small{display:none}
+body:is(.native-peek,.overview-peek) .harbor-center{font-size:12px;overflow:hidden}
+body:is(.native-peek,.overview-peek) .harbor-sector .ships{gap:1px;flex-wrap:wrap}
+/* game: deckers */
+html body main{display:grid;grid-template-rows:auto auto minmax(0,1fr) auto auto;gap:4px;padding:5px;overflow:hidden}
+html body main .board-panel{display:flex;flex-direction:column;min-height:0}
+html body #surface{min-height:0;flex:1;height:auto!important}
+#board-tools #board-caption{display:none}
+#board-tools{justify-content:end}
+html body #surface .network-viewport{height:100%;width:100%;display:grid;place-items:center;overflow:hidden}
+#surface svg.network{height:100%!important;width:100%!important;min-height:0}
+html body main .dock{min-height:0;max-height:25dvh;overflow:auto;padding:4px;margin:0}
+html body main .tabs,html body main .bottom{margin:0;min-height:44px}
+html body main .tabs button{padding:2px}
+body #players .seat p{margin:2px}
+#drawer:not([hidden]){height:55dvh!important;max-height:55dvh!important;inset:auto 0 0!important}
+body.drawer-peek #surface{position:fixed;inset:58px 0 55dvh;background:#101a28;z-index:12}
+#drawer{z-index:40}
+#surface [data-node]>text{paint-order:stroke;stroke:#0c1727;stroke-width:2}
+/* game: nusfjord */
+html body #nf-top{display:flex;flex-wrap:nowrap;gap:4px;padding:0 50px 0 5px;justify-content:space-between;min-height:44px;font-size:12px;white-space:nowrap}
+html body #nf-top>span:nth-of-type(2){display:flex;flex:0 1 auto;gap:2px;white-space:nowrap;align-items:center}
+html body #nf-top>small{font-size:12px}
+html body #nf-top button[data-ai-advice]{font-size:0!important;min-width:44px;width:44px}
+html body #nf-top button[data-ai-advice]::after{content:"✦";font-size:16px}
+html body main #views{display:flex;flex-wrap:nowrap;overflow-x:auto;min-height:44px;gap:2px}
+html body main #views button{flex:1 0 48px;padding:2px;font-size:12px}
+html body main #views button[data-view=elders]{flex-basis:72px}
+html body main #views button.native-key{flex:0 0 44px}
+html body main .dock[data-level=half]{max-height:28dvh;overflow:auto}
+#nf-personal:not([hidden]){position:fixed;inset:45dvh 0 0;z-index:55;background:#17393e;border:1px solid #68928f;border-radius:14px 14px 0 0;overflow:auto;padding:8px}
+#nf-personal>button{position:sticky;float:right;top:0;z-index:1}
+#nf-personal #nf-own{display:block!important;overflow:visible;height:auto;width:100%}
+#nf-personal .nf-grid{clear:both}
+#nf-personal .nf-goods{line-height:1.5}
+
+/* game: gaia */
+body.r51-detail #board #r51-hint{z-index:10;background:#103d51}
+body.r51-detail #activity{visibility:hidden}
+#galaxy-svg [data-hex]:not(:has([data-r51-symbol])) text:not(.coordinate){display:none}
+#galaxy-svg [data-hex]:has([data-r51-symbol]) .hex-symbol{font-size:10px!important}
+#board #galaxy-svg .hex-target.unavailable [data-r51-symbol]{opacity:1}
+body:not(.r51-detail) #map-controls{flex-direction:column;top:2px;right:2px;gap:1px}
+body:not(.r51-detail) #map-controls button{width:44px}
+body:not(.r51-detail) #map-controls #zoom-reset{padding:0}
+body:is(.native-peek,.overview-peek) #board{background:#0c2230!important}
+/* game: deckers */
+html body #drawer:not([hidden]){transform:none!important;left:0!important;right:0!important;min-width:0!important;width:100%!important;max-width:none!important}
+#surface [data-node]>text:first-of-type{transform:translateY(11px)}
+#board-tools{padding:0}
+#surface .network:not(.native-detail) [data-node]>text:first-of-type{transform:translateY(16px)}
+/* game: worldorder */
+html body #board .countries-line{display:none!important}
+/* game: andromedasedge */
+body:is(.native-peek,.overview-peek,.battle-peek) #board .starmap:not(.native-detail) .hex:has(.tile-bonus-resources) .tile-number{display:none}
+body:is(.native-peek,.overview-peek,.battle-peek) #board .starmap:not(.native-detail) .hex:has(.tile-bonus-resources) .region-name{top:32%}
+body:is(.native-peek,.overview-peek,.battle-peek) #board .starmap:not(.native-detail) .hex .tile-bonus-resources{top:69%;line-height:12px}
+/* game: barcelona */
+html body #dock #all-actions{display:none}
+html body #dock .dock-heading{gap:4px}
+html body .city:has(#board svg) #activity{display:none}
+html body .city #board svg:not(.native-detail){overflow:visible}
+html body #dock:has(#choices:empty){padding:3px}
+html body .city:has(#board svg) #views{position:absolute;right:0;top:0;z-index:2;display:flex;flex-direction:column;width:49px;padding:1px;overflow:hidden;background:#10262b;border-radius:6px}
+html body .city:has(#board svg) #views button{flex:none;font-size:12px;line-height:1.2;word-break:keep-all;white-space:normal}
+html body .city:has(#board svg){position:relative}
+html body .city:has(#board svg) #board{margin-right:50px}
+body:is(.native-peek,.overview-peek) .city #board{margin-right:0!important;background:#12272f}
+/* game: ostia */
+body:is(.native-peek,.overview-peek) #board .harbor-wheel:not(.native-detail) .ships{gap:0;flex-wrap:nowrap;min-height:16px}
+body:is(.native-peek,.overview-peek) #board .harbor-wheel:not(.native-detail) .ship-piece{width:14px;height:15px;line-height:15px}
+#board .sea-map .map-title{display:none}
+#board .sea-map .map-node:not(.destination){border-radius:12px}
+#board .sea-map .map-node[data-node=sarmatia]{left:91%!important;top:24%!important}
+#board .sea-map .map-node[data-node=panticapaeum]{top:9%!important}
+#board .sea-map .map-node .node-pieces:empty{display:none}
+#board .sea-map .map-node b{letter-spacing:-.7px}
+body:is(.native-peek,.overview-peek) #board .sea-map{min-width:0!important;min-height:0!important;width:100%;height:100%}
+/* game: shackleton */
+html body #dock.crater-main .dock-heading{display:flex;position:absolute;right:2px;top:3px;max-width:75px}
+html body #dock.crater-main .dock-heading #prompt{display:none}
+html body #dock.crater-main{position:relative;padding-right:80px}
+html body #dock.crater-main #workers{gap:2px}
+html body #dock.crater-main #workers button{padding:1px;min-width:44px;font-size:12px}
+#board .crater-svg.compact .sector-resource{transform:translateY(12px)}
+#board .crater-svg.compact .sector-name{transform:translateY(-8px)}
+#board .crater-svg.compact>text:first-of-type{display:none}
+#board .crater-svg.compact>text:last-of-type{font-size:27px!important;fill:#f8dc8c}
+body.moon-open .moon-board #views{display:none!important}
+
+#board .crater-svg.compact .row-number{transform:translateY(4px)}
+/* game: redcathedral */
+#table[data-view=overview] .table-heading{display:none}
+#table[data-view=overview] .board-arena{min-height:152px}
+#table[data-view=overview] #cities{gap:1px}
+body:is(.native-peek,.overview-peek) #table[data-view=overview] #personal-board{display:none}
+body:is(.native-peek,.overview-peek) #table[data-view=overview] .board-arena{min-height:188px}
+/* game: container manila */
+body:is(.native-peek,.overview-peek) :is(#mobile-board,#board)>svg:not(.native-detail){overflow:visible}
+/* game: whitecastle */
+body:is(.native-peek,.overview-peek) #board{background:#c8d8cb!important}
+/* game: nusfjord */
+body:has(#nf-personal:not([hidden])) #nf-workspace>#board{height:calc(45dvh - 46px)!important}
+html body #nf-top>span:nth-of-type(2){gap:3px}
+/* game: barrage */
+body.overview-peek #board{--sheet-h:0px!important;padding:0!important;overflow:hidden!important}
+body.overview-peek #board .map-wrap{height:100%!important;display:block!important}
+body.overview-peek #board .map-heading,body.overview-peek .map-meta{display:none!important}
+body.overview-peek #map-viewport,body.overview-peek #map-svg{width:100%!important;height:100%!important;min-width:0!important;min-height:0!important}
+/* game: marcopolo johncompany undaunted */
+body.overview-peek :is(#map-viewport,#map-window){padding:0!important;background:#ede4ca;overflow:hidden!important}
+body.overview-peek :is(#world-map,#map-viewport #map,#map-viewport #map>svg){width:100%!important;height:100%!important;max-width:none!important;max-height:none!important}
+/* game: deckers */
+body.overview-peek #surface{background:#0d192e}
+/* game: gaia */
+html body.r51-detail #board #r51-hint{bottom:2px;top:auto;left:0}
+#galaxy-svg [data-hex] [data-r51-symbol] text{fill:#fff}
+#galaxy-svg.native-detail .hex-target .hex-symbol{transform:translateY(-1px)}
+/* game: shackleton */
+
+body.moon-open .moon-board #board{position:fixed!important;inset:49px 0 55dvh!important;margin:0!important;max-height:none!important;width:100%!important;height:auto!important;background:#142738;z-index:12}
+body.moon-open:has(.crater-svg[data-detail=true],#moon-drawer:not([hidden])) #views{display:flex!important;position:fixed;top:50px;left:0;right:0;z-index:15;background:#173249}
+body.moon-open:has(.crater-svg[data-detail=true],#moon-drawer:not([hidden])) .moon-board #board{top:96px!important}
+/* game: container */
+body:is(.native-peek,.overview-peek):not(.r51-detail) #mobile-board .mobile-port .mobile-stock-strip{display:none}
+/* game: ostia */
+body:is(.native-peek,.overview-peek) #board .harbor-wheel:not(.native-detail) .ships{min-height:15px;height:15px;flex-shrink:0;overflow:hidden}
+body:is(.native-peek,.overview-peek) #board .harbor-wheel:not(.native-detail) .stock{min-height:15px;height:15px;line-height:15px;padding:0}
+#board .sea-map .map-node[data-node=alexandria]{left:48%!important;top:92%!important}
+#board .sea-map .map-node[data-node=cana_before]{left:64%!important;top:83%!important}
+/* game: whitecastle */
+body:is(.native-peek,.overview-peek) #board.board-view-table .influence-ribbon{display:none}
+body:is(.native-peek,.overview-peek) #board.board-view-table .estate{height:100%;grid-row:1/-1}
+body:is(.native-peek,.overview-peek) #board .bridge-bank{min-height:0;gap:1px}
+body:is(.native-peek,.overview-peek) #board .castle-wing{gap:1px}
+body:is(.native-peek,.overview-peek) #board .castle .room .effects{display:none}
+
+/* game: redcathedral */
+body:is(.native-peek,.overview-peek) #table{background:#705139}
+html body #dock:has(#inventory){position:relative}
+html body #dock:has(#inventory) .choice-overview-toolbar{position:absolute;top:5px;right:5px}
+html body #dock:has(#inventory) #inventory{margin-right:78px}
+html body #dock:has(#inventory) #inventory .stock{padding:1px}
+#table[data-view=overview] #cities-view #cities{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr;height:auto;align-content:center;align-items:center}
+#table[data-view=overview] #cities-view #cities .city{display:grid;place-items:center;padding:1px;line-height:1.1;height:21px;min-width:0;letter-spacing:-.85px;overflow:hidden}
+#table[data-view=overview] #cities-view #cities .city>*:not(b){display:none}
+/* game: shackleton */
+html body main #dock.crater-main #workers{width:calc(100% - 78px)!important;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr)) 62px;margin:0!important}
+html body main #dock.crater-main{padding:3px!important}
+html body main #dock.crater-main #workers button{font-size:12px;letter-spacing:-.35px;padding:1px}
+html body main #dock.crater-main .dock-heading{max-width:76px;z-index:2}
+html body #board .crater-svg[data-detail=false].compact .sector-name{paint-order:stroke;stroke:#163343;stroke-width:3}
+html body #board .crater-svg[data-detail=false].compact .building-piece{transform:translate(0,10px)}
+/* game: ostia */
+#board .sea-map .map-node[data-node=parthia]{left:91%!important;top:65%!important}
+#board .sea-map .map-node[data-node=ctesiphon]{left:76%!important;top:59%!important}
+#board .sea-map .map-node small{max-width:100%;overflow:hidden}
+#board .sea-map .map-node:not(.transit) b{white-space:normal;line-height:1.1;overflow-wrap:anywhere}
+/* game: container */
+body:is(.native-peek,.overview-peek):not(.r51-detail) #mobile-board .mobile-port .mobile-moored{display:none}
+body:is(.native-peek,.overview-peek):not(.r51-detail) #mobile-board .mobile-port>text:not(.port51){transform:translateY(12px)}
+/* game: gaia */
+body.r51-detail #board #r51-hint{pointer-events:none}
+#board #galaxy-svg.native-detail [data-hex] .hex-symbol{font-size:9px!important}
+/* game: barcelona */
+html body .city:has(#board svg) #views button{font-size:12px!important;letter-spacing:-.6px;overflow-wrap:anywhere;word-break:normal;min-width:44px!important}
+html body .city:has(#board svg) #views{width:54px;max-width:none}
+html body .city:has(#board svg) #board{margin-right:54px}
+/* game: whitecastle */
+body:is(.native-peek,.overview-peek) #board.board-view-table{display:block!important;padding:1px}
+body:is(.native-peek,.overview-peek) #board.board-view-table .estate{min-height:0;height:100%;overflow:hidden}
+body:is(.native-peek,.overview-peek) #board.board-view-table .estate :is(.bridge-bank,.castle-wing,.training-wing,.bridge-wing,#bridges,#bridge-mooring,.castle,.utilities,.bank-gardens){min-height:0!important;gap:1px!important}
+body:is(.native-peek,.overview-peek) #board.board-view-table #bridges{display:grid;grid-template-rows:repeat(3,minmax(0,1fr));height:100%}
+body:is(.native-peek,.overview-peek) #board.board-view-table .castle{grid-template-rows:repeat(3,minmax(0,1fr));height:auto}
+body:is(.native-peek,.overview-peek) #board.board-view-table .castle-wing{display:grid;grid-template-rows:1fr 93px}
+body:is(.native-peek,.overview-peek) #board.board-view-table .room .wc-icon{height:14px;width:14px}
+body:is(.native-peek,.overview-peek) #board.board-view-table .bridge-bank .bank-gardens{max-height:40px;overflow:hidden}
+
+/* game: redcathedral */
+body:is(.native-peek,.overview-peek) #board-tabs{visibility:hidden}
+:is(#panel,#table #personal-board) .mat-workshop .slot-price{display:flex!important;gap:1px;align-items:center;justify-content:center;background:transparent!important;border:none!important;color:#fff;padding:0}
+:is(#panel,#table #personal-board) .mat-workshop .slot-die{align-self:center;inset:auto;line-height:16px;overflow:visible}
+#panel .mat-workshop .slot-price small{display:inline;font-size:12px}
+#panel .mat-workshop .slot-price{width:36px!important}
+:is(#table,#panel) .inventory-slot small{line-height:12px;display:block;inset:auto;padding:0}
+#table .inventory-rail .inventory-slot .flag-piece,#panel .inventory-rail .inventory-slot .flag-piece{transform:none;position:static}
+html body #status [data-panel=undo]{white-space:nowrap;padding:0 3px}
+
+/* game: barcelona */
+html body .city:has(#board svg) #views [data-view=market]{letter-spacing:-1.25px!important;padding:0!important;width:53px;word-break:keep-all;overflow-wrap:normal}
+html body .city:has(#board svg) #views{width:55px}
+
+/* game: shackleton */
+html body #views:has(#moon-fit) button{word-break:normal;overflow-wrap:anywhere;min-width:45px;white-space:normal;line-height:1.22;letter-spacing:-.3px}
+html body #views:has(#moon-fit) [data-view=crater],html body #views:has(#moon-fit) [data-view=projects]{flex:1.22}
+html body #views:has(#moon-fit) #moon-actions{flex:1.25}
+
+/* game: nusfjord */
+html body .dock[data-level=half] #choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:max-content;gap:4px;overflow:auto;min-height:0}
+html body .dock[data-level=half] #choices>button{padding:6px;min-width:0;max-width:100%}
+html body .dock[data-level=half] #choices>button small{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;line-height:1.36}
+html body .dock[data-level=half] #choices>.nf-build-preview,html body .dock[data-level=half] #choices>button:last-child:nth-child(odd){grid-column:1/-1}
+html body .dock #undo{color:inherit;background-image:none}
+html body .dock #undo:before{color:inherit}
+/* game: deckers */
+html body .tabs #undo{font-size:0!important;min-width:44px!important;width:44px;padding:0!important}
+html body .tabs #undo:before{content:"↶";font-size:20px}
+html body .tabs #recommend{font-size:12px!important;white-space:nowrap;padding:1px!important}
+html body .tabs .table-game-quick{display:flex;gap:2px;flex:none;min-width:92px}
+/* game: gaia */
+html body.r51-detail #board #r51-hint[hidden]{display:none}
+
+/* game: nusfjord */
+html body main .dock[data-level=half]{height:auto!important;max-height:28dvh!important}
+html body .dock #undo::before{display:block;line-height:24px}
+
+/* game: nusfjord */
+html body.preview-work #nf-workspace>#board{display:none!important}
+html body.preview-work #nf-workspace>#nf-actions-panel{position:fixed;inset:46px 0 55dvh;display:block!important;overflow:auto;background:#15383d;z-index:50;padding:5px}
+body.preview-work #nf-actions-panel>:not(.nf-actions){display:none}
+body.preview-work #nf-actions-panel .nf-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+body.preview-work #nf-actions-panel .nf-actions article{min-height:0}
+body.preview-work #nf-actions-panel .nf-actions button{font-size:13px;height:56px;line-height:1.2;padding:4px 2px}
+
+/* game: northamericanrailways */
+body.overview-peek #board{background:#142e39!important}
+body.overview-peek #board .stock.r51-location{background:#724208;color:#fff}
+body.overview-peek #board .stock.r51-location small{color:#fff}

@@ -1,6 +1,6 @@
 // Use disposable R4 saves. Check the native game handlers with touch input and actual drags.
 const {run}=require('./native-r5-check.cjs'),games=require('./native-r5-source/games.json'),assert=require('node:assert/strict');
-if(!process.argv[2])process.argv.push(...Object.keys(games));
+if(!process.argv[2])process.argv.push(...Object.keys(games).filter(id=>!['shackleton','seti'].includes(id)));
 process.env.REPORT=process.env.REPORT||'gestures';
 run(async({id,entry,page,open,save,ready})=>{
   const cfg=games[id];await save('first');
@@ -13,6 +13,11 @@ run(async({id,entry,page,open,save,ready})=>{
   entry.legend=true;
   if(['greenwood','johncompany','marcopolo','barrage','northamericanrailways','undaunted'].includes(id))return;
   await f.locator(cfg.personal).filter({visible:true}).first().tap({timeout:3200});await page.waitForTimeout(180);
+  if(['deckers','nusfjord'].includes(id)){
+    const sheet=f.locator(id==='deckers'?'#drawer':'#nf-personal');
+    assert(Math.abs((await sheet.boundingBox()).height-407)<3,'personal sheet height');
+    return;
+  }
   const panel=f.locator('dialog.native-sheet[open]'),grip=panel.locator(':scope > header');
   const bounds=await panel.boundingBox({timeout:1500});
   assert(bounds&&Math.abs(bounds.height/740-.55)<.015,'sheet height');

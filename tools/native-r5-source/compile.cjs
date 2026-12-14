@@ -1,9 +1,9 @@
 // Generate stand-alone native revisions. No shared layout, network requests or boot dependency.
 const fs=require('node:fs'),path=require('node:path');
 process.chdir(path.join(__dirname,'../..'));
-const dir='assets/2026-12-14-native-r5/';
+const dir='assets/2026-12-14-native-r51/';
 const games=require('./games.json');
-function install(games,id,info,css,apply){
+function install(games,id,info,css,apply,extra){
   // Some offline game-state tools only create window.SOLO_GAMES when extracting the engine.
   if(typeof location==='undefined'||typeof URLSearchParams==='undefined'||typeof matchMedia!=='function')return;
   if(new URLSearchParams(location.search).get('ui')==='before')return;
@@ -13,16 +13,17 @@ function install(games,id,info,css,apply){
     doc=doc.replace(from,()=>to);
   }
   games[id]=doc.replace('</head>',()=>'<style>'+css+'</style></head>')
-    .replace('</body>',()=>'<script>('+apply.toString()+')('+JSON.stringify(info)+');</script></body>');
+    .replace('</body>',()=>'<script>('+apply.toString()+')('+JSON.stringify(info)+');('+extra.toString()+')('+JSON.stringify(id)+');</script></body>');
 }
 fs.mkdirSync(dir,{recursive:true});
 let index=fs.readFileSync('index.html','utf8');
 for(const [id,{source,style='',...info}]of Object.entries(games)){
   const original=fs.readFileSync(source,'utf8');
-  const css=fs.readFileSync(path.join(__dirname,'mobile.css'),'utf8').replaceAll('BOARD',info.board||'#board')+'\n@media(max-width:760px){\n'+style+'\n}';
+  const css=fs.readFileSync(path.join(__dirname,'mobile.css'),'utf8').replaceAll('BOARD',info.board||'#board')+'\n@media(max-width:760px){\n'+style.replaceAll('body.native-peek','body:is(.native-peek,.overview-peek)')+'\n'+(require('./review.cjs').styles[id]||'')+'\n}';
+  require('./review.cjs').prepare(id,info);
   const file=dir+id+'.js';
-  fs.writeFileSync(file,original.trimEnd()+'\n;('+install.toString()+')(window.SOLO_GAMES,'+JSON.stringify(id)+','+JSON.stringify(info)+','+JSON.stringify(css)+','+improve.toString()+');\n');
-  index=index.replaceAll(source,file);
+  fs.writeFileSync(file,original.trimEnd()+'\n;('+install.toString()+')(window.SOLO_GAMES,'+JSON.stringify(id)+','+JSON.stringify(info)+','+JSON.stringify(css)+','+(['seti','shackleton'].includes(id)?'()=>{}':improve.toString())+','+require('./review.cjs').script(id)+');\n');
+  index=index.replaceAll('assets/2026-12-14-native-r5/'+id+'.js',file).replaceAll(source+(id==='seti'?'?tap=2':''),file);
   if(!index.includes(file))throw Error('Script path missing for '+id);
 }
 fs.writeFileSync('index.html',index);
@@ -108,7 +109,7 @@ function improve(info){
     if(!focus)return;
     focus.layer.style.removeProperty('transform');focus.layer.style.removeProperty('transform-origin');
     focus.layer.classList.remove('native-detail');focus.clip.classList.remove('native-window');
-    focus=null;scale=1;dx=dy=0;
+    focus=null;scale=1;dx=dy=0;body.classList.remove('r51-detail');
   }
   function unzoom(){clearLayer();tools();schedule()}
   function move(){
@@ -123,7 +124,7 @@ function improve(info){
     clearLayer();scale=info.zoom||2.5;focus={layer,clip,w:r.width,h:r.height};clip.classList.add('native-window');layer.classList.add('native-detail');
     layer.style.setProperty('transform-origin','center center','important');
     dx=(r.left+r.width/2-x)*scale;dy=(r.top+r.height/2-y)*scale;
-    move();tools();schedule();
+    body.classList.add('r51-detail');move();tools();schedule();
   }
   // Delegate pointer events without replacing the game's own SVG, map controls or card actions.
   window.addEventListener('click',e=>{
@@ -168,6 +169,7 @@ function improve(info){
       const m=t.getScreenCTM();if(!m)continue;
       const k=Math.hypot(m.c,m.d);if(!k)continue;
       const s=t.textContent.trim();
+      if(t.closest('[data-r51-symbol]'))continue;
       if(t.closest('.unit-overlay')&&scale>1){t.style.visibility='visible';t.style.removeProperty('font-size');continue}
       const decoration=info.decor&&new RegExp(info.decor,'i').test(s);
       if(decoration){t.style.visibility='hidden';continue}
@@ -203,6 +205,7 @@ function improve(info){
   }
   function adjust(){
     tick=0;
+    if(mobile.matches)window.reviewBoard?.();
     if(!mobile.matches){clearLayer();key.remove();reset.remove();
       many('[data-fit-tab]').forEach(t=>{t.setAttribute('role','button');if(t.dataset.fitTab)t.setAttribute('tabindex',t.dataset.fitTab);delete t.dataset.fitTab});
       if(info.layer)many(info.layer).filter(t=>t.getAttribute('aria-label')==='판 확대').forEach(t=>{t.removeAttribute('role');t.removeAttribute('tabindex');t.removeAttribute('aria-label')});
@@ -251,8 +254,12 @@ function improve(info){
       }
     }
   }
+  window.nativeMap={magnify,unzoom,schedule};
   function schedule(){if(!tick)tick=requestAnimationFrame(adjust)}
   new MutationObserver(schedule).observe(body,{childList:true,subtree:true,attributes:true,attributeFilter:['open','hidden']});
   window.addEventListener('resize',schedule);
+  if(window.ResizeObserver){const ro=new ResizeObserver(schedule);if(board())ro.observe(board());
+    if(info.svg)new MutationObserver(()=>many(info.svg).forEach(s=>ro.observe(s))).observe(body,{childList:true,subtree:true});
+    if(info.svg)many(info.svg).forEach(s=>ro.observe(s));}
   document.addEventListener('transitionend',schedule);schedule();
 }

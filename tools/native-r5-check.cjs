@@ -1,7 +1,7 @@
 // In an isolated browser, let the deployed R4 code serialize the fixture, then reload from durable storage with the native UI.
 const fs=require('fs'),path=require('path'),http=require('http'),assert=require('assert/strict'),{execFileSync}=require('child_process');
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE||path.join(path.dirname(process.execPath),'../node_modules/playwright-core'));
-const {samsung}=require('./table-r4-dialogs.cjs'),profiles=require('./table-r3-source/profiles.json');
+const {samsung}=require('./table-r4-dialogs.cjs'),profiles=require('./native-r5-source/games.json');
 const root=path.resolve(fs.existsSync('publish/index.html')?'publish':'.'),out='work/r5';fs.mkdirSync(out,{recursive:true});
 const src=fs.readFileSync('tools/table-ui-audit.js','utf8'),start=Function(src.slice(src.indexOf('async function start('),src.indexOf('async function advance('))+'return start;')();
 const historical=()=>execFileSync('git',['show','28aab07:index.html'],{maxBuffer:2000000});
@@ -27,6 +27,13 @@ async function run(fn,workers=3){
   return f
  }
  async function save(phase){
+  if(['nusfjord','deckers'].includes(id)){
+   const state=JSON.parse(fs.readFileSync('tools/table-r3-fixtures/'+id+'-'+phase+'.json','utf8'));
+   const raw=JSON.stringify({format:id+'-save-v1',state,undo:[],speed:'normal'});
+   fs.writeFileSync(out+'/'+id+'-'+phase+'.save',raw);
+   await page.goto(site);await page.evaluate(async ([id,raw])=>{const a=SoloShelf;await a.store.flush();a.storage.setItem(a.catalog[id].key,raw);await a.store.flush()},[id,raw]);
+   return state;
+  }
   const f=await open('r4.html');await f.evaluate(()=>{SixTableShell.pauseAI(true);SixTableShell.setPreferences({autoForced:false})});await start(f);
   const state=JSON.parse(fs.readFileSync('tools/table-r3-fixtures/'+id+'-'+phase+'.json','utf8'));
   await f.evaluate(s=>{TableShellBridge.restore(s);TableShellBridge.save()},state);

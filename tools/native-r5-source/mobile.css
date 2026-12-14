@@ -19,7 +19,7 @@ dialog.native-sheet>header::before{content:"";position:absolute;top:1px;left:44%
 dialog.native-sheet>header>:is(h2,h3){font-size:16px!important;line-height:1.22;max-width:calc(100% - 120px);margin:0}
 dialog.native-sheet :is(#panel-content,#mobile-panel-content){overflow:auto;min-height:0;flex:1 1 auto;overscroll-behavior:contain}
 dialog.native-sheet :is(#panel-tabs,#mobile-panel-tabs,footer){flex-shrink:0;overflow-x:auto}
-html body.native-peek BOARD{position:fixed!important;top:58px!important;bottom:auto!important;left:0!important;right:0!important;width:100%!important;height:calc(45dvh - 58px)!important;min-height:0!important;max-height:none!important;z-index:45!important;overflow:auto}
+html body:is(.native-peek,.overview-peek) BOARD{position:fixed!important;top:58px!important;bottom:auto!important;left:0!important;right:0!important;width:100%!important;height:calc(45dvh - 58px)!important;min-height:0!important;max-height:none!important;z-index:45!important;overflow:auto}
 .native-window{overflow:hidden!important;overscroll-behavior:contain}
 .native-detail{touch-action:none!important;transition:none!important}
 }
