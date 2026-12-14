@@ -79,8 +79,12 @@
   background:transparent!important;
 }
 #board.map .hex .ae-band .ae-instant{
-  top:calc(var(--head) + 15px);right:3px;color:#ffe294;font-weight:700;
-  white-space:nowrap;letter-spacing:-.6px;transform:scaleX(.86);transform-origin:right;
+  top:calc(var(--head) + 15px);right:3px;gap:1px;color:#ffe294;font-weight:700;
+  background:transparent!important;
+}
+/* Fit the label separately so the resource icon keeps its original proportions. */
+#board.map .hex .ae-band .ae-instant-label{
+  width:18px;white-space:nowrap;letter-spacing:-.6px;transform:scaleX(.78);transform-origin:left;
 }
 #board.map .hex .ae-band:has(.ae-instant) .ae-center{left:11px}
 #board.map .ae-band .ae-resource-icon,#board.map .ae-band .ae-resource-icon svg{
@@ -151,7 +155,8 @@
 }
 /* Retain both lower corners on narrow screens. */
 @container(max-width:340px){
-  #board.map .hex .ae-band:has(.ae-ships) .ae-instant{right:2px;transform:scaleX(.68)}
+  #board.map .hex .ae-band:has(.ae-ships) .ae-instant{right:2px}
+  #board.map .hex .ae-band:has(.ae-ships) .ae-instant-label{width:14px;transform:scaleX(.61)}
   #board.map .hex .face .region-name{flex:none;max-width:118%;transform:scaleX(.84)}
   #board.map .hex.empty .face{top:12px;height:12px}
   #board.map .hex.empty .region-name{height:12px;line-height:12px}

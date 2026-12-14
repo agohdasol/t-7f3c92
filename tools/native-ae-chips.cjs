@@ -173,18 +173,26 @@ function inspect(map,state){
       prev=dots[0];
     }
     const moon=one('.ae-top-moon'),top=window.AndromedasEdge.D.moons[t.moons[0]];
-    check('instant',one('.ae-instant')?.textContent,t.kind==='planet'&&!t.moons.length?'즉시 O':undefined);
+    const instant=one('.ae-instant');
+    const resource=t.kind==='planet'&&!t.moons.length?AndromedasEdge.tileDef(t).resource:null;
+    check('instant',instant?.textContent,resource?'즉시':undefined);
+    if(instant){
+      check('instant resource',all(instant,'[data-resource]').map(i=>i.dataset.resource),[resource]);
+      const svg=instant.querySelector('svg');
+      if(!svg||rect(svg).width<10||rect(svg).height<10||rect(one('.ae-instant-label')).right>rect(svg).left)error('instant icon');
+    }
     check('top moon',!!moon,!!top);
+    const reward=moon||instant;
+    if(reward)for(const part of [reward,...all(reward,'span,svg')]){
+      const css=getComputedStyle(part);
+      if(css.backgroundColor!=='rgba(0, 0, 0, 0)'||css.backgroundImage!=='none'||css.boxShadow!=='none'||parseFloat(css.borderWidth)>0)error('reward background');
+    }
     if(moon&&top){
       const icons=all(moon,'[data-resource]');
       result.moons++;result.rewards+=icons.length;
       if(top.choice)result.choices++;
       check('reward',icons.map(i=>i.dataset.resource),Object.entries(top.resources).flatMap(([k,n])=>Array(n).fill(k)));
       check('choice',moon.classList.contains('ae-either'),top.choice);
-      for(const part of [moon,...all(moon,'.ae-resource-icon,svg')]){
-        const css=getComputedStyle(part);
-        if(css.backgroundColor!=='rgba(0, 0, 0, 0)'||css.backgroundImage!=='none'||css.boxShadow!=='none'||parseFloat(css.borderWidth)>0)error('moon reward background');
-      }
       if(moon.textContent.trim()||box.right-rect(moon).right>6||icons.some(i=>!i.querySelector('svg')))error('reward icons');
     }
     const title=one('.region-name'),number=rect(one('.tile-number'));
