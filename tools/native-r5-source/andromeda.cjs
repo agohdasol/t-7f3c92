@@ -1,6 +1,6 @@
 // Mobile rendering only. Reuse the game's native pieces, actions and tile inspector.
 module.exports=function prepareMap(info,replace){
-  info.key='왼쪽 색 점 하나는 지도자 한 명입니다. 같은 플레이어의 점은 한 줄에, 다른 플레이어의 점은 다음 줄에 표시합니다.|오른쪽은 맨 위 위성의 보상입니다. 빗금으로 나뉜 보상은 하나만 고르고, 나머지는 모두 받습니다. 중앙의 괄호는 추가 자원입니다.|아래쪽 색 사각형은 함선 수, 빨간 테두리는 약탈자, 오른쪽 아래 숫자는 타일 번호입니다. +숫자는 더 있는 항목의 수입니다.|빈 시설은 건설 가능한 시설입니다. 지은 시설과 타일 테두리는 소유자 색이며 ⚠ 표시는 손상입니다.|타일을 누르면 위성 수, 보상과 함선 내역을 확인할 수 있습니다. 두 손가락으로 확대·축소합니다.';
+  info.key='왼쪽 색 점 하나는 지도자 한 명입니다. 같은 플레이어의 점은 한 줄에, 다른 플레이어의 점은 다음 줄에 표시합니다.|오른쪽은 맨 위 위성의 보상입니다. 빗금으로 나뉜 보상은 하나만 고르고, 나머지는 모두 받습니다. 중앙의 괄호는 추가 자원입니다.|아래쪽 색 사각형은 함선 수, 빨간 테두리는 약탈자, 오른쪽 아래 숫자는 타일 번호입니다. +숫자는 더 있는 항목의 수입니다.|왼쪽 아래 아이콘은 건설 가능한 개발 시설입니다. 지은 시설과 타일 테두리는 소유자 색이며 ⚠ 표시는 손상입니다.|타일을 누르면 위성 수, 보상과 함선 내역을 확인할 수 있습니다. 두 손가락으로 확대·축소합니다.';
   replace('tile.q + tile.r / 2 + 0.51','tile.q + tile.r / 2 + 0.5');
   info.inspect='.starmap [data-region]';
   replace('  function renderMap() {',
@@ -155,7 +155,8 @@ function galaxy(){
       if(n>1)item.append(group('ae-count',n));
       bonus.replaceChildren(items.length>1?group('ae-more','+'+items.length):item);
     }
-    const center=[building,tile.damage?group('tile-damage','⚠'):null,bonus].filter(Boolean);
+    if(building&&!tile.development)band.append(building);
+    const center=[tile.development&&building,tile.damage?group('tile-damage','⚠'):null,bonus].filter(Boolean);
     if(center.length)band.append(group('ae-center',...center));
     if(tile.moons.length)band.append(moonReward(tile.moons[0]));
 
