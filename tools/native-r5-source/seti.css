@@ -1,0 +1,24 @@
+/* Same size as the computer and income section headings. */
+#v-layout .v-personal-heading h2,
+#v-layout .v-personal-heading + .v-resource-grid {font-size:13px}
+#v-layout .v-slot-group{--accent:#83d6ee;margin:7px 0}
+#v-layout .v-slot-group[data-tech-kind=probe]{--accent:#ffbc79}
+#v-layout .v-slot-group[data-tech-kind=scan]{--accent:#d0b0ff}
+#v-layout .v-slot-group>b{display:block;font-size:12px;color:var(--accent);margin-bottom:3px}
+#v-layout .v-slot-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+#v-layout button.v-tech-slot{
+  font-size:12px;min-width:0;min-height:46px;line-height:1.28;padding:4px 2px;
+  background:#0c2030;color:#bbccda;border:1px dashed #58778a;border-radius:6px;
+  white-space:normal;word-break:keep-all;overflow-wrap:anywhere;box-shadow:none;
+}
+#v-layout button.v-tech-slot.owned{background:var(--accent);color:#0c2131;font-weight:750;border:1px solid var(--accent)}
+#v-layout .v-tech-slot small{display:block;font-size:12px;color:inherit;font-weight:600}
+#v-layout button.v-tech-slot:focus-visible{outline:2px solid #fff;outline-offset:1px}
+#v-layout .v-known-tech{color:#b2c6d4;text-decoration-thickness:1.5px}
+.v-computer-slots{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px;margin-top:3px}
+#v-layout .v-computer-slots>*{
+  text-align:center;display:grid;align-content:center;min-width:0;line-height:1.25;padding:2px 0;
+  border:1px dashed #527284;border-radius:5px;color:#9fbaca;font-size:12px
+}
+#v-layout .v-computer-slots button{background:#83d6ee;color:#0c2131;font-weight:700;border-style:solid}
+#v-layout .v-computer-slots button small{color:inherit;font-size:12px}

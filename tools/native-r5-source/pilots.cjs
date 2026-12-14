@@ -37,28 +37,32 @@ module.exports=function pilots(id,info,replace){
       };
       if(!actions)commands=false;`);
    patch("if(!narrow.matches){$('moon-fit')?.remove();","if(!narrow.matches){");
-   patch('function focus(e){\n      const svg=e.target.closest(\'.crater-svg\');',`let lastTap,delay,replay=false;
-    function focus(e){
-      if(replay)return;
-      const svg=e.target.closest('.crater-svg');`);
-   patch("if(svg.dataset.detail==='true'){\n        if(e.target.closest",`if(e.type==='click'&&e.detail!==0){
-        const now=Date.now();
-        if(lastTap&&now-lastTap.time<300&&Math.hypot(lastTap.x-e.clientX,lastTap.y-e.clientY)<32){
-          e.stopImmediatePropagation();e.preventDefault();clearTimeout(delay);lastTap=null;fit();return;
-        }
-        lastTap={time:now,x:e.clientX,y:e.clientY};
-        if(svg.dataset.detail==='true'){
-          e.stopImmediatePropagation();e.preventDefault();clearTimeout(delay);
-          const target=e.target;
-          delay=setTimeout(()=>{
-            if(!target.isConnected||Date.now()<suppress)return;
-            replay=true;try{target.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,clientX:e.clientX,clientY:e.clientY}))}finally{replay=false}
-          },305);return;
-        }
-      }
-      if(svg.dataset.detail==='true'){
-        if(e.target.closest`);
-   patch('손가락으로 판을 옮기거나 두 손가락으로 확대할 수 있습니다.', '두 손가락으로 확대하고 밀어서 이동합니다. 두 번 탭하면 전체가 보입니다. 바깥 숫자는 다른 기지 하나당 내는 크레딧입니다.');
+   patch('#board .crater-svg:not([data-detail=true]) *{pointer-events:none!important}', '#board .crater-svg{cursor:pointer} #board .crater-svg [data-cursor]{outline:2px solid #ffe38a}');
+   patch('크레이터 · 누른 위치 확대','크레이터 · 방향키로 탐색하고 Enter 키로 정보 보기');
+   patch('한 번 눌러 확대하고 다시 눌러 선택하세요. 손가락으로 판을 옮기거나 두 손가락으로 확대할 수 있습니다.','구역이나 줄을 눌러 정보와 가능한 행동을 확인하세요. 두 손가락으로 확대하고 밀어서 이동합니다. 두 번 탭하면 전체가 보입니다. 바깥 숫자는 다른 기지 하나당 내는 크레딧입니다.');
+   patch("const unit=Math.max(factor>=2?1.6:0, Math.min(w,h)/492*factor);", "const unit=Math.min(w,h)/492*factor;");
+   patch("suppress=Date.now()+300;draw();","clearTimeout(delay);lastTap=null;suppress=Date.now()+300;draw();");
+   patch(/function focus\(e\)\{[\s\S]*?(?=    board\.addEventListener\('click',focus,true\);)/,
+     'let lastTap,delay;\n'+focus.toString()+'\n');
+   patch("if(e.key==='Enter'||e.key===' ')focus(e)",`const svg=e.target.closest('.crater-svg');
+      if(svg&&narrow.matches&&svg.dataset.detail!=='true'&&/^Arrow/.test(e.key)){
+        e.preventDefault();
+        const list=[...svg.querySelectorAll('[data-sector],[data-row],[data-token]')];
+        const old=svg.querySelector('[data-cursor]'),forward=e.key==='ArrowRight'||e.key==='ArrowDown';
+        const item=list[(list.indexOf(old)+(forward?1:old?-1:0)+list.length)%list.length];
+        old?.removeAttribute('data-cursor');item.setAttribute('data-cursor','');
+        svg.setAttribute('aria-label',item.getAttribute('aria-label'));
+      }else if(e.key==='Enter'||e.key===' ')focus(e)`);
+   patch("content.replaceChildren(...board.childNodes,pages);",`content.replaceChildren(...board.childNodes);
+        if(view==='projects')drawer.querySelector('header').append(pages);
+        else content.append(pages);`);
+   // The two listings are shared by phone and desktop. Only the drawer is mobile-only.
+   info.sharedFrom=info.replace.length;
+   patch("function nativeBoard(){",projectPairs.toString()+'\nfunction nativeBoard(){');
+   patch(/else if\(view==='corporations'\)\{const size=root.innerWidth[^\n]+/,
+     `else if(view==='corporations'){$('board').innerHTML='<div class="corporation-grid corporation-stream">'+state.selectedCorporations.map(k=>corpCard(D.corporations.find(c=>c.id===k))).join('')+'</div>';}`);
+   patch(/else\{const cards=state.selectedCorporations.flatMap[\s\S]*?(?=const extras=legal.filter)/,
+     `else{$('board').innerHTML='<div class="project-grid project-catalog">'+projectPairs()+'</div>';`);
    return;
  }
  // Share the physical disc renderer with the orbit preview. Main-map paths remain hit targets.
@@ -156,11 +160,103 @@ module.exports=function pilots(id,info,replace){
    }render();}`);
  patch("detail:details};tab='actions';","detail:details};if(payments.length===1)return payRoute(payments[0].id);tab='actions';");
  patch(/if\(el.hasAttribute\('data-v-confirm'\)\).*?\n.*?\n.*?\n/,`if(d.vPayment)payRoute(d.vPayment);\n`);
+ patch('function techInfo(){return rotationInfo()+',computerSlots.toString()+'\n'+techName.toString()+'\n'+techSlots.toString()+"\n function techInfo(board=false){return (board?'':rotationInfo())+");
+ patch("boardTab==='tech'?techInfo():","boardTab==='tech'?techInfo(true):");
+ patch(`'<article class="v-technology"><b>'+esc(t.name)+'</b><p>'`,`'<article class="v-technology"><b>'+(board?techName(t):esc(t.name))+'</b><p>'`);
+ patch(`title="'+esc(t.text)+'">'+esc(t.name)+' <b>'+s().tech[t.id].length`,`title="'+esc(t.text)+'">'+techName(t)+' <b>'+s().tech[t.id].length`);
+ patch(/'<\/div><p>'\+pl\.computerTech\.map\(t=>[^\n]*?(?=\)\+section\('매 라운드 수입')/,"'</div>'+computerSlots(pl)");
+ patch(/section\('보유 기술 '\+pl\.tech\.length,pl\.tech\.map\(t=>.*?(?=\+section\('진행 중 임무')/,"section('보유 기술 '+pl.tech.length+' / '+D.tech.length,techSlots(pl))");
 };
+function computerSlots(pl){
+  return '<div class="v-computer-slots" aria-label="컴퓨터 기술 위치">'+[0,2,4,5].map(slot=>{
+    const tech=pl.computerTech.find(t=>t.slot===slot);
+    const cell='style="grid-column:'+(slot+1)+'"';
+    if(!tech)return '<span '+cell+' aria-label="'+(slot+1)+'번 컴퓨터 기술 빈칸">빈칸</span>';
+    const name=D.tech.find(t=>t.id===tech.id).name;
+    return '<button '+cell+' data-v-tech="'+tech.id+'" aria-label="'+(slot+1)+'번 '+esc(name)+'">'+
+      esc(name.replace(' 컴퓨터',''))+'<small>'+(pl.lower.includes(slot)?'채움':'미사용')+'</small></button>';
+  }).join('')+'</div>';
+}
+function techName(t){
+  return p().tech.includes(t.id)?'<s class="v-known-tech">'+esc(t.name)+'</s>':esc(t.name);
+}
+function techSlots(pl){
+  return [['probe','탐사선'],['scan','망원경'],['computer','컴퓨터']].map(([type,label])=>{
+    const tiles=D.tech.filter(t=>t.category===type);
+    const slots=tiles.map(t=>{
+      const known=pl.tech.includes(t.id),inactive=pl.disabledTech?.includes(t.id);
+      const position=pl.computerTech.find(x=>x.id===t.id);
+      const mark=inactive?'비활성':position?(position.slot+1)+'번 칸':known?'보유':'';
+      return '<button type="button" data-v-tech="'+t.id+'" class="v-tech-slot'+(known?' owned':'')+'" title="'+esc(t.text)+'">'+
+        esc(t.name)+(mark?'<small>'+(inactive?'': '✓ ')+mark+'</small>':'')+'</button>';
+    }).join('');
+    return '<div class="v-slot-group" data-tech-kind="'+type+'"><b>'+label+'</b><div class="v-slot-grid">'+slots+'</div></div>';
+  }).join('');
+}
 function actionText(a){
  const reward=(a.detail||'').replace(/^카드를 버리고 /,'').replace(/(명성|에너지|크레딧|신호)(\d)/g,'$1 $2');
  if(a.type==='exchange'&&a.args.from==='card')return '손패 2장 버리기 → '+a.label.split('→').pop().trim().replace(/(\D)(\d)/,'$1 $2');
  if(['scan-row','scan-token','display-signal'].includes(a.type))return '공개 카드 버리기 · '+a.label+' → '+reward;
  if(['corner','hand-signal','scan-hand','discard-hand'].includes(a.type))return '카드 버리기 · '+a.label+(a.type!=='discard-hand'?' → '+reward:'');
  return a.label;
+}
+
+// These functions are serialized into the game's existing UI closure, so they use
+// the same card metadata, legality checks and inspection panels as the action dock.
+function projectPairs(){
+  return state.selectedCorporations.map(key=>{
+    const corp=D.corporations.find(c=>c.id===key);
+    const cards=state.corporations[key].row.map(E.project);
+    const cost=cards.length&&E.projectCost(state,state.current,cards[0],state.queue[0]?.op==='PROJECT'&&!!state.queue[0].free);
+    // The development track and discounts apply to both projects of this corporation.
+    const price=cost?'<span class="pair-price">크레딧 '+cost.credit+' · 에너지 요구량 '+cost.requirement+' · 소비 '+cost.energy+'</span>':'';
+    const offers=[0,1].map(i=>{
+      const c=cards[i];
+      if(!c)return '<div class="empty-offer">공개 프로젝트 없음</div>';
+      const index=legal.findIndex(a=>a.type==='project'&&a.args.id===c.id);
+      const funding=index>=0&&canAct();
+      return '<article class="project-card project-offer'+(funding?' available':'')+'">'+
+        '<button class="offer-details" data-card="'+c.id+'" aria-label="'+esc(c.name)+' 카드 자세히">'+
+        '<span class="offer-heading"><b>'+esc(c.name)+'</b><span class="offer-vp" aria-label="종료 시 '+(c.vp||0)+'점">★ '+(c.vp||0)+'</span></span>'+
+        '<span class="offer-text">'+esc(c.text)+'</span></button>'+
+        (funding?'<button class="project-fund primary" data-action="'+index+'" aria-label="'+esc(c.name)+' 자금 지원">자금 지원</button>':'')+
+        '</article>';
+    }).join('');
+    return '<section class="project-pair" style="--corp:'+corp.color+'" aria-label="'+esc(corp.name)+'">'+
+      '<h3>'+boardUI.logo(key,18)+'<b>'+esc(corp.name)+(corp.expansion?' · 확장':'')+'</b>'+price+'</h3>'+offers+'</section>';
+  }).join('');
+}
+function focus(e){
+  const svg=e.target.closest('.crater-svg');
+  if(!svg||!narrow.matches)return;
+  if(Date.now()<suppress){e.stopImmediatePropagation();return}
+  const item=e.target.closest('[data-sector],[data-row],[data-token]')||(e.type==='keydown'?svg.querySelector('[data-cursor]')||svg.querySelector('[data-sector]'):null);
+  const overview=svg.dataset.detail!=='true';
+  // At fit scale the numbered row ends and company tokens are close together.
+  // Inspect first, exposing the existing large action buttons without spending anything.
+  function select(){
+    if(!item?.isConnected||local.locked)return;
+    if(panel.open)closePanel();
+    if(!overview){boardClick(item);return}
+    const {row,sector,token}=item.dataset;
+    inspected=sector?{sector}:row!==undefined?{row}:{token};
+    openPanel('inspect');
+  }
+  if(e.type==='keydown'||!e.detail){
+    if(!overview)return;
+    e.preventDefault();e.stopImmediatePropagation();select();return;
+  }
+  const now=Date.now();
+  // Only delay selection when a second tap could actually reset a manual zoom.
+  if(factor>1){
+    e.preventDefault();e.stopImmediatePropagation();
+    if(lastTap&&now-lastTap.time<300&&Math.hypot(lastTap.x-e.clientX,lastTap.y-e.clientY)<32){
+      clearTimeout(delay);lastTap=null;fit();return;
+    }
+    lastTap={time:now,x:e.clientX,y:e.clientY};
+    clearTimeout(delay);
+    delay=setTimeout(()=>{if(Date.now()>=suppress)select()},305);
+  }else if(overview){
+    e.preventDefault();e.stopImmediatePropagation();select();
+  }
 }
