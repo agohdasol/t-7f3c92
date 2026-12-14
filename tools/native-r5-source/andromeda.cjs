@@ -1,5 +1,7 @@
 // Mobile rendering only. Reuse the game's native pieces, actions and tile inspector.
 module.exports=function prepareMap(info,replace){
+  info.key='윗줄은 타일 번호와 이름입니다. 타일을 누르면 전체 이름, 함선 종류와 행동을 볼 수 있습니다. 두 손가락으로 확대·축소합니다.|둥근 색 칩 = 지도자 수 · 각진 색 칩 = 함선 수. 칩 색은 플레이어를 나타냅니다. 빨간 테두리는 약탈자 함선입니다.|반달은 남은 위성, 겹원은 추가 크레딧입니다. ⚠ 표시는 손상, +숫자는 더 있는 항목의 수입니다.|빈 시설은 건설 가능한 시설입니다. 지은 시설과 타일 테두리는 소유자 색이며 노란색은 선택 또는 전투 위치입니다.';
+  replace('tile.q + tile.r / 2 + 0.51','tile.q + tile.r / 2 + 0.5');
   info.inspect='.starmap [data-region]';
   replace('  function renderMap() {',
     '  const mountGalaxy=('+galaxy.toString()+')();\n  function renderMap() {');
@@ -25,32 +27,33 @@ function galaxy(){
   }
   function fit(){
     if(!map.isConnected||!map.clientHeight)return;
-    const room=map.clientHeight-2;
-    // The shared tips overlap, but the flat bands containing the counters do not.
-    const cells=rows.map(row=>row.every(c=>c.empty)?44:Math.max(72,...row.map(c=>c.height)));
-    const sum=()=>cells.reduce((a,b)=>a+b,0);
-    const active=cells.filter(h=>h>44).length;
-    const extra=Math.min(16,Math.max(0,(room-sum()+17*(cells.length-1))/Math.max(1,active)));
-    for(let i=0;i<cells.length;i++)if(cells[i]>44)cells[i]+=extra;
-    const tip=Math.max(14,Math.min(21,(sum()-room)/(cells.length-1)));
-    const gap=Math.max(0,sum()-tip*(cells.length-1)-room);
-    if(gap&&active){
-      for(let i=0;i<cells.length;i++)if(cells[i]>44)cells[i]=Math.max(44,cells[i]-gap/active);
-    }
-    const total=sum()-tip*(cells.length-1);
-    let top=(map.clientHeight-total)/2;
-    rows.forEach((row,r)=>{
-      const h=cells[r];
-      for(const {el,lines} of row){
+    // Only the hex tips overlap. Every explored tile reserves the same label and chip space.
+    const room=map.clientHeight-2,joins=rows.length-1;
+    const active=rows.filter(row=>row.some(c=>!c.empty)).length;
+    const free=room-44*(rows.length-active);
+    const tip=active<=4
+      ?Math.min(21,Math.max(14,(72*active-free)/joins,Math.min(17,(78*active-free)/joins)))
+      :Math.max(1,Math.min(15,(free-43*active)/(2*active-joins)));
+    const height=Math.min(84,(free+tip*joins)/active);
+    let top=1+(free+tip*joins-height*active)/2;
+    const labels=[];
+    for(const row of rows){
+      const h=row.every(c=>c.empty)?44:height;
+      for(const {el,empty,name} of row){
         el.style.top=(top+h/2)+'px';el.style.height=h+'px';
-        el.style.setProperty('--tip',Math.min(tip,h*.47)+'px');
-        el.style.setProperty('--step',Math.max(14,Math.min(17,(h-29)/(lines+1)))+'px');
+        el.style.setProperty('--tip',tip+'px');
+        if(empty)continue;
+        el.classList.remove('ae-wrap');
+        el.classList.toggle('ae-tight',height<70);
+        // With the sheet open, reserve the number even if only one title line fits.
+        if(height>=70||!el.querySelector('.ae-column>:nth-child(2),.ae-chips>:nth-child(3)'))labels.push(name.lastChild);
       }
       top+=h-tip;
-    });
+    }
+    const wrap=labels.filter(label=>label.scrollWidth>label.clientWidth);
+    for(const label of wrap)label.closest('.hex').classList.add('ae-wrap');
     position();
   }
-
   function gestures(board){
     const fingers=new Map();
     let base=null,last=0,drag=null;
@@ -88,38 +91,81 @@ function galaxy(){
     },true);
   }
 
+  const moonIcon='<svg viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="5" fill="none" stroke="currentColor"/><path fill="currentColor" d="M6 1a5 5 0 0 0 0 10Z"/></svg>';
+  const creditIcon='<svg viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="5" fill="none" stroke="currentColor"/><circle cx="6" cy="6" r="3" fill="currentColor"/></svg>';
+  function group(cls,...nodes){
+    const span=document.createElement('span');
+    span.className=cls;span.append(...nodes);
+    return span;
+  }
+  function chips(type,pieces,capacity){
+    // Keep raiders last even when several fleets must share a summary chip.
+    if(pieces.length>capacity){
+      const raid=pieces.at(-1).classList.contains('raider-piece')?pieces.pop():null;
+      const hidden=pieces.splice(capacity-1-Number(!!raid));
+      const extra=group('ae-more','+'+hidden.length);
+      extra.title=hidden.map(b=>b.title).join(' · ');
+      pieces.push(extra);
+      if(raid)pieces.push(raid);
+    }
+    return group('ae-chips '+type,...pieces);
+  }
   function prepare(el,tile){
     const one=q=>el.querySelector(q);
-    if(tile.kind==='empty')return {el,empty:true,lines:0,height:44};
+    const name=one('.region-name'),number=one('.tile-number');
+    const label=group('ae-name',name.lastChild.textContent.trim());
+    name.replaceChildren(number,label);
+    if(tile.kind==='empty')return {el,empty:true};
     const building=one('.planet-building'),moon=one('.moon-stack'),bonus=one('.tile-bonus-resources');
     if(building){
       if(tile.development)el.style.setProperty('--owner',building.style.getPropertyValue('--piece'));
       if(tile.damage)building.innerHTML=boardUI.developmentIcon(tile.development?.track||E.tileDef(tile).track);
     }
+    if(moon){
+      moon.innerHTML=moonIcon+'<b>'+tile.moons.length+'</b>';
+      moon.title='남은 위성 '+tile.moons.length+'개';
+    }
+    const bonusCount=all(el,'.tile-bonus-item').length;
+    if(bonus){
+      // The extra credit on a nebula is independent of the moon stack.
+      const items=all(bonus,'.tile-bonus-item'),credit=one('.ae-resource-credit');
+      if(credit)credit.innerHTML=creditIcon;
+      if(items.length>1)bonus.replaceChildren(group('ae-more','+'+bonusCount));
+      else bonus.replaceChildren(...items);
+    }
     const leaders=all(el,'.leader-piece'),ships=all(el,'.fleet-piece,.raider-piece');
-    // Draw the same silhouettes at a constant 12px instead of relying on glyph metrics.
-    const shapes={'▪':'M1 1H11V11H1Z','▴':'M6 0 12 11H0Z','✦':'M6 0Q7 5 12 6Q7 7 6 12Q5 7 0 6Q5 5 6 0','▰':'M3 2H12L9 10H0Z'};
-    for(const mark of all(el,'.fleet-mark')){
-      const path=shapes[mark.textContent];
-      if(path)mark.innerHTML='<svg viewBox="0 0 12 12" aria-hidden="true"><path fill="currentColor" d="'+path+'"/></svg>';
+    for(const piece of [...leaders,...ships]){
+      if(!piece.classList.contains('raider-piece'))piece.replaceChildren(piece.querySelector('b'));
     }
-    const damage=tile.damage?document.createElement('span'):null;
-    if(damage){damage.className='tile-damage';damage.textContent='⚠';}
-    const bands=[];
-    function line(...pieces){
-      const nodes=pieces.filter(Boolean);
-      if(!nodes.length)return;
-      const row=document.createElement('span');
-      row.className='ae-band';row.setAttribute('aria-hidden','true');
-      row.append(...nodes);bands.push(row);
+    const left=group('ae-column'),right=group('ae-column');
+    const damage=tile.damage?group('tile-damage','⚠'):null;
+    if(building||damage)right.append(group('ae-facility',...[building,damage].filter(Boolean)));
+    if(moon)right.append(moon);
+    if(bonus){
+      if(right.childElementCount<2)right.append(bonus);
+      else if(!leaders.length||!ships.length)left.append(bonus);
+      else{
+        const extra=group('ae-more','+'+(bonusCount+Number(!!(damage&&building))));
+        if(damage&&building)damage.remove();
+        extra.title=bonus.title;
+        right.firstChild.append(extra);
+      }
     }
-    line(leaders.shift(),building,moon||(!building&&bonus));
-    while(leaders.length)line(leaders.shift(),ships.shift());
-    line(damage,moon||building?bonus:null);
-    while(ships.length)line(ships.shift(),ships.shift());
-    el.replaceChildren(one('.face'),...bands);
-    el.dataset.bands=bands.length;
-    return {el,lines:bands.length,height:42+15*bands.length};
+
+    // Two 14px rows per column. Share one row per group if both columns are busy.
+    const separate=leaders.length&&ships.length&&right.childElementCount<2;
+    if(leaders.length){
+      const rows=2-left.childElementCount-Number(!!ships.length&&!separate);
+      left.prepend(chips('ae-leaders',leaders,2*rows));
+    }
+    if(ships.length){
+      const side=separate?right:left;
+      side.append(chips('ae-ships',ships,2*(2-side.childElementCount)));
+    }
+    const band=group('ae-band',...[left,right].filter(c=>c.childElementCount));
+    band.setAttribute('aria-hidden','true');
+    el.replaceChildren(one('.face'),band);
+    return {el,name};
   }
   return (board,tiles)=>{
     if(!observer){gestures(board);observer=new ResizeObserver(fit);observer.observe(board);}
