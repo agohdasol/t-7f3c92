@@ -27,6 +27,7 @@ for(const [id,{source,style='',...info}]of Object.entries(games)){
   const pilot=['shackleton','seti'].includes(id);
   let css=fs.readFileSync(path.join(__dirname,'mobile.css'),'utf8').replaceAll('BOARD',info.board||'#board')+'\n@media(max-width:760px){\n'+style.replaceAll('body.native-peek','body:is(.native-peek,.overview-peek)')+'\n'+(require('./review.cjs').styles[id]||'')+['pilots.css','compact.css'].map(n=>fs.readFileSync(path.join(__dirname,n),'utf8')).join('\n')+'\n}';
   require('./review.cjs').prepare(id,info);
+  if(id==='andromedasedge')css+='\n'+fs.readFileSync(path.join(__dirname,'andromeda.css'),'utf8');
   if(pilot)css+='\n'+fs.readFileSync(path.join(__dirname,id+'.css'),'utf8');
   const file=(id==='seti'?signals:pilot?pilots:dir)+id+'.js';
   if(pilot)index=index.replaceAll(dir+id+'.js',file);
@@ -34,6 +35,7 @@ for(const [id,{source,style='',...info}]of Object.entries(games)){
   fs.writeFileSync(file,original.trimEnd()+'\n;('+install.toString()+')(window.SOLO_GAMES,'+JSON.stringify(id)+','+JSON.stringify(info)+','+JSON.stringify(css)+','+(['seti','shackleton'].includes(id)?'()=>{}':improve.toString())+','+'id=>{('+require('./review.cjs').script(id)+')(id);('+require('./compact.cjs').toString()+')(id)}'+');\n');
   index=index.replaceAll('assets/2026-12-14-native-r5/'+id+'.js',file).replaceAll(source+(id==='seti'?'?tap=2':''),file);
   if(id==='seti')index=index.replaceAll(file+'"',file+'?rewards=1"');
+  if(id==='andromedasedge')index=index.replaceAll(file+'"',file+'?map=1"');
   if(!index.includes(file))throw Error('Script path missing for '+id);
 }
 fs.writeFileSync('index.html',index);
