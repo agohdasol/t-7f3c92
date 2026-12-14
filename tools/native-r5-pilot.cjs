@@ -99,14 +99,9 @@ run(async({entry,id,page,save,open,ready})=>{
       }
       await tap('[data-v-planet=mars] .v-planet');
     }else{
-      if(mode!=='before'){
-        const box=await f.locator('#board [data-sector="0,-1"]').first().boundingBox();
-        await page.touchscreen.tap(box.x+box.width/2,box.y+box.height/2);
-        await page.waitForTimeout(330);
-        await snap('zoom');
-      }
       await tap('#board [data-sector="0,-1"] polygon');
     }
+    if(!seti&&mode!=='before')assert.equal(await f.locator('.crater-svg').getAttribute('data-detail'),'false','single tap must not zoom');
     await snap('target');
     if(mode!=='before'){
       assert(await f.locator(seti?'#v-sheet-content .v-planet-info':'#panel[open] #panel-content').first().isVisible(),'board detail did not open');
@@ -115,16 +110,27 @@ run(async({entry,id,page,save,open,ready})=>{
       }else{
         await page.locator('#table-popup-close').tap();
         // The dialog's close event restores the full board asynchronously.
-        const zoomed=f.locator('body:not(.moon-open) .crater-svg[data-detail="true"]');
-        await zoomed.tap({trial:true,timeout:2400});
-        const center=await zoomed.boundingBox();
-        for(let k=0;k<2;k++)await page.touchscreen.tap(200,center.y+center.height/2);
+        const fitted=f.locator('body:not(.moon-open) .crater-svg[data-detail="false"]');
+        await fitted.tap({trial:true,timeout:2400});
+        const center=await fitted.boundingBox(),x=center.x+center.width/2,y=center.y+center.height/2;
+        const touch=await page.context().newCDPSession(page);
+        const pinch=(type,d)=>touch.send('Input.dispatchTouchEvent',{type,touchPoints:d?[{x:x-d,y,id:1},{x:x+d,y,id:2}]:[]});
+        await pinch('touchStart',42);
+        for(const gap of [54,68,84,102])await pinch('touchMove',gap);
+        await pinch('touchEnd');await touch.detach();
+        await page.waitForTimeout(370);
+        assert.equal(await f.locator('.crater-svg').getAttribute('data-detail'),'true','manual pinch zoom');
+        await snap('zoom');
+        for(let k=0;k<2;k++)await page.touchscreen.tap(x,y);
         await page.waitForTimeout(380);
         assert.equal(await f.locator('.crater-svg').getAttribute('data-detail'),'false','double-tap fit');
         for(const tab of ['corporations','projects','crater','key','gateway','actions']){
           await tap(['key','gateway','actions'].includes(tab)?'#moon-'+tab:'#views [data-view='+tab+']');
           assert(await f.locator('#moon-body').isVisible());await snap(tab);
-          if(tab==='corporations'||tab==='projects')await tap('#moon-body [data-board-page="1"]');
+          if(tab==='corporations'||tab==='projects'){
+            assert.equal(await f.locator('#moon-drawer [data-board-page]').count(),0);
+            assert.equal(await f.locator(tab==='projects'?'.project-pair':'.corporation-stream .corporation-board').count(),3);
+          }
           if(tab==='gateway')assert(await f.locator('#moon-body .gateway-status').isVisible());
           await tap('#moon-drawer header button');
         }
