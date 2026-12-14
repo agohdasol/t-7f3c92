@@ -77,7 +77,7 @@ run(async({entry,id,page,save,open,ready})=>{
         assert.equal(await f.locator('#v-sheet-handle').getAttribute('aria-expanded'),String(expected==='half'));
       }
     }
-    await tap(seti?'[data-v-tab=personal]':'[data-panel=personal]');
+    await f.locator(seti?'[data-v-tab=personal]':'[data-panel=personal]').filter({visible:true}).first().tap();
     await snap('personal');
     if(mode!=='before'){
       const grip=f.locator(seti?'#v-sheet-handle':'#panel > header');const b=await grip.boundingBox();
@@ -113,14 +113,22 @@ run(async({entry,id,page,save,open,ready})=>{
       if(seti){
         await tap('#v-help');assert(await f.locator('#v-key[open]').isVisible());await page.locator('#table-popup-close').tap();assert(!await f.locator('#v-key[open]').isVisible());
       }else{
-        await page.locator('#table-popup-close').tap();await tap('#moon-fit');
-        for(const tab of ['corporations','projects','base','crater','key']){
-          await tap(tab==='key'?'#moon-key':'#views [data-view='+tab+']');
+        await page.locator('#table-popup-close').tap();
+        // The dialog's close event restores the full board asynchronously.
+        const zoomed=f.locator('body:not(.moon-open) .crater-svg[data-detail="true"]');
+        await zoomed.tap({trial:true,timeout:2400});
+        const center=await zoomed.boundingBox();
+        for(let k=0;k<2;k++)await page.touchscreen.tap(200,center.y+center.height/2);
+        await page.waitForTimeout(380);
+        assert.equal(await f.locator('.crater-svg').getAttribute('data-detail'),'false','double-tap fit');
+        for(const tab of ['corporations','projects','crater','key','gateway','actions']){
+          await tap(['key','gateway','actions'].includes(tab)?'#moon-'+tab:'#views [data-view='+tab+']');
           assert(await f.locator('#moon-body').isVisible());await snap(tab);
           if(tab==='corporations'||tab==='projects')await tap('#moon-body [data-board-page="1"]');
-          if(tab==='base')await tap('#moon-body [data-base-person="1"]');
+          if(tab==='gateway')assert(await f.locator('#moon-body .gateway-status').isVisible());
+          await tap('#moon-drawer header button');
         }
-        await tap('#moon-drawer header button');assert(await f.locator('#board .crater-svg').isVisible());
+        assert(await f.locator('#board .crater-svg').isVisible());
       }
     }
   }

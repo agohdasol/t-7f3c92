@@ -1,0 +1,61 @@
+﻿게임,상태,구간,제목 높이(px),첫 선택지까지(px),카드 최대 높이(px),보이는 수,카드 수,가능한 행동 수,캡처
+가이아 프로젝트,first,기본,44,46,49,4,41,41,gaia/first-board.png
+가이아 프로젝트,late,기본,44,46,49,4,30,30,gaia/late-board.png
+갤럭틱 크루즈,first,기본,44,47,49,4,4,51,galacticcruise/first-board.png
+갤럭틱 크루즈,late,기본,44,47,49,4,4,11,galacticcruise/late-board.png
+그린우드,first,기본,44,46,49,4,4,4,greenwood/first-board.png
+그린우드,late,기본,44,46,49,4,9,10,greenwood/late-board.png
+노스 아메리칸 레일웨이즈,first,기본,44,47,49,4,4,4,northamericanrailways/first-board.png
+노스 아메리칸 레일웨이즈,late,기본,44,47,49,4,4,4,northamericanrailways/late-board.png
+누스피요르드,first,기본,44,47,49,4,4,9,nusfjord/first-board.png
+누스피요르드,late,기본,44,47,49,3,3,9,nusfjord/late-board.png
+니폰 자이바츠,first,기본,44,47,49,4,4,14,nippon/first-board.png
+니폰 자이바츠,late,기본,44,47,49,4,4,7,nippon/late-board.png
+더 킹 이즈 데드,first,기본,44,46,49,2,2,9,tkid/first-board.png
+더 킹 이즈 데드,late,기본,44,46,49,2,2,4,tkid/late-board.png
+덱커스,first,기본,44,47,49,2,2,1,deckers/first-board.png
+덱커스,late,기본,44,47,49,3,3,2,deckers/late-board.png
+레드 캐서드럴,first,기본,44,47,49,4,5,359,redcathedral/first-board.png
+레드 캐서드럴,late,기본,44,47,49,4,5,392,redcathedral/late-board.png
+마닐라,first,기본,44,46,49,3,3,2,manila/first-board.png
+마닐라,late,기본,44,46,49,4,12,11,manila/late-board.png
+마르코 폴로의 발자취,first,기본,44,47,49,2,2,13,marcopolo/first-board.png
+마르코 폴로의 발자취,late,기본,44,47,49,2,2,2,marcopolo/late-board.png
+바르셀로나,first,기본,44,47,49,4,51,50,barcelona/first-board.png
+바르셀로나,late,기본,44,47,49,4,49,48,barcelona/late-board.png
+버라지,first,기본,44,47,49,4,8,91,barrage/first-board.png
+버라지,late,기본,44,47,49,2,2,2,barrage/late-board.png
+섀클턴 베이스,first,기본,44,47,49,4,4,102,shackleton/first-board.png
+섀클턴 베이스,late,기본,44,47,49,4,4,4,shackleton/late-board.png
+세티,first,기본,44,47,49,4,19,19,seti/first-board.png
+세티,late,기본,44,47,49,4,18,18,seti/late-board.png
+스위트 랜드,first,기본,44,47,49,4,4,32,sweetlands/first-board.png
+스위트 랜드,late,기본,44,47,49,2,2,7,sweetlands/late-board.png
+스투포르 문디,first,기본,44,47,49,4,4,6,stupormundi/first-board.png
+스투포르 문디,late,기본,44,47,49,3,3,3,stupormundi/late-board.png
+안드로메다 엣지,first,기본,44,47,49,2,2,42,andromedasedge/first-board.png
+안드로메다 엣지,first,카테고리,44,45,56,2,2,42,andromedasedge/first-category.png
+안드로메다 엣지,late,기본,44,47,49,4,4,20,andromedasedge/late-actions.png
+안드로메다 엣지,late,카테고리,44,45,56,1,1,20,andromedasedge/late-category.png
+언던티드 노르망디,first,기본,44,47,49,4,4,4,undaunted/first-board.png
+언던티드 노르망디,late,기본,44,47,49,4,4,4,undaunted/late-board.png
+오스티아,first,기본,44,47,49,4,6,6,ostia/first-board.png
+오스티아,late,기본,44,47,49,4,4,4,ostia/late-board.png
+월드 오더,first,기본,44,47,49,4,9,9,worldorder/first-board.png
+월드 오더,late,기본,44,47,49,2,2,2,worldorder/late-board.png
+존 컴퍼니 2판,first,기본,44,47,49,2,2,12,johncompany/first-board.png
+존 컴퍼니 2판,first,카테고리,44,47,49,4,4,12,johncompany/first-category.png
+존 컴퍼니 2판,late,기본,44,47,49,2,2,4,johncompany/late-board.png
+존 컴퍼니 2판,late,카테고리,44,47,49,3,3,4,johncompany/late-category.png
+카롤루스 마그누스,first,기본,44,46,49,4,5,5,cm/first-board.png
+카롤루스 마그누스,late,기본,44,46,49,3,3,3,cm/late-board.png
+칸반 EV,first,기본,44,46,49,4,10,10,kanban/first-board.png
+칸반 EV,late,기본,44,46,49,2,2,0,kanban/late-board.png
+컨테이너,first,기본,44,46,49,4,24,24,container/first-board.png
+컨테이너,late,기본,44,46,49,4,21,21,container/late-board.png
+테오티와칸,first,기본,44,47,49,4,4,9,teotihuacan/first-board.png
+테오티와칸,late,기본,44,47,49,4,4,9,teotihuacan/late-board.png
+헬라스,first,기본,44,46,49,4,13,13,hellas/first-board.png
+헬라스,late,기본,44,46,49,4,13,13,hellas/late-board.png
+화이트 캐슬,first,기본,44,47,49,4,49,49,whitecastle/first-board.png
+화이트 캐슬,late,기본,44,47,49,4,51,51,whitecastle/late-board.png

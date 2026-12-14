@@ -1,0 +1,4199 @@
+{
+  "andromedasedge": {
+    "errors": [],
+    "dialogs": [],
+    "first": {
+      "board": {
+        "texts": 100,
+        "small": [],
+        "svg": [],
+        "targets": 49,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "dock": {
+        "header": 44,
+        "gap": 47,
+        "card": 49,
+        "total": 2,
+        "shown": 2,
+        "legal": 42
+      },
+      "category": {
+        "texts": 6,
+        "small": [],
+        "svg": [],
+        "targets": 3,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "inner": {
+        "header": 44,
+        "gap": 45,
+        "card": 56,
+        "total": 2,
+        "shown": 2,
+        "legal": 42
+      },
+      "personal": {
+        "texts": 73,
+        "small": [],
+        "svg": [],
+        "targets": 30,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "zoom": {
+        "texts": 96,
+        "small": [],
+        "svg": [],
+        "targets": 32,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "target": {
+        "texts": 71,
+        "small": [],
+        "svg": [],
+        "targets": 34,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "choices": {
+        "texts": 7,
+        "small": [],
+        "svg": [],
+        "targets": 5,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "list": {
+        "open": true,
+        "top": 333,
+        "rows": 42,
+        "groups": 4
+      },
+      "preview": {
+        "texts": 11,
+        "small": [],
+        "svg": [],
+        "targets": 7,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "highlight": 1,
+      "dialogs": 0
+    },
+    "late": {
+      "board": {
+        "texts": 22,
+        "small": [],
+        "svg": [],
+        "targets": 1,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "dock": {
+        "header": 44,
+        "gap": 47,
+        "card": 49,
+        "total": 4,
+        "shown": 4,
+        "legal": 20
+      },
+      "actions": {
+        "texts": 120,
+        "small": [],
+        "svg": [],
+        "targets": 51,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "category": {
+        "texts": 4,
+        "small": [],
+        "svg": [],
+        "targets": 2,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "inner": {
+        "header": 44,
+        "gap": 45,
+        "card": 56,
+        "total": 1,
+        "shown": 1,
+        "legal": 20
+      },
+      "personal": {
+        "texts": 91,
+        "small": [],
+        "svg": [],
+        "targets": 30,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "zoom": {
+        "texts": 88,
+        "small": [],
+        "svg": [],
+        "targets": 34,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "target": {
+        "texts": 87,
+        "small": [],
+        "svg": [],
+        "targets": 32,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "choices": {
+        "texts": 9,
+        "small": [],
+        "svg": [],
+        "targets": 7,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "list": {
+        "open": true,
+        "top": 333,
+        "rows": 20,
+        "groups": 6
+      },
+      "preview": {
+        "texts": 11,
+        "small": [],
+        "svg": [],
+        "targets": 7,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "highlight": 1,
+      "dialogs": 0
+    }
+  },
+  "nippon": {
+    "errors": [],
+    "dialogs": [],
+    "first": {
+      "board": {
+        "texts": 100,
+        "small": [],
+        "svg": [],
+        "targets": 28,
+        "tiny": [],
+        "overlaps": [],
+        "edge": [
+          "공장 0 · 1/6명 · 영향 0점",
+          "3개 선택 · 혁신 부서 노동자 · ",
+          "3개 선택 · 금융 부서 노동자 · "
+        ]
+      },
+      "dock": {
+        "header": 44,
+        "gap": 47,
+        "card": 49,
+        "total": 4,
+        "shown": 4,
+        "legal": 14
+      },
+      "personal": {
+        "texts": 115,
+        "small": [],
+        "svg": [],
+        "targets": 5,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "target": {
+        "texts": 94,
+        "small": [],
+        "svg": [],
+        "targets": 14,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "choices": {
+        "texts": 8,
+        "small": [],
+        "svg": [],
+        "targets": 6,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "list": {
+        "open": true,
+        "top": 333,
+        "rows": 14,
+        "groups": 5
+      },
+      "preview": {
+        "texts": 11,
+        "small": [],
+        "svg": [],
+        "targets": 7,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "highlight": 0,
+      "dialogs": 0
+    },
+    "late": {
+      "board": {
+        "texts": 100,
+        "small": [],
+        "svg": [],
+        "targets": 28,
+        "tiny": [],
+        "overlaps": [],
+        "edge": [
+          "공장 3 · 3/6명 · 영향 0점",
+          "2개 선택 · 탐사 부서 노동자 · ",
+          "2개 선택 · 에너지 부서 노동자 ·"
+        ]
+      },
+      "dock": {
+        "header": 44,
+        "gap": 47,
+        "card": 49,
+        "total": 4,
+        "shown": 4,
+        "legal": 7
+      },
+      "personal": {
+        "texts": 115,
+        "small": [],
+        "svg": [],
+        "targets": 5,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "target": {
+        "texts": 93,
+        "small": [],
+        "svg": [],
+        "targets": 14,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "choices": {
+        "texts": 10,
+        "small": [],
+        "svg": [],
+        "targets": 5,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "list": {
+        "open": true,
+        "top": 333,
+        "rows": 7,
+        "groups": 0
+      },
+      "preview": {
+        "texts": 8,
+        "small": [],
+        "svg": [],
+        "targets": 4,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "highlight": 0,
+      "dialogs": 0
+    }
+  },
+  "stupormundi": {
+    "errors": [],
+    "dialogs": [],
+    "first": {
+      "board": {
+        "texts": 54,
+        "small": [],
+        "svg": [],
+        "targets": 24,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "dock": {
+        "header": 44,
+        "gap": 47,
+        "card": 49,
+        "total": 4,
+        "shown": 4,
+        "legal": 6
+      },
+      "personal": {
+        "texts": 30,
+        "small": [],
+        "svg": [],
+        "targets": 7,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "target": {
+        "texts": 51,
+        "small": [],
+        "svg": [],
+        "targets": 21,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "choices": {
+        "texts": 9,
+        "small": [],
+        "svg": [],
+        "targets": 7,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "list": {
+        "open": true,
+        "top": 333,
+        "rows": 6,
+        "groups": 0
+      },
+      "preview": {
+        "texts": 7,
+        "small": [],
+        "svg": [],
+        "targets": 4,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "highlight": 1,
+      "dialogs": 0
+    },
+    "late": {
+      "board": {
+        "texts": 53,
+        "small": [],
+        "svg": [],
+        "targets": 23,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "dock": {
+        "header": 44,
+        "gap": 47,
+        "card": 49,
+        "total": 3,
+        "shown": 3,
+        "legal": 3
+      },
+      "personal": {
+        "texts": 28,
+        "small": [],
+        "svg": [],
+        "targets": 7,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "target": {
+        "texts": 31,
+        "small": [],
+        "svg": [],
+        "targets": 7,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "choices": {
+        "texts": 6,
+        "small": [],
+        "svg": [],
+        "targets": 4,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "list": {
+        "open": true,
+        "top": 333,
+        "rows": 3,
+        "groups": 0
+      },
+      "preview": {
+        "texts": 7,
+        "small": [],
+        "svg": [],
+        "targets": 4,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "highlight": 1,
+      "dialogs": 0
+    }
+  },
+  "galacticcruise": {
+    "errors": [],
+    "dialogs": [],
+    "first": {
+      "board": {
+        "texts": 91,
+        "small": [],
+        "svg": [],
+        "targets": 47,
+        "tiny": [],
+        "overlaps": [],
+        "edge": [
+          "2개 선택 · 크루즈 여행 일정 편성",
+          "2개 선택 · 우주선 구획 건설 / "
+        ]
+      },
+      "dock": {
+        "header": 44,
+        "gap": 47,
+        "card": 49,
+        "total": 4,
+        "shown": 4,
+        "legal": 51
+      },
+      "personal": {
+        "texts": 70,
+        "small": [],
+        "svg": [],
+        "targets": 31,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "target": {
+        "texts": 89,
+        "small": [],
+        "svg": [],
+        "targets": 47,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "choices": {
+        "texts": 8,
+        "small": [],
+        "svg": [],
+        "targets": 7,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "list": {
+        "open": true,
+        "top": 333,
+        "rows": 51,
+        "groups": 7
+      },
+      "preview": {
+        "texts": 9,
+        "small": [],
+        "svg": [],
+        "targets": 5,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "highlight": 0,
+      "dialogs": 0
+    },
+    "late": {
+      "board": {
+        "texts": 95,
+        "small": [],
+        "svg": [],
+        "targets": 46,
+        "tiny": [],
+        "overlaps": [],
+        "edge": [
+          "1개 선택 · 저장고 보충 / 새로운"
+        ]
+      },
+      "dock": {
+        "header": 44,
+        "gap": 47,
+        "card": 49,
+        "total": 4,
+        "shown": 4,
+        "legal": 11
+      },
+      "personal": {
+        "texts": 74,
+        "small": [],
+        "svg": [],
+        "targets": 30,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "target": {
+        "texts": 3,
+        "small": [],
+        "svg": [],
+        "targets": 1,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "choices": {
+        "texts": 9,
+        "small": [],
+        "svg": [],
+        "targets": 5,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "list": {
+        "open": true,
+        "top": 333,
+        "rows": 11,
+        "groups": 0
+      },
+      "preview": {
+        "texts": 8,
+        "small": [],
+        "svg": [],
+        "targets": 4,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "highlight": 0,
+      "dialogs": 0
+    }
+  },
+  "redcathedral": {
+    "errors": [],
+    "dialogs": [],
+    "first": {
+      "board": {
+        "texts": 112,
+        "small": [],
+        "svg": [],
+        "targets": 33,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "dock": {
+        "header": 44,
+        "gap": 47,
+        "card": 49,
+        "total": 5,
+        "shown": 4,
+        "legal": 359
+      },
+      "personal": {
+        "texts": 97,
+        "small": [],
+        "svg": [],
+        "targets": 15,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "target": {
+        "texts": 118,
+        "small": [],
+        "svg": [],
+        "targets": 40,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "choices": {
+        "texts": 9,
+        "small": [],
+        "svg": [],
+        "targets": 7,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "list": {
+        "open": true,
+        "top": 333,
+        "rows": 359,
+        "groups": 14
+      },
+      "preview": {
+        "texts": 11,
+        "small": [],
+        "svg": [],
+        "targets": 8,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "highlight": 1,
+      "dialogs": 0
+    },
+    "late": {
+      "board": {
+        "texts": 114,
+        "small": [],
+        "svg": [],
+        "targets": 33,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "dock": {
+        "header": 44,
+        "gap": 47,
+        "card": 49,
+        "total": 5,
+        "shown": 4,
+        "legal": 392
+      },
+      "personal": {
+        "texts": 99,
+        "small": [],
+        "svg": [],
+        "targets": 15,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "target": {
+        "texts": 120,
+        "small": [],
+        "svg": [],
+        "targets": 40,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "choices": {
+        "texts": 9,
+        "small": [],
+        "svg": [],
+        "targets": 7,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "list": {
+        "open": true,
+        "top": 333,
+        "rows": 392,
+        "groups": 14
+      },
+      "preview": {
+        "texts": 11,
+        "small": [],
+        "svg": [],
+        "targets": 8,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "highlight": 1,
+      "dialogs": 0
+    }
+  },
+  "ostia": {
+    "errors": [],
+    "dialogs": [],
+    "first": {
+      "board": {
+        "texts": 63,
+        "small": [],
+        "svg": [],
+        "targets": 26,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "dock": {
+        "header": 44,
+        "gap": 47,
+        "card": 49,
+        "total": 6,
+        "shown": 4,
+        "legal": 6
+      },
+      "personal": {
+        "texts": 77,
+        "small": [],
+        "svg": [],
+        "targets": 10,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "target": {
+        "texts": 66,
+        "small": [],
+        "svg": [],
+        "targets": 21,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "choices": {
+        "texts": 9,
+        "small": [],
+        "svg": [],
+        "targets": 7,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "list": {
+        "open": true,
+        "top": 333,
+        "rows": 6,
+        "groups": 0
+      },
+      "preview": {
+        "texts": 7,
+        "small": [],
+        "svg": [],
+        "targets": 4,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "highlight": 1,
+      "dialogs": 0
+    },
+    "late": {
+      "board": {
+        "texts": 64,
+        "small": [],
+        "svg": [],
+        "targets": 24,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "dock": {
+        "header": 44,
+        "gap": 47,
+        "card": 49,
+        "total": 4,
+        "shown": 4,
+        "legal": 4
+      },
+      "personal": {
+        "texts": 78,
+        "small": [],
+        "svg": [],
+        "targets": 10,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "target": {
+        "texts": 85,
+        "small": [],
+        "svg": [],
+        "targets": 46,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "choices": {
+        "texts": 7,
+        "small": [],
+        "svg": [],
+        "targets": 5,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "list": {
+        "open": true,
+        "top": 333,
+        "rows": 4,
+        "groups": 0
+      },
+      "preview": {
+        "texts": 7,
+        "small": [],
+        "svg": [],
+        "targets": 4,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "highlight": 1,
+      "dialogs": 0
+    }
+  },
+  "gaia": {
+    "errors": [],
+    "dialogs": [],
+    "first": {
+      "board": {
+        "texts": 118,
+        "small": [],
+        "svg": [],
+        "targets": 31,
+        "tiny": [],
+        "overlaps": [],
+        "edge": [
+          "1 정보 큐브 · 6 가이아 구역으로",
+          "2 크레딧 · 7 광석 · 1 정보 "
+        ]
+      },
+      "dock": {
+        "header": 44,
+        "gap": 46,
+        "card": 49,
+        "total": 41,
+        "shown": 4,
+        "legal": 41
+      },
+      "personal": {
+        "texts": 84,
+        "small": [],
+        "svg": [],
+        "targets": 5,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "zoom": {
+        "texts": 62,
+        "small": [],
+        "svg": [],
+        "targets": 60,
+        "tiny": [],
+        "overlaps": [],
+        "edge": [
+          "1 정보 큐브 · 6 가이아 구역으로",
+          "2 크레딧 · 7 광석 · 1 정보 "
+        ]
+      },
+      "target": {
+        "texts": 62,
+        "small": [],
+        "svg": [],
+        "targets": 60,
+        "tiny": [],
+        "overlaps": [],
+        "edge": [
+          "1 정보 큐브 · 6 가이아 구역으로",
+          "2 크레딧 · 7 광석 · 1 정보 "
+        ]
+      },
+      "choices": {
+        "texts": 8,
+        "small": [],
+        "svg": [],
+        "targets": 7,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "list": {
+        "open": true,
+        "top": 333,
+        "rows": 41,
+        "groups": 6
+      },
+      "preview": {
+        "texts": 11,
+        "small": [],
+        "svg": [],
+        "targets": 6,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "highlight": 1,
+      "dialogs": 0
+    },
+    "late": {
+      "board": {
+        "texts": 118,
+        "small": [],
+        "svg": [],
+        "targets": 31,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "dock": {
+        "header": 44,
+        "gap": 46,
+        "card": 49,
+        "total": 30,
+        "shown": 4,
+        "legal": 30
+      },
+      "personal": {
+        "texts": 84,
+        "small": [],
+        "svg": [],
+        "targets": 5,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "zoom": {
+        "texts": 64,
+        "small": [],
+        "svg": [],
+        "targets": 60,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "target": {
+        "texts": 64,
+        "small": [],
+        "svg": [],
+        "targets": 60,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "choices": {
+        "texts": 8,
+        "small": [],
+        "svg": [],
+        "targets": 6,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "list": {
+        "open": true,
+        "top": 333,
+        "rows": 30,
+        "groups": 5
+      },
+      "preview": {
+        "texts": 9,
+        "small": [],
+        "svg": [],
+        "targets": 5,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "highlight": 2,
+      "dialogs": 0
+    }
+  },
+  "hellas": {
+    "errors": [],
+    "dialogs": [],
+    "first": {
+      "board": {
+        "texts": 53,
+        "small": [],
+        "svg": [],
+        "targets": 17,
+        "tiny": [],
+        "overlaps": [],
+        "edge": [
+          "공동 행동 여부와 배치 칸을 이어서 ",
+          "공동 행동 여부와 배치 칸을 이어서 "
+        ]
+      },
+      "dock": {
+        "header": 44,
+        "gap": 46,
+        "card": 49,
+        "total": 13,
+        "shown": 4,
+        "legal": 13
+      },
+      "personal": {
+        "texts": 31,
+        "small": [],
+        "svg": [],
+        "targets": 8,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "zoom": {
+        "texts": 48,
+        "small": [],
+        "svg": [],
+        "targets": 33,
+        "tiny": [],
+        "overlaps": [],
+        "edge": [
+          "공동 행동 여부와 배치 칸을 이어서 ",
+          "공동 행동 여부와 배치 칸을 이어서 "
+        ]
+      },
+      "target": {
+        "texts": 15,
+        "small": [],
+        "svg": [],
+        "targets": 14,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "choices": {
+        "texts": 9,
+        "small": [],
+        "svg": [],
+        "targets": 7,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "list": {
+        "open": true,
+        "top": 333,
+        "rows": 13,
+        "groups": 7
+      },
+      "preview": {
+        "texts": 12,
+        "small": [],
+        "svg": [],
+        "targets": 7,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "highlight": 0,
+      "dialogs": 0
+    },
+    "late": {
+      "board": {
+        "texts": 87,
+        "small": [],
+        "svg": [],
+        "targets": 17,
+        "tiny": [],
+        "overlaps": [],
+        "edge": [
+          "공동 행동 여부와 배치 칸을 이어서 ",
+          "공동 행동 여부와 배치 칸을 이어서 "
+        ]
+      },
+      "dock": {
+        "header": 44,
+        "gap": 46,
+        "card": 49,
+        "total": 13,
+        "shown": 4,
+        "legal": 13
+      },
+      "personal": {
+        "texts": 65,
+        "small": [],
+        "svg": [],
+        "targets": 8,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "zoom": {
+        "texts": 53,
+        "small": [],
+        "svg": [],
+        "targets": 33,
+        "tiny": [],
+        "overlaps": [],
+        "edge": [
+          "공동 행동 여부와 배치 칸을 이어서 ",
+          "공동 행동 여부와 배치 칸을 이어서 "
+        ]
+      },
+      "target": {
+        "texts": 18,
+        "small": [],
+        "svg": [],
+        "targets": 14,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "choices": {
+        "texts": 9,
+        "small": [],
+        "svg": [],
+        "targets": 7,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "list": {
+        "open": true,
+        "top": 333,
+        "rows": 13,
+        "groups": 7
+      },
+      "preview": {
+        "texts": 12,
+        "small": [],
+        "svg": [],
+        "targets": 7,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "highlight": 0,
+      "dialogs": 0
+    }
+  },
+  "barcelona": {
+    "errors": [],
+    "dialogs": [],
+    "first": {
+      "board": {
+        "texts": 88,
+        "small": [],
+        "svg": [],
+        "targets": 26,
+        "tiny": [],
+        "overlaps": [],
+        "edge": [
+          "위: 노동자층 · 자갈 타일 배치하기",
+          "위: 노동자층 · 좁은 도로 건설하기"
+        ]
+      },
+      "dock": {
+        "header": 44,
+        "gap": 47,
+        "card": 49,
+        "total": 51,
+        "shown": 4,
+        "legal": 50
+      },
+      "personal": {
+        "texts": 68,
+        "small": [],
+        "svg": [],
+        "targets": 5,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "zoom": {
+        "texts": 53,
+        "small": [],
+        "svg": [],
+        "targets": 43,
+        "tiny": [],
+        "overlaps": [],
+        "edge": [
+          "위: 노동자층 · 자갈 타일 배치하기",
+          "위: 노동자층 · 좁은 도로 건설하기"
+        ]
+      },
+      "target": {
+        "texts": 88,
+        "small": [],
+        "svg": [],
+        "targets": 24,
+        "tiny": [],
+        "overlaps": [],
+        "edge": [
+          "비용을 내고 교차로를 놓습니다. 인접"
+        ]
+      },
+      "choices": {
+        "texts": 8,
+        "small": [],
+        "svg": [],
+        "targets": 6,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "list": {
+        "open": true,
+        "top": 333,
+        "rows": 50,
+        "groups": 5
+      },
+      "preview": {
+        "texts": 12,
+        "small": [],
+        "svg": [],
+        "targets": 7,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "highlight": 1,
+      "dialogs": 0
+    },
+    "late": {
+      "board": {
+        "texts": 86,
+        "small": [],
+        "svg": [],
+        "targets": 26,
+        "tiny": [],
+        "overlaps": [],
+        "edge": [
+          "위: 상류층 · 자갈 타일 배치하기 ",
+          "위: 상류층 · 좁은 도로 건설하기 "
+        ]
+      },
+      "dock": {
+        "header": 44,
+        "gap": 47,
+        "card": 49,
+        "total": 49,
+        "shown": 4,
+        "legal": 48
+      },
+      "personal": {
+        "texts": 65,
+        "small": [],
+        "svg": [],
+        "targets": 5,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "zoom": {
+        "texts": 53,
+        "small": [],
+        "svg": [],
+        "targets": 43,
+        "tiny": [],
+        "overlaps": [],
+        "edge": [
+          "위: 상류층 · 자갈 타일 배치하기 ",
+          "위: 상류층 · 좁은 도로 건설하기 "
+        ]
+      },
+      "target": {
+        "texts": 83,
+        "small": [],
+        "svg": [],
+        "targets": 22,
+        "tiny": [],
+        "overlaps": [],
+        "edge": [
+          "내 교차로에 시민이 배치되어 1종류의"
+        ]
+      },
+      "choices": {
+        "texts": 8,
+        "small": [],
+        "svg": [],
+        "targets": 6,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "list": {
+        "open": true,
+        "top": 333,
+        "rows": 48,
+        "groups": 5
+      },
+      "preview": {
+        "texts": 12,
+        "small": [],
+        "svg": [],
+        "targets": 7,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "highlight": 1,
+      "dialogs": 0
+    }
+  },
+  "worldorder": {
+    "errors": [],
+    "dialogs": [],
+    "first": {
+      "board": {
+        "texts": 127,
+        "small": [],
+        "svg": [],
+        "targets": 34,
+        "tiny": [],
+        "overlaps": [],
+        "edge": [
+          "지역에 교섭. 유럽·중동 및 북아프리"
+        ]
+      },
+      "dock": {
+        "header": 44,
+        "gap": 47,
+        "card": 49,
+        "total": 9,
+        "shown": 4,
+        "legal": 9
+      },
+      "personal": {
+        "texts": 91,
+        "small": [],
+        "svg": [],
+        "targets": 8,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "target": {
+        "texts": 79,
+        "small": [],
+        "svg": [],
+        "targets": 8,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "choices": {
+        "texts": 10,
+        "small": [],
+        "svg": [],
+        "targets": 5,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "list": {
+        "open": true,
+        "top": 333,
+        "rows": 9,
+        "groups": 0
+      },
+      "preview": {
+        "texts": 8,
+        "small": [],
+        "svg": [],
+        "targets": 4,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "highlight": 0,
+      "dialogs": 0
+    },
+    "late": {
+      "board": {
+        "texts": 127,
+        "small": [],
+        "svg": [],
+        "targets": 30,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "dock": {
+        "header": 44,
+        "gap": 47,
+        "card": 49,
+        "total": 2,
+        "shown": 2,
+        "legal": 2
+      },
+      "personal": {
+        "texts": 97,
+        "small": [],
+        "svg": [],
+        "targets": 8,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "target": {
+        "texts": 80,
+        "small": [],
+        "svg": [],
+        "targets": 8,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "choices": {
+        "texts": 5,
+        "small": [],
+        "svg": [],
+        "targets": 3,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "list": {
+        "open": true,
+        "top": 333,
+        "rows": 2,
+        "groups": 0
+      },
+      "preview": {
+        "texts": 7,
+        "small": [],
+        "svg": [],
+        "targets": 4,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "highlight": 0,
+      "dialogs": 0
+    }
+  },
+  "northamericanrailways": {
+    "errors": [],
+    "dialogs": [],
+    "first": {
+      "board": {
+        "texts": 51,
+        "small": [],
+        "svg": [],
+        "targets": 17,
+        "tiny": [],
+        "overlaps": [],
+        "edge": [
+          "$1 이상 원하는 금액 전액이 회사 ",
+          "$1 이상 원하는 금액 전액이 회사 "
+        ]
+      },
+      "dock": {
+        "header": 44,
+        "gap": 47,
+        "card": 49,
+        "total": 4,
+        "shown": 4,
+        "legal": 4
+      },
+      "personal": {
+        "texts": 42,
+        "small": [],
+        "svg": [],
+        "targets": 16,
+        "tiny": [],
+        "overlaps": [],
+        "edge": [
+          "$1 이상 원하는 금액 전액이 회사 ",
+          "$1 이상 원하는 금액 전액이 회사 "
+        ]
+      },
+      "target": {
+        "texts": 42,
+        "small": [],
+        "svg": [],
+        "targets": 11,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "choices": {
+        "texts": 10,
+        "small": [],
+        "svg": [],
+        "targets": 5,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "list": {
+        "open": true,
+        "top": 333,
+        "rows": 4,
+        "groups": 0
+      },
+      "preview": {
+        "texts": 8,
+        "small": [],
+        "svg": [],
+        "targets": 4,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "highlight": 1,
+      "dialogs": 0
+    },
+    "late": {
+      "board": {
+        "texts": 59,
+        "small": [],
+        "svg": [],
+        "targets": 17,
+        "tiny": [],
+        "overlaps": [],
+        "edge": [
+          "사람 1 사장에게 가격 제안 · 거절",
+          "$1 이상 원하는 금액 전액이 회사 ",
+          "사람 1 사장에게 가격 제안 · 거절",
+          "사람 4 사장에게 가격 제안 · 거절"
+        ]
+      },
+      "dock": {
+        "header": 44,
+        "gap": 47,
+        "card": 49,
+        "total": 4,
+        "shown": 4,
+        "legal": 4
+      },
+      "personal": {
+        "texts": 54,
+        "small": [],
+        "svg": [],
+        "targets": 16,
+        "tiny": [],
+        "overlaps": [],
+        "edge": [
+          "사람 1 사장에게 가격 제안 · 거절",
+          "$1 이상 원하는 금액 전액이 회사 ",
+          "사람 1 사장에게 가격 제안 · 거절",
+          "사람 4 사장에게 가격 제안 · 거절"
+        ]
+      },
+      "target": {
+        "texts": 41,
+        "small": [],
+        "svg": [],
+        "targets": 10,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "choices": {
+        "texts": 9,
+        "small": [],
+        "svg": [],
+        "targets": 4,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "list": {
+        "open": true,
+        "top": 333,
+        "rows": 4,
+        "groups": 0
+      },
+      "preview": {
+        "texts": 8,
+        "small": [],
+        "svg": [],
+        "targets": 4,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "highlight": 1,
+      "dialogs": 0
+    }
+  },
+  "whitecastle": {
+    "errors": [],
+    "dialogs": [],
+    "first": {
+      "board": {
+        "texts": 99,
+        "small": [],
+        "svg": [],
+        "targets": 52,
+        "tiny": [],
+        "overlaps": [],
+        "edge": [
+          "플레이어 1 · 시작 조합 2 · 시",
+          "등불 쪽 · 동전 차이 없음 · 내 "
+        ]
+      },
+      "dock": {
+        "header": 44,
+        "gap": 47,
+        "card": 49,
+        "total": 49,
+        "shown": 4,
+        "legal": 49
+      },
+      "personal": {
+        "texts": 82,
+        "small": [],
+        "svg": [],
+        "targets": 35,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "target": {
+        "texts": 54,
+        "small": [],
+        "svg": [],
+        "targets": 27,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "choices": {
+        "texts": 9,
+        "small": [],
+        "svg": [],
+        "targets": 7,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "list": {
+        "open": true,
+        "top": 333,
+        "rows": 49,
+        "groups": 7
+      },
+      "preview": {
+        "texts": 11,
+        "small": [],
+        "svg": [],
+        "targets": 7,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "highlight": 2,
+      "dialogs": 0
+    },
+    "late": {
+      "board": {
+        "texts": 100,
+        "small": [],
+        "svg": [],
+        "targets": 52,
+        "tiny": [],
+        "overlaps": [],
+        "edge": [
+          "플레이어 1 · 3라운드 시작 · 주"
+        ]
+      },
+      "dock": {
+        "header": 44,
+        "gap": 47,
+        "card": 49,
+        "total": 51,
+        "shown": 4,
+        "legal": 51
+      },
+      "personal": {
+        "texts": 93,
+        "small": [],
+        "svg": [],
+        "targets": 36,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "target": {
+        "texts": 55,
+        "small": [],
+        "svg": [],
+        "targets": 27,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "choices": {
+        "texts": 9,
+        "small": [],
+        "svg": [],
+        "targets": 7,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "list": {
+        "open": true,
+        "top": 333,
+        "rows": 51,
+        "groups": 7
+      },
+      "preview": {
+        "texts": 11,
+        "small": [],
+        "svg": [],
+        "targets": 7,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "highlight": 2,
+      "dialogs": 0
+    }
+  },
+  "teotihuacan": {
+    "errors": [],
+    "dialogs": [],
+    "first": {
+      "board": {
+        "texts": 69,
+        "small": [],
+        "svg": [],
+        "targets": 28,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "dock": {
+        "header": 44,
+        "gap": 47,
+        "card": 49,
+        "total": 4,
+        "shown": 4,
+        "legal": 9
+      },
+      "personal": {
+        "texts": 50,
+        "small": [],
+        "svg": [],
+        "targets": 12,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "target": {
+        "texts": 69,
+        "small": [],
+        "svg": [],
+        "targets": 29,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "choices": {
+        "texts": 9,
+        "small": [],
+        "svg": [],
+        "targets": 7,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "list": {
+        "open": true,
+        "top": 333,
+        "rows": 9,
+        "groups": 0
+      },
+      "preview": {
+        "texts": 9,
+        "small": [],
+        "svg": [],
+        "targets": 6,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "highlight": 1,
+      "dialogs": 0
+    },
+    "late": {
+      "board": {
+        "texts": 69,
+        "small": [],
+        "svg": [],
+        "targets": 28,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "dock": {
+        "header": 44,
+        "gap": 47,
+        "card": 49,
+        "total": 4,
+        "shown": 4,
+        "legal": 9
+      },
+      "personal": {
+        "texts": 50,
+        "small": [],
+        "svg": [],
+        "targets": 12,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "target": {
+        "texts": 69,
+        "small": [],
+        "svg": [],
+        "targets": 29,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "choices": {
+        "texts": 9,
+        "small": [],
+        "svg": [],
+        "targets": 7,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "list": {
+        "open": true,
+        "top": 333,
+        "rows": 9,
+        "groups": 0
+      },
+      "preview": {
+        "texts": 9,
+        "small": [],
+        "svg": [],
+        "targets": 6,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "highlight": 1,
+      "dialogs": 0
+    }
+  },
+  "container": {
+    "errors": [],
+    "dialogs": [],
+    "first": {
+      "board": {
+        "texts": 42,
+        "small": [],
+        "svg": [],
+        "targets": 18,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "dock": {
+        "header": 44,
+        "gap": 46,
+        "card": 49,
+        "total": 24,
+        "shown": 4,
+        "legal": 24
+      },
+      "personal": {
+        "texts": 43,
+        "small": [],
+        "svg": [],
+        "targets": 13,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "zoom": {
+        "texts": 36,
+        "small": [],
+        "svg": [],
+        "targets": 23,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "target": {
+        "texts": 34,
+        "small": [],
+        "svg": [],
+        "targets": 17,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "choices": {
+        "texts": 9,
+        "small": [],
+        "svg": [],
+        "targets": 7,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "list": {
+        "open": true,
+        "top": 333,
+        "rows": 24,
+        "groups": 9
+      },
+      "preview": {
+        "texts": 8,
+        "small": [],
+        "svg": [],
+        "targets": 5,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "highlight": 1,
+      "dialogs": 0
+    },
+    "late": {
+      "board": {
+        "texts": 42,
+        "small": [],
+        "svg": [],
+        "targets": 18,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "dock": {
+        "header": 44,
+        "gap": 46,
+        "card": 49,
+        "total": 21,
+        "shown": 4,
+        "legal": 21
+      },
+      "personal": {
+        "texts": 43,
+        "small": [],
+        "svg": [],
+        "targets": 13,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "zoom": {
+        "texts": 35,
+        "small": [],
+        "svg": [],
+        "targets": 23,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "target": {
+        "texts": 35,
+        "small": [],
+        "svg": [],
+        "targets": 17,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "choices": {
+        "texts": 9,
+        "small": [],
+        "svg": [],
+        "targets": 7,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "list": {
+        "open": true,
+        "top": 333,
+        "rows": 21,
+        "groups": 9
+      },
+      "preview": {
+        "texts": 8,
+        "small": [],
+        "svg": [],
+        "targets": 5,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "highlight": 1,
+      "dialogs": 0
+    }
+  },
+  "cm": {
+    "errors": [],
+    "dialogs": [],
+    "first": {
+      "board": {
+        "texts": 80,
+        "small": [],
+        "svg": [],
+        "targets": 16,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "dock": {
+        "header": 44,
+        "gap": 46,
+        "card": 49,
+        "total": 5,
+        "shown": 4,
+        "legal": 5
+      },
+      "personal": {
+        "texts": 84,
+        "small": [],
+        "svg": [],
+        "targets": 6,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "zoom": {
+        "texts": 43,
+        "small": [],
+        "svg": [],
+        "targets": 21,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "target": {
+        "texts": 40,
+        "small": [],
+        "svg": [],
+        "targets": 8,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "choices": {
+        "texts": 8,
+        "small": [],
+        "svg": [],
+        "targets": 6,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "list": {
+        "open": true,
+        "top": 333,
+        "rows": 5,
+        "groups": 0
+      },
+      "preview": {
+        "texts": 7,
+        "small": [],
+        "svg": [],
+        "targets": 4,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "highlight": 0,
+      "dialogs": 0
+    },
+    "late": {
+      "board": {
+        "texts": 75,
+        "small": [],
+        "svg": [],
+        "targets": 14,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "dock": {
+        "header": 44,
+        "gap": 46,
+        "card": 49,
+        "total": 3,
+        "shown": 3,
+        "legal": 3
+      },
+      "personal": {
+        "texts": 80,
+        "small": [],
+        "svg": [],
+        "targets": 6,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "zoom": {
+        "texts": 41,
+        "small": [],
+        "svg": [],
+        "targets": 19,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "target": {
+        "texts": 41,
+        "small": [],
+        "svg": [],
+        "targets": 7,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "choices": {
+        "texts": 6,
+        "small": [],
+        "svg": [],
+        "targets": 4,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "list": {
+        "open": true,
+        "top": 333,
+        "rows": 3,
+        "groups": 0
+      },
+      "preview": {
+        "texts": 7,
+        "small": [],
+        "svg": [],
+        "targets": 4,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "highlight": 0,
+      "dialogs": 0
+    }
+  },
+  "tkid": {
+    "errors": [],
+    "dialogs": [],
+    "first": {
+      "board": {
+        "texts": 50,
+        "small": [],
+        "svg": [],
+        "targets": 13,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "dock": {
+        "header": 44,
+        "gap": 46,
+        "card": 49,
+        "total": 2,
+        "shown": 2,
+        "legal": 9
+      },
+      "personal": {
+        "texts": 33,
+        "small": [],
+        "svg": [],
+        "targets": 6,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "zoom": {
+        "texts": 27,
+        "small": [],
+        "svg": [],
+        "targets": 22,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "target": {
+        "texts": 14,
+        "small": [],
+        "svg": [],
+        "targets": 7,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "choices": {
+        "texts": 9,
+        "small": [],
+        "svg": [],
+        "targets": 5,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "list": {
+        "open": true,
+        "top": 333,
+        "rows": 9,
+        "groups": 0
+      },
+      "preview": {
+        "texts": 8,
+        "small": [],
+        "svg": [],
+        "targets": 4,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "highlight": 0,
+      "dialogs": 0
+    },
+    "late": {
+      "board": {
+        "texts": 44,
+        "small": [],
+        "svg": [],
+        "targets": 13,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "dock": {
+        "header": 44,
+        "gap": 46,
+        "card": 49,
+        "total": 2,
+        "shown": 2,
+        "legal": 4
+      },
+      "personal": {
+        "texts": 31,
+        "small": [],
+        "svg": [],
+        "targets": 6,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "zoom": {
+        "texts": 25,
+        "small": [],
+        "svg": [],
+        "targets": 19,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "target": {
+        "texts": 14,
+        "small": [],
+        "svg": [],
+        "targets": 7,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "choices": {
+        "texts": 9,
+        "small": [],
+        "svg": [],
+        "targets": 5,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "list": {
+        "open": true,
+        "top": 333,
+        "rows": 4,
+        "groups": 0
+      },
+      "preview": {
+        "texts": 8,
+        "small": [],
+        "svg": [],
+        "targets": 4,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "highlight": 0,
+      "dialogs": 0
+    }
+  },
+  "sweetlands": {
+    "errors": [],
+    "dialogs": [],
+    "first": {
+      "board": {
+        "texts": 65,
+        "small": [],
+        "svg": [],
+        "targets": 27,
+        "tiny": [],
+        "overlaps": [],
+        "edge": [
+          "엘린 마카롱 · 도시 0 · 산업 0"
+        ]
+      },
+      "dock": {
+        "header": 44,
+        "gap": 47,
+        "card": 49,
+        "total": 4,
+        "shown": 4,
+        "legal": 32
+      },
+      "personal": {
+        "texts": 104,
+        "small": [],
+        "svg": [],
+        "targets": 34,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "zoom": {
+        "texts": 68,
+        "small": [],
+        "svg": [],
+        "targets": 56,
+        "tiny": [],
+        "overlaps": [],
+        "edge": [
+          "엘린 마카롱 · 도시 0 · 산업 0"
+        ]
+      },
+      "target": {
+        "texts": 33,
+        "small": [],
+        "svg": [],
+        "targets": 30,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "choices": {
+        "texts": 9,
+        "small": [],
+        "svg": [],
+        "targets": 7,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "list": {
+        "open": true,
+        "top": 333,
+        "rows": 32,
+        "groups": 24
+      },
+      "preview": {
+        "texts": 9,
+        "small": [],
+        "svg": [],
+        "targets": 5,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "highlight": 1,
+      "dialogs": 0
+    },
+    "late": {
+      "board": {
+        "texts": 63,
+        "small": [],
+        "svg": [],
+        "targets": 25,
+        "tiny": [],
+        "overlaps": [],
+        "edge": [
+          "엘린 마카롱 · 도시 0 · 산업 1"
+        ]
+      },
+      "dock": {
+        "header": 44,
+        "gap": 47,
+        "card": 49,
+        "total": 2,
+        "shown": 2,
+        "legal": 7
+      },
+      "personal": {
+        "texts": 106,
+        "small": [],
+        "svg": [],
+        "targets": 34,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "zoom": {
+        "texts": 60,
+        "small": [],
+        "svg": [],
+        "targets": 49,
+        "tiny": [],
+        "overlaps": [],
+        "edge": [
+          "엘린 마카롱 · 도시 0 · 산업 1"
+        ]
+      },
+      "target": {
+        "texts": 25,
+        "small": [],
+        "svg": [],
+        "targets": 27,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "choices": {
+        "texts": 11,
+        "small": [],
+        "svg": [],
+        "targets": 5,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "list": {
+        "open": true,
+        "top": 333,
+        "rows": 7,
+        "groups": 0
+      },
+      "preview": {
+        "texts": 8,
+        "small": [],
+        "svg": [],
+        "targets": 4,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "highlight": 1,
+      "dialogs": 0
+    }
+  },
+  "greenwood": {
+    "errors": [],
+    "dialogs": [],
+    "first": {
+      "board": {
+        "texts": 53,
+        "small": [],
+        "svg": [],
+        "targets": 20,
+        "tiny": [],
+        "overlaps": [],
+        "edge": [
+          "이번 라운드에는 이 황혼 행동을 할 ",
+          "이번 라운드에는 이 황혼 행동을 할 ",
+          "이번 라운드에는 이 황혼 행동을 할 ",
+          "이번 라운드에는 이 황혼 행동을 할 "
+        ]
+      },
+      "dock": {
+        "header": 44,
+        "gap": 46,
+        "card": 49,
+        "total": 4,
+        "shown": 4,
+        "legal": 4
+      },
+      "personal": {
+        "texts": 54,
+        "small": [],
+        "svg": [],
+        "targets": 19,
+        "tiny": [],
+        "overlaps": [],
+        "edge": [
+          "이번 라운드에는 이 황혼 행동을 할 ",
+          "이번 라운드에는 이 황혼 행동을 할 ",
+          "이번 라운드에는 이 황혼 행동을 할 ",
+          "이번 라운드에는 이 황혼 행동을 할 "
+        ]
+      },
+      "target": {
+        "texts": 6,
+        "small": [],
+        "svg": [],
+        "targets": 4,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "choices": {
+        "texts": 7,
+        "small": [],
+        "svg": [],
+        "targets": 5,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "list": {
+        "open": true,
+        "top": 333,
+        "rows": 4,
+        "groups": 0
+      },
+      "preview": {
+        "texts": 7,
+        "small": [],
+        "svg": [],
+        "targets": 4,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "highlight": 0,
+      "dialogs": 0
+    },
+    "late": {
+      "board": {
+        "texts": 54,
+        "small": [],
+        "svg": [],
+        "targets": 22,
+        "tiny": [],
+        "overlaps": [],
+        "edge": [
+          "카드 능력: 현재 방어 중인 위협 1",
+          "카드 능력: 환영 간파 1개를 버리면",
+          "카드 능력: 1회 연구. 이 연구로 "
+        ]
+      },
+      "dock": {
+        "header": 44,
+        "gap": 46,
+        "card": 49,
+        "total": 9,
+        "shown": 4,
+        "legal": 10
+      },
+      "personal": {
+        "texts": 57,
+        "small": [],
+        "svg": [],
+        "targets": 21,
+        "tiny": [],
+        "overlaps": [],
+        "edge": [
+          "카드 능력: 현재 방어 중인 위협 1",
+          "카드 능력: 환영 간파 1개를 버리면",
+          "카드 능력: 1회 연구. 이 연구로 "
+        ]
+      },
+      "target": {
+        "texts": 6,
+        "small": [],
+        "svg": [],
+        "targets": 4,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "choices": {
+        "texts": 8,
+        "small": [],
+        "svg": [],
+        "targets": 7,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "list": {
+        "open": true,
+        "top": 333,
+        "rows": 10,
+        "groups": 0
+      },
+      "preview": {
+        "texts": 7,
+        "small": [],
+        "svg": [],
+        "targets": 4,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "highlight": 0,
+      "dialogs": 0
+    }
+  },
+  "johncompany": {
+    "errors": [],
+    "dialogs": [],
+    "first": {
+      "board": {
+        "texts": 69,
+        "small": [],
+        "svg": [],
+        "targets": 17,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "dock": {
+        "header": 44,
+        "gap": 47,
+        "card": 49,
+        "total": 2,
+        "shown": 2,
+        "legal": 12
+      },
+      "category": {
+        "texts": 74,
+        "small": [],
+        "svg": [],
+        "targets": 20,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "inner": {
+        "header": 44,
+        "gap": 47,
+        "card": 49,
+        "total": 4,
+        "shown": 4,
+        "legal": 12
+      },
+      "personal": {
+        "texts": 55,
+        "small": [],
+        "svg": [],
+        "targets": 15,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "zoom": {
+        "texts": 33,
+        "small": [],
+        "svg": [],
+        "targets": 27,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "target": {
+        "texts": 16,
+        "small": [],
+        "svg": [],
+        "targets": 9,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "choices": {
+        "texts": 10,
+        "small": [],
+        "svg": [],
+        "targets": 5,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "list": {
+        "open": true,
+        "top": 333,
+        "rows": 12,
+        "groups": 0
+      },
+      "preview": {
+        "texts": 8,
+        "small": [],
+        "svg": [],
+        "targets": 4,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "highlight": 0,
+      "dialogs": 0
+    },
+    "late": {
+      "board": {
+        "texts": 69,
+        "small": [],
+        "svg": [],
+        "targets": 17,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "dock": {
+        "header": 44,
+        "gap": 47,
+        "card": 49,
+        "total": 2,
+        "shown": 2,
+        "legal": 4
+      },
+      "category": {
+        "texts": 72,
+        "small": [],
+        "svg": [],
+        "targets": 19,
+        "tiny": [],
+        "overlaps": [],
+        "edge": [
+          "£0 · 유지 £0 · 창문 0 · "
+        ]
+      },
+      "inner": {
+        "header": 44,
+        "gap": 47,
+        "card": 49,
+        "total": 3,
+        "shown": 3,
+        "legal": 4
+      },
+      "personal": {
+        "texts": 55,
+        "small": [],
+        "svg": [],
+        "targets": 15,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "zoom": {
+        "texts": 33,
+        "small": [],
+        "svg": [],
+        "targets": 27,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "target": {
+        "texts": 16,
+        "small": [],
+        "svg": [],
+        "targets": 9,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "choices": {
+        "texts": 10,
+        "small": [],
+        "svg": [],
+        "targets": 5,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "list": {
+        "open": true,
+        "top": 333,
+        "rows": 4,
+        "groups": 0
+      },
+      "preview": {
+        "texts": 10,
+        "small": [],
+        "svg": [],
+        "targets": 5,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "highlight": 0,
+      "dialogs": 0
+    }
+  },
+  "kanban": {
+    "errors": [],
+    "dialogs": [],
+    "first": {
+      "board": {
+        "texts": 52,
+        "small": [],
+        "svg": [],
+        "targets": 28,
+        "tiny": [],
+        "overlaps": [],
+        "edge": [
+          "플레이어 1 · 디자인 개량 · 다음",
+          "자동차를 차고로 가져오거나 디자인을 ",
+          "부품을 투입해 자동차를 컨베이어와 테"
+        ]
+      },
+      "dock": {
+        "header": 44,
+        "gap": 46,
+        "card": 49,
+        "total": 10,
+        "shown": 4,
+        "legal": 10
+      },
+      "personal": {
+        "texts": 75,
+        "small": [],
+        "svg": [],
+        "targets": 9,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "target": {
+        "texts": 39,
+        "small": [],
+        "svg": [],
+        "targets": 10,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "choices": {
+        "texts": 10,
+        "small": [],
+        "svg": [],
+        "targets": 5,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "list": {
+        "open": true,
+        "top": 333,
+        "rows": 10,
+        "groups": 0
+      },
+      "preview": {
+        "texts": 10,
+        "small": [],
+        "svg": [],
+        "targets": 5,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "highlight": 2,
+      "dialogs": 0
+    },
+    "late": {
+      "board": {
+        "texts": 64,
+        "small": [],
+        "svg": [],
+        "targets": 22,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "dock": {
+        "header": 44,
+        "gap": 46,
+        "card": 49,
+        "total": 2,
+        "shown": 2,
+        "legal": 0
+      },
+      "personal": {
+        "texts": 75,
+        "small": [],
+        "svg": [],
+        "targets": 9,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "target": {
+        "texts": 37,
+        "small": [],
+        "svg": [],
+        "targets": 8,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "choices": {
+        "texts": 4,
+        "small": [],
+        "svg": [],
+        "targets": 1,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "list": {
+        "open": true,
+        "top": 333,
+        "rows": 0,
+        "groups": 0
+      },
+      "dialogs": 0
+    }
+  },
+  "marcopolo": {
+    "errors": [],
+    "dialogs": [],
+    "first": {
+      "board": {
+        "texts": 36,
+        "small": [],
+        "svg": [],
+        "targets": 23,
+        "tiny": [],
+        "overlaps": [],
+        "edge": [
+          "주사위 → 동전 3개 · 주사위 → "
+        ]
+      },
+      "dock": {
+        "header": 44,
+        "gap": 47,
+        "card": 49,
+        "total": 2,
+        "shown": 2,
+        "legal": 13
+      },
+      "personal": {
+        "texts": 45,
+        "small": [],
+        "svg": [],
+        "targets": 20,
+        "tiny": [],
+        "overlaps": [],
+        "edge": [
+          "주사위 → 동전 3개 · 주사위 → "
+        ]
+      },
+      "target": {
+        "texts": 38,
+        "small": [],
+        "svg": [],
+        "targets": 23,
+        "tiny": [],
+        "overlaps": [],
+        "edge": [
+          "주사위 → 동전 3개 · 주사위 → "
+        ]
+      },
+      "choices": {
+        "texts": 9,
+        "small": [],
+        "svg": [],
+        "targets": 7,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "list": {
+        "open": true,
+        "top": 333,
+        "rows": 13,
+        "groups": 6
+      },
+      "preview": {
+        "texts": 9,
+        "small": [],
+        "svg": [],
+        "targets": 5,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "highlight": 0,
+      "dialogs": 0
+    },
+    "late": {
+      "board": {
+        "texts": 34,
+        "small": [],
+        "svg": [],
+        "targets": 23,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "dock": {
+        "header": 44,
+        "gap": 47,
+        "card": 49,
+        "total": 2,
+        "shown": 2,
+        "legal": 2
+      },
+      "personal": {
+        "texts": 49,
+        "small": [],
+        "svg": [],
+        "targets": 21,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "target": {
+        "texts": 36,
+        "small": [],
+        "svg": [],
+        "targets": 23,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "choices": {
+        "texts": 7,
+        "small": [],
+        "svg": [],
+        "targets": 3,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "list": {
+        "open": true,
+        "top": 333,
+        "rows": 2,
+        "groups": 0
+      },
+      "preview": {
+        "texts": 8,
+        "small": [],
+        "svg": [],
+        "targets": 4,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "highlight": 0,
+      "dialogs": 0
+    }
+  },
+  "barrage": {
+    "errors": [],
+    "dialogs": [],
+    "first": {
+      "board": {
+        "texts": 44,
+        "small": [],
+        "svg": [],
+        "targets": 39,
+        "tiny": [],
+        "overlaps": [],
+        "edge": [
+          "엔지니어 1명 · 0 크레딧 · 물방",
+          "엔지니어 1명 · 0 크레딧 · 수의",
+          "엔지니어 1명 · 굴착기 2대 · 기"
+        ]
+      },
+      "dock": {
+        "header": 44,
+        "gap": 47,
+        "card": 49,
+        "total": 8,
+        "shown": 4,
+        "legal": 91
+      },
+      "personal": {
+        "texts": 48,
+        "small": [],
+        "svg": [],
+        "targets": 42,
+        "tiny": [],
+        "overlaps": [],
+        "edge": [
+          "엔지니어 1명 · 0 크레딧 · 물방",
+          "엔지니어 1명 · 0 크레딧 · 수의",
+          "엔지니어 1명 · 굴착기 2대 · 기"
+        ]
+      },
+      "target": {
+        "texts": 33,
+        "small": [],
+        "svg": [],
+        "targets": 29,
+        "tiny": [],
+        "overlaps": [],
+        "edge": [
+          "엔지니어 1명 · 0 크레딧 · 물방",
+          "엔지니어 1명 · 0 크레딧 · 수의",
+          "엔지니어 1명 · 굴착기 2대 · 기"
+        ]
+      },
+      "choices": {
+        "texts": 9,
+        "small": [],
+        "svg": [],
+        "targets": 7,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "list": {
+        "open": true,
+        "top": 333,
+        "rows": 91,
+        "groups": 6
+      },
+      "preview": {
+        "texts": 12,
+        "small": [],
+        "svg": [],
+        "targets": 7,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "highlight": 1,
+      "dialogs": 0
+    },
+    "late": {
+      "board": {
+        "texts": 40,
+        "small": [],
+        "svg": [],
+        "targets": 35,
+        "tiny": [],
+        "overlaps": [],
+        "edge": [
+          "즉시 개인 공급처로 받습니다. 회전판"
+        ]
+      },
+      "dock": {
+        "header": 44,
+        "gap": 47,
+        "card": 49,
+        "total": 2,
+        "shown": 2,
+        "legal": 2
+      },
+      "personal": {
+        "texts": 69,
+        "small": [],
+        "svg": [],
+        "targets": 42,
+        "tiny": [],
+        "overlaps": [],
+        "edge": [
+          "즉시 개인 공급처로 받습니다. 회전판"
+        ]
+      },
+      "target": {
+        "texts": 29,
+        "small": [],
+        "svg": [],
+        "targets": 25,
+        "tiny": [],
+        "overlaps": [],
+        "edge": [
+          "즉시 개인 공급처로 받습니다. 회전판"
+        ]
+      },
+      "choices": {
+        "texts": 7,
+        "small": [],
+        "svg": [],
+        "targets": 3,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "list": {
+        "open": true,
+        "top": 333,
+        "rows": 2,
+        "groups": 0
+      },
+      "preview": {
+        "texts": 8,
+        "small": [],
+        "svg": [],
+        "targets": 4,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "highlight": 0,
+      "dialogs": 0
+    }
+  },
+  "manila": {
+    "errors": [],
+    "dialogs": [],
+    "first": {
+      "board": {
+        "texts": 54,
+        "small": [],
+        "svg": [],
+        "targets": 12,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "dock": {
+        "header": 44,
+        "gap": 46,
+        "card": 49,
+        "total": 3,
+        "shown": 3,
+        "legal": 2
+      },
+      "personal": {
+        "texts": 42,
+        "small": [],
+        "svg": [],
+        "targets": 11,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "zoom": {
+        "texts": 42,
+        "small": [],
+        "svg": [],
+        "targets": 14,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "target": {
+        "texts": 23,
+        "small": [],
+        "svg": [],
+        "targets": 10,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "choices": {
+        "texts": 7,
+        "small": [],
+        "svg": [],
+        "targets": 3,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "list": {
+        "open": true,
+        "top": 333,
+        "rows": 2,
+        "groups": 0
+      },
+      "preview": {
+        "texts": 8,
+        "small": [],
+        "svg": [],
+        "targets": 4,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "highlight": 0,
+      "dialogs": 0
+    },
+    "late": {
+      "board": {
+        "texts": 69,
+        "small": [],
+        "svg": [],
+        "targets": 15,
+        "tiny": [],
+        "overlaps": [],
+        "edge": [
+          "이번 항해에는 더 배치하지 않습니다."
+        ]
+      },
+      "dock": {
+        "header": 44,
+        "gap": 46,
+        "card": 49,
+        "total": 12,
+        "shown": 4,
+        "legal": 11
+      },
+      "personal": {
+        "texts": 47,
+        "small": [],
+        "svg": [],
+        "targets": 11,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "zoom": {
+        "texts": 53,
+        "small": [],
+        "svg": [],
+        "targets": 19,
+        "tiny": [],
+        "overlaps": [],
+        "edge": [
+          "이번 항해에는 더 배치하지 않습니다."
+        ]
+      },
+      "target": {
+        "texts": 5,
+        "small": [],
+        "svg": [],
+        "targets": 1,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "choices": {
+        "texts": 11,
+        "small": [],
+        "svg": [],
+        "targets": 5,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "list": {
+        "open": true,
+        "top": 333,
+        "rows": 11,
+        "groups": 0
+      },
+      "preview": {
+        "texts": 8,
+        "small": [],
+        "svg": [],
+        "targets": 4,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "highlight": 0,
+      "dialogs": 0
+    }
+  },
+  "undaunted": {
+    "errors": [],
+    "dialogs": [],
+    "first": {
+      "board": {
+        "texts": 37,
+        "small": [],
+        "svg": [],
+        "targets": 19,
+        "tiny": [],
+        "overlaps": [],
+        "edge": [
+          "주도권 5 · 이 카드는 버린 카드로",
+          "주도권 5 · 이 카드는 버린 카드로"
+        ]
+      },
+      "dock": {
+        "header": 44,
+        "gap": 47,
+        "card": 49,
+        "total": 4,
+        "shown": 4,
+        "legal": 4
+      },
+      "personal": {
+        "texts": 39,
+        "small": [],
+        "svg": [],
+        "targets": 18,
+        "tiny": [],
+        "overlaps": [],
+        "edge": [
+          "주도권 5 · 이 카드는 버린 카드로",
+          "주도권 5 · 이 카드는 버린 카드로"
+        ]
+      },
+      "zoom": {
+        "texts": 42,
+        "small": [],
+        "svg": [],
+        "targets": 20,
+        "tiny": [],
+        "overlaps": [],
+        "edge": [
+          "주도권 5 · 이 카드는 버린 카드로",
+          "주도권 5 · 이 카드는 버린 카드로"
+        ]
+      },
+      "target": {
+        "texts": 15,
+        "small": [],
+        "svg": [],
+        "targets": 4,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "choices": {
+        "texts": 7,
+        "small": [],
+        "svg": [],
+        "targets": 5,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "list": {
+        "open": true,
+        "top": 333,
+        "rows": 4,
+        "groups": 0
+      },
+      "preview": {
+        "texts": 7,
+        "small": [],
+        "svg": [],
+        "targets": 4,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "highlight": 0,
+      "dialogs": 0
+    },
+    "late": {
+      "board": {
+        "texts": 37,
+        "small": [],
+        "svg": [],
+        "targets": 19,
+        "tiny": [],
+        "overlaps": [],
+        "edge": [
+          "주도권 6 · 이 카드는 버린 카드로",
+          "주도권 7 · 이 카드는 버린 카드로"
+        ]
+      },
+      "dock": {
+        "header": 44,
+        "gap": 47,
+        "card": 49,
+        "total": 4,
+        "shown": 4,
+        "legal": 4
+      },
+      "personal": {
+        "texts": 41,
+        "small": [],
+        "svg": [],
+        "targets": 17,
+        "tiny": [],
+        "overlaps": [],
+        "edge": [
+          "주도권 6 · 이 카드는 버린 카드로",
+          "주도권 7 · 이 카드는 버린 카드로"
+        ]
+      },
+      "zoom": {
+        "texts": 33,
+        "small": [],
+        "svg": [],
+        "targets": 19,
+        "tiny": [],
+        "overlaps": [],
+        "edge": [
+          "주도권 6 · 이 카드는 버린 카드로",
+          "주도권 7 · 이 카드는 버린 카드로"
+        ]
+      },
+      "target": {
+        "texts": 12,
+        "small": [],
+        "svg": [],
+        "targets": 5,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "choices": {
+        "texts": 7,
+        "small": [],
+        "svg": [],
+        "targets": 5,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "list": {
+        "open": true,
+        "top": 333,
+        "rows": 4,
+        "groups": 0
+      },
+      "preview": {
+        "texts": 8,
+        "small": [],
+        "svg": [],
+        "targets": 5,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "highlight": 0,
+      "dialogs": 0
+    }
+  },
+  "deckers": {
+    "errors": [],
+    "dialogs": [],
+    "first": {
+      "board": {
+        "texts": 51,
+        "small": [],
+        "svg": [],
+        "targets": 20,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "dock": {
+        "header": 44,
+        "gap": 47,
+        "card": 49,
+        "total": 2,
+        "shown": 2,
+        "legal": 1
+      },
+      "personal": {
+        "texts": 45,
+        "small": [],
+        "svg": [],
+        "targets": 4,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "zoom": {
+        "texts": 35,
+        "small": [],
+        "svg": [],
+        "targets": 36,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "target": {
+        "texts": 15,
+        "small": [],
+        "svg": [],
+        "targets": 14,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "choices": {
+        "texts": 4,
+        "small": [],
+        "svg": [],
+        "targets": 2,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "list": {
+        "open": true,
+        "top": 333,
+        "rows": 1,
+        "groups": 0
+      },
+      "preview": {
+        "texts": 7,
+        "small": [],
+        "svg": [],
+        "targets": 4,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "highlight": 0,
+      "dialogs": 0
+    },
+    "late": {
+      "board": {
+        "texts": 52,
+        "small": [],
+        "svg": [],
+        "targets": 21,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "dock": {
+        "header": 44,
+        "gap": 47,
+        "card": 49,
+        "total": 3,
+        "shown": 3,
+        "legal": 2
+      },
+      "personal": {
+        "texts": 45,
+        "small": [],
+        "svg": [],
+        "targets": 4,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "zoom": {
+        "texts": 40,
+        "small": [],
+        "svg": [],
+        "targets": 37,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "target": {
+        "texts": 17,
+        "small": [],
+        "svg": [],
+        "targets": 14,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "choices": {
+        "texts": 5,
+        "small": [],
+        "svg": [],
+        "targets": 3,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "list": {
+        "open": true,
+        "top": 333,
+        "rows": 2,
+        "groups": 0
+      },
+      "preview": {
+        "texts": 7,
+        "small": [],
+        "svg": [],
+        "targets": 4,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "highlight": 0,
+      "dialogs": 0
+    }
+  },
+  "nusfjord": {
+    "errors": [],
+    "dialogs": [],
+    "first": {
+      "board": {
+        "texts": 82,
+        "small": [],
+        "svg": [],
+        "targets": 18,
+        "tiny": [],
+        "overlaps": [],
+        "edge": [
+          "금화 받기 · 일꾼 1개 · 금화 1",
+          "건물 건설 · 일꾼 1개 · 공개 건"
+        ]
+      },
+      "dock": {
+        "header": 44,
+        "gap": 47,
+        "card": 49,
+        "total": 4,
+        "shown": 4,
+        "legal": 9
+      },
+      "personal": {
+        "texts": 92,
+        "small": [],
+        "svg": [],
+        "targets": 10,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "target": {
+        "texts": 80,
+        "small": [],
+        "svg": [],
+        "targets": 15,
+        "tiny": [],
+        "overlaps": [],
+        "edge": [
+          "금화 받기 · 일꾼 1개 · 금화 1",
+          "건물 건설 · 일꾼 1개 · 공개 건"
+        ]
+      },
+      "choices": {
+        "texts": 10,
+        "small": [],
+        "svg": [],
+        "targets": 5,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "list": {
+        "open": true,
+        "top": 333,
+        "rows": 9,
+        "groups": 0
+      },
+      "preview": {
+        "texts": 8,
+        "small": [],
+        "svg": [],
+        "targets": 4,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "highlight": 1,
+      "dialogs": 0
+    },
+    "late": {
+      "board": {
+        "texts": 83,
+        "small": [],
+        "svg": [],
+        "targets": 20,
+        "tiny": [],
+        "overlaps": [],
+        "edge": [
+          "금화 받기 · 일꾼 1개 · 금화 1",
+          "주식 발행 · 일꾼 1개 · 미발행 "
+        ]
+      },
+      "dock": {
+        "header": 44,
+        "gap": 47,
+        "card": 49,
+        "total": 3,
+        "shown": 3,
+        "legal": 9
+      },
+      "personal": {
+        "texts": 95,
+        "small": [],
+        "svg": [],
+        "targets": 13,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "target": {
+        "texts": 81,
+        "small": [],
+        "svg": [],
+        "targets": 17,
+        "tiny": [],
+        "overlaps": [],
+        "edge": [
+          "금화 받기 · 일꾼 1개 · 금화 1",
+          "주식 발행 · 일꾼 1개 · 미발행 "
+        ]
+      },
+      "choices": {
+        "texts": 10,
+        "small": [],
+        "svg": [],
+        "targets": 5,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "list": {
+        "open": true,
+        "top": 333,
+        "rows": 9,
+        "groups": 0
+      },
+      "preview": {
+        "texts": 8,
+        "small": [],
+        "svg": [],
+        "targets": 4,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "highlight": 1,
+      "dialogs": 0
+    }
+  },
+  "seti": {
+    "errors": [],
+    "dialogs": [],
+    "first": {
+      "board": {
+        "texts": 77,
+        "small": [],
+        "svg": [],
+        "targets": 29,
+        "tiny": [],
+        "overlaps": [],
+        "edge": [
+          "3 크레딧 · 태양계 공전, 컴퓨터 "
+        ]
+      },
+      "solar": {
+        "planets": 8,
+        "icons": 9,
+        "minIcon": 12.404627151784897,
+        "discs": 32,
+        "maxPlanet": 1.1705574864170747,
+        "probes": 2,
+        "numbered": 2,
+        "sectors": 8,
+        "legend": "1번2번3번고정"
+      },
+      "dock": {
+        "header": 44,
+        "gap": 47,
+        "card": 49,
+        "total": 19,
+        "shown": 4,
+        "legal": 19
+      },
+      "personal": {
+        "texts": 75,
+        "small": [],
+        "svg": [],
+        "targets": 32,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "zoom": {
+        "texts": 59,
+        "small": [],
+        "svg": [],
+        "targets": 58,
+        "tiny": [],
+        "overlaps": [],
+        "edge": [
+          "7구역 시리우스 A",
+          "우세 없음",
+          "남은 신호 6",
+          "보라색 흔적 1",
+          "3 크레딧 · 태양계 공전, 컴퓨터 "
+        ]
+      },
+      "target": {
+        "texts": 70,
+        "small": [],
+        "svg": [],
+        "targets": 30,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "choices": {
+        "texts": 7,
+        "small": [],
+        "svg": [],
+        "targets": 5,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "list": {
+        "open": true,
+        "top": 333,
+        "rows": 19,
+        "groups": 4
+      },
+      "executed": {
+        "texts": 78,
+        "small": [],
+        "svg": [],
+        "targets": 29,
+        "tiny": [],
+        "overlaps": [],
+        "edge": [
+          "소행성 충돌 경보 시스템(ATLAS)",
+          "처녀자리 61 관측 → 이동 1"
+        ]
+      },
+      "highlight": 0,
+      "dialogs": 0
+    },
+    "late": {
+      "board": {
+        "texts": 78,
+        "small": [],
+        "svg": [],
+        "targets": 29,
+        "tiny": [],
+        "overlaps": [],
+        "edge": [
+          "1 크레딧 · 선택 카드1. 그다음 ",
+          "2 크레딧 · 케플러22에 신호2. ",
+          "손패를 4장까지 정리한 뒤 라운드 카"
+        ]
+      },
+      "solar": {
+        "planets": 8,
+        "icons": 9,
+        "minIcon": 12.404627151784897,
+        "discs": 32,
+        "maxPlanet": 1.1705562356971992,
+        "probes": 3,
+        "numbered": 3,
+        "sectors": 8,
+        "legend": "1번2번3번고정"
+      },
+      "dock": {
+        "header": 44,
+        "gap": 47,
+        "card": 49,
+        "total": 18,
+        "shown": 4,
+        "legal": 18
+      },
+      "personal": {
+        "texts": 76,
+        "small": [],
+        "svg": [],
+        "targets": 32,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "zoom": {
+        "texts": 61,
+        "small": [],
+        "svg": [],
+        "targets": 58,
+        "tiny": [],
+        "overlaps": [],
+        "edge": [
+          "3",
+          "3구역 처녀자리 61",
+          "남은 신호 6",
+          "보라색 흔적 1",
+          "1 크레딧 · 선택 카드1. 그다음 ",
+          "2 크레딧 · 케플러22에 신호2. ",
+          "손패를 4장까지 정리한 뒤 라운드 카"
+        ]
+      },
+      "target": {
+        "texts": 73,
+        "small": [],
+        "svg": [],
+        "targets": 30,
+        "tiny": [],
+        "overlaps": [],
+        "edge": [
+          "☄"
+        ]
+      },
+      "choices": {
+        "texts": 7,
+        "small": [],
+        "svg": [],
+        "targets": 5,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "list": {
+        "open": true,
+        "top": 333,
+        "rows": 18,
+        "groups": 4
+      },
+      "executed": {
+        "texts": 78,
+        "small": [],
+        "svg": [],
+        "targets": 29,
+        "tiny": [],
+        "overlaps": [],
+        "edge": [
+          "행성 사냥꾼 → 명성 1"
+        ]
+      },
+      "highlight": 0,
+      "dialogs": 0
+    }
+  },
+  "shackleton": {
+    "errors": [],
+    "dialogs": [],
+    "first": {
+      "board": {
+        "texts": 125,
+        "small": [],
+        "svg": [],
+        "targets": 23,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "crater": {
+        "collisions": [],
+        "scale": 0.8191056910569106,
+        "buttons": [
+          "행동",
+          "기업",
+          "프로젝트"
+        ]
+      },
+      "dock": {
+        "header": 44,
+        "gap": 47,
+        "card": 49,
+        "total": 4,
+        "shown": 4,
+        "legal": 102
+      },
+      "personal": {
+        "texts": 113,
+        "small": [],
+        "svg": [],
+        "targets": 17,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "zoom": {
+        "texts": 68,
+        "small": [],
+        "svg": [],
+        "targets": 41,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "target": {
+        "texts": 27,
+        "small": [],
+        "svg": [],
+        "targets": 17,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "choices": {
+        "texts": 8,
+        "small": [],
+        "svg": [],
+        "targets": 6,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "list": {
+        "open": true,
+        "top": 333,
+        "rows": 102,
+        "groups": 5
+      },
+      "preview": {
+        "texts": 12,
+        "small": [],
+        "svg": [],
+        "targets": 7,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "highlight": 1,
+      "dialogs": 0
+    },
+    "late": {
+      "board": {
+        "texts": 122,
+        "small": [],
+        "svg": [],
+        "targets": 23,
+        "tiny": [],
+        "overlaps": [],
+        "edge": [
+          "공학자 2 · 기술자 1 · 과학자 ",
+          "공학자 1 · 기술자 2 · 과학자 "
+        ]
+      },
+      "crater": {
+        "collisions": [],
+        "scale": 0.7113821138211383,
+        "buttons": [
+          "행동",
+          "기업",
+          "프로젝트"
+        ]
+      },
+      "dock": {
+        "header": 44,
+        "gap": 47,
+        "card": 49,
+        "total": 4,
+        "shown": 4,
+        "legal": 4
+      },
+      "personal": {
+        "texts": 113,
+        "small": [],
+        "svg": [],
+        "targets": 17,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "zoom": {
+        "texts": 76,
+        "small": [],
+        "svg": [],
+        "targets": 41,
+        "tiny": [],
+        "overlaps": [],
+        "edge": [
+          "공학자 2 · 기술자 1 · 과학자 ",
+          "공학자 1 · 기술자 2 · 과학자 "
+        ]
+      },
+      "target": {
+        "texts": 30,
+        "small": [],
+        "svg": [],
+        "targets": 19,
+        "tiny": [],
+        "overlaps": [],
+        "edge": [
+          "2"
+        ]
+      },
+      "choices": {
+        "texts": 11,
+        "small": [],
+        "svg": [],
+        "targets": 5,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "list": {
+        "open": true,
+        "top": 333,
+        "rows": 4,
+        "groups": 0
+      },
+      "preview": {
+        "texts": 12,
+        "small": [],
+        "svg": [],
+        "targets": 6,
+        "tiny": [],
+        "overlaps": [],
+        "edge": []
+      },
+      "highlight": 0,
+      "dialogs": 0
+    }
+  }
+}

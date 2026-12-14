@@ -6,7 +6,7 @@ run(async({id,entry,page,open,save,ready})=>{
   const cfg=games[id];await save('first');
   const f=await open('?debug=viewport');await ready(f);
   assert((await f.locator('output').allTextContents()).some(t=>t.includes('412×740')&&t.includes('DPR')));
-  const key=f.locator('.native-key');
+  const key=f.locator('.native-key,.compact-help').filter({visible:true}).first();
   await key.tap({timeout:3000});await page.waitForTimeout(120);
   assert(await f.locator('.board-key[open]').isVisible(),'no legend');
   await f.evaluate(()=>document.querySelector('dialog.board-key button').click());await page.waitForTimeout(160);

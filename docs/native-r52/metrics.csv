@@ -1,0 +1,313 @@
+﻿게임,상태,화면,측정 글자 요소,12px 미만,SVG 12px 미만,터치 대상,44px 미만,겹침,좌우 경계 걸침 후보,상태별 브라우저 대화창,선택지 수,묶음 수,캡처
+가이아 프로젝트,first,기본 판,118,0,0,31,0,0,2,0,41,6,gaia/first-board.png
+가이아 프로젝트,first,개인판,84,0,0,5,0,0,0,0,41,6,gaia/first-personal.png
+가이아 프로젝트,first,확대,62,0,0,60,0,0,2,0,41,6,gaia/first-zoom.png
+가이아 프로젝트,first,대상 선택,62,0,0,60,0,0,2,0,41,6,gaia/first-target.png
+가이아 프로젝트,first,전체보기,8,0,0,7,0,0,0,0,41,6,gaia/first-choices.png
+가이아 프로젝트,first,확정 전,11,0,0,6,0,0,0,0,41,6,gaia/first-preview.png
+가이아 프로젝트,late,기본 판,118,0,0,31,0,0,0,0,30,5,gaia/late-board.png
+가이아 프로젝트,late,개인판,84,0,0,5,0,0,0,0,30,5,gaia/late-personal.png
+가이아 프로젝트,late,확대,64,0,0,60,0,0,0,0,30,5,gaia/late-zoom.png
+가이아 프로젝트,late,대상 선택,64,0,0,60,0,0,0,0,30,5,gaia/late-target.png
+가이아 프로젝트,late,전체보기,8,0,0,6,0,0,0,0,30,5,gaia/late-choices.png
+가이아 프로젝트,late,확정 전,9,0,0,5,0,0,0,0,30,5,gaia/late-preview.png
+갤럭틱 크루즈,first,기본 판,91,0,0,47,0,0,2,0,51,7,galacticcruise/first-board.png
+갤럭틱 크루즈,first,개인판,70,0,0,31,0,0,0,0,51,7,galacticcruise/first-personal.png
+갤럭틱 크루즈,first,대상 선택,89,0,0,47,0,0,0,0,51,7,galacticcruise/first-target.png
+갤럭틱 크루즈,first,전체보기,8,0,0,7,0,0,0,0,51,7,galacticcruise/first-choices.png
+갤럭틱 크루즈,first,확정 전,9,0,0,5,0,0,0,0,51,7,galacticcruise/first-preview.png
+갤럭틱 크루즈,late,기본 판,95,0,0,46,0,0,1,0,11,0,galacticcruise/late-board.png
+갤럭틱 크루즈,late,개인판,74,0,0,30,0,0,0,0,11,0,galacticcruise/late-personal.png
+갤럭틱 크루즈,late,대상 선택,3,0,0,1,0,0,0,0,11,0,galacticcruise/late-target.png
+갤럭틱 크루즈,late,전체보기,9,0,0,5,0,0,0,0,11,0,galacticcruise/late-choices.png
+갤럭틱 크루즈,late,확정 전,8,0,0,4,0,0,0,0,11,0,galacticcruise/late-preview.png
+그린우드,first,기본 판,53,0,0,20,0,0,4,0,4,0,greenwood/first-board.png
+그린우드,first,개인판,54,0,0,19,0,0,4,0,4,0,greenwood/first-personal.png
+그린우드,first,대상 선택,6,0,0,4,0,0,0,0,4,0,greenwood/first-target.png
+그린우드,first,전체보기,7,0,0,5,0,0,0,0,4,0,greenwood/first-choices.png
+그린우드,first,확정 전,7,0,0,4,0,0,0,0,4,0,greenwood/first-preview.png
+그린우드,late,기본 판,54,0,0,22,0,0,3,0,10,0,greenwood/late-board.png
+그린우드,late,개인판,57,0,0,21,0,0,3,0,10,0,greenwood/late-personal.png
+그린우드,late,대상 선택,6,0,0,4,0,0,0,0,10,0,greenwood/late-target.png
+그린우드,late,전체보기,8,0,0,7,0,0,0,0,10,0,greenwood/late-choices.png
+그린우드,late,확정 전,7,0,0,4,0,0,0,0,10,0,greenwood/late-preview.png
+노스 아메리칸 레일웨이즈,first,기본 판,51,0,0,17,0,0,2,0,4,0,northamericanrailways/first-board.png
+노스 아메리칸 레일웨이즈,first,개인판,42,0,0,16,0,0,2,0,4,0,northamericanrailways/first-personal.png
+노스 아메리칸 레일웨이즈,first,대상 선택,42,0,0,11,0,0,0,0,4,0,northamericanrailways/first-target.png
+노스 아메리칸 레일웨이즈,first,전체보기,10,0,0,5,0,0,0,0,4,0,northamericanrailways/first-choices.png
+노스 아메리칸 레일웨이즈,first,확정 전,8,0,0,4,0,0,0,0,4,0,northamericanrailways/first-preview.png
+노스 아메리칸 레일웨이즈,late,기본 판,59,0,0,17,0,0,4,0,4,0,northamericanrailways/late-board.png
+노스 아메리칸 레일웨이즈,late,개인판,54,0,0,16,0,0,4,0,4,0,northamericanrailways/late-personal.png
+노스 아메리칸 레일웨이즈,late,대상 선택,41,0,0,10,0,0,0,0,4,0,northamericanrailways/late-target.png
+노스 아메리칸 레일웨이즈,late,전체보기,9,0,0,4,0,0,0,0,4,0,northamericanrailways/late-choices.png
+노스 아메리칸 레일웨이즈,late,확정 전,8,0,0,4,0,0,0,0,4,0,northamericanrailways/late-preview.png
+누스피요르드,first,기본 판,82,0,0,18,0,0,2,0,9,0,nusfjord/first-board.png
+누스피요르드,first,개인판,92,0,0,10,0,0,0,0,9,0,nusfjord/first-personal.png
+누스피요르드,first,대상 선택,80,0,0,15,0,0,2,0,9,0,nusfjord/first-target.png
+누스피요르드,first,전체보기,10,0,0,5,0,0,0,0,9,0,nusfjord/first-choices.png
+누스피요르드,first,확정 전,8,0,0,4,0,0,0,0,9,0,nusfjord/first-preview.png
+누스피요르드,late,기본 판,83,0,0,20,0,0,2,0,9,0,nusfjord/late-board.png
+누스피요르드,late,개인판,95,0,0,13,0,0,0,0,9,0,nusfjord/late-personal.png
+누스피요르드,late,대상 선택,81,0,0,17,0,0,2,0,9,0,nusfjord/late-target.png
+누스피요르드,late,전체보기,10,0,0,5,0,0,0,0,9,0,nusfjord/late-choices.png
+누스피요르드,late,확정 전,8,0,0,4,0,0,0,0,9,0,nusfjord/late-preview.png
+니폰 자이바츠,first,기본 판,100,0,0,28,0,0,3,0,14,5,nippon/first-board.png
+니폰 자이바츠,first,개인판,115,0,0,5,0,0,0,0,14,5,nippon/first-personal.png
+니폰 자이바츠,first,대상 선택,94,0,0,14,0,0,0,0,14,5,nippon/first-target.png
+니폰 자이바츠,first,전체보기,8,0,0,6,0,0,0,0,14,5,nippon/first-choices.png
+니폰 자이바츠,first,확정 전,11,0,0,7,0,0,0,0,14,5,nippon/first-preview.png
+니폰 자이바츠,late,기본 판,100,0,0,28,0,0,3,0,7,0,nippon/late-board.png
+니폰 자이바츠,late,개인판,115,0,0,5,0,0,0,0,7,0,nippon/late-personal.png
+니폰 자이바츠,late,대상 선택,93,0,0,14,0,0,0,0,7,0,nippon/late-target.png
+니폰 자이바츠,late,전체보기,10,0,0,5,0,0,0,0,7,0,nippon/late-choices.png
+니폰 자이바츠,late,확정 전,8,0,0,4,0,0,0,0,7,0,nippon/late-preview.png
+더 킹 이즈 데드,first,기본 판,50,0,0,13,0,0,0,0,9,0,tkid/first-board.png
+더 킹 이즈 데드,first,개인판,33,0,0,6,0,0,0,0,9,0,tkid/first-personal.png
+더 킹 이즈 데드,first,확대,27,0,0,22,0,0,0,0,9,0,tkid/first-zoom.png
+더 킹 이즈 데드,first,대상 선택,14,0,0,7,0,0,0,0,9,0,tkid/first-target.png
+더 킹 이즈 데드,first,전체보기,9,0,0,5,0,0,0,0,9,0,tkid/first-choices.png
+더 킹 이즈 데드,first,확정 전,8,0,0,4,0,0,0,0,9,0,tkid/first-preview.png
+더 킹 이즈 데드,late,기본 판,44,0,0,13,0,0,0,0,4,0,tkid/late-board.png
+더 킹 이즈 데드,late,개인판,31,0,0,6,0,0,0,0,4,0,tkid/late-personal.png
+더 킹 이즈 데드,late,확대,25,0,0,19,0,0,0,0,4,0,tkid/late-zoom.png
+더 킹 이즈 데드,late,대상 선택,14,0,0,7,0,0,0,0,4,0,tkid/late-target.png
+더 킹 이즈 데드,late,전체보기,9,0,0,5,0,0,0,0,4,0,tkid/late-choices.png
+더 킹 이즈 데드,late,확정 전,8,0,0,4,0,0,0,0,4,0,tkid/late-preview.png
+덱커스,first,기본 판,51,0,0,20,0,0,0,0,1,0,deckers/first-board.png
+덱커스,first,개인판,45,0,0,4,0,0,0,0,1,0,deckers/first-personal.png
+덱커스,first,확대,35,0,0,36,0,0,0,0,1,0,deckers/first-zoom.png
+덱커스,first,대상 선택,15,0,0,14,0,0,0,0,1,0,deckers/first-target.png
+덱커스,first,전체보기,4,0,0,2,0,0,0,0,1,0,deckers/first-choices.png
+덱커스,first,확정 전,7,0,0,4,0,0,0,0,1,0,deckers/first-preview.png
+덱커스,late,기본 판,52,0,0,21,0,0,0,0,2,0,deckers/late-board.png
+덱커스,late,개인판,45,0,0,4,0,0,0,0,2,0,deckers/late-personal.png
+덱커스,late,확대,40,0,0,37,0,0,0,0,2,0,deckers/late-zoom.png
+덱커스,late,대상 선택,17,0,0,14,0,0,0,0,2,0,deckers/late-target.png
+덱커스,late,전체보기,5,0,0,3,0,0,0,0,2,0,deckers/late-choices.png
+덱커스,late,확정 전,7,0,0,4,0,0,0,0,2,0,deckers/late-preview.png
+레드 캐서드럴,first,기본 판,112,0,0,33,0,0,0,0,359,14,redcathedral/first-board.png
+레드 캐서드럴,first,개인판,97,0,0,15,0,0,0,0,359,14,redcathedral/first-personal.png
+레드 캐서드럴,first,대상 선택,118,0,0,40,0,0,0,0,359,14,redcathedral/first-target.png
+레드 캐서드럴,first,전체보기,9,0,0,7,0,0,0,0,359,14,redcathedral/first-choices.png
+레드 캐서드럴,first,확정 전,11,0,0,8,0,0,0,0,359,14,redcathedral/first-preview.png
+레드 캐서드럴,late,기본 판,114,0,0,33,0,0,0,0,392,14,redcathedral/late-board.png
+레드 캐서드럴,late,개인판,99,0,0,15,0,0,0,0,392,14,redcathedral/late-personal.png
+레드 캐서드럴,late,대상 선택,120,0,0,40,0,0,0,0,392,14,redcathedral/late-target.png
+레드 캐서드럴,late,전체보기,9,0,0,7,0,0,0,0,392,14,redcathedral/late-choices.png
+레드 캐서드럴,late,확정 전,11,0,0,8,0,0,0,0,392,14,redcathedral/late-preview.png
+마닐라,first,기본 판,54,0,0,12,0,0,0,0,2,0,manila/first-board.png
+마닐라,first,개인판,42,0,0,11,0,0,0,0,2,0,manila/first-personal.png
+마닐라,first,확대,42,0,0,14,0,0,0,0,2,0,manila/first-zoom.png
+마닐라,first,대상 선택,23,0,0,10,0,0,0,0,2,0,manila/first-target.png
+마닐라,first,전체보기,7,0,0,3,0,0,0,0,2,0,manila/first-choices.png
+마닐라,first,확정 전,8,0,0,4,0,0,0,0,2,0,manila/first-preview.png
+마닐라,late,기본 판,69,0,0,15,0,0,1,0,11,0,manila/late-board.png
+마닐라,late,개인판,47,0,0,11,0,0,0,0,11,0,manila/late-personal.png
+마닐라,late,확대,53,0,0,19,0,0,1,0,11,0,manila/late-zoom.png
+마닐라,late,대상 선택,5,0,0,1,0,0,0,0,11,0,manila/late-target.png
+마닐라,late,전체보기,11,0,0,5,0,0,0,0,11,0,manila/late-choices.png
+마닐라,late,확정 전,8,0,0,4,0,0,0,0,11,0,manila/late-preview.png
+마르코 폴로의 발자취,first,기본 판,36,0,0,23,0,0,1,0,13,6,marcopolo/first-board.png
+마르코 폴로의 발자취,first,개인판,45,0,0,20,0,0,1,0,13,6,marcopolo/first-personal.png
+마르코 폴로의 발자취,first,대상 선택,38,0,0,23,0,0,1,0,13,6,marcopolo/first-target.png
+마르코 폴로의 발자취,first,전체보기,9,0,0,7,0,0,0,0,13,6,marcopolo/first-choices.png
+마르코 폴로의 발자취,first,확정 전,9,0,0,5,0,0,0,0,13,6,marcopolo/first-preview.png
+마르코 폴로의 발자취,late,기본 판,34,0,0,23,0,0,0,0,2,0,marcopolo/late-board.png
+마르코 폴로의 발자취,late,개인판,49,0,0,21,0,0,0,0,2,0,marcopolo/late-personal.png
+마르코 폴로의 발자취,late,대상 선택,36,0,0,23,0,0,0,0,2,0,marcopolo/late-target.png
+마르코 폴로의 발자취,late,전체보기,7,0,0,3,0,0,0,0,2,0,marcopolo/late-choices.png
+마르코 폴로의 발자취,late,확정 전,8,0,0,4,0,0,0,0,2,0,marcopolo/late-preview.png
+바르셀로나,first,기본 판,88,0,0,26,0,0,2,0,50,5,barcelona/first-board.png
+바르셀로나,first,개인판,68,0,0,5,0,0,0,0,50,5,barcelona/first-personal.png
+바르셀로나,first,확대,53,0,0,43,0,0,2,0,50,5,barcelona/first-zoom.png
+바르셀로나,first,대상 선택,88,0,0,24,0,0,1,0,50,5,barcelona/first-target.png
+바르셀로나,first,전체보기,8,0,0,6,0,0,0,0,50,5,barcelona/first-choices.png
+바르셀로나,first,확정 전,12,0,0,7,0,0,0,0,50,5,barcelona/first-preview.png
+바르셀로나,late,기본 판,86,0,0,26,0,0,2,0,48,5,barcelona/late-board.png
+바르셀로나,late,개인판,65,0,0,5,0,0,0,0,48,5,barcelona/late-personal.png
+바르셀로나,late,확대,53,0,0,43,0,0,2,0,48,5,barcelona/late-zoom.png
+바르셀로나,late,대상 선택,83,0,0,22,0,0,1,0,48,5,barcelona/late-target.png
+바르셀로나,late,전체보기,8,0,0,6,0,0,0,0,48,5,barcelona/late-choices.png
+바르셀로나,late,확정 전,12,0,0,7,0,0,0,0,48,5,barcelona/late-preview.png
+버라지,first,기본 판,44,0,0,39,0,0,3,0,91,6,barrage/first-board.png
+버라지,first,개인판,48,0,0,42,0,0,3,0,91,6,barrage/first-personal.png
+버라지,first,대상 선택,33,0,0,29,0,0,3,0,91,6,barrage/first-target.png
+버라지,first,전체보기,9,0,0,7,0,0,0,0,91,6,barrage/first-choices.png
+버라지,first,확정 전,12,0,0,7,0,0,0,0,91,6,barrage/first-preview.png
+버라지,late,기본 판,40,0,0,35,0,0,1,0,2,0,barrage/late-board.png
+버라지,late,개인판,69,0,0,42,0,0,1,0,2,0,barrage/late-personal.png
+버라지,late,대상 선택,29,0,0,25,0,0,1,0,2,0,barrage/late-target.png
+버라지,late,전체보기,7,0,0,3,0,0,0,0,2,0,barrage/late-choices.png
+버라지,late,확정 전,8,0,0,4,0,0,0,0,2,0,barrage/late-preview.png
+섀클턴 베이스,first,기본 판,125,0,0,23,0,0,0,0,102,5,shackleton/first-board.png
+섀클턴 베이스,first,개인판,113,0,0,17,0,0,0,0,102,5,shackleton/first-personal.png
+섀클턴 베이스,first,확대,68,0,0,41,0,0,0,0,102,5,shackleton/first-zoom.png
+섀클턴 베이스,first,대상 선택,27,0,0,17,0,0,0,0,102,5,shackleton/first-target.png
+섀클턴 베이스,first,전체보기,8,0,0,6,0,0,0,0,102,5,shackleton/first-choices.png
+섀클턴 베이스,first,확정 전,12,0,0,7,0,0,0,0,102,5,shackleton/first-preview.png
+섀클턴 베이스,late,기본 판,122,0,0,23,0,0,2,0,4,0,shackleton/late-board.png
+섀클턴 베이스,late,개인판,113,0,0,17,0,0,0,0,4,0,shackleton/late-personal.png
+섀클턴 베이스,late,확대,76,0,0,41,0,0,2,0,4,0,shackleton/late-zoom.png
+섀클턴 베이스,late,대상 선택,30,0,0,19,0,0,1,0,4,0,shackleton/late-target.png
+섀클턴 베이스,late,전체보기,11,0,0,5,0,0,0,0,4,0,shackleton/late-choices.png
+섀클턴 베이스,late,확정 전,12,0,0,6,0,0,0,0,4,0,shackleton/late-preview.png
+세티,first,기본 판,77,0,0,29,0,0,1,0,19,4,seti/first-board.png
+세티,first,개인판,75,0,0,32,0,0,0,0,19,4,seti/first-personal.png
+세티,first,확대,59,0,0,58,0,0,5,0,19,4,seti/first-zoom.png
+세티,first,대상 선택,70,0,0,30,0,0,0,0,19,4,seti/first-target.png
+세티,first,전체보기,7,0,0,5,0,0,0,0,19,4,seti/first-choices.png
+세티,first,선택 직후,78,0,0,29,0,0,2,0,19,4,seti/first-executed.png
+세티,late,기본 판,78,0,0,29,0,0,3,0,18,4,seti/late-board.png
+세티,late,개인판,76,0,0,32,0,0,0,0,18,4,seti/late-personal.png
+세티,late,확대,61,0,0,58,0,0,7,0,18,4,seti/late-zoom.png
+세티,late,대상 선택,73,0,0,30,0,0,1,0,18,4,seti/late-target.png
+세티,late,전체보기,7,0,0,5,0,0,0,0,18,4,seti/late-choices.png
+세티,late,선택 직후,78,0,0,29,0,0,1,0,18,4,seti/late-executed.png
+스위트 랜드,first,기본 판,65,0,0,27,0,0,1,0,32,24,sweetlands/first-board.png
+스위트 랜드,first,개인판,104,0,0,34,0,0,0,0,32,24,sweetlands/first-personal.png
+스위트 랜드,first,확대,68,0,0,56,0,0,1,0,32,24,sweetlands/first-zoom.png
+스위트 랜드,first,대상 선택,33,0,0,30,0,0,0,0,32,24,sweetlands/first-target.png
+스위트 랜드,first,전체보기,9,0,0,7,0,0,0,0,32,24,sweetlands/first-choices.png
+스위트 랜드,first,확정 전,9,0,0,5,0,0,0,0,32,24,sweetlands/first-preview.png
+스위트 랜드,late,기본 판,63,0,0,25,0,0,1,0,7,0,sweetlands/late-board.png
+스위트 랜드,late,개인판,106,0,0,34,0,0,0,0,7,0,sweetlands/late-personal.png
+스위트 랜드,late,확대,60,0,0,49,0,0,1,0,7,0,sweetlands/late-zoom.png
+스위트 랜드,late,대상 선택,25,0,0,27,0,0,0,0,7,0,sweetlands/late-target.png
+스위트 랜드,late,전체보기,11,0,0,5,0,0,0,0,7,0,sweetlands/late-choices.png
+스위트 랜드,late,확정 전,8,0,0,4,0,0,0,0,7,0,sweetlands/late-preview.png
+스투포르 문디,first,기본 판,54,0,0,24,0,0,0,0,6,0,stupormundi/first-board.png
+스투포르 문디,first,개인판,30,0,0,7,0,0,0,0,6,0,stupormundi/first-personal.png
+스투포르 문디,first,대상 선택,51,0,0,21,0,0,0,0,6,0,stupormundi/first-target.png
+스투포르 문디,first,전체보기,9,0,0,7,0,0,0,0,6,0,stupormundi/first-choices.png
+스투포르 문디,first,확정 전,7,0,0,4,0,0,0,0,6,0,stupormundi/first-preview.png
+스투포르 문디,late,기본 판,53,0,0,23,0,0,0,0,3,0,stupormundi/late-board.png
+스투포르 문디,late,개인판,28,0,0,7,0,0,0,0,3,0,stupormundi/late-personal.png
+스투포르 문디,late,대상 선택,31,0,0,7,0,0,0,0,3,0,stupormundi/late-target.png
+스투포르 문디,late,전체보기,6,0,0,4,0,0,0,0,3,0,stupormundi/late-choices.png
+스투포르 문디,late,확정 전,7,0,0,4,0,0,0,0,3,0,stupormundi/late-preview.png
+안드로메다 엣지,first,기본 판,100,0,0,49,0,0,0,0,42,4,andromedasedge/first-board.png
+안드로메다 엣지,first,개인판,73,0,0,30,0,0,0,0,42,4,andromedasedge/first-personal.png
+안드로메다 엣지,first,확대,96,0,0,32,0,0,0,0,42,4,andromedasedge/first-zoom.png
+안드로메다 엣지,first,대상 선택,71,0,0,34,0,0,0,0,42,4,andromedasedge/first-target.png
+안드로메다 엣지,first,전체보기,7,0,0,5,0,0,0,0,42,4,andromedasedge/first-choices.png
+안드로메다 엣지,first,확정 전,11,0,0,7,0,0,0,0,42,4,andromedasedge/first-preview.png
+안드로메다 엣지,first,카테고리,6,0,0,3,0,0,0,0,42,4,andromedasedge/first-category.png
+안드로메다 엣지,late,기본 판,22,0,0,1,0,0,0,0,20,6,andromedasedge/late-board.png
+안드로메다 엣지,late,개인판,91,0,0,30,0,0,0,0,20,6,andromedasedge/late-personal.png
+안드로메다 엣지,late,확대,88,0,0,34,0,0,0,0,20,6,andromedasedge/late-zoom.png
+안드로메다 엣지,late,대상 선택,87,0,0,32,0,0,0,0,20,6,andromedasedge/late-target.png
+안드로메다 엣지,late,전체보기,9,0,0,7,0,0,0,0,20,6,andromedasedge/late-choices.png
+안드로메다 엣지,late,확정 전,11,0,0,7,0,0,0,0,20,6,andromedasedge/late-preview.png
+안드로메다 엣지,late,알림 후 행동,120,0,0,51,0,0,0,0,20,6,andromedasedge/late-actions.png
+안드로메다 엣지,late,카테고리,4,0,0,2,0,0,0,0,20,6,andromedasedge/late-category.png
+언던티드 노르망디,first,기본 판,37,0,0,19,0,0,2,0,4,0,undaunted/first-board.png
+언던티드 노르망디,first,개인판,39,0,0,18,0,0,2,0,4,0,undaunted/first-personal.png
+언던티드 노르망디,first,확대,42,0,0,20,0,0,2,0,4,0,undaunted/first-zoom.png
+언던티드 노르망디,first,대상 선택,15,0,0,4,0,0,0,0,4,0,undaunted/first-target.png
+언던티드 노르망디,first,전체보기,7,0,0,5,0,0,0,0,4,0,undaunted/first-choices.png
+언던티드 노르망디,first,확정 전,7,0,0,4,0,0,0,0,4,0,undaunted/first-preview.png
+언던티드 노르망디,late,기본 판,37,0,0,19,0,0,2,0,4,0,undaunted/late-board.png
+언던티드 노르망디,late,개인판,41,0,0,17,0,0,2,0,4,0,undaunted/late-personal.png
+언던티드 노르망디,late,확대,33,0,0,19,0,0,2,0,4,0,undaunted/late-zoom.png
+언던티드 노르망디,late,대상 선택,12,0,0,5,0,0,0,0,4,0,undaunted/late-target.png
+언던티드 노르망디,late,전체보기,7,0,0,5,0,0,0,0,4,0,undaunted/late-choices.png
+언던티드 노르망디,late,확정 전,8,0,0,5,0,0,0,0,4,0,undaunted/late-preview.png
+오스티아,first,기본 판,63,0,0,26,0,0,0,0,6,0,ostia/first-board.png
+오스티아,first,개인판,77,0,0,10,0,0,0,0,6,0,ostia/first-personal.png
+오스티아,first,대상 선택,66,0,0,21,0,0,0,0,6,0,ostia/first-target.png
+오스티아,first,전체보기,9,0,0,7,0,0,0,0,6,0,ostia/first-choices.png
+오스티아,first,확정 전,7,0,0,4,0,0,0,0,6,0,ostia/first-preview.png
+오스티아,late,기본 판,64,0,0,24,0,0,0,0,4,0,ostia/late-board.png
+오스티아,late,개인판,78,0,0,10,0,0,0,0,4,0,ostia/late-personal.png
+오스티아,late,대상 선택,85,0,0,46,0,0,0,0,4,0,ostia/late-target.png
+오스티아,late,전체보기,7,0,0,5,0,0,0,0,4,0,ostia/late-choices.png
+오스티아,late,확정 전,7,0,0,4,0,0,0,0,4,0,ostia/late-preview.png
+월드 오더,first,기본 판,127,0,0,34,0,0,1,0,9,0,worldorder/first-board.png
+월드 오더,first,개인판,91,0,0,8,0,0,0,0,9,0,worldorder/first-personal.png
+월드 오더,first,대상 선택,79,0,0,8,0,0,0,0,9,0,worldorder/first-target.png
+월드 오더,first,전체보기,10,0,0,5,0,0,0,0,9,0,worldorder/first-choices.png
+월드 오더,first,확정 전,8,0,0,4,0,0,0,0,9,0,worldorder/first-preview.png
+월드 오더,late,기본 판,127,0,0,30,0,0,0,0,2,0,worldorder/late-board.png
+월드 오더,late,개인판,97,0,0,8,0,0,0,0,2,0,worldorder/late-personal.png
+월드 오더,late,대상 선택,80,0,0,8,0,0,0,0,2,0,worldorder/late-target.png
+월드 오더,late,전체보기,5,0,0,3,0,0,0,0,2,0,worldorder/late-choices.png
+월드 오더,late,확정 전,7,0,0,4,0,0,0,0,2,0,worldorder/late-preview.png
+존 컴퍼니 2판,first,기본 판,69,0,0,17,0,0,0,0,12,0,johncompany/first-board.png
+존 컴퍼니 2판,first,개인판,55,0,0,15,0,0,0,0,12,0,johncompany/first-personal.png
+존 컴퍼니 2판,first,확대,33,0,0,27,0,0,0,0,12,0,johncompany/first-zoom.png
+존 컴퍼니 2판,first,대상 선택,16,0,0,9,0,0,0,0,12,0,johncompany/first-target.png
+존 컴퍼니 2판,first,전체보기,10,0,0,5,0,0,0,0,12,0,johncompany/first-choices.png
+존 컴퍼니 2판,first,확정 전,8,0,0,4,0,0,0,0,12,0,johncompany/first-preview.png
+존 컴퍼니 2판,first,카테고리,74,0,0,20,0,0,0,0,12,0,johncompany/first-category.png
+존 컴퍼니 2판,late,기본 판,69,0,0,17,0,0,0,0,4,0,johncompany/late-board.png
+존 컴퍼니 2판,late,개인판,55,0,0,15,0,0,0,0,4,0,johncompany/late-personal.png
+존 컴퍼니 2판,late,확대,33,0,0,27,0,0,0,0,4,0,johncompany/late-zoom.png
+존 컴퍼니 2판,late,대상 선택,16,0,0,9,0,0,0,0,4,0,johncompany/late-target.png
+존 컴퍼니 2판,late,전체보기,10,0,0,5,0,0,0,0,4,0,johncompany/late-choices.png
+존 컴퍼니 2판,late,확정 전,10,0,0,5,0,0,0,0,4,0,johncompany/late-preview.png
+존 컴퍼니 2판,late,카테고리,72,0,0,19,0,0,1,0,4,0,johncompany/late-category.png
+카롤루스 마그누스,first,기본 판,80,0,0,16,0,0,0,0,5,0,cm/first-board.png
+카롤루스 마그누스,first,개인판,84,0,0,6,0,0,0,0,5,0,cm/first-personal.png
+카롤루스 마그누스,first,확대,43,0,0,21,0,0,0,0,5,0,cm/first-zoom.png
+카롤루스 마그누스,first,대상 선택,40,0,0,8,0,0,0,0,5,0,cm/first-target.png
+카롤루스 마그누스,first,전체보기,8,0,0,6,0,0,0,0,5,0,cm/first-choices.png
+카롤루스 마그누스,first,확정 전,7,0,0,4,0,0,0,0,5,0,cm/first-preview.png
+카롤루스 마그누스,late,기본 판,75,0,0,14,0,0,0,0,3,0,cm/late-board.png
+카롤루스 마그누스,late,개인판,80,0,0,6,0,0,0,0,3,0,cm/late-personal.png
+카롤루스 마그누스,late,확대,41,0,0,19,0,0,0,0,3,0,cm/late-zoom.png
+카롤루스 마그누스,late,대상 선택,41,0,0,7,0,0,0,0,3,0,cm/late-target.png
+카롤루스 마그누스,late,전체보기,6,0,0,4,0,0,0,0,3,0,cm/late-choices.png
+카롤루스 마그누스,late,확정 전,7,0,0,4,0,0,0,0,3,0,cm/late-preview.png
+칸반 EV,first,기본 판,52,0,0,28,0,0,3,0,10,0,kanban/first-board.png
+칸반 EV,first,개인판,75,0,0,9,0,0,0,0,10,0,kanban/first-personal.png
+칸반 EV,first,대상 선택,39,0,0,10,0,0,0,0,10,0,kanban/first-target.png
+칸반 EV,first,전체보기,10,0,0,5,0,0,0,0,10,0,kanban/first-choices.png
+칸반 EV,first,확정 전,10,0,0,5,0,0,0,0,10,0,kanban/first-preview.png
+칸반 EV,late,기본 판,64,0,0,22,0,0,0,0,0,0,kanban/late-board.png
+칸반 EV,late,개인판,75,0,0,9,0,0,0,0,0,0,kanban/late-personal.png
+칸반 EV,late,대상 선택,37,0,0,8,0,0,0,0,0,0,kanban/late-target.png
+칸반 EV,late,전체보기,4,0,0,1,0,0,0,0,0,0,kanban/late-choices.png
+컨테이너,first,기본 판,42,0,0,18,0,0,0,0,24,9,container/first-board.png
+컨테이너,first,개인판,43,0,0,13,0,0,0,0,24,9,container/first-personal.png
+컨테이너,first,확대,36,0,0,23,0,0,0,0,24,9,container/first-zoom.png
+컨테이너,first,대상 선택,34,0,0,17,0,0,0,0,24,9,container/first-target.png
+컨테이너,first,전체보기,9,0,0,7,0,0,0,0,24,9,container/first-choices.png
+컨테이너,first,확정 전,8,0,0,5,0,0,0,0,24,9,container/first-preview.png
+컨테이너,late,기본 판,42,0,0,18,0,0,0,0,21,9,container/late-board.png
+컨테이너,late,개인판,43,0,0,13,0,0,0,0,21,9,container/late-personal.png
+컨테이너,late,확대,35,0,0,23,0,0,0,0,21,9,container/late-zoom.png
+컨테이너,late,대상 선택,35,0,0,17,0,0,0,0,21,9,container/late-target.png
+컨테이너,late,전체보기,9,0,0,7,0,0,0,0,21,9,container/late-choices.png
+컨테이너,late,확정 전,8,0,0,5,0,0,0,0,21,9,container/late-preview.png
+테오티와칸,first,기본 판,69,0,0,28,0,0,0,0,9,0,teotihuacan/first-board.png
+테오티와칸,first,개인판,50,0,0,12,0,0,0,0,9,0,teotihuacan/first-personal.png
+테오티와칸,first,대상 선택,69,0,0,29,0,0,0,0,9,0,teotihuacan/first-target.png
+테오티와칸,first,전체보기,9,0,0,7,0,0,0,0,9,0,teotihuacan/first-choices.png
+테오티와칸,first,확정 전,9,0,0,6,0,0,0,0,9,0,teotihuacan/first-preview.png
+테오티와칸,late,기본 판,69,0,0,28,0,0,0,0,9,0,teotihuacan/late-board.png
+테오티와칸,late,개인판,50,0,0,12,0,0,0,0,9,0,teotihuacan/late-personal.png
+테오티와칸,late,대상 선택,69,0,0,29,0,0,0,0,9,0,teotihuacan/late-target.png
+테오티와칸,late,전체보기,9,0,0,7,0,0,0,0,9,0,teotihuacan/late-choices.png
+테오티와칸,late,확정 전,9,0,0,6,0,0,0,0,9,0,teotihuacan/late-preview.png
+헬라스,first,기본 판,53,0,0,17,0,0,2,0,13,7,hellas/first-board.png
+헬라스,first,개인판,31,0,0,8,0,0,0,0,13,7,hellas/first-personal.png
+헬라스,first,확대,48,0,0,33,0,0,2,0,13,7,hellas/first-zoom.png
+헬라스,first,대상 선택,15,0,0,14,0,0,0,0,13,7,hellas/first-target.png
+헬라스,first,전체보기,9,0,0,7,0,0,0,0,13,7,hellas/first-choices.png
+헬라스,first,확정 전,12,0,0,7,0,0,0,0,13,7,hellas/first-preview.png
+헬라스,late,기본 판,87,0,0,17,0,0,2,0,13,7,hellas/late-board.png
+헬라스,late,개인판,65,0,0,8,0,0,0,0,13,7,hellas/late-personal.png
+헬라스,late,확대,53,0,0,33,0,0,2,0,13,7,hellas/late-zoom.png
+헬라스,late,대상 선택,18,0,0,14,0,0,0,0,13,7,hellas/late-target.png
+헬라스,late,전체보기,9,0,0,7,0,0,0,0,13,7,hellas/late-choices.png
+헬라스,late,확정 전,12,0,0,7,0,0,0,0,13,7,hellas/late-preview.png
+화이트 캐슬,first,기본 판,99,0,0,52,0,0,2,0,49,7,whitecastle/first-board.png
+화이트 캐슬,first,개인판,82,0,0,35,0,0,0,0,49,7,whitecastle/first-personal.png
+화이트 캐슬,first,대상 선택,54,0,0,27,0,0,0,0,49,7,whitecastle/first-target.png
+화이트 캐슬,first,전체보기,9,0,0,7,0,0,0,0,49,7,whitecastle/first-choices.png
+화이트 캐슬,first,확정 전,11,0,0,7,0,0,0,0,49,7,whitecastle/first-preview.png
+화이트 캐슬,late,기본 판,100,0,0,52,0,0,1,0,51,7,whitecastle/late-board.png
+화이트 캐슬,late,개인판,93,0,0,36,0,0,0,0,51,7,whitecastle/late-personal.png
+화이트 캐슬,late,대상 선택,55,0,0,27,0,0,0,0,51,7,whitecastle/late-target.png
+화이트 캐슬,late,전체보기,9,0,0,7,0,0,0,0,51,7,whitecastle/late-choices.png
+화이트 캐슬,late,확정 전,11,0,0,7,0,0,0,0,51,7,whitecastle/late-preview.png

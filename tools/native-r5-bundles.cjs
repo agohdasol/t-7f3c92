@@ -6,7 +6,7 @@ function load(path,api={}){
   return ctx.window.SOLO_GAMES;
 }
 for(const [id,{source}]of Object.entries(spec)){
- const original=load(source)[id],file='assets/2026-12-14-native-r51/'+id+'.js';
+ const original=load(source)[id],file='assets/2026-12-14-native-r52/'+id+'.js';
  const api={location:{search:'?ui=before'},URLSearchParams,matchMedia:()=>({matches:true})};
  assert.ok(original);
  assert.equal(load(file)[id]===original,true,id+' offline');
