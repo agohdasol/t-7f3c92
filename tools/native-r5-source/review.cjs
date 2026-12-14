@@ -13,7 +13,6 @@ function prepare(id,info){
  if(id==='andromedasedge')replace("$('notice-dialog').showModal();","$('notice-dialog').dataset.battleTile=next.kind==='event'?'':next.data.tile;$('notice-dialog').showModal();");
  if(id==='seti'){
   replace('const size=mobile&&portrait?Math.min(port.clientWidth,Math.max(port.clientHeight,Math.min(440,port.clientWidth)))','const size=mobile&&portrait?Math.min(port.clientWidth,port.clientHeight<260?port.clientHeight*1.38:Math.max(0,port.clientHeight-22))');
-  replace('const heading=text(g,pt.x,pt.y-22,', 'if(font>30){const hh=45/scale,ww=Math.max(45/scale,w),hit=r.cloneNode();set(hit,{x:pt.x-ww/2,y:Math.max(0,Math.min(760-hh,pt.y-hh/2)),width:ww,height:hh,opacity:0});g.prepend(hit);text(g,pt.x,pt.y+font*.32,String(k+1));return}const heading=text(g,pt.x,pt.y-22,');
   replace('태양에서 바깥으로 고리 1~4입니다. 칸의 색은 공전하는 원판을 구분합니다.', '청색 1번 · 황토색 2번 · 보라색 3번은 회전 원판, 남색은 고정판입니다. 태양에서 바깥으로 고리 1~4입니다.');
   replace("const half=sheet==='half',log=", "const overview=$('choice-overview')?.open,half=sheet==='half'||overview,log=");
   replace("$('v-sheet').getBoundingClientRect().top-y-(half?0:44)","(overview?innerHeight*.45:$('v-sheet').getBoundingClientRect().top)-y-(half?0:44)");

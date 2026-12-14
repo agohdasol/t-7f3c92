@@ -82,24 +82,6 @@ module.exports=function pilots(id,info,replace){
     svg.querySelectorAll('.disc-art .terrain-glyph').forEach(t=>t.style.setProperty('font-size',Math.max(12,12.4/scale/1.194)+'px','important'));
     svg.querySelectorAll('.disc-art .disc-planet').forEach(t=>t.setAttribute('r',Math.min(font*.49,14)));
     `);
- patch("const w=k===2||k===6?152:212,h=detail?118:106;",`const cropped=port.clientHeight<260&&!detail;
-      const w=cropped?50/scale:k===2||k===6?152:212,h=cropped?44/scale:detail?118:106;
-      if(cropped){
-        const left=k>=4;
-        pt.x=380+(left?-1:1)*(port.clientWidth/2-32)/scale;
-        pt.y=380+((left?7-k:k)-1.5)*44/scale;
-      }`);
- patch('if(font>30){const hh=',`if(cropped){text(g,pt.x,pt.y+font*.32,(k+1)+'구역');return}
-      if(font>30){const hh=`);
- patch('pt.y-22,(k+1)', 'pt.y-font*1.03,(k+1)');
- patch("pt.y+33,'남은 신호 '","pt.y+(detail?33:font*1.62),'남은 신호 '");
- patch("String(k+1));return}const heading","String(k+1)+'구역');return}const heading");
- patch("(k+1)+' '+D.starName(star.name)","(k+1)+'구역 '+D.starName(star.name)");
- patch(/if\(heading.getComputedTextLength\(\)>w-6\)\{heading.textContent=.*?\n.*?\n      else if\(font<25\)\{/,`if(heading.getComputedTextLength()>w-6){
-        heading.textContent=(k+1)+'구역';
-        const line=text(g,pt.x,pt.y+font*.32,D.starName(star.name));
-        if(line.getComputedTextLength()>w-6){line.setAttribute('textLength',w-6);line.setAttribute('lengthAdjust','spacingAndGlyphs')}
-      }else if(font<25){`);
  patch("const planets=[],boxes=[];",`const planets=[],boxes=[];
     function box(n){
       const r=n.getBoundingClientRect(),v=svg.getBoundingClientRect();
@@ -142,8 +124,13 @@ module.exports=function pilots(id,info,replace){
       set(c,{r:font*.66,stroke:'#fff','stroke-width':1.5});n.textContent=String(+g.dataset.owner+1);
       set(n,{x:cx,y:cy+font*.33});n.style.cssText='font-size:'+font+'px!important;fill:white;stroke:#172639;stroke-width:2;paint-order:stroke';
       const hit=g.querySelector('.v-probe-hit');set(hit,{cx:cx-ox,cy:cy-oy});`);
- // The discard descriptions and immediate action dispatch also apply to the wide UI.
+ // Share sector status, discard descriptions and immediate actions with the wide UI.
  info.sharedFrom=info.replace.length;
+ patch(/svg\.querySelectorAll\('\[data-v-star\]'\)\.forEach\(g=>\{[\s\S]*?\n    \}\);/,
+   "svg.querySelectorAll('[data-v-star]').forEach("+drawStar.toString()+");");
+ // The actions drawer changes the viewport before the selected star is centered.
+ patch('const pt=starPoint(k);centerMap(pt.x,pt.y)','focusBoard();const pt=starPoint(k);centerMap(pt.x,pt.y)');
+ patch('색칠된 원은 해당 플레이어가 놓은 신호입니다.', '색칠된 원은 플레이어가 놓은 신호이고 빈 원은 남은 칸입니다.');
  patch("const button=a=>'<button class=\"v-choice\"",`const actionText=root.setiChoiceText=${actionText.toString()};
  const button=a=>'<button class="v-choice"`);
  patch("><b>'+esc(a.label)+'</b>'+(a.detail?", "><b>'+esc(actionText(a)).replace(/^(공개 카드 버리기|카드 버리기)/,'<span class=\"discard-label\">$1</span>')+'</b>'+(a.detail&&!actionText(a).includes(a.detail)?");
@@ -258,5 +245,63 @@ function focus(e){
     delay=setTimeout(()=>{if(Date.now()>=suppress)select()},305);
   }else if(overview){
     e.preventDefault();e.stopImmediatePropagation();select();
+  }
+}
+
+// Serialized inside focusBoard so tapping a star keeps the same sector and zoom target.
+function drawStar(g){
+  const k=+g.dataset.vStar,st=s(),star=st.stars[k],pt=starPoint(k);
+  const cropped=port.clientHeight<260&&!detail;
+  let w=k===2||k===6?152:212,h=detail?118:106;
+  if(cropped){
+    // With the drawer open, put four names and signal rows on either side of the disc.
+    const width=Math.max(52,Math.min(88,(port.clientWidth-440*scale)/2-10));
+    // Leave the bottom strip clear for the disc legend, even on short phones.
+    w=width/scale;h=Math.min(44,(port.clientHeight-24)/4)/scale;
+    pt.x=380+(k>=4?-1:1)*(port.clientWidth/2-5-width/2)/scale;
+    pt.y=380-11/scale+((k>=4?7-k:k)-1.5)*h;
+  }else if(k===4&&zoom===1&&port.clientWidth<380){
+    pt.y=Math.min(pt.y,380+(port.clientHeight/2-24)/scale-h/2);
+  }
+  function add(tag,attrs){
+    const el=document.createElementNS(svg.namespaceURI,tag);
+    set(el,attrs);g.append(el);return el;
+  }
+  g.replaceChildren();
+  if(!cropped&&h*scale<44){
+    const hh=45/scale,ww=Math.max(45/scale,w);
+    add('rect',{x:pt.x-ww/2,y:Math.max(0,Math.min(760-hh,pt.y-hh/2)),width:ww,height:hh,opacity:0});
+  }
+  add('rect',{x:pt.x-w/2,y:pt.y-h/2,width:w,height:h,rx:10,stroke:colors[star.color]});
+  const fit=t=>{
+    if(t.getComputedTextLength()>w-8)set(t,{textLength:w-8,lengthAdjust:'spacingAndGlyphs'});
+  };
+  const label=D.starName(star.name),lead=!cropped&&h*scale>=62;
+  const heading=text(g,pt.x,pt.y-(detail?31:lead?27:h*.12),label,'v-star-name');
+  let cy=pt.y+(detail?-7:lead?0:h*.21);
+  if(!lead&&h>=font*3.45&&label.includes(' ')&&heading.getComputedTextLength()>w-8){
+    const [first,...rest]=label.split(' ');
+    heading.textContent=first;set(heading,{y:pt.y-font*.74});
+    fit(text(g,pt.x,pt.y+font*.35,rest.join(' '),'v-star-name'));
+    cy=pt.y+font*1.08;
+  }
+  fit(heading);
+  // Signals are chronological. Keep extra signals visible until the sector is scored.
+  const count=Math.max(star.capacity,star.markers.length);
+  const pitch=Math.min((w-6/scale)/count,detail?15:15/scale);
+  const radius=Math.min(detail?5.5:5.2/scale,pitch*.36);
+  for(let i=0;i<count;i++){
+    const occupied=i<star.markers.length;
+    add('circle',{class:'v-signal',cx:pt.x+(i-(count-1)/2)*pitch,cy,r:radius,
+      fill:occupied?st.players[star.markers[i]].color:'none',stroke:occupied?'none':'#b9cddd',
+      'stroke-width':1.25,'vector-effect':'non-scaling-stroke','pointer-events':'none'});
+  }
+  if(lead){
+    const win=leader(star);
+    fit(text(g,pt.x,pt.y+(detail?20:36),'우세 '+(win===undefined?'없음':name(win))));
+  }
+  if(detail){
+    const cfg=D.sectors[star.name];
+    fit(text(g,pt.x,pt.y+44,D.rewardText(star.winners.length?cfg.repeatWinBonus:cfg.firstWinBonus)));
   }
 }

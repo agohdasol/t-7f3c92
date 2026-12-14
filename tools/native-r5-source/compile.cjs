@@ -3,6 +3,7 @@ const fs=require('node:fs'),path=require('node:path');
 process.chdir(path.join(__dirname,'../..'));
 const dir='assets/2026-12-14-native-r52/';
 const pilots='assets/2026-12-14-native-r53/';
+const signals='assets/2026-12-14-native-r54/';
 const games=require('./games.json');
 function install(games,id,info,css,apply,extra){
   // Some offline game-state tools only create window.SOLO_GAMES when extracting the engine.
@@ -19,6 +20,7 @@ function install(games,id,info,css,apply,extra){
 }
 fs.mkdirSync(dir,{recursive:true});
 fs.mkdirSync(pilots,{recursive:true});
+fs.mkdirSync(signals,{recursive:true});
 let index=fs.readFileSync('index.html','utf8');
 for(const [id,{source,style='',...info}]of Object.entries(games)){
   const original=fs.readFileSync(source,'utf8');
@@ -26,8 +28,9 @@ for(const [id,{source,style='',...info}]of Object.entries(games)){
   let css=fs.readFileSync(path.join(__dirname,'mobile.css'),'utf8').replaceAll('BOARD',info.board||'#board')+'\n@media(max-width:760px){\n'+style.replaceAll('body.native-peek','body:is(.native-peek,.overview-peek)')+'\n'+(require('./review.cjs').styles[id]||'')+['pilots.css','compact.css'].map(n=>fs.readFileSync(path.join(__dirname,n),'utf8')).join('\n')+'\n}';
   require('./review.cjs').prepare(id,info);
   if(pilot)css+='\n'+fs.readFileSync(path.join(__dirname,id+'.css'),'utf8');
-  const file=(pilot?pilots:dir)+id+'.js';
+  const file=(id==='seti'?signals:pilot?pilots:dir)+id+'.js';
   if(pilot)index=index.replaceAll(dir+id+'.js',file);
+  if(id==='seti')index=index.replaceAll(pilots+id+'.js',file);
   fs.writeFileSync(file,original.trimEnd()+'\n;('+install.toString()+')(window.SOLO_GAMES,'+JSON.stringify(id)+','+JSON.stringify(info)+','+JSON.stringify(css)+','+(['seti','shackleton'].includes(id)?'()=>{}':improve.toString())+','+'id=>{('+require('./review.cjs').script(id)+')(id);('+require('./compact.cjs').toString()+')(id)}'+');\n');
   index=index.replaceAll('assets/2026-12-14-native-r5/'+id+'.js',file).replaceAll(source+(id==='seti'?'?tap=2':''),file);
   if(!index.includes(file))throw Error('Script path missing for '+id);
