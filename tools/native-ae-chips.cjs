@@ -1,7 +1,7 @@
 // Run from the checkout with node tools/native-ae-chips.cjs. No real browser profile or save is used.
 const {run}=require('./native-r5-check.cjs'),fs=require('node:fs'),assert=require('node:assert/strict');
 const {execFileSync}=require('node:child_process');
-const id='andromedasedge',out='work/r5/ae-chips/',base='85c2039',bundle='assets/2026-12-14-native-r52/'+id+'.js';
+const id='andromedasedge',out='work/r5/ae-chips/',base='a0e10be',bundle='assets/2026-12-14-native-r52/'+id+'.js';
 const previous=execFileSync('git',['show',base+':'+bundle],{maxBuffer:2500000});
 fs.mkdirSync(out,{recursive:true});
 process.argv.splice(2,Infinity,id);
@@ -16,8 +16,8 @@ run(async({page,entry,open,ready,site})=>{
       assert(state.turn>=2&&state.board.some(t=>t.leaders.every(n=>n>0)));
       assert(state.raiders.some(r=>state.players.filter(p=>p.ships.some(s=>s.status==='region'&&s.at===r.at)).length>=2));
     }
-    for(const width of [412,360]){
-      await page.setViewportSize({width,height:740});
+    for(const [width,height] of [[412,740],[375,812],[360,740],[320,740]]){
+      await page.setViewportSize({width,height});
       const versions=['after'];
       if(phase==='four'&&width===412)versions.unshift('before');
       if(phase==='four'&&width===360)versions.push('overflow');
@@ -104,13 +104,19 @@ function inspect(map,state){
     check('ships',many('.fleet-piece').map(el=>[+el.dataset.player,+el.textContent,el.style.getPropertyValue('--piece')]),expected(p=>p.ships.filter(s=>s.status==='region'&&s.at===t.id).length));
     check('raiders',many('.raider-piece b').reduce((a,b)=>a+Number(b.textContent),0),state.raiders.filter(r=>r.at===t.id).length);
     check('facility',!!one('.planet-building .ae-building-icon'),t.kind==='planet');
+    const plan=one('.tile-development-plan');
+    if(plan){
+      const b=rect(one('.tile-development-plan .ae-building-icon'));
+      if(b.left>box.left+7||b.bottom-b.height/2<=box.top+box.height/2)error('planned facility not at lower left');
+    }
+    if(t.development&&!one('.ae-center .tile-development'))error('built facility moved');
     if(t.bonus.credit)check('credit icon',!!one('.tile-bonus-resources .ae-resource-credit svg'),true);
     let prev;
     for(const row of many('.leader-piece')){
       const dots=all(row,'.ae-dot').map(rect);
       result.leaderRows++;result.dots+=dots.length;
       if(row.textContent.trim()||!dots.length||dots[0].left>box.left+7)error('not dots on left');
-      if(dots.some((d,i)=>d.top!==dots[0].top||d.width>5||Math.abs(d.width-d.height)>.1||i&&dots[i-1].right>=d.left))error('leader row');
+      if(dots.some((d,i)=>d.top!==dots[0].top||d.width>4||(dots.length<=3&&d.width!==4)||Math.abs(d.width-d.height)>.1||i&&dots[i-1].right>=d.left))error('leader row');
       if(prev&&(prev.bottom>=dots[0].top||prev.left!==dots[0].left))error('player rows');
       prev=dots[0];
     }
