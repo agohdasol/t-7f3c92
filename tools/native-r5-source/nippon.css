@@ -1,0 +1,71 @@
+/* Each region remains one tap target. Its two markets use the original demand and token order. */
+#board .map-stack{overflow:auto;gap:5px}
+#board .map-stack .map-board{flex:1 0 auto;height:auto}
+#board .map-board .region-heading{min-height:0}
+#board .map-board .region-heading button{
+ position:absolute;inset:0;z-index:1;cursor:pointer;width:100%;height:100%;padding:0;
+ border:0;background:transparent;box-shadow:none;transform:none
+}
+#board .map-board .region:focus-within{outline:2px solid #f8d77e;outline-offset:-2px}
+#board .mission-board{flex:none}
+.mission-board header,.mission-board header>span,.mission-fleet,.mission-ship{display:flex;align-items:center;justify-content:center;gap:4px}
+.mission-board header{justify-content:space-between;flex-wrap:wrap;line-height:1.15;padding:1px 0 3px}
+.mission-board header>span{gap:8px;flex-wrap:wrap}
+.mission-stops{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px}
+#board .mission-stop{background:#16373d;border:1px solid #546e70;border-top:3px solid var(--dept);border-radius:6px;color:#fff3d9;padding:2px 0;opacity:1;min-width:0;min-height:44px;font-size:14px}
+#board .mission-stop:enabled{outline:2px solid #f6cc74;outline-offset:-2px}
+.mission-fleet{gap:3px;flex-wrap:wrap;margin-top:1px}
+.mission-ship{gap:1px;font-weight:700}
+.mission-ship svg{width:14px;height:14px}
+#board .map-stack .goods-tray{order:-1}
+#board .hiring-grid{height:auto;min-height:0}
+#board .hire-actions{margin-top:0}
+#board .queue{background:#17383a;padding:5px;border-radius:7px}
+#board .queue>span{border-radius:4px;align-items:center}
+#board .queue .next-row{border:1px solid #f5ca69;background:#404435;color:#ffe09b}
+#board .queue .worker{font-size:12px;min-width:18px;min-height:22px}
+@container (max-width:950px) or (max-height:480px){
+ #board .map-stack .map-board{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(min-content,1fr));gap:4px}
+ #board .map-board .region{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto 1fr auto;align-items:center;gap:2px 3px;min-height:0;padding:3px;overflow:visible;border-radius:6px}
+ #board .map-board .region-heading{grid-column:1;grid-row:1;min-height:0}
+ #board .map-board .region .train-row{grid-column:2;grid-row:1;justify-self:end;display:flex;align-items:center;gap:2px;line-height:1.1}
+ #board .map-board .train-row span[title]{display:inline-grid;place-content:center;width:11px}
+ #board .map-board .markets{display:grid;align-self:stretch;grid-column:1/-1;grid-template-columns:1fr;gap:2px}
+ #board .map-board .market{display:grid;grid-template-columns:auto repeat(4,minmax(0,1fr));align-items:center;gap:1px;padding:1px 2px;border-radius:4px;border:0}
+ #board .map-board .market h4{display:block;grid-column:auto;letter-spacing:-.5px}
+ #board .map-board .market-cell{min-height:18px;gap:0;justify-content:center;padding:0;border:none;min-width:0}
+ #board .map-board .goods-chip{font-size:0!important;gap:0;line-height:1}
+ #board .map-board .good-symbol{display:inline-block;font-size:13px!important}
+ #board .map-board .influence{min-width:15px;min-height:15px;box-shadow:none;line-height:1.1}
+ #board .map-board .npc{color:#c1c9c7;min-width:13px;text-align:center}
+ #board .map-board .powers{grid-column:1/-1;display:flex;justify-content:space-between;flex-wrap:wrap;gap:2px;line-height:1.1;border:0;padding:0}
+ #board .map-board .powers span{margin:0;letter-spacing:-.25px}
+ #board .map-board :is(.train-row,.region-heading button,.powers,.market h4,.market-cell,.npc,.influence),#board .mission-board :is(header,button){font-size:12px}
+}
+@container (min-width:760px){
+ #board .map-board .goods-chip{font-size:14px!important;gap:3px}
+ #board .map-board .market-cell{gap:4px}
+ #board .map-board :is(.train-row,.region-heading,.powers,.market h4,.market-cell,.npc,.influence),#board .mission-board :is(header,button){font-size:14px}
+}
+@container (max-width:560px){
+ #board .map-stack{gap:2px}
+ #board .map-board .region .train-row{gap:1px}
+ #board .map-board .train-row span[title]{width:10px}
+ #board .map-stack .map-board{gap:3px}
+ .mission-board header>span{gap:5px}
+ .mission-stops{gap:2px}
+ .mission-fleet{gap:1px 3px}
+ .mission-ship{gap:0}
+ .mission-ship svg{width:10px;height:12px}
+ #board .hiring-grid{gap:3px}
+ #board .hire-column{padding:3px 2px;gap:3px;min-width:0}
+ #board .hire-column .workers{gap:2px}
+ #board .hire-column .worker{min-height:28px;min-width:23px}
+ #board .hire-actions{gap:3px}
+ #board .hire-actions button{font-size:12px;min-height:44px;padding:1px;letter-spacing:-.5px;word-break:keep-all;line-height:1.13}
+ #board .queue{display:grid;grid-template-columns:repeat(auto-fit,minmax(70px,1fr));gap:3px;padding:3px}
+ #board .queue>b{grid-column:1/-1}
+ #board .queue:has(>span:nth-of-type(6)){grid-template-columns:repeat(3,minmax(0,1fr))}
+ #board .queue>span{gap:1px;padding:2px;justify-content:space-evenly}
+ #board .queue .worker{min-width:16px;min-height:21px;border-width:1px}
+}

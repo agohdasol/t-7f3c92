@@ -1,0 +1,77 @@
+/* Keep the two face-up cards within their geographical region, in deck order. */
+#board.map{grid-template-rows:minmax(0,1fr);overflow:auto}
+#board.map .atlas{
+ grid-template:"americas europe central" minmax(min-content,1fr)
+               "key mena south" minmax(min-content,1fr)
+               "key africa pacific" minmax(min-content,1fr) / .89fr 1.11fr 1fr;
+ padding:4px;gap:4px;min-height:min-content
+}
+#board.map [data-region=americas]{grid-area:americas}
+#board.map [data-region=europe]{grid-area:europe}
+#board.map [data-region=central]{grid-area:central}
+#board.map [data-region=mena]{grid-area:mena}
+#board.map [data-region=south]{grid-area:south}
+#board.map [data-region=africa]{grid-area:africa}
+#board.map [data-region=pacific]{grid-area:pacific}
+#board.map .atlas .region{justify-content:space-evenly;gap:2px;padding:3px 6px;overflow:visible;min-height:min-content}
+#board.map .region-heading{flex-wrap:wrap;gap:2px}
+#board.map .region-interests{margin-left:auto;gap:1px}
+#board.map .region-name{white-space:normal;overflow:visible}
+#board.map .influence{display:grid;grid-template-columns:1fr 1fr;width:100%}
+#board.map .wo-key{grid-area:key;min-width:0;display:flex;flex-direction:column;justify-content:space-evenly;padding:5px 9px;color:#fff9e6;background:#143b39;border:1px solid #507773;border-radius:6px}
+.wo-key>span,.wo-list,.wo-card,.wo-title,.wo-mark,.wo-facts,.wo-mark i{display:flex;align-items:center}
+.wo-key>span{gap:5px}
+.wo-key .map-interest-legend{border-top:1px solid #92b3a980;justify-content:start;gap:4px;padding:4px 0 0}
+.wo-list{width:100%;flex-direction:column;align-items:stretch;gap:2px}
+.wo-card{background:#fffff2;color:#163b34;border-radius:4px;border:1px solid #324a331f;justify-content:space-between;flex-wrap:wrap;gap:1px;padding:2px 4px}
+.wo-title{gap:3px}
+.wo-value{display:inline-grid;place-items:center;min-width:16px;line-height:16px;border-radius:4px;background:#ffcf68;color:#513600}
+.wo-facts{gap:5px;flex-wrap:wrap}
+.wo-mark{white-space:nowrap;gap:1px}
+.wo-mark i{font-style:normal;font-weight:700}
+.wo-mark .wo-power{background:var(--power);color:#0e202a;border-radius:2px;padding:1px}
+.wo-mark svg,.wo-key svg{width:14px;height:14px;flex:none}
+.wo-exports{color:#087652}.wo-imports{color:#195ba4}.wo-bases{color:#71472b}.wo-blocked{color:#bb2435}
+.wo-key .wo-exports{color:#78ebbc}.wo-key .wo-imports{color:#94d7ff}.wo-key .wo-bases{color:#ffda95}.wo-key .wo-blocked{color:#ff9d97}
+@container (max-width:800px) or (max-height:420px){
+ #board.map .atlas{padding:2px;gap:2px}
+ #board.map .atlas .region{padding:1px 2px;gap:0;border-radius:5px}
+ #board.map .region :is(.influence,.region-counts,.region-armies),#board.map .region-interests>span:first-child{display:none}
+ #board.map .region .influence-summary{display:flex;flex-wrap:wrap;gap:2px 4px;flex-shrink:0}
+ #board.map .influence-summary>span{display:flex;align-items:center;gap:1px}
+ #board.map .influence-summary i{background:var(--power);font-style:normal;border-radius:2px;color:#102721;padding:0 1px}
+ #board.map .atlas :is(.wo-list,.wo-list *, .region-name,.interest-power,.interest-mark,.influence-summary,.wo-key,.wo-key *){font-size:12px;line-height:14px!important}
+ .wo-title strong{letter-spacing:-.65px}
+ #board.map .region-heading{gap:1px;line-height:1}
+ #board.map .region-interests{gap:0}
+ #board.map .region .region-name{letter-spacing:-1px}
+ #board.map .region .region-interests .interest-power{letter-spacing:-1px;min-width:11px}
+ #board.map .region .influence-summary,#board.map .region .influence-summary *{line-height:14px!important}
+ #board.map .region .influence-summary i{border:none}
+ #board.map .region .interest-mark{display:none}
+ #board.map .region.interest .region-name{color:#884300;text-decoration:underline;text-underline-offset:1px}
+ #board.map .region[data-region=mena] .region-heading{flex-wrap:nowrap}
+ #board.map .region[data-region=mena] .region-name{word-break:keep-all;overflow-wrap:anywhere;text-wrap:wrap}
+ #board.map .interest-power,#board.map .map-interest-legend b{min-width:12px;height:14px;border:none;padding:0}
+ #board.map .wo-key{padding:3px}
+ #board.map .wo-key>span{gap:3px}
+ #board.map .map-interest-legend{gap:2px 5px}
+ .wo-list{gap:1px}
+ .wo-card{padding:0 2px;border:0;gap:0}
+ .wo-title{gap:2px;white-space:nowrap;min-width:0}
+ .wo-value{min-width:13px}
+ .wo-facts{gap:1px 3px;letter-spacing:-.4px}
+ .wo-mark,.wo-mark i{gap:0}
+ .wo-mark .wo-power{padding:0;letter-spacing:-.7px}
+ .wo-mark svg{width:10px;height:11px}
+}
+@container (max-width:470px){
+ .wo-facts{width:100%}
+ .wo-key>span{letter-spacing:-.45px}
+ .wo-card{container-type:inline-size}
+ .wo-title strong.wo-long{white-space:normal;word-break:break-all;letter-spacing:-1px}
+}
+@container (max-width:105px){
+ .wo-title strong.wo-long{letter-spacing:-1.2px}
+ .wo-facts{column-gap:1px}
+}
