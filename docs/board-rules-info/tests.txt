@@ -1,0 +1,73 @@
+기준 932cc50 · Windows Chrome 모바일 화면 모의 검사
+node tools/ae-faction-abilities.cjs
+ok 용접 대상과 효과, 두 번째 수리와 다음 턴
+ok 연속 수리 중 첫 수리 직후 용접
+ok 이벤트와 상대 턴 제외
+ok 주요 반응로와 함선은 제외하고 첫 일반 모듈에 적용
+ok 용접 불가 사유와 기회 소모
+ok 격자망
+ok 파멸의 시계
+ok 파괴 공작
+ok 물자 수송
+ok 승선
+ok 우주 항해 문화
+ok 유목민
+ok 합성
+ok 무자비
+ok 분해
+ok 절박함
+ok 예언
+ok 수리광
+ok 수렴
+ok 불굴 · 패배와 최종 동률 모두 적용
+ok 죽음의 깃발
+ok 전투 격노
+Faction checks passed: 22
+weld-ai-1 { turn: 21, who: 0, title: '용접 · 사용', detail: '대기 합성기' }
+weld-ai-1 58 542 1
+weld-ai-2 74 648 0
+weld-ai-3 { turn: 13, who: 0, title: '용접 · 사용', detail: '재무부' }
+weld-ai-3 53 439 2
+weld-ai-4 { turn: 5, who: 0, title: '용접 · 사용', detail: '작전 통제실' }
+weld-ai-4 56 498 3
+weld-ai-5 { turn: 5, who: 0, title: '용접 · 사용', detail: '원자 복제기' }
+weld-ai-5 72 647 4
+weld-ai-6 71 552 0
+weld-ai-7 { turn: 41, who: 0, title: '용접 · 사용', detail: '표준 관리국' }
+weld-ai-7 54 464 2
+weld-ai-8 { turn: 9, who: 0, title: '용접 · 사용', detail: '생체물질 정제소' }
+weld-ai-8 56 539 3
+weld-ai-9 63 519 0
+weld-ai-10 44 439 0
+AI games passed: 10, Weld activations: 15
+
+node tools/board-rules-info.cjs
+412px 지도 크기/아래/선택지 위 394 332 559 593
+3인 보라 회사 제안 · 사장 · 주식 · 검색 통과
+412px 지도 크기/아래/선택지 위 394 332 559 593
+412px 지도 크기/아래/선택지 위 394 332 559 593
+4인 초록 회사 제안 · 사장 · 주식 · 검색 통과
+360px 지도 크기/아래/선택지 위 342 288 515 593
+360px 지도 크기/아래/선택지 위 342 288 515 593
+northamericanrailways ok  0
+360px 지도 크기/아래/선택지 위 342 288 515 593
+412px 지도 크기/아래/선택지 위 394 332 559 593
+412px 지도 크기/아래/선택지 위 394 332 559 593
+412px 지도 크기/아래/선택지 위 394 332 559 593
+360px 지도 크기/아래/선택지 위 342 288 515 593
+360px 지도 크기/아래/선택지 위 342 288 515 593
+360px 지도 크기/아래/선택지 위 342 288 515 593
+greenwood ok  0
+
+node tools/native-r5-bundles.cjs
+28 native games verified, including offline and before modes
+
+node tools/native-r5-check.cjs andromedasedge northamericanrailways greenwood
+andromedasedge · first restored, players 2 / late restored, players 2
+northamericanrailways · first restored, players 4 / late restored, players 4
+greenwood · first restored, players 3 / late restored, players 3
+
+node tools/native-r5-games.cjs andromedasedge northamericanrailways greenwood
+andromedasedge · first small 0, tiny 0, overlaps 0 / late small 0, tiny 0, overlaps 0
+northamericanrailways · first small 0, tiny 0, overlaps 0 / late small 0, tiny 0, overlaps 0
+greenwood · first small 0, tiny 0, overlaps 0 / late small 0, tiny 0, overlaps 0
