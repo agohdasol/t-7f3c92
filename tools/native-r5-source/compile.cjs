@@ -33,6 +33,7 @@ for(const [id,{source,style='',...info}]of Object.entries(games)){
   if(id==='seti')index=index.replaceAll(pilots+id+'.js',file);
   fs.writeFileSync(file,original.trimEnd()+'\n;('+install.toString()+')(window.SOLO_GAMES,'+JSON.stringify(id)+','+JSON.stringify(info)+','+JSON.stringify(css)+','+(['seti','shackleton'].includes(id)?'()=>{}':improve.toString())+','+'id=>{('+require('./review.cjs').script(id)+')(id);('+require('./compact.cjs').toString()+')(id)}'+');\n');
   index=index.replaceAll('assets/2026-12-14-native-r5/'+id+'.js',file).replaceAll(source+(id==='seti'?'?tap=2':''),file);
+  if(id==='seti')index=index.replaceAll(file+'"',file+'?rewards=1"');
   if(!index.includes(file))throw Error('Script path missing for '+id);
 }
 fs.writeFileSync('index.html',index);
