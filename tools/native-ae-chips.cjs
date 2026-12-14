@@ -165,6 +165,10 @@ function inspect(map,state){
       if(top.choice)result.choices++;
       check('reward',icons.map(i=>i.dataset.resource),Object.entries(top.resources).flatMap(([k,n])=>Array(n).fill(k)));
       check('choice',moon.classList.contains('ae-either'),top.choice);
+      for(const part of [moon,...all(moon,'.ae-resource-icon,svg')]){
+        const css=getComputedStyle(part);
+        if(css.backgroundColor!=='rgba(0, 0, 0, 0)'||css.backgroundImage!=='none'||css.boxShadow!=='none'||parseFloat(css.borderWidth)>0)error('moon reward background');
+      }
       if(moon.textContent.trim()||box.right-rect(moon).right>6||icons.some(i=>!i.querySelector('svg')))error('reward icons');
     }
     const title=one('.region-name'),number=rect(one('.tile-number'));
