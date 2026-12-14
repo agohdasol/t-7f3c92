@@ -287,7 +287,7 @@ function drawStar(g){
   const radius=markerScale*Math.min(detail?5.5:5.2/scale,slotWidth*.35,line*.30);
   // Keep the marker diameter fixed and reduce only the space between adjacent circles.
   const diameter=2*radius;
-  const pitch=diameter+(slotWidth-diameter)*.7;
+  const pitch=diameter+(slotWidth-diameter)*.6;
   const start=pt.x-(count-1)*pitch/2;
   for(let i=0;i<count;i++){
     const occupied=i<star.markers.length,cx=start+i*pitch;

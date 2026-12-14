@@ -1,7 +1,7 @@
 // Run from the checkout with node tools/native-ae-chips.cjs. No real browser profile or save is used.
 const {run}=require('./native-r5-check.cjs'),fs=require('node:fs'),assert=require('node:assert/strict');
 const {execFileSync}=require('node:child_process');
-const id='andromedasedge',out='work/r5/ae-chips/',base='a0e10be',bundle='assets/2026-12-14-native-r52/'+id+'.js';
+const id='andromedasedge',out='work/r5/ae-chips/',base='2c3f7c2',bundle='assets/2026-12-14-native-r52/'+id+'.js';
 const previous=execFileSync('git',['show',base+':'+bundle],{maxBuffer:2500000});
 fs.mkdirSync(out,{recursive:true});
 process.argv.splice(2,Infinity,id);
@@ -20,14 +20,18 @@ run(async({page,entry,open,ready,site})=>{
       await page.setViewportSize({width,height});
       const versions=['after'];
       if(phase==='four'&&width===412)versions.unshift('before');
-      if(phase==='four'&&width===360)versions.push('overflow');
+      if(phase==='four'&&[360,412].includes(width))versions.push('mixed','overflow');
       for(const version of versions){
         before=version==='before';
         await page.goto(site);
         await page.evaluate(async ([id,state,version])=>{
-          // Only this disposable copy exceeds four fleet chips. The fixture uses legal actions.
-          if(version==='overflow')for(const p of state.players.slice(1,3)){
-            Object.assign(p.ships.find(s=>s.status==='ready'),{status:'region',at:'2:2'});
+          // Stress only disposable copies. Keep the legal four-player fixture intact.
+          const place=(s,at)=>Object.assign(s,{status:'region',at});
+          if(version==='overflow')for(const p of state.players)for(const s of p.ships)place(s,'2:2');
+          if(version==='mixed'){
+            for(const [i,s] of state.players[0].ships.entries())if(i===1||i===2||i>=6)place(s,'0:3');
+            for(const s of state.players[1].ships.slice(0,3))place(s,'2:3');
+            state.raiders.push({...state.raiders[0],uid:90,at:'2:3',def:'r3'});
           }
           const a=SoloShelf,key=a.catalog[id].key;
           await a.store.flush();a.storage.setItem(key,JSON.stringify({format:id+'-save-v1',state,ui:{seenNotices:[]}}));await a.store.flush();
@@ -42,16 +46,29 @@ run(async({page,entry,open,ready,site})=>{
         assert.equal(await f.evaluate(()=>ChoiceOverviewScope.read().turn),state.turn);
         const key=phase+'-'+width+'-'+version;
         const capture=name=>page.screenshot({path:out+key+name+'.png',scale:'css',animations:'disabled'});
+        if(version==='mixed'){
+          await capture('');
+          const mixed=await map.evaluate(inspect,await f.evaluate(()=>ChoiceOverviewScope.read()));
+          assert.deepEqual(mixed.errors,[]);
+          assert.equal(await map.locator('[data-region="0:3"] .fleet-piece').count(),4);
+          assert.equal(await map.locator('[data-region="0:3"] [data-kind=transport] svg').count(),2);
+          assert.equal(await map.locator('[data-region="2:3"] .fleet-piece b').innerText(),'3');
+          await tap('#raider-legend');
+          assert.match(await f.locator('#panel-content').innerText(),/츄파 뱀프라/);
+          entry[key]=mixed;
+          continue;
+        }
         if(version==='overflow'){
           const selector='.starmap [data-region="2:2"]';
           const fleet=map.locator('[data-region="2:2"] .ae-ships');
-          assert.equal(await fleet.locator('.ae-more').textContent(),'+2');
+          const hidden=Number(await fleet.locator('.ae-more').textContent());
+          assert.equal(hidden+await fleet.locator('.piece').count(),17);
           assert.equal(await fleet.locator('.raider-piece:last-child').count(),1);
-          assert.equal((await fleet.boundingBox()).height,23);
+          await capture('');
           await tap(selector);
           const list=await f.locator('#panel-content').innerText();
           for(const p of state.players)assert(list.includes(p.name+' · 수송선'));
-          entry.overflow={hidden:2,playersInSheet:4,raiderLast:true};
+          entry[key]={hidden,playersInSheet:4,raiderLast:true};
           continue;
         }
         await capture('');
@@ -87,7 +104,12 @@ function inspect(map,state){
   const result={tiles:tiles.length,outside:0,collisions:0,missing:0,leaderRows:0,dots:0,moons:0,rewards:0,choices:0,errors};
   const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
   const overlap=(a,b)=>Math.min(a.right,b.right)-Math.max(a.left,b.left)>.25&&Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)>.25;
-  const rows=new Map();
+  const rows=new Map(),kinds=['transport','fighter','scienceVessel','cruiser'];
+  const key=document.getElementById('raider-legend'),nav=key.parentElement;
+  const icons=all(key,'.ae-ship-key svg').map(svg=>svg.firstChild.getAttribute('d'));
+  if(new Set(icons).size!==4||!['수송선','전투기','과학선','중순양함'].every(label=>key.textContent.includes(label)))errors.push('ship key');
+  if(nav.scrollWidth>nav.clientWidth+1||key.scrollWidth>key.clientWidth+1||key.scrollHeight>key.clientHeight+1)errors.push('clipped key');
+  for(const r of state.raiders)if(!key.textContent.includes(AndromedasEdge.D.raiders[r.def].name))errors.push('raider name');
   for(const t of state.board){
     const tile=tiles.find(el=>el.dataset.region===t.id);
     const one=q=>tile.querySelector(q),many=q=>all(tile,q),box=rect(tile);
@@ -101,8 +123,23 @@ function inspect(map,state){
     };
     const expected=count=>state.players.map(p=>[p.id,count(p),p.color]).filter(x=>x[1]);
     check('leaders',many('.leader-piece').map(el=>[+el.dataset.player,el.children.length,el.style.getPropertyValue('--piece')]),expected(p=>t.leaders[p.id]));
-    check('ships',many('.fleet-piece').map(el=>[+el.dataset.player,+el.textContent,el.style.getPropertyValue('--piece')]),expected(p=>p.ships.filter(s=>s.status==='region'&&s.at===t.id).length));
-    check('raiders',many('.raider-piece b').reduce((a,b)=>a+Number(b.textContent),0),state.raiders.filter(r=>r.at===t.id).length);
+    check('ships',many('.fleet-piece').map(el=>[+el.dataset.player,el.dataset.kind,+el.dataset.count,el.style.getPropertyValue('--piece')]),
+      state.players.flatMap(p=>kinds.map(k=>[p.id,k,p.ships.filter(s=>s.status==='region'&&s.at===t.id&&s.kind===k).length,p.color]).filter(row=>row[2])));
+    check('raiders',many('.raider-piece').reduce((a,b)=>a+Number(b.dataset.count),0),state.raiders.filter(r=>r.at===t.id).length);
+    for(const piece of many('.ae-ships .piece')){
+      const n=+piece.dataset.count,list=all(piece,'svg'),label=piece.querySelector('b');
+      check('icons',list.length,n===2?2:1);
+      check('count',label?.textContent,n>=3?String(n):undefined);
+      if(rect(piece).bottom<box.top+box.height*.45)error('ship position');
+      for(const [i,svg] of list.entries()){
+        if(!rect(svg).width||!rect(svg).height||i&&rect(list[i-1]).right>=rect(svg).left||label&&rect(label).left<=rect(svg).right)error('ship overlap');
+        if(piece.matches('.fleet-piece')){
+          check('key symbol',svg.firstChild.getAttribute('d'),icons[kinds.indexOf(piece.dataset.kind)]);
+          const rgb=state.players[+piece.dataset.player].color.slice(1).match(/../g).map(c=>parseInt(c,16));
+          check('player color',getComputedStyle(svg).fill,'rgb('+rgb.join(', ')+')');
+        }
+      }
+    }
     check('facility',!!one('.planet-building .ae-building-icon'),t.kind==='planet');
     const plan=one('.tile-development-plan');
     if(plan){
@@ -133,10 +170,7 @@ function inspect(map,state){
     const title=one('.region-name'),number=rect(one('.tile-number'));
     if(title.scrollWidth>title.clientWidth||parseFloat(getComputedStyle(title).fontSize)<12)error('title truncated');
     if(number.left<box.left+box.width/2||number.top<box.top+box.height/2||number.width>14)error('number');
-    if(one('.ae-ships')){
-      const fleet=rect(one('.ae-ships'));
-      if(fleet.top+fleet.height/2<box.top+box.height/2||fleet.height>23||one('.raider-piece')&&!one('.ae-ships').lastElementChild.matches('.raider-piece'))error('ships');
-    }
+    if(one('.raider-piece')&&!one('.ae-ships').lastElementChild.matches('.raider-piece'))error('raider order');
     for(const badge of many('.tile-number,.region-name,.ae-dot,.fleet-piece,.raider-piece,.ae-top-moon,.planet-building,.tile-damage,.tile-bonus-resources,.ae-ships>.ae-more')){
       const b=rect(badge);
       const margin=Math.min(b.left-box.left,box.right-b.right);

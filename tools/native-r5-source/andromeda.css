@@ -48,7 +48,7 @@
   box-sizing:border-box;flex:none;position:static;margin:0;padding:0;transform:none;translate:none;
   font-size:12px;line-height:1;letter-spacing:0;text-shadow:none;
 }
-#board.map .hex .ae-band>:is(.ae-leaders,.ae-center,.ae-top-moon,.ae-ships){
+#board.map .hex .ae-band>:is(.ae-leaders,.ae-center,.ae-top-moon){
   display:flex;position:absolute;align-items:center;justify-content:center;
 }
 #board.map .hex .ae-band .ae-leaders{
@@ -92,37 +92,59 @@
 }
 #board.map .ae-band .tile-bonus-resources::before{content:"("}
 #board.map .ae-band .tile-bonus-resources::after{content:")"}
-#board.map .hex .ae-band .ae-ships{
-  left:50%;translate:-50% 0;bottom:max(4px,var(--tip)*.79 + 1px);
-  width:23px;gap:1px;flex-wrap:wrap;
-}
-#board.map .hex .ae-band .ae-ships:has(>:only-child){width:11px}
+#board.map .hex .ae-band>.ae-ships{display:contents}
 #board.map .hex .ae-ships :is(.piece,.ae-more){
-  display:flex;align-items:center;justify-content:center;width:11px;height:11px;overflow:hidden;
-  border-radius:2px;background:var(--piece,#354963);color:#061322;font-weight:700;
+  position:absolute;display:flex;align-items:center;justify-content:space-between;
+  gap:1px;height:12px;line-height:12px;color:var(--piece);background:transparent;
 }
-#board.map .ae-ships .piece b{color:inherit;font:700 12px/11px Arial,sans-serif}
-#board.map .hex .ae-ships .ae-more{letter-spacing:-1px;color:#fff}
-#board.map .hex .ae-ships .raider-piece{
-  display:grid;grid-template:11px/11px;background:#721524;box-shadow:inset 0 0 0 1px #ff8d8d;color:#fff;
+#board.map .hex .ae-ships .piece b{
+  flex:0 0 7px;color:#fff;font:700 12px/12px Arial,sans-serif;text-shadow:0 1px 2px #000;
 }
-#board.map .ae-ships .raider-piece .ae-raider-icon,#board.map .ae-ships .raider-piece b{grid-area:1/1}
-#board.map .ae-ships .raider-piece .ae-raider-icon,#board.map .ae-ships .raider-piece svg{
-  width:11px;height:11px;color:#ef6666;
+#board.map .hex .ae-ships :is(.ae-ship-icon,.ae-raider-icon){
+  display:block;flex:1 1 0;width:11px;min-width:0;height:12px;filter:drop-shadow(0 1px 1px #030917);
 }
-#board.map .ae-ships .raider-piece b{text-shadow:0 1px 1px #2b0000}
+#board.map .hex .ae-ships .ae-raider-icon svg{width:100%;height:100%;display:block}
+#board.map .hex .ae-ships .raider-piece{color:#ff9b99}
+#views .ae-raid-key .ae-raider-icon,#board.map .hex .ae-ships .ae-raider-icon{
+  background:#551927;border-radius:2px;box-shadow:inset 0 0 0 .6px #fe8585;
+}
+#board.map .hex .ae-ships .ae-more{color:#fff;justify-content:center;letter-spacing:-1px}
 #board.map .hex.ae-tight .ae-band .ae-top-moon{flex-direction:row;right:3px}
+#board.map .hex.ae-tight .ae-band:has(.ae-ships) .ae-top-moon{right:2px;gap:0}
 #board.map .ae-tight .ae-band .ae-either:after{left:50%;top:1px;width:1px;height:8px;transform:rotate(24deg)}
 #board.map .hex.ae-tight .ae-band:has(.ae-top-moon>:nth-child(2)) .ae-center{left:42%}
-
 #board.map .hex.ae-tight .ae-band:has(.ae-ships) .ae-center{left:calc(50% - 15px)}
-/* Leave the lower-left corner free, with the first ship above the other two. */
-#board.map .hex.ae-tight .ae-band:has(>.tile-development-plan) .ae-ships:has(>:nth-child(3):last-child)>:first-child{margin-right:12px}
-#board.map .hex.ae-tight .ae-band:not(:has(>.tile-development-plan)) .ae-ships:has(>:nth-child(3):last-child){
-  width:35px;left:calc(50% - 6px);
+
+/* The right-hand key remains the touch target for raider details. */
+#views:has(#raider-legend){
+  display:grid;grid-template-columns:44px 50px repeat(2,64px) minmax(0,1fr);gap:3px;
 }
-#board.map .hex.ae-tight .ae-band:has(.ae-ships>:nth-child(3)):not(:has(.ae-ships>:nth-child(4))) .ae-center{left:42%}
-/* On the narrowest screens, reserve the two corners beside a 23px fleet. */
+#views:has(#raider-legend)>button{padding:1px;font-size:12px;line-height:14px;letter-spacing:-.5px}
+#views #raider-legend{
+  max-width:none;min-width:0;display:flex;flex-direction:column;justify-content:center;align-items:stretch;
+  color:#f0f6ff;gap:1px;letter-spacing:-.65px;background:#0c1d32;white-space:normal;
+}
+#views #raider-legend .ae-ship-key{display:grid;grid-template-columns:auto auto;justify-content:space-evenly;column-gap:2px}
+#views #raider-legend :is(.ae-ship-key,.ae-raid-key)>span{
+  display:inline-flex;align-items:center;gap:2px;white-space:nowrap;
+}
+#views #raider-legend :is(.ae-ship-icon,.ae-raider-icon,.ae-raider-icon svg){display:block;width:11px;height:11px}
+#views #raider-legend .ae-ship-icon{color:#b2defb}
+#views #raider-legend .ae-raid-key{
+  display:flex;flex-wrap:wrap;justify-content:center;gap:0 4px;color:#ffabab;
+}
+#views #raider-legend .ae-raid-key:has(>:nth-child(3)){
+  max-height:30px;overflow-y:auto;scrollbar-width:thin;
+}
+#views .ae-raider-icon path,#board.map .ae-ships .ae-raider-icon path{stroke-width:2.7}
+@media(max-width:375px){
+  #views:has(#raider-legend){grid-template-columns:44px 44px repeat(2,55px) minmax(0,1fr);gap:2px}
+}
+@media(max-width:340px){
+  #views:has(#raider-legend){grid-template-columns:repeat(4,44px) minmax(0,1fr)}
+  #views:has(#raider-legend)>button{white-space:normal;word-break:keep-all}
+}
+/* Retain both lower corners on narrow screens. */
 @container(max-width:340px){
   #board.map .hex .face .region-name{flex:none;max-width:118%;transform:scaleX(.84)}
   #board.map .hex.empty .face{top:12px;height:12px}
@@ -132,7 +154,6 @@
   #board.map .hex .ae-band>.tile-development-plan{left:3px;width:10px;height:10px}
   #board.map .ae-band .tile-development-plan :is(.ae-building-icon,svg){width:10px;height:10px}
   #board.map .hex.ae-tight .ae-band:has(.ae-top-moon>:nth-child(2)):not(:has(.ae-ships)) .ae-center{left:28%}
-  #board.map .hex.ae-tight .ae-band .ae-ships:has(>:only-child){bottom:max(4px,var(--tip)*.68)}
 }
 #board.map .ae-band .ae-resource-nanocarbon svg{filter:brightness(2.4)}
 #turn-bar>div:first-child{min-width:0}

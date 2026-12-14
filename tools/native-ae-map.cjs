@@ -19,10 +19,10 @@ run(async({page,entry,save,open,ready,context})=>{
           const r=rect(tile);
           if(r.top<box.top-1||r.bottom>box.bottom+1||r.left<box.left-1||r.right>box.right+1)errors.push([id,'edge']);
           if(!tile.classList.contains('empty'))height=Math.min(height,r.height);
-          const badges=all('.ae-band>*');
-          const data=q=>all(q).map(b=>[+b.dataset.player,q==='.leader-piece'?b.children.length:+b.querySelector('b').textContent,b.style.getPropertyValue('--piece')]);
+          const badges=all('.ae-band>:not(.ae-ships),.ae-ships>*');
+          const data=q=>all(q).map(b=>[+b.dataset.player,q==='.leader-piece'?b.children.length:+b.dataset.count,b.style.getPropertyValue('--piece')]);
           tiles[id]={leaders:data('.leader-piece'),fleet:data('.fleet-piece'),
-            raiders:all('.raider-piece b').reduce((n,b)=>n+Number(b.textContent),0),
+            raiders:all('.raider-piece').reduce((n,b)=>n+Number(b.dataset.count),0),
             reward:one('.ae-top-moon')?.title||'',building:!!one('.ae-building-icon'),
             owner:tile.style.getPropertyValue('--owner'),bonus:all('.tile-bonus-item').length,damage:!!one('.tile-damage')};
           for(const badge of [one('.region-name'),one('.tile-number'),...badges]){
