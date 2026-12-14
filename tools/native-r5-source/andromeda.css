@@ -1,4 +1,4 @@
-/* The map is isolated from the desktop renderer. */
+/* Only the mobile map. The tile's own clip also clips all labels and pieces. */
 @media(max-width:760px){
 #board.map {overflow:hidden!important}
 #board.map .starmap{
@@ -6,8 +6,8 @@
 }
 #board.map .hex {
   --shape:polygon(50% 0,100% var(--tip),100% calc(100% - var(--tip)),50% 100%,0 calc(100% - var(--tip)),0 var(--tip));
-  display:flex;align-items:center;justify-content:center;flex-direction:column;gap:0;
-  clip-path:var(--shape);padding:0!important;width:16.6%;border:0;min-height:44px;
+  --head:max(var(--tip),50% - 21px);
+  display:block;overflow:hidden;clip-path:var(--shape);padding:0!important;width:16.6%;border:0;min-height:44px;
   background:transparent;color:#fff;line-height:1;white-space:nowrap;
 }
 #board.map .hex::before,#board.map .hex::after{clip-path:var(--shape)}
@@ -15,48 +15,86 @@
 #board.map .hex::after {inset:1.55px;background:linear-gradient(160deg,var(--region),#0d1a30 95%)}
 #board.map .hex.developed::after{inset:3px}
 #board.map .hex.valid:not(.developed)::before{background:#81e5da}
-#board.map .hex.unavailable{opacity:.91}
+#board.map .hex.unavailable{opacity:.95}
 #board.map .hex:is(.viewed,.battle-site,.r51-location)::after{inset:3px;background:#59421b}
 #board.map .hex:is(.viewed,.battle-site,.r51-location,:focus-visible)::before{background:#ffe276}
 #board.map .hex .face,#board.map .hex .ae-band{
-  display:flex;position:static;align-items:center;justify-content:center;
-  flex:none;height:var(--step);width:100%;gap:1px;pointer-events:none;
+  position:absolute;inset:auto 0;display:flex;justify-content:center;align-items:center;
+  overflow:hidden;pointer-events:none;gap:0;white-space:nowrap;
 }
+#board.map .hex .face{top:var(--head);height:14px}
 #board.map .hex .face .icon,#board.map .planet-building>span:not(.ae-building-icon){display:none}
 #board.map .hex .face .region-name{
-  position:static;display:block;width:auto;max-width:calc(100% - 4px);white-space:nowrap;
-  font-size:12px;line-height:14px;font-weight:700;letter-spacing:-.95px;
-  overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 2px #020815;
+  display:flex;justify-content:center;align-items:center;position:static;max-width:calc(100% - 5px);height:100%;white-space:nowrap;
+  color:white;letter-spacing:-.65px;overflow:hidden;text-overflow:ellipsis;
+  text-shadow:0 1px 2px #020815;
 }
-#board.map .hex[data-bands="2"] .region-name{max-width:80%}
-#board.map .hex .tile-number{font-size:12px;box-shadow:none;margin:0;padding:0 1px 0 0;min-width:0;background:none;color:#ffe5a2}
+#board.map .hex .face :is(.region-name,.tile-number,.ae-name){font-size:12px;line-height:14px;font-weight:700}
+#board.map .hex .face .ae-name{display:block;overflow:hidden;text-overflow:ellipsis}
+#board.map .hex .tile-number{flex:none;box-shadow:none;margin:0 2px 0 0;padding:0;min-width:0;background:none;color:#ffe5a2}
+#board.map .hex.ae-wrap .face .region-name{flex-direction:column;max-width:calc(100% - 3px)}
+#board.map .hex.ae-wrap .face{top:calc(var(--head) - 12px);height:26px}
+#board.map .hex.ae-wrap .face .tile-number{margin-right:0}
+#board.map .hex.ae-wrap .face :is(.region-name,.tile-number,.ae-name){line-height:13px}
+#board.map .hex.ae-wrap .face .ae-name{max-width:100%;letter-spacing:-1.25px;word-spacing:-2px}
+/* In a shallow sheet the number must still fit beside a truncated name. */
+#board.map .hex.ae-tight:not(.ae-wrap) .face .region-name{
+  max-width:calc(100% - 3px);letter-spacing:-1.15px;word-spacing:-1.65px;
+}
+#board.map .hex.ae-tight .face .tile-number{margin-right:1px}
+#board.map .starmap .hex.ae-tight.ae-wrap{--head:max(14px,var(--tip) + 7px)}
+#board.map .hex.ae-tight.ae-wrap .ae-band,#board.map .hex.ae-tight.ae-wrap .ae-column:only-child{height:14px}
 #board.map .hex.empty{opacity:1}
 #board.map .hex.empty::after{background:#0d1c2d}
-#board.map .hex.empty .region-name{color:#9ab3c9;font-weight:500}
+#board.map .hex.empty .face{top:calc(50% - 7px)}
+#board.map .hex.empty .face .region-name{color:#9ab3c9;font-weight:500}
 #board.map .hex.empty .tile-number{color:inherit}
-#board.map .hex .ae-band :is(.piece,.moon-stack,.planet-building,.tile-damage,.tile-bonus-resources){
-  display:inline-flex;flex:none;gap:0;position:static;transform:none;translate:none;
-  align-items:center;justify-content:center;color:#fff;background:#08172a;
-  margin:0;padding:0 1px;width:auto;height:14px;min-width:0;border-radius:4px;
-  font-size:12px!important;line-height:1;letter-spacing:0;text-shadow:none;
+#board.map .hex.ae-wrap{--head:max(18px,var(--tip),50% - 21px)}
+#board.map .hex .ae-band{top:calc(var(--head) + 14px);height:28px;gap:1px}
+#board.map .ae-band span,#board.map .ae-band b{
+  box-sizing:border-box;flex:none;position:static;margin:0;padding:0;transform:none;translate:none;
+  font-size:12px!important;font-weight:800;line-height:1;letter-spacing:0;text-shadow:none;
 }
-#board.map .hex .ae-band :is(span,b){font-size:12px!important;line-height:1;white-space:nowrap}
-#board.map .ae-band .leader-piece:only-child{margin-right:26%!important}
-#board.map .ae-band .planet-building:has(+.moon-stack){margin-left:18%!important}
-#board.map .ae-band .moon-stack:only-child{margin-left:38%!important}
-#board.map .hex .ae-band .piece{box-shadow:inset 0 0 0 1px var(--piece);color:var(--piece);min-width:21px}
-#board.map .ae-band .piece b{color:#fff}
-#board.map .hex .ae-band .moon-stack{color:#cbeafe}
-#board.map .hex .ae-band .tile-damage{color:#ffcc77}
-#board.map .hex .ae-band :is(.ae-building-icon,.ae-raider-icon,.fleet-mark,.ae-resource-icon,svg){
-  display:inline-flex;align-items:center;justify-content:center;width:12px;height:12px;flex:none;
+#board.map .ae-band .ae-column{display:flex;align-items:center;justify-content:center;flex-direction:column;max-height:28px;overflow:hidden}
+#board.map .ae-band .ae-chips{
+  display:grid;grid-template-columns:repeat(2,14px);grid-auto-rows:14px;max-height:28px;max-width:28px;overflow:hidden;
 }
-#board.map .hex .ae-band .planet-building{background:none;color:#e0eaff}
-#board.map .hex .ae-band .planet-building.tile-development{background:var(--piece);color:#06192c}
-#board.map .hex .ae-band .planet-building :is(.ae-building-icon,svg){width:14px;height:14px}
-#board.map .hex .ae-band .tile-bonus-resources{color:#ffe49c;border:0;min-width:0}
-#board.map .hex .ae-band .tile-bonus-item{display:inline-flex;align-items:center}
-#board.map .hex.empty .face{height:15px}
+#board.map .ae-band .ae-chips:has(>:only-child){grid-template-columns:14px}
+#board.map .ae-chips.ae-ships{margin-top:auto}
+#board.map .ae-band>.ae-column:only-child:has(.ae-ships){height:28px}
+#board.map .ae-band .ae-chips :is(.piece,.ae-more){
+  display:flex;align-items:center;justify-content:center;gap:0;
+  width:14px;height:14px;overflow:hidden;border-radius:2px;
+  background:var(--piece,#354963);color:#fff;box-shadow:inset 0 0 0 1px #071221;
+}
+#board.map .ae-band .ae-chips .leader-piece{border-radius:50%}
+#board.map .ae-chips .piece b{color:white;text-shadow:0 1px 1px #05152b,0 0 2px #031020;-webkit-text-stroke:.45px #101c30}
+#board.map .ae-band .ae-chips .raider-piece{background:#48121a;box-shadow:inset 0 0 0 1px #ff6969;color:#ffb0ac;
+  display:grid;grid-template-columns:12px;grid-template-rows:12px;align-content:center;
+}
+#board.map .ae-band .raider-piece .ae-raider-icon{grid-area:1 / 1;display:flex;width:12px;height:12px}
+#board.map .ae-band .raider-piece svg{width:100%;height:100%}
+#board.map .ae-band .raider-piece b{grid-area:1 / 1;justify-self:end;text-shadow:-1px 0 1px #2b0000,0 1px 1px #2b0000}
+#board.map .ae-band .raider-piece .ae-raider-icon svg{color:#ff9289}
+#board.map .ae-band .raider-piece b,#board.map .ae-band .ae-more{letter-spacing:-1px}
+#board.map .ae-band :is(.ae-facility,.planet-building,.ae-building-icon,.tile-damage,.ae-resource-icon,.tile-bonus-item){
+  display:inline-flex;align-items:center;justify-content:center;
+  height:14px;width:auto;gap:0;background:none;color:#e0eaff;
+}
+#board.map .ae-band .planet-building.tile-development{background:var(--piece);color:#06192c;border-radius:3px}
+#board.map .ae-band .ae-building-icon,#board.map .ae-band .ae-building-icon svg{width:14px;height:14px}
+#board.map .ae-band .tile-damage{color:#ffcc77}
+#board.map .hex .ae-band :is(.moon-stack,.tile-bonus-resources){
+  display:flex;align-items:center;justify-content:center;gap:1px;width:auto;min-width:0;max-width:28px;height:14px;
+  border-radius:4px;overflow:hidden;color-scheme:only light;forced-color-adjust:none;
+  background:#08172a!important;color:#cbeafe!important;border:1px solid #7fb6dc!important;
+}
+#board.map .ae-band :is(.moon-stack,.tile-bonus-resources) :is(svg,span,b){
+  color:#cbeafe!important;-webkit-text-fill-color:#cbeafe!important;
+}
+#board.map .ae-band :is(.moon-stack,.tile-bonus-resources) svg,#board.map .ae-band .ae-resource-icon{
+  display:block;width:12px;height:12px;flex:none;
+}
 #turn-bar>div:first-child{min-width:0}
 #phase-title,#turn-phase{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #resource-strip>button{padding:2px!important}
