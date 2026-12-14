@@ -128,7 +128,13 @@ run(async({id,entry,page,save,open,ready,site})=>{
      return {planets:labels.length,icons:glyphs.length,minIcon:Math.min(...glyphs.map(font)),
        discs:all('.physical-disc-cell').length,maxPlanet:Math.max(...all('.disc-planet').map(n=>n.getBoundingClientRect().width/minFont)),
        probes:all('.v-probe').length,numbered:all('.v-probe text').filter(n=>n.getBoundingClientRect().height&&n.textContent).length,
-       sectors:all('.v-star').filter(n=>n.textContent.includes('구역')).length,legend:document.querySelector('#v-disc-key').textContent};
+       sectors:all('.v-star').filter(n=>{
+         const state=ChoiceOverviewScope.read(),star=state.stars[n.dataset.vStar],slots=[...n.querySelectorAll('circle.v-signal')];
+         return n.querySelector('.v-star-name')&&!/구역|남은 신호/.test(n.textContent)&&
+           slots.length===Math.max(star.capacity,star.markers.length)&&slots.every((c,i)=>i<star.markers.length
+             ?c.getAttribute('fill')===state.players[star.markers[i]].color
+             :c.getAttribute('fill')==='none'&&c.getAttribute('stroke')!=='none');
+       }).length,legend:document.querySelector('#v-disc-key').textContent};
    });
    const t=row.solar;assert(t.planets>=8&&t.minIcon>=12&&t.maxPlanet<=1.5&&t.discs===32&&t.probes===t.numbered&&t.sectors===8&&t.legend.includes('고정'),JSON.stringify(t));
  }
