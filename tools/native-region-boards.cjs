@@ -126,6 +126,21 @@ run(async({id,entry,save,page,open,ready})=>{
        hidden:!box('#market-view').width&&!box('#cities-view').width};
     });
     assert(stat.hidden&&stat.workshops===1&&stat.width>w*.4&&stat.mat<175);
+    const costs=await f.evaluate(()=>{
+      const G=RedCathedral;
+      return G.cards(ChoiceOverviewScope.read()).map(card=>{
+        const el=document.querySelector('#cathedral [data-card="'+card.id+'"] .cost');
+        const shown=Object.fromEntries([...el.querySelectorAll('.resource')].map(item=>{
+          const icon=item.querySelector('.cube'),count=item.querySelector('b');
+          const r=icon.getBoundingClientRect(),n=count.getBoundingClientRect();
+          if(getComputedStyle(icon).visibility!=='visible'||!r.width||!n.width||r.right>n.left+1)throw Error('Material icon or count hidden on '+card.id);
+          return [G.R.find(k=>icon.classList.contains(k)),Number(count.textContent)];
+        }));
+        return {id:card.id,shown,expected:card.built?{}:G.remaining(card)};
+      });
+    });
+    assert(costs.length);
+    for(const c of costs)assert.deepEqual(c.shown,c.expected,c.id);
    }
    for(const view of ['market','cities','cathedral']){
     await tap('#board-tabs [data-view='+view+']');assert(await f.locator('#'+view+'-view:visible').count());
