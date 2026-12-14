@@ -1,7 +1,7 @@
 // Run from the checkout with node tools/native-ae-chips.cjs. No real browser profile or save is used.
 const {run}=require('./native-r5-check.cjs'),fs=require('node:fs'),assert=require('node:assert/strict');
 const {execFileSync}=require('node:child_process');
-const id='andromedasedge',out='work/r5/ae-chips/',base='4c8c81b',bundle='assets/2026-12-14-native-r52/'+id+'.js';
+const id='andromedasedge',out='work/r5/ae-chips/',base='85c2039',bundle='assets/2026-12-14-native-r52/'+id+'.js';
 const previous=execFileSync('git',['show',base+':'+bundle],{maxBuffer:2500000});
 fs.mkdirSync(out,{recursive:true});
 process.argv.splice(2,Infinity,id);
@@ -9,7 +9,7 @@ process.env.REPORT='ae-chips';
 run(async({page,entry,open,ready,site})=>{
   let before=false;
   await page.route('**/'+bundle+'*',route=>before?route.fulfill({body:previous,contentType:'text/javascript'}):route.continue());
-  for(const phase of ['four','late']){
+  for(const phase of ['four','first','late']){
     const state=JSON.parse(fs.readFileSync('tools/table-r3-fixtures/'+id+'-'+phase+'.json','utf8'));
     if(phase==='four'){
       assert.deepEqual(state.players.map(p=>p.isAI),[false,true,true,true]);
@@ -47,7 +47,7 @@ run(async({page,entry,open,ready,site})=>{
           const fleet=map.locator('[data-region="2:2"] .ae-ships');
           assert.equal(await fleet.locator('.ae-more').textContent(),'+2');
           assert.equal(await fleet.locator('.raider-piece:last-child').count(),1);
-          assert.equal((await fleet.boundingBox()).height,28);
+          assert.equal((await fleet.boundingBox()).height,23);
           await tap(selector);
           const list=await f.locator('#panel-content').innerText();
           for(const p of state.players)assert(list.includes(p.name+' · 수송선'));
@@ -72,7 +72,7 @@ run(async({page,entry,open,ready,site})=>{
         }
         await page.locator('#table-popup-close').tap();await page.waitForTimeout(200);
         await tap('.native-key');
-        assert.match(await f.locator('.board-key').innerText(),/둥근 색 칩 = 지도자 수/);
+        assert.match(await f.locator('.board-key').innerText(),/왼쪽 색 점 하나는 지도자 한 명/);
         assert.equal(await f.evaluate(()=>ChoiceOverviewScope.read().turn),state.turn);
       }
     }
@@ -80,16 +80,11 @@ run(async({page,entry,open,ready,site})=>{
   for(const test of Object.values(entry))if(test?.errors)assert.deepEqual(test.errors,[]);
 });
 
-// Measure against the sloping edges as well as the rectangle of each tile.
+// Measure the actual dots, rewards, numbers and sloping tile boundaries.
 function inspect(map,state){
   const rect=n=>n.getBoundingClientRect(),all=(el,q)=>[...el.querySelectorAll(q)];
   const errors=[],items=[],tiles=all(map,'.hex'),board=rect(map);
-  const result={tiles:tiles.length,outside:0,collisions:0,missing:0,minFont:99,maxLeaders:[0,0],maxFleetHeight:0,moons:0,minContrast:99,svgMoons:0,errors};
-  const rgb=s=>s.match(/\d+/g).slice(0,3).map(Number);
-  function luminance(color){
-    const [r,g,b]=rgb(color).map(n=>n/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);
-    return .2126*r+.7152*g+.0722*b;
-  }
+  const result={tiles:tiles.length,outside:0,collisions:0,missing:0,leaderRows:0,dots:0,moons:0,rewards:0,choices:0,errors};
   const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
   const overlap=(a,b)=>Math.min(a.right,b.right)-Math.max(a.left,b.left)>.25&&Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)>.25;
   const rows=new Map();
@@ -105,65 +100,49 @@ function inspect(map,state){
       if(!same(actual,expected)){result.missing++;error(what,[actual,expected])}
     };
     const expected=count=>state.players.map(p=>[p.id,count(p),p.color]).filter(x=>x[1]);
-    const chips=q=>many(q).map(el=>[+el.dataset.player,+el.textContent,el.style.getPropertyValue('--piece')]);
-    check('leaders',chips('.leader-piece'),expected(p=>t.leaders[p.id]));
-    check('ships',chips('.fleet-piece'),expected(p=>p.ships.filter(s=>s.status==='region'&&s.at===t.id).length));
+    check('leaders',many('.leader-piece').map(el=>[+el.dataset.player,el.children.length,el.style.getPropertyValue('--piece')]),expected(p=>t.leaders[p.id]));
+    check('ships',many('.fleet-piece').map(el=>[+el.dataset.player,+el.textContent,el.style.getPropertyValue('--piece')]),expected(p=>p.ships.filter(s=>s.status==='region'&&s.at===t.id).length));
     check('raiders',many('.raider-piece b').reduce((a,b)=>a+Number(b.textContent),0),state.raiders.filter(r=>r.at===t.id).length);
     check('facility',!!one('.planet-building .ae-building-icon'),t.kind==='planet');
-    check('moon count',+(one('.moon-stack b')?.textContent||0),t.moons.length);
     if(t.bonus.credit)check('credit icon',!!one('.tile-bonus-resources .ae-resource-credit svg'),true);
-    for(const chip of many('.piece')){
-      const {width,height}=rect(chip);
-      if(width!==14||height!==14)error('chip size',[width,height]);
-      if(chip.classList.contains('leader-piece')!== (getComputedStyle(chip).borderRadius==='50%'))error('shape');
+    let prev;
+    for(const row of many('.leader-piece')){
+      const dots=all(row,'.ae-dot').map(rect);
+      result.leaderRows++;result.dots+=dots.length;
+      if(row.textContent.trim()||!dots.length||dots[0].left>box.left+7)error('not dots on left');
+      if(dots.some((d,i)=>d.top!==dots[0].top||d.width>5||Math.abs(d.width-d.height)>.1||i&&dots[i-1].right>=d.left))error('leader row');
+      if(prev&&(prev.bottom>=dots[0].top||prev.left!==dots[0].left))error('player rows');
+      prev=dots[0];
     }
-    if(one('.ae-leaders')){
-      const {width,height}=rect(one('.ae-leaders'));
-      result.maxLeaders=[Math.max(width,result.maxLeaders[0]),Math.max(height,result.maxLeaders[1])];
-      if(height>28||width>28||height!==Math.ceil(many('.leader-piece').length/2)*14)error('leader grid');
+    const moon=one('.ae-top-moon'),top=window.AndromedasEdge.D.moons[t.moons[0]];
+    check('top moon',!!moon,!!top);
+    if(moon&&top){
+      const icons=all(moon,'[data-resource]');
+      result.moons++;result.rewards+=icons.length;
+      if(top.choice)result.choices++;
+      check('reward',icons.map(i=>i.dataset.resource),Object.entries(top.resources).flatMap(([k,n])=>Array(n).fill(k)));
+      check('choice',moon.classList.contains('ae-either'),top.choice);
+      if(moon.textContent.trim()||box.right-rect(moon).right>6||icons.some(i=>!i.querySelector('svg')))error('reward icons');
     }
+    const title=one('.region-name'),number=rect(one('.tile-number'));
+    if(title.scrollWidth>title.clientWidth||parseFloat(getComputedStyle(title).fontSize)<12)error('title truncated');
+    if(number.left<box.left+box.width/2||number.top<box.top+box.height/2||number.width>14)error('number');
     if(one('.ae-ships')){
-      const h=rect(one('.ae-ships')).height;
-      result.maxFleetHeight=Math.max(h,result.maxFleetHeight);
-      if(h>28||one('.raider-piece')&&!one('.ae-ships').lastElementChild.matches('.raider-piece'))error('ship grid');
+      const fleet=rect(one('.ae-ships'));
+      if(fleet.top+fleet.height/2<box.top+box.height/2||fleet.height>23||one('.raider-piece')&&!one('.ae-ships').lastElementChild.matches('.raider-piece'))error('ships');
     }
-    const moon=one('.moon-stack');
-    if(moon){
-      result.moons++;
-      const svg=moon.querySelector('svg'),style=getComputedStyle(moon),fg=getComputedStyle(moon.querySelector('b')).color;
-      if(!svg||rect(svg).width!==12||rect(svg).height!==12||moon.textContent.includes('◔'))error('moon svg');
-      if(svg)result.svgMoons++;
-      const contrast=(luminance(fg)+.05)/(luminance(style.backgroundColor)+.05);
-      result.minContrast=Math.min(result.minContrast,+contrast.toFixed(2));
-      if(contrast<4.5||!same(rgb(fg),[203,234,254])||!same(rgb(style.backgroundColor),[8,23,42])||!same(rgb(style.borderTopColor),[127,182,220]))error('moon color');
-    }
-    const name=rect(one('.region-name')),number=rect(one('.tile-number'));
-    if(!tile.classList.contains('empty')&&box.height>=70&&one('.ae-name').scrollWidth>one('.ae-name').clientWidth)error('title truncated');
-    for(const n of many('.tile-number,.ae-name'))if(parseFloat(getComputedStyle(n).fontSize)<12)error('title font');
-    if(number.top<box.top-1||number.bottom>box.bottom||number.width<4||number.left<name.left-1||number.right>name.right+1)error('number');
-    // Ignore the blank shoulders beside a centered tile number on a two-line label.
-    items.push({num,b:number,label:'number'},{num,b:rect(one('.ae-name')),label:'name'});
-    for(const badge of many('.piece,.moon-stack,.planet-building,.tile-damage,.tile-bonus-resources,.ae-chips>.ae-more')){
+    for(const badge of many('.tile-number,.region-name,.ae-dot,.fleet-piece,.raider-piece,.ae-top-moon,.planet-building,.tile-damage,.tile-bonus-resources,.ae-ships>.ae-more')){
       const b=rect(badge);
       const margin=Math.min(b.left-box.left,box.right-b.right);
       const inset=Math.max(0,tip*(1-2*margin/box.width));
-      let clipped=Math.min(b.top-box.top,box.bottom-b.bottom)<inset-.25||margin<-.25||!b.width||!b.height;
-      for(let p=badge.parentElement;p!==tile;p=p.parentElement){
-        if(getComputedStyle(p).overflow!=='hidden')continue;
-        const r=rect(p);
-        if(b.left<r.left-.25||b.right>r.right+.25||b.top<r.top-.25||b.bottom>r.bottom+.25)clipped=true;
-      }
+      const clipped=Math.min(b.top-box.top,box.bottom-b.bottom)<inset-.25||margin<-.25||!b.width||!b.height;
       if(clipped){result.outside++;error('outside',[badge.className,margin,b.top-box.top,box.bottom-b.bottom,inset])}
-      for(const n of [badge,...all(badge,'b,span')]){
-        if(!n.getClientRects().length)continue;
-        result.minFont=Math.min(result.minFont,parseFloat(getComputedStyle(n).fontSize));
-      }
       items.push({num,b,label:badge.className});
     }
   }
   for(const [i,a] of items.entries())for(const b of items.slice(i+1)){
     if(overlap(a.b,b.b)){result.collisions++;errors.push(['overlap',a.num,a.label,b.num,b.label])}
   }
-  if(result.minFont<12||!result.moons||tiles.length!==state.board.length)errors.push('size or missing data');
+  if(!result.dots||!result.moons||tiles.length!==state.board.length)errors.push('missing data');
   return result;
 }

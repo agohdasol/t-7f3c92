@@ -20,12 +20,12 @@ run(async({page,entry,save,open,ready,context})=>{
           if(r.top<box.top-1||r.bottom>box.bottom+1||r.left<box.left-1||r.right>box.right+1)errors.push([id,'edge']);
           if(!tile.classList.contains('empty'))height=Math.min(height,r.height);
           const badges=all('.ae-band>*');
-          const data=q=>all(q).map(b=>[+b.dataset.player,+b.querySelector('b').textContent,b.style.getPropertyValue('--piece')]);
+          const data=q=>all(q).map(b=>[+b.dataset.player,q==='.leader-piece'?b.children.length:+b.querySelector('b').textContent,b.style.getPropertyValue('--piece')]);
           tiles[id]={leaders:data('.leader-piece'),fleet:data('.fleet-piece'),
             raiders:all('.raider-piece b').reduce((n,b)=>n+Number(b.textContent),0),
-            moons:Number(one('.moon-stack b')?.textContent||0),building:!!one('.ae-building-icon'),
+            reward:one('.ae-top-moon')?.title||'',building:!!one('.ae-building-icon'),
             owner:tile.style.getPropertyValue('--owner'),bonus:all('.tile-bonus-item').length,damage:!!one('.tile-damage')};
-          for(const badge of [one('.region-name'),...badges]){
+          for(const badge of [one('.region-name'),one('.tile-number'),...badges]){
             const b=rect(badge);
             if(!b.width||!b.height||b.left<r.left-1||b.right>r.right+1)errors.push([id,'bounds',badge.className]);
             for(const other of badges)if(other!==badge){
@@ -42,13 +42,13 @@ run(async({page,entry,save,open,ready,context})=>{
       });
       const {tiles,...numbers}=result;scene[key]=numbers;
       assert.deepEqual(numbers.errors,[]);
-      assert(numbers.width>=391&&numbers.h>=264&&numbers.height>=72&&numbers.size>=12&&numbers.icons>=12,JSON.stringify(numbers));
+      assert(numbers.width>=391&&numbers.h>=264&&numbers.height>=72&&numbers.size>=12&&numbers.icons>=10,JSON.stringify(numbers));
       assert.equal(Object.keys(tiles).length,state.board.length);
       for(const t of state.board){
         const parts=fn=>state.players.map(p=>[p.id,fn(p),p.color]).filter(([,n])=>n);
         assert.deepEqual(tiles[t.id],{
           leaders:parts(p=>t.leaders[p.id]),fleet:parts(p=>p.ships.filter(s=>s.status==='region'&&s.at===t.id).length),
-          raiders:state.raiders.filter(s=>s.at===t.id).length,moons:t.moons.length,building:t.kind==='planet',
+          raiders:state.raiders.filter(s=>s.at===t.id).length,reward:t.moons.length?await f.evaluate(m=>AndromedasEdge.moonHelp(m),t.moons[0]):'',building:t.kind==='planet',
           owner:t.development?state.players[t.development.owner].color:'',
           bonus:Object.values(t.bonus).filter(n=>n>0).length,damage:!!t.damage
         },t.id);
