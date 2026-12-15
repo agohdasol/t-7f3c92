@@ -45,6 +45,8 @@ function prepare(id,info){
  if(id==='stupormundi')require('./stupormundi.cjs')(info,replace);
  if(id==='redcathedral')require('./redcathedral.cjs')(info,replace);
  require('./pilots.cjs')(id,info,replace);
+ const patch=path.join(__dirname,'decisions',id+'.cjs');
+ if(fs.existsSync(patch))require(patch)(info,replace);
 }
 const handlers={
  tkid(){
