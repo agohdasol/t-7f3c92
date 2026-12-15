@@ -1,0 +1,14 @@
+html body[data-compact-game]:is(body,#r52-body):is(body,#r52-table) .compact-dock .compact-actions button.compact-card :is(b,small){font-size:12px!important;white-space:normal!important;line-height:1.18!important;overflow:visible!important;text-overflow:clip!important;display:block!important;max-height:none!important;word-break:keep-all;overflow-wrap:anywhere}
+#map-viewport .water-read{display:none;pointer-events:none}
+#map-viewport.coarse{container-type:inline-size}
+#map-viewport.coarse #map-svg .water-read{display:inline}
+#map-viewport.coarse #map-svg .water-read text{visibility:visible!important;fill:white;stroke:#08131f;stroke-width:2px;stroke-linejoin:round;paint-order:stroke;font-size:42px!important;font-weight:700}
+@container (min-width:390px){#map-viewport.coarse #map-svg .water-read text{font-size:37px!important}}
+#map-viewport.coarse [data-basin] .map-label{transform:translateY(-35px);stroke:#122734;stroke-width:5px;paint-order:stroke}
+#map-viewport.coarse #map-svg :is([data-site],[data-pipe]) rect:not(.water-read rect){fill:transparent!important}
+#map-viewport.coarse #map-svg [data-site]:has(.water-read) rect[width="12"]{display:none}
+#map-viewport.coarse #map-svg [data-pipe]{transform:translateY(9px)}
+#map-viewport.coarse #map-svg [data-site$="-L"]{transform:translateY(-6px)}
+#map-viewport.coarse #map-svg [data-basin] rect.basin-hit{transform:translateY(-28px);height:220px}
+
+#map-viewport.coarse #map-svg [data-site]:not([data-site$="-L"]){transform:translateY(-11px)}
