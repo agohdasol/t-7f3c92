@@ -1,0 +1,29 @@
+html body[data-compact-game]:is(body,#r52-body):is(body,#r52-table) .compact-dock .compact-bar button.compact-title{white-space:normal!important;line-height:1.18!important;text-overflow:clip!important;font-size:12px!important;overflow-wrap:anywhere;padding:0 2px!important}
+#seats button[data-person]{display:flex;flex-wrap:wrap;justify-content:space-between;align-content:center;height:auto;gap:2px;padding:3px}
+#seats button .seat-stats,#seats button .seat-name{flex:1 0 100%;line-height:1.18;white-space:normal;overflow:visible;text-overflow:clip;color:#fff;word-break:keep-all;font-size:12px}
+#seats button .seat-name{color:white}
+#seats button .seat-score{font-size:12px}
+#board .round-award{font-size:12px;font-weight:bold;text-align:center;background:#133644;color:#fff2c8;line-height:20px}
+
+#resources .power-ring{font-size:12px;line-height:1.15;color:#f1d6ff;font-weight:bold}
+#seats button .seat-name{flex:1 1 auto}
+#seats button .seat-stats{letter-spacing:0}
+#board .round-award{position:absolute;left:0;right:0;top:0;z-index:1;pointer-events:none;background:#133644}
+#board:has(.round-award){position:relative}
+#board .round-award+#galaxy-svg:not(.native-detail){margin-top:18px;height:calc(100% - 18px)}
+body .turnbar{padding:0!important;min-height:44px}
+#seats button[data-person]{min-height:44px!important;padding:1px 3px}
+#seats button .seat-name{min-width:0;font-size:12px}
+#seats button .seat-score{margin:0}
+#resources button{padding:0 1px!important;min-height:44px;height:auto;}
+#board #map-controls{top:20px}
+#board .round-award+#galaxy-svg:not(.native-detail){height:calc(100% - 20px)!important;margin-top:20px!important}
+
+#seats button[data-person]{display:grid!important;grid-template-columns:minmax(0,1fr) auto}
+#seats button .seat-name{width:auto!important;letter-spacing:-.4px}
+#seats button .seat-stats{grid-column:1/-1}
+#board #map-controls{inset:21px 2px auto auto!important}
+body .turnbar button{padding-block:0!important}
+
+html body.native-peek dialog#panel.native-sheet[open]{height:50dvh!important;max-height:50dvh!important}
+html body.native-peek #board#board{height:calc(50dvh - 58px)!important}
