@@ -1,0 +1,10 @@
+html body[data-compact-game]:is(body,#r52-body):is(body,#r52-table) .compact-dock .compact-actions button.compact-card :is(b,small){font-size:12px!important;white-space:normal!important;line-height:1.18!important;overflow:visible!important;text-overflow:clip!important;display:block!important;max-height:none!important;word-break:keep-all;overflow-wrap:anywhere}
+#status #phase-title{color:#344835!important}
+#market .market-good .good-dot{width:8px;height:8px;margin:0 1px}
+#market .market-good{display:block;text-align:center;line-height:1.2;font-size:12px;white-space:normal;padding:1px;color:#293f37}
+#market .market-good strong{font-size:12px;white-space:nowrap}
+#market .distance{display:block;font-size:12px;color:#23453c;margin-top:2px}
+#board svg .boat{opacity:1}
+#board svg .boat text,#board svg>text{fill:#163127;paint-order:stroke fill;stroke:#fffdf3;stroke-width:2px}
+#board svg .boat text{stroke-width:3px}
+@media(max-width:390px){#market .market-good .good-dot{display:none}}
