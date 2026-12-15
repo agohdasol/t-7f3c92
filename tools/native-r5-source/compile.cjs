@@ -36,6 +36,13 @@ for(const [id,{source,style='',...info}]of Object.entries(games)){
   index=index.replaceAll('assets/2026-12-14-native-r5/'+id+'.js',file).replaceAll(source+(id==='seti'?'?tap=2':''),file);
   if(id==='seti')index=index.replaceAll(file+'"',file+'?rewards=1"');
   if(id==='andromedasedge')index=index.replaceAll(file+'"',file+'?map=1"');
+  // A saved game can reopen while the previous market UI is still in the HTTP cache.
+  if(id==='stupormundi'){
+    const rev=require('node:crypto').createHash('sha256').update(fs.readFileSync(file)).digest('hex').slice(0,12);
+    const tag='<script src="'+file+'?v='+rev+'"></script>';
+    index=index.replace(/<script src="[^"]*\/stupormundi\.js(?:\?[^"]*)?"><\/script>/,tag);
+    if(!index.includes(tag))throw Error('Missing versioned Stupor Mundi script');
+  }
   if(!index.includes(file))throw Error('Script path missing for '+id);
 }
 fs.writeFileSync('index.html',index);
