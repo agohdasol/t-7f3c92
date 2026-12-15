@@ -5,3 +5,10 @@ html body[data-compact-game]:is(body,#r52-body):is(body,#r52-table) .compact-doc
 html body[data-compact-game]:is(body,#r52-body):is(body,#r52-table) .compact-dock .compact-actions button.compact-card{max-height:none!important;white-space:normal!important;display:block!important;height:auto!important;min-height:49px!important;padding:2px 5px!important}
 html body[data-compact-game]:is(body,#r52-body):is(body,#r52-table) .compact-dock .compact-bar button.compact-title{word-break:keep-all}
 html body[data-compact-game]:is(body,#r52-body):is(body,#r52-table) .compact-dock .compact-actions button.compact-card :is(b,small){flex:none!important;word-break:normal!important}
+
+body main:has(#status:not(:empty)){grid-template-rows:44px minmax(0,1fr) auto auto 52px!important}
+body main #status:not(:empty){position:static;transform:none;grid-row:3;max-width:none;width:100%;line-height:1.3;font-size:12px;padding:4px;text-align:center;color:#ffefb6}
+body main:has(#status:not(:empty))>.compact-dock{grid-row:4!important}
+body main:has(#status:not(:empty))>#views{grid-row:5!important}
+body main:has(#status:not(:empty)) #board .nf-harbor>h2{display:none}
+body main:has(#status:not(:empty)) #board .nf-ships p{margin-block:2px}
