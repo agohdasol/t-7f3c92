@@ -34,7 +34,13 @@ for(const [id,{source,style='',...info}]of Object.entries(games)){
   const file=(id==='seti'?signals:pilot?pilots:dir)+id+'.js';
   if(pilot)index=index.replaceAll(dir+id+'.js',file);
   if(id==='seti')index=index.replaceAll(pilots+id+'.js',file);
-  fs.writeFileSync(file,original.trimEnd()+'\n;('+install.toString()+')(window.SOLO_GAMES,'+JSON.stringify(id)+','+JSON.stringify(info)+','+JSON.stringify(css)+','+(['seti','shackleton'].includes(id)?'()=>{}':improve.toString())+','+'id=>{('+require('./review.cjs').script(id)+')(id);('+require('./compact.cjs').toString()+')(id)}'+');\n');
+  let compact=require('./compact.cjs').toString();
+  if(info.compactPreview){
+    const at="const line=mk('b','',label);";
+    if(!compact.includes(at))throw Error(id+' compact preview insertion');
+    compact=compact.replace(at,()=> '[label,detail]=('+info.compactPreview.toString()+')(a,label,detail);'+at);
+  }
+  fs.writeFileSync(file,original.trimEnd()+'\n;('+install.toString()+')(window.SOLO_GAMES,'+JSON.stringify(id)+','+JSON.stringify(info)+','+JSON.stringify(css)+','+(['seti','shackleton'].includes(id)?'()=>{}':improve.toString())+','+'id=>{('+require('./review.cjs').script(id)+')(id);('+compact+')(id)}'+');\n');
   index=index.replaceAll('assets/2026-12-14-native-r5/'+id+'.js',file).replaceAll(source+(id==='seti'?'?tap=2':''),file);
   if(id==='seti')index=index.replaceAll(file+'"',file+'?rewards=1"');
   if(id==='andromedasedge')index=index.replaceAll(file+'"',file+'?map=1"');
