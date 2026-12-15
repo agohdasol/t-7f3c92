@@ -1,4 +1,9 @@
 module.exports=function(info){
+  // Reserve the sector rectangles before positioning comet and asteroid glyphs.
+  const source="for(const t of svg.querySelectorAll('.terrain-glyph,.disc-planet,.v-star rect')){";
+  const row=info.replace.find(([,to])=>to.includes(source));
+  if(!row)throw Error('SETI label placement changed');
+  row[1]=row[1].replace(source,"for(const t of [...svg.querySelectorAll('.v-star rect'),...svg.querySelectorAll('.terrain-glyph,.disc-planet')]){");
   info.compactPreview=preview;
 };
 function preview(a,label,detail){
