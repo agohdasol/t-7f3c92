@@ -933,6 +933,17 @@ function validate(s){
  check(s.result||s.q.length&&legal(s).length,'선택');
  return {ok:!errors.length,errors}
 }
-const api={newGame,upgrade,isCover,marketRow,trainDeck,gardenNames,act,legal,suggest,validate,score,card,desc,coord,trainText,markText,markCost,side,suits,goods,flowers,wishes,wishPoints,wishCount,names,grades,heights,bookNames,wallReward,wallCost,heartReward,heartCost,brickReward,colSuit,rowGood,egg,invitation,treeRewards,msgReward,messenger,level,destinations};
+// Read-only projections for the action boards. No mutable references to the tables.
+function gardenPrint(s,c,j){
+ const small=s.players.length===2,bonus=gardenBonus[c][j];
+ return [...gardenFlowers[c][j].slice(0,small?2:4),small&&bonus==='O o'?'O':bonus]
+}
+function treeLinks(){
+ return paths.flatMap((list,from)=>{
+   const links=from?list:[...edges(0,0),edges(1,0)[1]];
+   return links.map(([to,resource,tea,black],i)=>({from,to,resource,tea,black:!!black,side:from?null:i===0?2:i-1}))
+ })
+}
+const api={gardenPrint,treeLinks,newGame,upgrade,isCover,marketRow,trainDeck,gardenNames,act,legal,suggest,validate,score,card,desc,coord,trainText,markText,markCost,side,suits,goods,flowers,wishes,wishPoints,wishCount,names,grades,heights,bookNames,wallReward,wallCost,heartReward,heartCost,brickReward,colSuit,rowGood,egg,invitation,treeRewards,msgReward,messenger,level,destinations};
 if(typeof module==='object'&&module.exports)module.exports=api;else root.QueenAlice=api
 })(globalThis);
