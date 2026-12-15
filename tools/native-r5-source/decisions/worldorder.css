@@ -1,0 +1,5 @@
+#board :is(.interest-power,.wo-power,.map-interest-legend b,.influence-summary i)[style*="--power"]{background:var(--power)!important;color:#081012!important;opacity:1}
+#board :is(.wo-power,.interest-power,.influence-summary i,.map-interest-legend b){font-size:12px;font-style:normal}
+
+#resources [data-resource="money"] .symbol{color:#743c08!important}
+#board .wo-power{border-radius:3px}
