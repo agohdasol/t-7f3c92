@@ -1,0 +1,6 @@
+#seats .seat{position:relative;display:block;text-align:left;height:auto;min-height:50px;padding:3px 2px}
+#seats .seat b,#seats .seat small{white-space:normal;line-height:1.22;font-size:12px;color:#142a28;overflow:visible;text-overflow:clip;display:block;letter-spacing:-.4px}
+#seats .seat .pass-rank{position:absolute;right:1px;top:1px;font-size:12px;color:white;background:#194a41;padding:0 2px;border-radius:3px;line-height:16px;letter-spacing:-.6px}
+#seats .seat:has(.pass-rank) b{padding-right:52px}
+@media(max-width:450px){#seats:has(.seat:nth-child(4)){grid-template-columns:repeat(2,minmax(0,1fr))}}
+#resources button{color:#392600}
