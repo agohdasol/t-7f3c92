@@ -68,3 +68,8 @@ html.phone-table #mobile-table{grid-template-rows:54px auto minmax(0,1fr) auto a
   #mobile-table .tk-courts{grid-column:1;grid-row:4}
   #mobile-table .mobile-nav{grid-row:4}
 }
+
+/* Preserve faction borders and contrast even on a light or dark map. */
+.ai-region-deltas [data-ai-delta]{color-scheme:only dark}
+.ai-region-deltas [data-ai-delta] rect{fill:#102631;stroke-width:2}
+.ai-region-deltas [data-ai-delta] text{fill:#fff;font:700 16px Arial,sans-serif;font-variant-numeric:tabular-nums}
