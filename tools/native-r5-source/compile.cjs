@@ -28,7 +28,7 @@ for(const [id,{source,style='',...info}]of Object.entries(games)){
   let css=fs.readFileSync(path.join(__dirname,'mobile.css'),'utf8').replaceAll('BOARD',info.board||'#board')+'\n@media(max-width:760px){\n'+style.replaceAll('body.native-peek','body:is(.native-peek,.overview-peek)')+'\n'+(require('./review.cjs').styles[id]||'')+['pilots.css','compact.css'].map(n=>fs.readFileSync(path.join(__dirname,n),'utf8')).join('\n')+'\n}';
   require('./review.cjs').prepare(id,info);
   if(id==='andromedasedge')css+='\n'+fs.readFileSync(path.join(__dirname,'andromeda.css'),'utf8');
-  if(pilot||['worldorder','redcathedral','nippon','tkid'].includes(id))css+='\n'+fs.readFileSync(path.join(__dirname,id+'.css'),'utf8');
+  if(pilot||['worldorder','redcathedral','nippon','tkid','stupormundi'].includes(id))css+='\n'+fs.readFileSync(path.join(__dirname,id+'.css'),'utf8');
   const file=(id==='seti'?signals:pilot?pilots:dir)+id+'.js';
   if(pilot)index=index.replaceAll(dir+id+'.js',file);
   if(id==='seti')index=index.replaceAll(pilots+id+'.js',file);

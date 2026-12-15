@@ -1,0 +1,89 @@
+/* Keep the five stops in clockwise order and leave the middle free for the city list. */
+#board-area .sea-title{max-width:27%;top:9px;left:10px;font-size:13px;line-height:1.45;color:#f5e7bd}
+.sea-board{
+  display:grid;grid-template-columns:repeat(10,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));
+  padding:6px;gap:5px;min-height:268px;box-sizing:border-box;
+}
+.sea-stop{position:relative;min-width:0}
+.sea-stop:nth-child(1){grid-area:1/4/2/8}
+.sea-stop:nth-child(2){grid-area:2/7/3/11}
+.sea-stop:nth-child(3){grid-area:3/6/4/10}
+.sea-stop:nth-child(4){grid-area:3/2/4/6}
+.sea-stop:nth-child(5){grid-area:2/1/3/5}
+.sea-board .sea-center{grid-area:2/5/3/7;position:static;width:auto;align-self:center;display:grid;justify-items:center;gap:4px}
+.sea-board .sea-center button{margin:0;padding:4px;word-break:keep-all}
+.sea-board .sea-stop .port{
+  position:static;width:100%;height:100%;padding:3px 8px;gap:4px;
+  line-height:1.2;white-space:nowrap;font-variant-numeric:tabular-nums;
+}
+.sea-board .port.legal{background-color:#314e43!important;box-shadow:inset 0 0 0 1px #efcf83!important}
+.sea-stop .port strong{font-size:17px}
+.sea-stop .port .offer-count{display:block;font-size:13px;color:#cae9df}
+.sea-stop .boats:empty{display:none}
+.sea-stop .boats{min-height:0;gap:5px}
+.sea-stop .boat{font-size:14px;font-weight:700}
+.port-trade{
+  display:grid;grid-template-columns:auto 1fr auto 1fr;align-items:center;column-gap:3px;
+  width:100%;max-width:210px;font-size:15px;color:#fffdf0;line-height:1.28;
+}
+.port-trade b{color:#ffe6a7}
+.port-trade+.port-trade b{color:#c6f6ff}
+.sea-stop .port-info{
+  position:absolute;right:2px;top:0;display:grid;place-items:center;
+  width:44px;height:44px;border:0;box-shadow:none;padding:0;background:transparent!important;
+}
+.port-info span{
+  padding:3px 5px;color:#fff3cb;background:#14373d;border:1px solid #dcc483;
+  border-radius:7px;font-size:12px;font-weight:700;line-height:1.2;
+}
+.port-info:is(:active,:focus-visible,:hover) span{background:#f8e8ba;color:#102e33}
+#panel[data-kind="city"] .detail-box{padding:7px 12px}
+#panel[data-kind="city"] .detail-box h3{margin:0 0 5px;font-size:16px}
+#panel[data-kind="city"] .detail-box p{margin:5px 0;font-size:14px;line-height:1.45}
+#panel[data-kind="city"] .detail-box p+p{padding-top:6px;border-top:1px solid #89b0b460}
+@container (max-width:720px) or (max-height:395px){
+  .sea-center b,.sea-center small{display:none}
+  .sea-board .sea-stop .port{gap:2px;padding:2px 7px}
+  .sea-stop .port strong{font-size:14px;padding-right:34px}
+  .sea-stop .port:has(.boats:empty) strong{margin-bottom:5px}
+  .sea-stop .port .offer-count{font-size:12px}
+  .sea-stop .boats{gap:4px;padding-right:25px}
+  .sea-stop .boat{font-size:12px}
+  .port-trade{font-size:13px}
+}
+@container (max-height:302px){
+  .sea-stop .port .offer-count{display:none}
+}
+@container (max-width:425px){
+  #board-area .sea-title{left:7px;font-size:12px}
+  .sea-board{gap:4px;padding:4px;min-height:234px}
+  .sea-stop .port strong{font-size:13px;padding-right:34px}
+  .sea-board .sea-center button{font-size:12px;padding:2px}
+  .sea-stop .port-info{align-items:start;padding-top:7px;right:1px}
+  .port-trade{font-size:12px}
+}
+@container (max-width:365px){
+  .sea-board{padding:3px;gap:3px}
+  .sea-board .sea-stop .port{padding:1px 5px;gap:1px}
+  .sea-stop .port strong{font-size:12px}
+  .sea-stop .port-info{justify-items:end;padding-right:4px}
+  .port-info span{padding:3px}
+  .port-trade{grid-template-columns:auto auto auto auto;justify-content:space-between}
+}
+@container (max-width:330px){
+  .sea-board .sea-stop .port{padding:1px 3px}
+  .port-trade{column-gap:2px}
+}
+@container (max-height:275px){
+  .sea-board .sea-stop .port{gap:0}
+  .sea-stop .port-info{padding-top:5px;align-items:start}
+}
+@media(max-width:390px){
+  body[data-board-view="sea"] #status #storage-capacity{padding-inline:3px}
+  body[data-board-view="sea"] #status [data-undo]{padding-inline:2px}
+  body[data-board-view="sea"] #status #turn-title{font-size:12px}
+}
+@media(max-width:359px){
+  body[data-board-view="sea"] #status #storage-capacity small{display:none}
+  body[data-board-view="sea"] #status [data-undo]{width:44px;white-space:normal;padding:1px}
+}

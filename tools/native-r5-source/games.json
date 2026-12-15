@@ -23,9 +23,9 @@
     "nav": "#bottom-nav",
     "board": "#board-area",
     "personal": "[data-panel=personal]",
-    "inspect": "[data-city=\"0\"]",
-    "key": "배의 색은 소유자입니다. 항구의 수치는 판매와 구입 조건입니다.|개인판에서 동맹과 전문가, 카드 자리를 확인할 수 있습니다.",
-    "style": ".sea-board{background:none}\n.sea-board .port{padding:1px 2px;gap:1px;line-height:1.05}\n.sea-board .port small,.sea-center small,.sea-center b,.sea-board .boats:empty{display:none}\n.sea-board .port .boats{display:flex;gap:4px;min-height:0;height:auto}\n.sea-board .port .boat{font-size:12px;line-height:1.1}\n.sea-board .port:nth-of-type(1){top:3%}\n.sea-board .port:nth-of-type(2),.sea-board .port:nth-of-type(5){top:32%}\n.sea-board .port:nth-of-type(3),.sea-board .port:nth-of-type(4){top:66%}\n.sea-center{top:49%;transform:translateY(-50%)}.sea-center button{margin:0}\nbody.native-peek .port small:not(.offer-count){display:block;line-height:1.2}\n#dock{max-height:31dvh;overflow:auto}\n#board-area .sea-board{min-height:152px}\n#board-area{overflow:auto}\n#status>div:first-child{flex:1;min-width:0}\n#status>div:first-child small{display:block;max-height:2.5em;overflow:auto}\n#board-area .board-title{position:absolute;top:3px;left:5px;max-width:32%;white-space:normal;line-height:1.1}"
+    "inspect": ".sea-board [data-city-info=\"0\"]",
+    "key": "도시를 누르면 항해하고, 상세를 누르면 이동 없이 공개 동맹과 상급 카드를 확인합니다.|배의 색은 소유자입니다. 판매·구입은 화살표 왼쪽을 내고 오른쪽을 받습니다.",
+    "style": "#dock{max-height:31dvh;overflow:auto}\n#board-area{overflow:auto}\n#status>div:first-child{flex:1;min-width:0}\n#status>div:first-child small{display:block;max-height:2.5em;overflow:auto}"
   },
   "galacticcruise": {
     "source": "assets/2026-12-07-choices-faction-r1/galacticcruise.js",
