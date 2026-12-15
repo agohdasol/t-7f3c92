@@ -371,7 +371,14 @@ window.SOLO_GAMES=window.SOLO_GAMES||{};window.SOLO_GAMES.barcelona="\u003c!doct
        if(n.dataset.actionGroup)b.dataset.compactGroup=n.dataset.actionGroup;
      }
      if(a)b.dataset.compactType=a.type;
-     const line=mk('b','',label);
+     [label,detail]=(function preview(a,label,detail){
+  if(a?.type==='place'&&detail){
+    // A shared project name can be written once for the two consecutive actions.
+    detail=detail.replace('모더니즘 프로젝트 공간 개선하기 / 모더니즘 프로젝트 가져오기','모더니즘 프로젝트 공간 개선 / 프로젝트 획득')
+      .replaceAll('건설하기','건설').replaceAll('배치하기','배치').replaceAll('이동하기','이동').replaceAll(' / ',' / ');
+  }
+  return [label,detail];
+})(a,label,detail);const line=mk('b','',label);
      if(id==='seti'&&/^(공개 )?카드 버리기/.test(label)){
        const [prefix,...rest]=label.split(' · ');line.replaceChildren(mk('span','discard-label',prefix),' '+rest.join(' · '));
      }
