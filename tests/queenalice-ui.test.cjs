@@ -28,7 +28,44 @@ for(let i=0;i<16;i++){
 await snap('main');console.log(width,(await state()).q[0].type,await frame.locator('#app').evaluate(el=>[el.scrollWidth,el.scrollHeight,el.querySelector('.square').getBoundingClientRect().height]));
 await click('all');await snap('all');await page.locator('#table-popup-close').click();await frame.locator('#detail').waitFor({state:'hidden'});
 for(const k of ['personal:0','market','actions','wishes','others']){await frame.locator('nav [data-do="'+k+'"]').click();await page.locator('#table-popup-close').click();await frame.locator('#detail').waitFor({state:'hidden'})}
-const moved=await state();assert.equal(moved.q[0].type,'move');await click('undo');let before=await state();assert.notDeepEqual(moved,before);await page.evaluate(()=>SoloShelf.home());await open();await frame.locator('.square').first().waitFor();assert.deepEqual(await state(),before);
+const moved=await state();assert.equal(moved.q[0].type,'move');await click('undo');let before=await state();assert.notDeepEqual(moved,before);
+// Show a reproducible midgame without writing it to the player's save.
+await page.evaluate(()=>{
+ const f=document.getElementById('game-frame').contentWindow,E=f.QueenAlice;
+ let x=E.newGame({players:3,seed:4});
+ for(let j=0;j<1000&&!x.result;j++){
+   const p=x.players[0];
+   if(!x.current&&x.q[0].type==='move'&&p.crowns.some(Boolean)&&x.alice.every(Boolean)&&p.cat.some(n=>n>=5&&n<10)&&x.wall[0][4][3]===null&&x.garden[0].some(a=>a.includes('O o'))&&new Set(x.crownOwners.flatMap(o=>Object.values(o))).size>1)break;
+   x=E.act(x,E.suggest(x))
+ }
+ if(x.result||x.current)throw Error('3인 중간 상태를 찾지 못했습니다.');
+ Object.assign(f.QueenAliceApp.state(),x);f.QueenAliceApp.render()
+});
+assert.equal(await frame.locator('.path .now').count(),2);
+assert.equal(await frame.locator('.path .cover').count(),4);
+assert.equal(await frame.locator('.path .throne').count(),2);
+assert((await frame.locator('.path .placed .crown').count())>=2);
+assert.equal(await frame.locator('.score-strip .wish-value').count(),4);
+const strip=await frame.locator('.score-strip').evaluate(el=>[el.offsetWidth,el.offsetHeight,el.scrollWidth-el.clientWidth]);
+console.log('score strip',strip);assert(strip[1]<=44&&strip[2]===0);await snap('track');
+for(const [i,name] of [[0,'garden'],[3,'wall']]){
+ await frame.locator('nav [data-do="actions"]').click();
+ await frame.locator('#detail button[data-do="area:'+i+'"]').click();
+ const txt=await frame.locator('#detail').innerText();
+ assert(!txt.includes('반대색'));assert(txt.includes(i?'흰 발자국 4':'흰 발자국 3'),txt);await snap(name);
+ await page.locator('#table-popup-close').click();await frame.locator('#detail').waitFor({state:'hidden'});
+}
+// Reload the pre-revision save shape, including undo history, in this isolated page.
+const previous=await page.evaluate(()=>{
+ const f=document.getElementById('game-frame').contentWindow,storage=f.SoloStorage||f.localStorage,key='queenalice-save-v1';
+ const raw=JSON.parse(storage.getItem(key)),prev=structuredClone(raw.history.at(-1));
+ for(const x of [raw.state,...raw.history]){
+   delete x.crownOwners;x.market.forEach((row,i)=>row.push(x.stocks[i].shift()??null))
+ }
+ storage.setItem(key,JSON.stringify(raw));return prev
+});
+await page.evaluate(()=>SoloShelf.home());await open();await frame.locator('.square').first().waitFor();assert.deepEqual(await state(),before);
+if(previous){await click('undo');assert.deepEqual(await state(),previous)}
 const play=await page.evaluate(async()=>{
  let f=document.getElementById('game-frame').contentWindow,doc=f.document;
  const state=()=>f.QueenAliceApp.state();

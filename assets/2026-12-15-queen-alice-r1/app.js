@@ -29,7 +29,7 @@ function title(){
  if(s.result)return '대관식 · 최종 점수';
  if(a.isAI)return a.name+' 차례';
  return ({train:'기차 카드와 진영 선택',discard:'버릴 카드 선택',play:'낼 카드와 말 선택',move:side[t.c]+' '+names[t.kind]+' · 이동 또는 구출',spawn:'폰 재배치',resource:'받을 자원 선택',replace:goods[t.g]+' · 저장 공간 부족',
- paw:'고양이 색 선택',order:'먼저 받을 보상',queen:'퀸 · 먼저 잡을 말',action:(t.repeat?'시간을 써서 반복':'행동 선택')+' · '+side[t.c]+' '+(t.suit<0?'자유':suits[t.suit]),
+ paw:'고양이 색 선택',order:t.items?.length===1?'보상 받기':'먼저 받을 보상',queen:'퀸 · 먼저 잡을 말',action:(t.repeat?'시간을 써서 반복':'행동 선택')+' · '+side[t.c]+' '+(t.suit<0?'자유':suits[t.suit]),
  mini:'미니 행동 · '+suits[t.suit],pay:'지불 방법 선택',brick:'꺼낼 다이아몬드 선택',book:'받을 책 선택',mark:'책갈피 구매',buy:grades[t.level]+' 카드 획득'+(t.orInvite?' 또는 초대':''),invite:'연회에 초대할 카드',extra:'킹 · 추가로 버릴 카드',trim:'휴식 · 손패 정리',jailer:'구출할 감옥 선택'})[t.type]||'선택'
 }
 function board(){
@@ -47,17 +47,40 @@ function board(){
  });
  return '<div class="chess">'+h+'</div>'
 }
+const paw='<svg class="paw" aria-hidden="true" viewBox="0 0 24 22" fill="currentColor"><ellipse cx="3" cy="8" rx="2.5" ry="3.5"/><ellipse cx="9" cy="4" rx="2.5" ry="3.5"/><ellipse cx="15" cy="4" rx="2.5" ry="3.5"/><ellipse cx="21" cy="8" rx="2.5" ry="3.5"/><path d="M4 16Q12 1 20 16Q23 23 14 20Q12 19 10 20Q1 23 4 16Z"/></svg>';
+const shortWish=['하트','하트 쌍','꽃 쌍','세 꽃','전령','동행','동·금','봉인','높이','낮은 쪽','책','책갈피','다이아','다이아 쌍','달걀 아래','벽 열'];
+function scoreStrip(){
+ const p=user();
+ return button('wishes',two(c=>{
+   const n=p.cat[c],goal=n>=10?'×2':n+'/'+(n<6?6:10);
+   const values=s.wishes.slice(c*2,c*2+2).map(id=>{
+     const v=E.wishPoints(s,p,id);
+     return '<span class="wish-value" title="'+E.wishes[id][0]+'">'+shortWish[id]+' <b>'+v+'점</b></span>'
+   }).join('');
+   return '<span class="score-lane lane'+c+'"><b>'+side[c]+'</b>'+
+     '<span class="cat-count" aria-label="고양이 '+n+'칸">'+paw+goal+'</span>'+
+     '<span class="my-crowns" aria-label="왕관 '+p.crowns[c]+'개">'+crowns+p.crowns[c]+'</span>'+values+'</span>'
+ }),'score-strip')
+}
+function trackSpace(c,x,v){
+ const pos=s.alice[c],wish=s.wishAt.includes(x),throne=x===s.path.length-1;
+ const cover=E.isCover(s,x),placed=!cover&&s.blocked[c].includes(x);
+ const owner=s.crownOwners[c][x];
+ const cls=['step',x===pos?'now':'',x<pos?'past':'',wish?'wish':'',throne?'throne':'',cover?'cover':'',placed?'placed owner'+(owner??'Unknown'):''].filter(Boolean).join(' ');
+ const name=[side[c],x+'칸',v+'점',wish?'소원':'',throne?'왕좌':'',cover?'3인 덮개':'',placed?(s.players[owner]?.name||'')+' 왕관':'',x===pos?'앨리스':''].filter(Boolean).join(' ');
+ return '<span title="'+esc(name)+'" aria-label="'+esc(name)+'" class="'+cls+'">'+(x===pos?'A':placed?crowns:cover?'':throne?'왕좌':v)+'</span>'
+}
 function tracks(){
  return '<div class="tracks">'+two(c=>{
-   let pos=s.alice[c],w=s.wishAt.find(v=>v>pos),left=w?Array.from({length:w-pos},(_,k)=>k+1+pos).filter(v=>!s.blocked[c].includes(v)).length:null;
-   return button('wishes',color(c)+'<span class="path">'+s.path.slice(1).map((v,i)=>{
-     const x=i+1;
-     return '<span class="'+(x===pos?'now':s.blocked[c].includes(x)?'block':x<pos?'past':s.wishAt.includes(x)?'wish':'')+'">'+(x===pos?'♛':s.blocked[c].includes(x)?'×':v)+'</span>'
-   }).join('')+'</span><small>'+(w?'소원 '+left+'칸':pos===s.path.length-1?'즉위':'왕좌로')+'</small>','track')
- })+'</div>'
+   const pos=s.alice[c],w=s.wishAt.find(v=>v>pos),left=w?Array.from({length:w-pos},(_,k)=>k+1+pos).filter(v=>!s.blocked[c].includes(v)).length:null;
+   return button('wishes',color(c)+'<span class="start-space'+(pos?'':' now')+'">'+(pos?'':'A')+'</span><span class="path">'+
+     s.path.slice(1).map((v,i)=>trackSpace(c,i+1,v)).join('')+'</span><small>'+(w?'소원 '+left+'칸':pos===s.path.length-1?'즉위':s.alice.includes(s.path.length-1)?'전진 +5':'왕좌로')+'</small>','track')
+ })+scoreStrip()+'</div>'
 }
 function wishes(){
- return two(c=>panel(color(c)+' 앨리스 · '+s.alice[c]+'칸',s.wishes.slice(c*2,c*2+2).map((id,i)=>{
+ const legend=s.players.map(p=>'<span class="key owner'+p.id+'">'+crowns+esc(p.name)+'</span>').join('');
+ return panel('앨리스의 길', '<div class="owner-keys">'+legend+'</div><p>A는 앨리스, 금색 테두리는 소원 칸입니다. 왕좌는 6점입니다.'+(s.players.length===3?' 빗금은 3인용 덮개입니다.':'')+
+   (s.blocked.some((row,c)=>row.some(x=>!E.isCover(s,x)&&s.crownOwners[c][x]==null))?' 회색 테두리는 기존 저장에서 주인을 확인할 수 없는 왕관입니다.':'')+'</p><p>고양이 발자국 6칸에서 소원 하나, 10칸에서 둘을 정산합니다. 요약은 현재 기본 점수입니다. 대관식에서는 우세한 색에 백금 점수를 적용합니다.</p>')+two(c=>panel(color(c)+' 앨리스 · '+s.alice[c]+'칸',s.wishes.slice(c*2,c*2+2).map((id,i)=>{
    const w=E.wishes[id];return '<div class="rule"><b>'+w[0]+'</b> · '+w[1]+'점 / 백금 '+w[2]+'점'+row(s.alice[c]>=s.wishAt[i]?'정산됨':s.wishAt[i]+'칸에서 정산','현재 '+E.wishPoints(s,user(),id)+'점')+'</div>'
  }).join('')+row('내 고양이 '+user().cat[c]+'칸',user().cat[c]>=10?'소원 모두':user().cat[c]>=6?'소원 한 개':'6칸부터 정산')))
 }
@@ -78,13 +101,13 @@ function area(i){
    let data='';
    if(i===0){
      data=row('다음 하트',p.heart[c]===5?'완료':goods[c]+' '+E.heartCost[p.heart[c]]+' → '+desc(E.heartReward(c)[p.heart[c]]));
-     s.garden[c].forEach((a,j)=>data+=row((s.gardener[c]===j?'♟ ':'')+(c?['북동','남동','남서','북서']:['북','동','남','서'])[j],a.filter(v=>v!==null).map(v=>typeof v==='number'?flowers[v]+' 꽃':desc(v)).join(' / ')||'가득 참'))
+     s.garden[c].forEach((a,j)=>data+=row((s.gardener[c]===j?'♟ ':'')+E.gardenNames[c][j],a.filter(v=>v!==null).map(v=>typeof v==='number'?flowers[v]+' 꽃':desc(v,c)).join(' / ')||'가득 참'))
    }else if(i===1){
-     data=E.messenger.slice(1).map((a,j)=>row((p.msg[c]===j+1?'▶ ':'')+(j+1)+' · '+grades[E.level(j+1)]+(s.seals[c].includes(j+1)?' ✓':''),a.map((v,k)=>desc(E.msgReward(c,j+1,k))).join(' / '))).join('')
+     data=E.messenger.slice(1).map((a,j)=>row((p.msg[c]===j+1?'▶ ':'')+(j+1)+' · '+grades[E.level(j+1)]+(s.seals[c].includes(j+1)?' ✓':''),a.map((v,k)=>desc(E.msgReward(c,j+1,k),c)).join(' / '))).join('')
    }else if(i===2){
      data=row('내 쌍둥이',p.tree[c]+'번 · '+E.heights[p.tree[c]]+'층')+s.players.map(v=>row(v.name,v.tree[c]+'번')).join('')
    }else{
-     data='<div class="wall">'+s.wall[c].map((a,r)=>'<small>'+(E.egg(s,c)===r?'◆ ':'')+goods[c].replace('체리 ','').replace('버터 ','')+' '+E.wallCost[r]+'</small>'+a.map((v,k)=>'<span class="'+(v===null?'':'built')+'">'+(v===null?desc(E.wallReward(c,r,k)):v===-1?'—':esc(s.players[v].name))+'</span>').join('')).reverse().join('')+'</div>'+row('남은 다이아몬드',E.brickReward(c).filter((x,j)=>!p.bricks[c].includes(j)).map(desc).join(' / ')||'없음')
+     data='<div class="wall">'+s.wall[c].map((a,r)=>'<small>'+(E.egg(s,c)===r?'◆ ':'')+goods[c].replace('체리 ','').replace('버터 ','')+' '+E.wallCost[r]+'</small>'+a.map((v,k)=>'<span class="'+(v===null?'':'built')+'">'+(v===null?desc(E.wallReward(c,r,k),c):v===-1?'—':esc(s.players[v].name))+'</span>').join('')).reverse().join('')+'</div>'+row('남은 다이아몬드',E.brickReward(c).filter((x,j)=>!p.bricks[c].includes(j)).map(x=>desc(x,c)).join(' / ')||'없음')
    }
    return panel(side[c]+' · '+milestones(p,i,c),data)
  });
@@ -100,7 +123,7 @@ function miniCard(id,info=true){
  return '<div class="card">'+icon(a.color+a.kind)+'<div><b>'+a.name+'</b><div>내기 '+desc(a.play)+' · 버리기 '+desc(a.discard)+'</div>'+(info?'<small>초대 '+a.invite+'</small>':'')+'</div></div>'
 }
 function personal(p){
- return panel(p.name+' · 궁정', '<div class="res">'+resource(p,true)+'</div>'+row('저장 공간',p.res.reduce((a,b)=>a+b)+' / '+(p.black+3))+row('책',p.books.map((n,i)=>E.bookNames[i]+' '+n).join(' · '))+row('발자국',two(c=>color(c,side[c]+' '+p.cat[c])))+row('왕관',two(c=>color(c,side[c]+' '+p.crowns[c])))+
+ return panel(p.name+' · 궁정', '<div class="res">'+resource(p,true)+'</div>'+row('저장 공간',p.res.reduce((a,b)=>a+b)+' / '+(p.black+3))+row('책',p.dinah?'보유 '+p.books[0]+'권 · 누적 '+p.earnedBooks+'권':p.books.map((n,i)=>E.bookNames[i]+' '+n).join(' · '))+row('발자국',two(c=>color(c,side[c]+' '+p.cat[c])))+row('왕관',two(c=>color(c,side[c]+' '+p.crowns[c])))+
  row('감옥',Object.entries(s.jail||{}).map(([v,ids])=>ids.filter(i=>i===p.id).map(()=>side[+v[0]]+' '+names[v[1]]).join(' ')).filter(Boolean).join(' · ')||'비어 있음'))+
  panel('손패 '+p.hand.length+' · 덱 '+p.deck.length+' · 버림 '+p.discard.length,p.id===0?p.hand.map(id=>miniCard(id)).join(''):'상대의 손패는 공개되지 않습니다.')+
  (p.id===0?panel('버린 카드',p.discard.map(id=>miniCard(id)).join('')||'없음'):'')+
@@ -108,7 +131,7 @@ function personal(p){
  panel('보유 책갈피',p.marks.map(i=>'<p>'+E.markText(i)+(s.current===p.id&&s.flags.includes(i)?' · 사용함':'')+'</p>').join('')||'없음')+panel('살아 있는 꽃',flowerText(p))
 }
 function market(full){
- return s.market.map((a,i)=>panel(grades[i+1]+' · 더미 '+(s.stocks[i].length+Number(!!a[2]))+'장',a.map((v,k)=>'<div class="offer"><small>'+['무료','시간 1','자원 1'][k]+'</small>'+(v?miniCard(v,full):'보충 예정')+'</div>').join(''))).join('')
+ return s.market.map((_,i)=>panel(grades[i+1]+' · 더미 '+s.stocks[i].length+'장',E.marketRow(s,i).map((v,k)=>'<div class="offer"><small>'+['무료','시간 1','자원 1'][k]+'</small>'+(v?miniCard(v,full):k===2||!s.stocks[i].length?'소진':'휴식 때 보충')+'</div>').join(''))).join('')
 }
 function summaryWishes(p){
  return two(c=>panel(color(c)+' 고양이 '+p.cat[c]+'칸 · '+(p.cat[c]>=10?'두 소원':p.cat[c]>=6?'한 소원':'6칸부터 정산'),
@@ -121,19 +144,19 @@ function overview(p){
 const rules=[
  ['한 차례','손에서 한 장을 버려 버리기 보상을 받고 다른 한 장을 내세요. 말의 색·종류가 맞는 말을 움직이거나 감옥에서 구출합니다. 양색은 두 진영 중 하나를 고릅니다.'],
  ['체스판','가능한 목적지는 청록색 원입니다. 폰은 앞으로 한 칸, 잡을 때만 대각선으로 움직입니다. 막힌 말은 제자리에서 발동합니다. 구출한 말은 자기 색 세 줄에 놓고, 감옥 주인은 시간 1을 받습니다. 폰이 끝줄에 닿으면 발자국을 받고 다시 놓습니다.'],
- ['자원과 행동','도착한 가로줄의 자원을 먼저 받고 세로줄의 행동을 합니다. 빨강은 케이크, 흰색은 토스트를 사용하며 차는 공용입니다. ★ 열은 원하는 자원 1개를 더 냅니다. 행동을 포기하면 시간 2를 받습니다.'],
+ ['자원과 행동','도착한 가로줄의 자원을 먼저 받고 세로줄의 행동을 합니다. 빨강은 케이크, 흰색은 토스트를 사용하며 차는 공용입니다. ★ 열은 원하는 자원 1개를 더 냅니다. 행동을 포기하면 시간 2를 받습니다. 앨리스 전진과 왕관은 반드시 받습니다. 시간과 점수는 자동으로 더하고, 다른 보상은 개별로 거절할 수 있습니다.'],
  ['시간과 반복','시간 3 또는 빈 검은 큐브 하나로 자원 하나를 대신 낼 수 있습니다. 시간은 10까지 보관하며 초과분은 영향력 점수로 바뀝니다. 시간 6을 내면 같은 색의 같은 행동을 한 번 더 할 수 있습니다. 반복할 때 행동 비용은 새로 냅니다.'],
- ['연회와 휴식','초대한 카드는 덱에서 빠져 종료 때 점수를 줍니다. 초대 전 카드가 3장 이하면 초대할 수 없습니다. 휴식 때 손패를 3장으로 맞추고, 시장을 왼쪽부터 채우며, 도달한 소원을 모두가 정산합니다.'],
- ['앨리스와 왕관','하트와 다이아몬드의 3·4·5번째 보상은 앨리스 전진, 미니 행동, 왕관입니다. 왕관은 소원 칸을 건너뛰어 앞 칸 점수의 두 배를 줍니다. 마지막 왕관을 쓰면 그 라운드를 마칩니다.'],
+ ['연회와 휴식','초대한 카드는 덱에서 빠져 종료 때 점수를 줍니다. 초대한 뒤에도 손패와 덱의 카드가 합쳐서 3장 이상이어야 합니다. 버린 카드는 이 수에 포함되지 않습니다. 카드를 내기 전에 손패가 비는 초대도 할 수 없습니다. 휴식 때 손패를 3장으로 맞추고, 시장의 진열 두 칸을 왼쪽부터 채우며, 도달한 소원을 모두가 정산합니다. 오른쪽 더미 맨 위 카드는 가져가면 곧바로 다음 카드가 보입니다.'],
+ ['앨리스와 왕관','하트와 다이아몬드의 3·4·5번째 보상은 앨리스 전진, 미니 행동, 왕관입니다. 왕관은 소원 칸을 건너뛰어 앞 칸 점수의 두 배를 줍니다. 놓을 곳이나 남은 왕관이 없으면 왕관 없이 10점만 받습니다. 마지막 왕관을 쓰면 그 라운드를 마칩니다.'],
  ['대관식','더 전진한 색의 왕관마다 8점, 그 색의 소원은 백금 점수입니다. 동률이면 모든 왕관이 8점이며 백금은 없습니다. 고양이 6칸은 소원 하나, 10칸은 둘을 더합니다. 초대와 책갈피까지 합쳐 가장 높은 사람이 승리합니다.'],
- ['디나','기차 카드 두 장 중 남긴 카드로 반대 진영에서 시작합니다. 전용 카드에 맞춰 잡기와 구출을 우선하며 자원 위치로 색과 반복을 정합니다. 선택이 동률이면 자동으로 결정합니다.']
+ ['디나','기차 카드 두 장 중 남긴 카드로 반대 진영에서 시작합니다. 전용 카드에 맞춰 잡기와 구출을 우선하며 자원 위치로 색과 반복을 정합니다. 킹은 활성 색 발자국 2개를 받습니다. 비숍은 가장 높은 등급에서 마지막으로 얻은 카드를 초대합니다. 책 2권마다 책갈피 1장을 받습니다. 동률 선택은 자동으로 결정합니다.']
 ];
 function opening(confirmNew=false){
  return '<div class="start"><div class="royal">'+crowns+'</div><div class="kicker">THROUGH THE LOOKING GLASS</div><h1>Queen Alice</h1><h2>퀸 앨리스</h2><p>체스 말을 움직여 연회를 준비하세요.<br>어느 쪽 앨리스가 왕관을 차지할까요?</p>'+
  '<div class="settings"><label>게임 구성<select id="people">'+['1인 · 디나와 대결','2인 · 나와 AI 1명','3인 · 나와 AI 2명','4인 · 나와 AI 3명'].map((v,i)=>'<option value="'+(i+1)+'" '+(i===1?'selected':'')+'>'+v+'</option>').join('')+'</select></label>'+
  '<label id="diff" hidden>디나 난이도<select id="difficulty"><option>쉬움 · 초록</option><option selected>보통 · 보라</option><option>어려움 · 주황</option><option>매우 어려움 · 파랑</option></select></label>'+
  '<label id="lead">선 플레이어<select id="first"><option>나</option><option>무작위</option><option>AI</option></select></label>'+
- (confirmNew?'<p>새 게임을 시작하면 현재 진행을 덮어씁니다.</p>':'')+button('start',confirmNew?'새 게임 시작':'게임 시작','primary')+button('rules','게임 방법')+'</div><small>2026년 5월 TTS 초안 기준 · 한글 플레이판</small></div>'
+ (confirmNew?'<p>새 게임을 시작하면 현재 진행을 덮어씁니다.</p>':'')+button('start',confirmNew?'새 게임 시작':'게임 시작','primary')+button('rules','게임 방법')+'</div><small>TTS 구성 · 2026년 10월 영문 규칙 반영</small></div>'
 }
 function show(name,content){
  dialog.innerHTML='<div class="bar"><h2>'+name+'</h2>'+button('close','닫기','','data-close')+'</div><div class="sheet">'+content+'</div>';
@@ -147,7 +170,7 @@ function save(){
 function load(){
  try{
    const data=JSON.parse(storage.getItem(format));
-   if(data?.format===format&&E.validate(data.state).ok){s=data.state;history=data.history||[]}
+   if(data?.format===format&&E.validate(E.upgrade(data.state)).ok){s=data.state;history=(data.history||[]).map(E.upgrade)}
    else if(data)err='저장본을 확인할 수 없습니다. 새 게임을 시작하면 기존 저장을 덮어씁니다.'
  }catch{err='저장본을 열 수 없습니다. 새 게임을 시작하면 기존 저장을 덮어씁니다.'}
 }
@@ -159,7 +182,7 @@ function results(){
 function choice(o,i,full){
  const type=q().type,has=['discard','play','extra','trim','buy','invite'].includes(type)&&o.id!==undefined;
  const detail=has&&full?miniCard(o.id):'';
- return button('take:'+i,(has&&!full?icon((o.c??card(o.id).color)+card(o.id).kind):'')+'<span><b>'+(hint===i?'✦ ':'')+esc(o.label)+'</b>'+(o.info?'<small>'+esc(o.info)+'</small>':'')+detail+'</span>','option'+(hint===i?' advised':'')+(o.skip?' skip':''))
+ return button('take:'+i,(has&&!full?icon((o.c??card(o.id).color)+card(o.id).kind):'')+'<span><b>'+(hint===i?'✦ ':'')+esc(o.label)+'</b>'+(o.info?'<small>'+esc(o.info)+'</small>':'')+detail+'</span>','option'+(hint===i?' advised':'')+(o.skip||o.decline?' skip':''))
 }
 function choices(full=false,filter=()=>true){
  return options.map((o,i)=>filter(o)?choice(o,i,full):'').join('')
@@ -195,7 +218,7 @@ function render(){
  root.innerHTML=top+'<div class="res">'+resource(p,true)+button('personal:0','★ '+p.vp,'vp')+
  (p.flowers[3]>=2&&p.res[2]&&!auto&&!s.result&&q().type!=='pay'?button('tea','차→시간','tea'):'')+'</div>'+
  '<div class="stage"><aside>'+overview(p)+'</aside><div class="center">'+tracks()+'<div class="pad">'+board()+'</div>'+button(hint!==null?'why':'log',esc(feed),'feed'+(err?' bad':''))+'</div>'+
- '<aside>'+panel('플레이어','<div class="roster">'+s.players.map(v=>button('personal:'+v.id,v.name+'<br>'+v.vp+'점 · ♛'+(v.crowns[0]+v.crowns[1]),'player')).join('')+'</div>')+market(false)+'</aside></div>'+dock+
+ '<aside>'+panel('플레이어','<div class="roster">'+s.players.map(v=>button('personal:'+v.id,v.name+'<br>'+v.vp+'점 · ♛'+(v.crowns[0]+v.crowns[1]),'player owner'+v.id)).join('')+'</div>')+market(false)+'</aside></div>'+dock+
  '<nav>'+['내 판','행동판','시장','소원','상대'].map((v,i)=>button(['personal:0','actions','market','wishes','others'][i],v)).join('')+'</nav>'+meta;
  if(hint!==null)root.querySelector('.advised')?.scrollIntoView({block:'nearest'});
  schedule()
@@ -247,7 +270,7 @@ function run(key){
  case 'actions':show('행동판',actions(user())+'<p>각 행동을 눌러 칸별 비용과 보상을 확인하세요.</p>'+button('rules','게임 방법'));break;
  case 'market':show('카드 시장',market(true));break;
  case 'wishes':show('앨리스의 소원',wishes()+'<p>진행 중 두루마리 칸에서 모두 정산합니다. 종료 때에는 고양이 진척에 따라 다시 점수를 받습니다.</p>');break;
- case 'others':show('상대',s.players.slice(1).map(v=>panel(button('personal:'+v.id,v.name+' · '+v.vp+'점 · 개인판'),(v.dinah?row('디나 자원',side[s.botSide]+' '+(s.botRow+1)+'행'):'<div class="res">'+resource(v,true)+'</div>')+actions(v))).join(''));break;
+ case 'others':show('상대',s.players.slice(1).map(v=>panel(button('personal:'+v.id,v.name+' · '+v.vp+'점 · 개인판','player owner'+v.id),(v.dinah?row('디나 자원',side[s.botSide]+' '+(s.botRow+1)+'행'):'<div class="res">'+resource(v,true)+'</div>')+actions(v))).join(''));break;
  case 'personal':show(s.players[i].name+' · 개인판',personal(s.players[i]));break;
  case 'rules':show('게임 방법',rules.map(r=>panel(r[0],r[1])).join(''));break;
  case 'results':show('대관식',results());break
