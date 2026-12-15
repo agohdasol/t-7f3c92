@@ -1,0 +1,11 @@
+html body[data-compact-game]:is(body,#r52-body):is(body,#r52-table) .compact-dock .compact-bar button.compact-title{white-space:normal!important;line-height:1.18!important;text-overflow:clip!important;font-size:12px!important;overflow-wrap:anywhere;padding:0 2px!important}
+html body[data-compact-game]:is(body,#r52-body):is(body,#r52-table) .compact-dock .compact-actions button.compact-card :is(b,small){font-size:12px!important;white-space:normal!important;line-height:1.18!important;overflow:visible!important;text-overflow:clip!important;display:block!important;max-height:none!important;word-break:keep-all;overflow-wrap:anywhere}
+#bridges .pay-icons .effect-unit b,#board .yard-price span{color:#722112!important;background:#fff4dd}
+#phase-title,#activity{font-size:12px;line-height:1.12;height:auto;max-height:none;white-space:normal;overflow:visible}
+
+html body[data-compact-game]:is(body,#r52-body):is(body,#r52-table) .compact-dock .compact-actions{grid-auto-rows:minmax(max-content,auto)!important;grid-template-rows:none!important}
+html body[data-compact-game]:is(body,#r52-body):is(body,#r52-table) .compact-dock .compact-actions button.compact-card{max-height:none!important;white-space:normal!important;display:block!important;height:auto!important;min-height:49px!important;padding:2px 5px!important}
+html body[data-compact-game]:is(body,#r52-body):is(body,#r52-table) .compact-dock .compact-bar button.compact-title{word-break:keep-all}
+html body[data-compact-game]:is(body,#r52-body):is(body,#r52-table) .compact-dock .compact-actions button.compact-card :is(b,small){flex:none!important;word-break:normal!important}
+
+html body #phase-title{white-space:normal!important;overflow:visible!important;line-height:1.1!important;max-height:none!important;letter-spacing:-.4px}
