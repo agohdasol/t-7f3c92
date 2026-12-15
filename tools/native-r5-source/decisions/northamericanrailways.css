@@ -1,0 +1,12 @@
+html body[data-compact-game]:is(body,#r52-body):is(body,#r52-table) .compact-dock .compact-actions button.compact-card :is(b,small){font-size:12px!important;white-space:normal!important;line-height:1.18!important;overflow:visible!important;text-overflow:clip!important;display:block!important;max-height:none!important;word-break:keep-all;overflow-wrap:anywhere}
+#board .market-columns:has(.stock.available){grid-template-columns:repeat(2,minmax(0,1fr));gap:3px}
+#board .market-columns .stock.available{color:#fff!important;background:#152e3b;border:1px solid var(--company);border-left-width:4px;font-size:12px;height:auto;line-height:1.4;padding:4px 1px}
+#board .market-columns .stock.available small{display:inline;color:#fff;margin-left:6px}
+.stock-stats{font-weight:500;display:block;color:#fff;font-size:12px;letter-spacing:-.25px}
+#price-form .stock-stats{background:#152e3b;padding:7px}
+#board .stock.available .offer-badge{position:static;background:#ffeba9;color:#152e3b;display:inline}
+
+#board .market-columns .stock.available small.native-readable{display:inline!important}
+#board .market-columns .stock.available{padding:2px 1px;line-height:1.28}
+#board .market-layout .market-note{margin:2px 0 4px}
+#board .market-columns .stock-stats{letter-spacing:-.6px}
