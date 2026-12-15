@@ -29,6 +29,8 @@ for(const [id,{source,style='',...info}]of Object.entries(games)){
   require('./review.cjs').prepare(id,info);
   if(id==='andromedasedge')css+='\n'+fs.readFileSync(path.join(__dirname,'andromeda.css'),'utf8');
   if(pilot||['worldorder','redcathedral','nippon','tkid','stupormundi'].includes(id))css+='\n'+fs.readFileSync(path.join(__dirname,id+'.css'),'utf8');
+  const decision=path.join(__dirname,'decisions',id+'.css');
+  if(fs.existsSync(decision))css+='\n@media(max-width:760px){\n'+fs.readFileSync(decision,'utf8')+'\n}';
   const file=(id==='seti'?signals:pilot?pilots:dir)+id+'.js';
   if(pilot)index=index.replaceAll(dir+id+'.js',file);
   if(id==='seti')index=index.replaceAll(pilots+id+'.js',file);
@@ -37,11 +39,11 @@ for(const [id,{source,style='',...info}]of Object.entries(games)){
   if(id==='seti')index=index.replaceAll(file+'"',file+'?rewards=1"');
   if(id==='andromedasedge')index=index.replaceAll(file+'"',file+'?map=1"');
   // A saved game can reopen while the previous market UI is still in the HTTP cache.
-  if(id==='stupormundi'){
+  if(id==='stupormundi'||fs.existsSync(decision)){
     const rev=require('node:crypto').createHash('sha256').update(fs.readFileSync(file)).digest('hex').slice(0,12);
     const tag='<script src="'+file+'?v='+rev+'"></script>';
-    index=index.replace(/<script src="[^"]*\/stupormundi\.js(?:\?[^"]*)?"><\/script>/,tag);
-    if(!index.includes(tag))throw Error('Missing versioned Stupor Mundi script');
+    index=index.replace(/<script src="([^"?]+)(?:\?[^"]*)?"><\/script>/g,(whole,url)=>url===file?tag:whole);
+    if(!index.includes(tag))throw Error('Missing versioned script for '+id);
   }
   if(!index.includes(file))throw Error('Script path missing for '+id);
 }

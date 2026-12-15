@@ -1,0 +1,30 @@
+#mobile-status #mobile-turn,#mobile-table #mobile-turn{font-size:13px;white-space:normal;line-height:1.18;text-overflow:clip;overflow:visible;word-break:keep-all}
+#mobile-table #mobile-phase{color:#475441;font-size:12px}
+#mobile-board{display:block;overflow:auto}
+.empire{display:flex;flex-direction:column;height:100%;color:#382714;gap:4px;padding:4px;font-size:12px}
+.cm-clans,.knights{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));text-align:center;gap:1px}
+.cm-clans>div{border-right:1px solid #baae91}
+.cm-clans>div:last-child{border:0}
+.cm-clans strong{display:flex;justify-content:center;gap:4px;margin-bottom:2px}
+.cm-clans span{line-height:1.25;word-break:keep-all}
+.knight,.lord{display:inline-block;line-height:16px;border-radius:3px;font-size:12px;font-weight:bold}
+.knight{color:#111;background:color-mix(in srgb,var(--clan) 53%,white);box-shadow:inset 0 -3px var(--clan);min-width:0;padding-bottom:1px}
+.cm-clans .knight{width:19px}
+.lord{padding:0 4px;background:#fffbdf;color:#362816;box-shadow:0 0 0 1px #958572}
+.lord1{background:#263537;color:white}.lord2{background:#526b72;color:white}
+.discs{text-align:center;background:#e1dac3;border-radius:6px;padding:4px}
+.discs span{display:inline-block;padding:2px 5px;font-weight:700}
+.discs .active{outline:1px solid #785213;border-radius:5px}
+.ring{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));flex:1;gap:3px}
+#mobile-board .province{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:1px;min-width:0;padding:1px;border:1px solid #ab956d;border-radius:8px;background:#fffbee;color:#3f301c;font-size:12px;line-height:1.08}
+.province .knights{width:100%}
+#mobile-board .province.reachable{background:#d0f6de;box-shadow:inset 0 0 0 2px #157057}
+.empire-core{grid-area:2/2/-2/-2;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;line-height:1.35}
+.empire-core .knights{width:96%}
+#mobile-table #mobile-board .empire-core [data-reserve-color]{min-width:0!important;width:100%;padding:0;background:#fffdf2}
+.empire-core [data-reserve-color] .knight{width:100%}
+.empire-core [aria-pressed=true]{outline:2px solid #0f503e}
+.empire-core [data-court]{background:#315a4e;color:white}
+#mobile-table .empire-core [data-reserve-color]{min-height:32px!important}
+.cm-clans>div>span{display:block;white-space:normal}
+.ring{min-height:min-content}
