@@ -1,4 +1,4 @@
-/* Queen Alice · Korean table. Values transcribed from the supplied TTS edition (May 2026).
+/* Queen Alice · Korean table. Supplied TTS data with the October 2026 rulebook clarifications.
    Numeric card ids follow the printed numbers, not the order of images on the sheets. */
 (function(root) {
 'use strict';
@@ -21,7 +21,7 @@ const rowGood=[0,2,1,-1,-1,0,2,1],colSuit=[0,1,-1,2,3];
 const wishes=[
  ['꺼낸 하트',2,4],['빨강·흰색 하트 쌍',5,9],['같은 꽃 한 쌍',7,12],['서로 다른 꽃 세 종류 한 벌',11,16],
  ['두 전령의 이동 칸',1,2],['두 전령이 함께 간 칸',2,4],['동·금 구간 이동 칸',2,3],['통과한 봉인',5,8],
- ['두 쌍둥이 높이 합',3,6],['두 쌍둥이 중 낮은 높이',7,12],['얻은 책 (최대 20)',1,2],['즉시·턴당 책갈피 (최대 10)',3,5],
+ ['두 쌍둥이 높이 합',3,6],['두 쌍둥이 중 낮은 높이',7,12],['얻은 책 (최대 20)',1,2],['즉시·턴당 책갈피',3,5],
  ['꺼낸 다이아몬드',2,4],['빨강·흰색 다이아몬드 쌍',5,9],['달걀 이하의 내 벽돌',3,5],['내 벽돌이 있는 열',3,5]
 ];
 const effects={
@@ -33,7 +33,23 @@ const effects={
  f0:'빨강 발자국',f1:'흰 발자국',F0:'빨강 발자국 2',F1:'흰 발자국 2',F:'발자국 2',o:'반대색 발자국',O:'반대색 발자국 2',
  bw:'흰 책',bg:'초록 책',bb:'파랑 책',ba:'책 선택',bwg:'흰색/초록 책',bgb:'초록/파랑 책'
 };
-function desc(x){if(!x)return '없음';return x.split(' ').map(v=>effects[v]??(v[0]==='t'?'시간 '+v.slice(1):v[0]==='p'?v.slice(1)+'점':v)).join(' · ')}
+// Resolve the reward relative to the action colour. The effect queue stays
+// granular so the player can still interleave rewards in the order they want.
+function desc(x,c){
+ if(!x)return '없음';
+ const labels=[],counts=new Map();
+ for(const v of x.split(' ')){
+   const paw=/^(?:[oO]|o[34])$/.test(v),fixed=/^[fF][01]$/.test(v);
+   if(paw||fixed){
+     const key=paw?(c===0||c===1?1-c:2):+v[1];
+     if(!counts.has(key))labels.push(key);
+     counts.set(key,(counts.get(key)||0)+(v[0]==='o'&&v.length===2?+v[1]:'FO'.includes(v[0])?2:1));
+   }else if(v[0]==='h')labels.push(flowers[+v[1]]+' 꽃');
+   else labels.push(effects[v]??(v[0]==='t'?'시간 '+v.slice(1):v[0]==='p'?v.slice(1)+'점':v));
+ }
+ return labels.map(v=>typeof v==='number'?['빨강','흰','반대색'][v]+' 발자국 '+counts.get(v):v).join(' · ')
+}
+const silverBishops={43:'g1',44:'g0',45:'g1',46:'g0',47:'g2',48:'g2'};
 function card(id){
  const tier=id>0?Math.ceil(id/30):0,i=tier?(id-1)%30:-id,j=i%6;
  const kind=tier?pieces[Math.floor(i/6)+(i>=27?1:0)]:'PPNNQBBRRK'[i];
@@ -42,7 +58,7 @@ function card(id){
  if(!tier){if(kind==='K')discard='l1';if(kind==='Q')discard='X'}
  else {
    const resource='g'+[1,0,2][i%3],r=color===2?'2':String(color);
-   const pattern=tier===1?resource:color===2?'g2':'g'+(1-color);
+   const pattern=silverBishops[id]??(color===2?'g2':'g'+(1-color));
    bonus=i>=24?(color===2?2*tier+2:tier===3?(kind==='K'?'acquired':'invited'):2*tier+1):tier===1?2:color===2?2*tier:'match';
    switch(kind){
      case 'P':play=['','X','g'+r+' X','a X'][tier];discard=['',resource,color===2?'f':'f'+(1-color),color===2?'F':'F'+(1-color)][tier];break;
@@ -56,10 +72,40 @@ function card(id){
  const invite=typeof bonus==='number'?bonus+'점':bonus==='match'?(tier===3?'같은 종류':'같은 색·종류')+'당 2점':bonus==='acquired'?'얻은 시장 카드당 1점':'초대당 1점';
  return {id,tier,color,kind,play,discard,bonus,invite,name:grades[tier]+(tier?' '+id:'')+' '+side[color]+' '+names[kind]};
 }
-const trainTimes=[3,3,3,3,3,3,3,3,4,1,4,2,2,3,5,4],trainRewards=['카드 획득','초대','잡기','구출','노랑 꽃','주황 꽃','분홍 꽃','파랑 꽃','동 카드','금 카드','초대','은 카드','검은 큐브','동 카드','시간','발자국'];
+// Deck d8ad8e. Keep the original 0..15 save ids. TTS deck 444 is a
+// partial sheet. 461..467 supply the replacements (both card faces).
+// Goods are indexed by side. Wall positions are [column from the egg, floor].
+const trainDeck=[
+ {tts:44400,time:3,goods:[1,0],action:'tree',mark:21},
+ {tts:44401,time:3,goods:[1,0],action:'tree',mark:22},
+ {tts:46600,time:3,goods:[1,0],action:'tree',mark:23},
+ {tts:46700,time:3,goods:[1,0],action:'tree',mark:24},
+ {tts:44404,time:3,goods:[1,0],action:'garden',flower:2,zone:[0,3]},
+ {tts:44405,time:3,goods:[1,0],action:'garden',flower:1,zone:[3,2]},
+ {tts:44406,time:3,goods:[1,0],action:'garden',flower:0,zone:[1,0]},
+ {tts:44407,time:3,goods:[1,0],action:'garden',flower:3,zone:[2,1]},
+ {tts:44408,time:4,goods:[1,0],action:'messenger',step:2,card:[0,0]},
+ {tts:46100,time:0,goods:[1,0],action:'messenger',step:1,card:[2,0]},
+ {tts:44410,time:4,goods:[1,0],action:'messenger',step:3,invite:true},
+ {tts:44411,time:2,goods:[1,0],action:'messenger',step:2,card:[1,0]},
+ {tts:46200,time:3,goods:[1,0],action:'wall',wall:[4,2],brick:0,cube:true},
+ {tts:46300,time:4,goods:[1,0],action:'wall',wall:[2,2],brick:1,card:[0,1]},
+ {tts:46400,time:6,goods:[1,0],action:'wall',wall:[1,1],brick:3},
+ {tts:46500,time:5,goods:[1,0],action:'wall',wall:[3,1],brick:2,paw:true}
+];
+const gardenNames=[['북','동','남','서'],['북동','남동','남서','북서']];
 function trainText(i,c){
- return [i<4?'쌍둥이 1층 · '+trainRewards[i]+' 책갈피':i<8?'정원 · '+trainRewards[i]:i<12?'전령 '+[2,1,3,2][i-8]+'칸 · '+trainRewards[i]:'벽 '+[3,2,1,4][i-12]+'열 · '+trainRewards[i],
- '시간 '+trainTimes[i]+(i===9?'':' · '+goods[1-c]+' 1')+(i===12?' · '+goods[1-c]+' 1 추가':i===14?' · 시간 2 추가':i===15?' · '+side[1-c]+' 발자국 1 추가':'')];
+ const a=trainDeck[i],g=goods[a.goods[c]],info=['시간 '+a.time,g+' 1'];
+ let label;
+ if(a.mark!=null){label='쌍둥이 1층';info.push(markText(a.mark)+' 책갈피')}
+ if(a.zone)label='정원 '+gardenNames[c][a.zone[c]]+' · '+flowers[a.flower]+' 꽃';
+ if(a.step)label='전령 '+a.step+'칸';
+ if(a.wall)label='벽 '+a.wall[0]+'열 '+a.wall[1]+'층';
+ if(a.card)info.push(grades[a.card[0]+1]+' 카드 ('+(a.card[1]?'가운데':'왼쪽')+')');
+ if(a.invite)info.push('초대 1');
+ if(a.cube)info.push('검은 큐브에 '+g+' 1');
+ if(a.paw)info.push(desc('o',c));
+ return [label,info.join(' · ')]
 }
 const markNames=['빨강 발자국 3','빨강 발자국 2','빨강 발자국 2','빨강 발자국 1','흰 발자국 3','흰 발자국 2','흰 발자국 2','흰 발자국 1',
  ...Array(3).fill('미니 벽'),...Array(3).fill('미니 정원'),...Array(6).fill('시간 2'),
@@ -67,8 +113,10 @@ const markNames=['빨강 발자국 3','빨강 발자국 2','빨강 발자국 2',
  '♠ 케이크/토스트','♦ 케이크/토스트','♥ 케이크/토스트','♠ 차','♦ 차','♥ 차',
  '빨강 발자국당 2점','흰색 발자국당 2점','흰 초대당 2점','빨강 초대당 2점','동·은 카드당 2점','금 카드당 4점',
  '흰 앨리스 전진당 8점','빨강 앨리스 전진당 8점','검은 큐브당 6점','남은 시간당 3점'];
+// Final rulebook p. 24, Annex 3: all six mini actions cost 2 white + 1 green.
+const markTimes=[2,2,2,2,2,3]; // Annex 3 and the TTS replacement tiles 454/455.
 function markCost(id){return id<8?'00':id<14?'001':id<20?'**':id<26?'01':id<32?'011':id<38?'02':'022'}
-function markText(i){return markNames[i]+(i<20?' · 즉시':i<26?' 시 시간 +'+[2,2,2,1,1,3][i-20]:i<32?' 1 할인':' · 종료')}
+function markText(i){return markNames[i]+(i<20?' · 즉시':i<26?' 시 시간 +'+markTimes[i-20]:i<32?' 1 할인':' · 종료')}
 const marksSuit=[1,3,0,1,3,0];
 // Garden zones clockwise. Each side has its own gardener. The inner flowers are absent at two players.
 const gardenBonus=[['XX o','O o','b1 o','t2 o'],['b0 o','t2 o','XX o','O o']];
@@ -97,7 +145,7 @@ function wishCount(s,p,id){
  switch(id){
  case 0:return sum(h);case 1:return Math.min(...h);case 2:return sum(p.flowers.map(n=>n>>1));case 3:{let a=p.flowers.slice(),n=0;while(a.filter(v=>v).length>=3){a.sort((a,b)=>b-a);for(let j=0;j<3;j++)a[j]--;n++}return n}
  case 4:return sum(m);case 5:return Math.min(...m);case 6:return sum(m.map(n=>Math.min(n,3)+Math.max(0,n-7)));case 7:return sum(m.map(n=>[4,8,12].filter(i=>n>=i).length));
- case 8:return sum(t);case 9:return Math.min(...t);case 10:return Math.min(20,p.earnedBooks);case 11:return Math.min(10,p.marks.filter(i=>i<32).length);
+ case 8:return sum(t);case 9:return Math.min(...t);case 10:return Math.min(20,p.earnedBooks);case 11:return p.marks.filter(i=>i<32).length;
  case 12:return sum(d);case 13:return Math.min(...d);case 14:return mine.filter(o=>o.r<=egg(s,o.c)).length;case 15:return new Set(mine.map(o=>o.c*4+o.k)).size;
  }}
 function wishPoints(s,p,id,platinum=false){return wishCount(s,p,id)*wishes[id][platinum?2:1]}
@@ -133,10 +181,10 @@ function newGame({players=3,seed=Date.now(),difficulty=1,first=0}={}){
  const solo=players===1,n=Math.max(2,players);
  const s={version:1,seed,rng:seed>>>0,solo,difficulty,round:1,turn:1,current:solo?0:first,first:solo?0:first,phase:'setup',q:[],log:[],
  players:range(n).map(i=>player(i,i>0,solo&&i===1)),crowns:n+4,alice:[0,0],path:n===2?[0,8,8,8,7,7,6,6]:[0,8,8,8,8,7,7,7,7,6,6,6],
- blocked:[[],[]],wishAt:n===2?[3,5]:[4,8],seals:[[],[]],board:[],wall:[],garden:[],gardener:[-1,-1],whiteBooks:[4,5,6,8,9,10,11,14],
+ blocked:[[],[]],crownOwners:[{},{}],wishAt:n===2?[3,5]:[4,8],seals:[[],[]],board:[],wall:[],garden:[],gardener:[-1,-1],whiteBooks:[4,5,6,8,9,10,11,14],
  marks:range(42).filter(i=>n>2||![0,4].includes(i)),flowerStock:[8,8,8,8],
  market:[],stocks:[],dinahDeck:[],dinahUsed:[],botRow:0,botSide:0,botBlack:0,flags:[],result:null};
- const trains=shuffle(s,range(16));
+ const trains=shuffle(s,range(trainDeck.length));
  s.wishes=shuffle(s,range(4).map(i=>4*i+Math.floor(rand(s)*4)));
  s.layout=Math.floor(rand(s)*4);
  let initial=setups[s.layout].replaceAll('/','');
@@ -146,7 +194,7 @@ function newGame({players=3,seed=Date.now(),difficulty=1,first=0}={}){
    p.trains=trains.splice(0,2);
  }
  for(let i=0;i<3;i++){
-   const deck=shuffle(s,range(30).map(n=>30*i+n+1));s.market.push(deck.splice(0,3));s.stocks.push(deck)
+   const deck=shuffle(s,range(30).map(n=>30*i+n+1));s.market.push(deck.splice(0,2));s.stocks.push(deck)
  }
  for(let c=0;c<2;c++){
    if(n===3)s.blocked[c].push(5,9);
@@ -192,7 +240,7 @@ function moves(s,c,kind,spawn=false){
 function gainTime(s,p,n){if(p.dinah){p.vp+=n*[1,2,2,3][s.difficulty];return}p.vp+=Math.max(0,p.time+n-10);p.time=Math.min(10,p.time+n)}
 function trigger(s,p,id){
  if(p.dinah||!p.marks.includes(id)||s.flags.includes(id))return;
- s.flags.push(id);gainTime(s,p,[2,2,2,1,1,3][id-20])
+ s.flags.push(id);gainTime(s,p,markTimes[id-20])
 }
 function botResource(s,p,g){
  if(g!==2&&g!==s.botSide){s.botSide=g;return}
@@ -217,9 +265,10 @@ function cat(s,p,c,n){
    if(p.cat[c]>=12){p.vp+=3;continue}
    const k=++p.cat[c];
    if(k===1||k===5||k===11)gainTime(s,p,k===1?1:k===5?2:3);
-   if(k===3)putGood(s,p,1-c);
-   if(k===7)putGood(s,p,2);
-   if(k===9)cube(s,p,2);
+   if(k===3||k===7||k===9){
+     const x=k===3?'g'+(1-c):k===7?'g2':'b2';
+     if(p.dinah)gain(s,p,c,x);else effect(s,c,x)
+   }
    if(k===12)p.vp+=3
  }
 }
@@ -227,8 +276,13 @@ function advance(s,p,c,crown=false){
  const end=s.path.length-1,occupied=s.blocked[c];let pos=s.alice[c]+1;
  while(pos<end&&(occupied.includes(pos)||crown&&s.wishAt.includes(pos)))pos++;
  if(crown){
-   p.crowns[c]++;
-   if(s.crowns&&pos<end){occupied.push(pos);p.vp+=s.path[pos]*2}else p.vp+=10;
+   if(s.crowns&&pos<end){
+     p.crowns[c]++;occupied.push(pos);s.crownOwners[c][pos]=p.id;p.vp+=s.path[pos]*2;
+   }else{
+     // Crown Display, p. 9: 10 IP replaces the crown, including its endgame credit.
+     p.vp+=10;s.crowns=Math.max(0,s.crowns-1);
+     log(s,side[c]+' 왕관 대체 +10점 · 남은 왕관 '+s.crowns);return
+   }
    s.crowns=Math.max(0,s.crowns-1)
  }else {
    p.advance[c]++;trigger(s,p,25);
@@ -243,30 +297,74 @@ function advance(s,p,c,crown=false){
 function capture(s,p,i){
  let code=s.board[i],c=+code[0],kind=code[1];s.board[i]=null;s.jail??={};(s.jail[code]??=[]).push(p.id);
  gainTime(s,p,1);trigger(s,p,23);
- if(kind!=='P')putGood(s,p,1-c);
- if('KQ'.includes(kind))cat(s,p,c,1)
+ if(p.dinah){
+   if(kind!=='P')putGood(s,p,1-c);
+   if('KQ'.includes(kind))cat(s,p,c,1)
+ }else if(kind!=='P')effect(s,c,'g'+(1-c)+('KQ'.includes(kind)?' f'+c:''))
 }
-function fillMarket(s){s.market.forEach((a,i)=>{const list=a.filter(Boolean);while(list.length<3)list.push(s.stocks[i].shift()||null);s.market[i]=list})}
+// The first two slots are the display. The last is always the face-up deck.
+function marketRow(s,i){return [...s.market[i],s.stocks[i][0]??null]}
+function upgrade(s){
+ // R1 stored the third card separately, including null following a purchase.
+ // Keep empty display slots, the pending decision and the original deck order.
+ for(let i=0;i<s.market.length;i++){
+   if(s.market[i].length===3){
+     const top=s.market[i].pop();if(top!=null)s.stocks[i].unshift(top)
+   }
+ }
+ // R1 didn't record who placed a specific crown. Don't assign ambiguous ones.
+ if(!s.crownOwners){
+   s.crownOwners=[{},{}];
+   for(let c=0;c<2;c++){
+     const owners=s.players.filter(p=>p.crowns[c]);
+     if(owners.length===1)for(const pos of s.blocked[c])
+       if(!isCover(s,pos))s.crownOwners[c][pos]=owners[0].id
+   }
+ }
+ return s
+}
+function isCover(s,pos){return s.players.length===3&&(pos===5||pos===9)}
+function fillMarket(s){
+ s.market.forEach((row,i)=>{
+   const display=row.filter(Boolean);
+   while(display.length<2)display.push(s.stocks[i].shift()??null);
+   s.market[i]=display
+ })
+}
 function acquire(s,p,i,k){
- let id=s.market[i][k];if(!id)return;
- s.market[i][k]=null;p.hand.push(id);p.got.push(id);trigger(s,p,21);
+ const id=k===2?s.stocks[i].shift():s.market[i][k];
+ if(!id)return;
+ if(k!==2)s.market[i][k]=null;
+ p.hand.push(id);p.got.push(id);trigger(s,p,21);
  log(s,card(id).name+' 획득')
 }
 function train(s,p,i,c){
- const r=1-c;
- gainTime(s,p,trainTimes[i]);if(p.dinah)s.botSide=r;else if(i!==9)p.res[r]++;
- const take=lv=>{let k=s.market[lv].findIndex(Boolean);if(k>=0)acquire(s,p,lv,k)};
- if(i<4){p.tree[c]=1;p.marks.push(i+21);remove(s.marks,i+21);p.earnedBooks+=2}
- else if(i<8){
-   const f=[2,1,0,3][i-4];p.heart[c]=1;p.flowers[f]++;s.flowerStock[f]--;
-   const j=s.garden[c].findIndex(a=>a.includes(f));s.garden[c][j][s.garden[c][j].indexOf(f)]=null
- }else if(i<12){
-   p.msg[c]=[2,1,3,2][i-8];if(i===10)next(s,task('invite'));else take([0,2,-1,1][i-8])
+ const a=trainDeck[i],g=a.goods[c];
+ gainTime(s,p,a.time);if(p.dinah)s.botSide=g;else p.res[g]++;
+ if(a.action==='tree'){
+   // Annex 5: the two books shown on the board aren't earned on setup.
+   p.tree[c]=1;p.marks.push(a.mark);remove(s.marks,a.mark)
+ }else if(a.action==='garden'){
+   const f=a.flower,zone=s.garden[c][a.zone[c]];
+   p.heart[c]=1;p.flowers[f]++;s.flowerStock[f]--;
+   zone[zone.indexOf(f)]=null
+ }else if(a.action==='messenger'){
+   p.msg[c]=a.step;
+   if(a.invite)next(s,task('invite'))
  }else{
-   const k=[2,1,0,3][i-12],row=s.wall[c].find(a=>a[k]===null);
+   const [column,floor]=a.wall,k=column-1;
+   // A partly resolved R1 setup may already occupy the corrected space.
+   const row=s.wall[c][floor-1][k]===null?s.wall[c][floor-1]:s.wall[c].find(r=>r[k]===null);
    if(row)row[k]=p.id;
-   p.bricks[c].push([0,1,3,2][i-12]);
-   if(i===12)cube(s,p,r);if(i===13)take(0);if(i===14)gainTime(s,p,2);if(i===15)p.cat[r]++
+   p.bricks[c].push(a.brick);
+   if(a.cube)cube(s,p,g);
+   // Train times include the printed time reward. Skip the paw's usual bonus.
+   if(a.paw)p.cat[g]++
+ }
+ if(a.card){
+   const [tier,slot]=a.card,row=marketRow(s,tier);
+   const k=row[slot]?slot:row.findIndex(Boolean);
+   if(k>=0)acquire(s,p,tier,k)
  }
 }
 function rest(s,p){
@@ -342,12 +440,12 @@ function actionList(s,p,q){
  const has=a=>q.suit===a||q.suit<0;
  if(has(0)&&p.heart[c]<5){
    let h=p.heart[c],bonus=heartReward(c)[h];
-   if(mini)add(0,0,0,'하트 제거',desc(bonus),5+h,{zone:-1});
+   if(mini)add(0,0,0,'하트 제거',desc(bonus,c),5+h,{zone:-1});
    else s.garden[c].forEach((zone,j)=>zone.forEach((f,k)=>{
      if(f===null||typeof f==='number'&&!s.flowerStock[f])return;
      const g=s.gardener[c],dist=Math.abs(g-j);
-     add(0,heartCost[h],g===-1?0:Math.min(dist,4-dist),['북','동','남','서'][j]+' · '+(typeof f==='number'?flowers[f]+' 꽃':desc(f)),
-       '하트 '+(h+1)+' · '+desc(bonus),[6,8,16,11,25][h]+(typeof f==='number'&&p.flowers[f]<2?3:0),{zone:j,slot:k,f})
+     add(0,heartCost[h],g===-1?0:Math.min(dist,4-dist),gardenNames[c][j]+' · '+(typeof f==='number'?flowers[f]+' 꽃':desc(f,c)),
+       '하트 '+(h+1)+' · '+desc(bonus,c),[6,8,16,11,25][h]+(typeof f==='number'&&p.flowers[f]<2?3:0),{zone:j,slot:k,f})
    }))
  }
  if(has(1)){
@@ -360,7 +458,7 @@ function actionList(s,p,q){
        const seal=[4,8,12].find(l=>l>pos&&l<=i);
        if(seal)gains.push(seal===4?s.seals[c].includes(4)?'p3':'p6':seal===8?s.seals[c].includes(8)?'A':'A p4':s.seals[c].includes(12)?'O':'O o');
        if(pos<10&&i>=10)gains.push(pos===9?(p.branch?.[c]?'m2':'m3'):k?'m2':'m3');
-       add(1,Math.min(n,2),n===3?1:0,n+'칸 → '+i+'번 · '+grades[level(i)],desc(gains.join(' '))+' · 획득/초대',5+n*2+level(i)+(seal?6:0)+(i===12?10:0),{dest:i,k,seal,gains})
+       add(1,Math.min(n,2),n===3?1:0,n+'칸 → '+i+'번 · '+grades[level(i)],desc(gains.join(' '),c)+' · 획득/초대',5+n*2+level(i)+(seal?6:0)+(i===12?10:0),{dest:i,k,seal,gains})
      })
    }
  }
@@ -371,7 +469,7 @@ function actionList(s,p,q){
      const h=heights[dest],first=s.whiteBooks.includes(dest),reward=treeRewards[dest].split(' ');
      if(first)reward[1]='bw';
      if(h>=3&&heights[x]<3)reward.push('A');if(h===4)reward.push('C');
-     add(2,v,t,h+'층 · '+dest+'번',desc(reward.join(' ')),6+(first?2:0)+(h-heights[x])*5+(h===4?9:0),{dest,reward,first,black})
+     add(2,v,t,h+'층 · '+dest+'번',desc(reward.join(' '),c),6+(first?2:0)+(h-heights[x])*5+(h===4?9:0),{dest,reward,first,black})
    }
  }
  if(has(3)&&p.bricks[c].length<5){
@@ -381,26 +479,52 @@ function actionList(s,p,q){
      const r=s.wall[c].findIndex(a=>a[k]===null);if(r<0)continue;
      const pts=r===egg(s,c)?(s.wall[c][r].filter(x=>x===null).length===1?4:2):0;
      const rew=wallReward(c,r,k);
-     add(3,wallCost[r],k>1?1:0,(k+1)+'열 '+(r+1)+'층',desc(rew)+(pts?' · +'+pts+'점':'')+' · 개인판 보상'+(h>=2?' · '+desc(['A',c?'m0':'m1','C'][h-2]):''),
+     add(3,wallCost[r],k>1?1:0,(k+1)+'열 '+(r+1)+'층',desc(rew,c)+(pts?' · +'+pts+'점':'')+' · 개인판 보상'+(h>=2?' · '+desc(['A',c?'m0':'m1','C'][h-2]):''),
        [7,8,17,11,25][h]+pts+(rew[0]==='p'?+rew.slice(1):0),{k,r,pts,rew})
    }
  }
  return out
 }
 
-function effect(s,c,str){
- const items=str.split(' ').filter(Boolean);
- if(items.length)next(s,items.length===1?task('gain',{c,x:items[0]}):task('order',{c,items}))
+// Final rules, p. 13. Keep mandatory advances and crowns intact when a
+// neighbouring reward is declined. Time and IP are collected automatically.
+function optionalReward(x){return /^(?:[gh][0-3]|b(?:[012]|w|g|b)|[fF][01]|[oO]|o[34])$/.test(x)}
+function effect(s,c,rewards){
+ // Group the paw icons printed on one space, not rewards from different
+ // spaces. The wall's four paws and a personal board paw can be declined separately.
+ const items=[].concat(rewards).flatMap(str=>{
+   if(str==='O o')return ['o3'];
+   if(str==='O O')return ['o4'];
+   return str.split(' ').filter(Boolean)
+ });
+ if(!items.length)return;
+ const p=s.players[s.current];
+ const x=items[0];
+ const replace=x[0]==='g'&&sum(p.res)>=3+p.black;
+ if(items.length===1&&(p.dinah||!optionalReward(x)||replace))next(s,task('gain',{c,x}));
+ else next(s,task('order',{c,items}))
+}
+function rewardOptions(p,q){
+ const choices=[],declines=[];
+ for(const x of new Set(q.items)){
+   const many=q.items.length>1,label=desc(x,q.c);
+   choices.push(pick(label,many?'먼저 받기':'받기',x[0]==='m'?1:x==='A'?2:3,{x}));
+   if(!p.dinah&&(optionalReward(x)||many&&/^(m[0-3]|ba|bwg|bgb|[fF])$/.test(x)))
+     declines.push(pick(many?label+' 받지 않기':'받지 않기',many?'이 보상만 생략':label,-1,{x,decline:true}))
+ }
+ return choices.concat(declines)
 }
 function gain(s,p,c,x){
  const v=+x.slice(1);
  if(x[0]==='t')gainTime(s,p,v);
  else if(x[0]==='p')p.vp+=v;
  else if(x[0]==='g')putGood(s,p,v);
+ else if(x[0]==='h'){p.flowers[v]++;s.flowerStock[v]--}
  else if(/^b\d/.test(x))cube(s,p,v);
  else if(x[0]==='b'){
-   if(!p.dinah){const list=({ba:'012',bwg:'01',bgb:'12',bg:'1',bw:'0',bb:'2'})[x];
-     if(list.length===1){p.books[+list]++;p.earnedBooks++}else next(s,task('book',{list}))}
+   const list=({ba:'012',bwg:'01',bgb:'12',bg:'1',bw:'0',bb:'2'})[x];
+   if(p.dinah||list.length===1)awardBook(s,p,+list[0],c);
+   else next(s,task('book',{list,c}))
  }
  else if(x==='a')next(s,task('resource'));
  else if(x==='X'||x==='XX')next(s,...range(x.length).map(()=>task('invite')));
@@ -408,7 +532,7 @@ function gain(s,p,c,x){
  else if(x==='C')advance(s,p,c,true);
  else if(x[0]==='l')next(s,task('buy',{level:v}));
  else if(x[0]==='m')next(s,task('mini',{suit:v,preferred:1-c}));
- else if('oO'.includes(x))cat(s,p,1-c,x==='o'?1:2);
+ else if(x[0]==='o'||x==='O')cat(s,p,1-c,x==='O'?2:v||1);
  else if('fF'.includes(x[0])){
    const n=x[0]==='F'?2:1;
    if(x.length===1)next(s,task('paw',{n}));else cat(s,p,v,n)
@@ -417,7 +541,19 @@ function gain(s,p,c,x){
  else if('dD'.includes(x[0]))s.discount=x;
  else throw Error('효과 '+x)
 }
-function canInvite(p){return p.deck.length+p.hand.length+p.discard.length>3}
+// Annex to the card overview (p. 7). Discarded cards are candidates but
+// never count towards the three cards required in hand and draw pile.
+function inviteOptions(s,p){
+ const beforePlay=s.phase==='setup'||s.q.some(q=>q.type==='play');
+ const remaining=p.hand.length+p.deck.length;
+ if(remaining<3||beforePlay&&!p.hand.length)return [];
+ const hand=remaining>3&&(!beforePlay||p.hand.length>1)?p.hand:[];
+ return [...hand,...p.discard]
+}
+function dinahGuest(p){
+ // The most recently acquired card wins ties within the highest tier.
+ return p.hand.reduce((best,id)=>card(id).tier>=card(best).tier?id:best)
+}
 function invite(s,p,id){
  remove(p.hand.includes(id)?p.hand:p.discard,id);p.invited.push(id);trigger(s,p,22);
  log(s,card(id).name+' 초대')
@@ -425,23 +561,55 @@ function invite(s,p,id){
 function chooseMark(p,s){
  const out=[],seen=new Set();
  for(const id of s.marks){
-   const cost=markCost(id),n=markText(id);if(seen.has(n)||p.dinah&&id<20&&id>=14&&s.marks.some(x=>x<14))continue;
+   const cost=markCost(id),n=markText(id);if(seen.has(n))continue;
    seen.add(n);
    const patterns=cost==='**'?['00','01','02','11','12','22']:[cost];
    for(const a of patterns){
      const units=range(3).map(i=>count([...a],String(i)));
-     if(p.dinah&&a!==patterns[0])continue;
-     if(!p.dinah&&units.some((u,i)=>u>p.books[i]))continue;
+     if(units.some((u,i)=>u>p.books[i]))continue;
      const info=units.map((u,i)=>u?bookNames[i]+' '+u:'').filter(Boolean).join(' · ');
      out.push(pick(n,info,id>=32?13+cost.length:id<8?8-(id%4):id<14?8:id<20?1:5,{id,units}))
    }
  }
  return out
 }
+// Dinah, p. 21. Build one of each type at cost 2, then cost 3. Within
+// a set the knight's arrow card orders the types. Use seeded draws for ties.
+function dinahBookmark(s,p,c){
+ const type=id=>id<20?0:id<32?1:2;
+ const priorities=s.botCard===8?[1,0,2]:[0,2,1];
+ while(p.books[0]>=2&&s.marks.length){
+   const groups=[];
+   for(const cost of [2,3])for(const t of priorities){
+     const matches=id=>type(id)===t&&markCost(id).length===cost;
+     const pool=s.marks.filter(matches);
+     if(pool.length)groups.push({pool,count:p.marks.filter(matches).length,t})
+   }
+   const {pool,t}=groups.sort((a,b)=>a.count-b.count)[0];
+   let choices=pool;
+   if(t===0&&pool.some(id=>id<8)){
+     const paws=id=>id<8?[3,2,2,1][id%4]:0;
+     const best=Math.max(...pool.map(paws));
+     const byColour=[0,1].map(col=>pool.filter(id=>paws(id)===best&&(id>>2)===col)).filter(a=>a.length);
+     choices=byColour[Math.floor(rand(s)*byColour.length)]
+   }
+   const id=choices[Math.floor(rand(s)*choices.length)];
+   p.books[0]-=2;mark(s,p,id,null,c);
+   log(s,'책 2권 → '+markText(id))
+ }
+}
+function awardBook(s,p,k,c){
+ // Dinah uses one uncoloured counter. earnedBooks includes exchanged books.
+ p.books[p.dinah?0:k]++;p.earnedBooks++;
+ if(p.dinah)dinahBookmark(s,p,c)
+}
 function mark(s,p,id,units,c){
  remove(s.marks,id);p.marks.push(id);
  if(!p.dinah)p.books=p.books.map((v,i)=>v-units[i]);
- if(id<8)cat(s,p,id<4?0:1,[3,2,2,1][id%4]);
+ if(id<8){
+   const colour=id<4?0:1,n=[3,2,2,1][id%4];
+   if(p.dinah)cat(s,p,colour,n);else effect(s,1-colour,['','o','O','o3'][n])
+ }
  else if(id<14)gain(s,p,c,id<11?'m3':'m0');
  else if(id<20)gainTime(s,p,2)
 }
@@ -454,7 +622,10 @@ function perform(s,p,o,q){
    if(o.zone>=0){
      const arr=s.garden[c][o.zone];arr[o.slot]=null;
      s.gardener[c]=arr.some(v=>v!==null)?o.zone:-1;
-     if(typeof o.f==='number'){p.flowers[o.f]++;s.flowerStock[o.f]--}else rewards.push(o.f)
+     if(typeof o.f==='number'){
+       if(p.dinah){p.flowers[o.f]++;s.flowerStock[o.f]--}
+       else rewards.push('h'+o.f)
+     }else rewards.push(o.f)
    }
    rewards.push(p.dinah&&h<2?(h?'o':'g'+(1-c)):heartReward(c)[h])
  }else if(a===1){
@@ -462,27 +633,28 @@ function perform(s,p,o,q){
    if(o.seal&&!s.seals[c].includes(o.seal))s.seals[c].push(o.seal);
    rewards.push(...o.gains);
    if(p.dinah){
-     if(!q.mini&&q.botInvite&&p.hand.length)invite(s,p,p.hand[p.hand.length-1]);
+     if(!q.mini&&q.botInvite&&p.hand.length)invite(s,p,dinahGuest(p));
      else next(s,task('buy',{level:level(o.dest)}))
    }else next(s,task('buy',{level:level(o.dest),orInvite:true}))
  }else if(a===2){
    p.tree[c]=o.dest;if(o.first)remove(s.whiteBooks,o.dest);
-   rewards.push(...o.reward);next(s,task('mark',{c}))
+   rewards.push(...o.reward);if(!p.dinah)next(s,task('mark',{c}))
  }else{
    if(o.k>=0){s.wall[c][o.r][o.k]=p.id;p.vp+=o.pts;rewards.push(o.rew)}
    const h=p.bricks[c].length;
    if(h>=2)rewards.push(['A',c?'m0':'m1','C'][h-2]);
    next(s,task('brick',{c,rewards}));return
  }
- effect(s,c,rewards.join(' '))
+ effect(s,c,rewards)
 }
 function buyChoices(s,p,q){
  const out=[];
  for(let i=0;i<3;i++){
    let shift=q.level-1-i;
-   if(shift&&p.flowers[2]<2||p.time+shift<0)continue;
-   s.market[i].forEach((id,k)=>{
-     if(!id||p.dinah&&k!==s.market[i].findIndex(Boolean))return;
+   if(shift&&(p.dinah||p.flowers[2]<2)||p.time+shift<0)continue;
+   const row=marketRow(s,i);
+   row.forEach((id,k)=>{
+     if(!id||p.dinah&&k!==row.findIndex(Boolean))return;
      const a=card(id),available=Math.min(10,p.time+shift);
      if(p.dinah){out.push(pick(a.name,'',5,{i,k}));return}
      if(k===1&&!available)return;
@@ -492,7 +664,7 @@ function buyChoices(s,p,q){
         5+a.tier*1.6-plans[0].cost+(a.kind==='N'?1:0)+shift*.3,{i,k,id,shift,plans}))
    })
  }
- if(q.orInvite&&canInvite(p))out.push(pick('대신 초대','손패나 버린 카드에서 선택',p.got.length>5?7:3,{invite:true}));
+ if(q.orInvite&&inviteOptions(s,p).length)out.push(pick('대신 초대','손패나 버린 카드에서 선택',p.got.length>5?7:3,{invite:true}));
  return out
 }
 function legal(s){
@@ -518,34 +690,39 @@ function legal(s){
    return out
  }
  case 'move':case 'spawn':return moves(s,q.c,q.kind,q.type==='spawn');
- case 'resource':return goods.map((g,i)=>pick(g+' +1','',3-p.res[i]+(q.c===i?1:0),{i}));
- case 'replace':return p.res.flatMap((n,i)=>n&&q.g!==i?[pick(goods[i]+' → '+goods[q.g],'저장 공간 교체',n-p.res[q.g],{i})]:[]).concat(skip('기존 자원 유지'));
- case 'paw':return side.slice(0,2).map((v,i)=>pick(v+' 발자국 +'+q.n,'현재 '+p.cat[i]+'칸',p.cat[i]===5||p.cat[i]===9?8:4-p.cat[i]*.2,{i}));
- case 'order':return [...new Set(q.items)].map(x=>pick(desc(x),'먼저 받기',x[0]==='m'?1:x==='A'?2:3,{x}));
+ case 'resource':return goods.map((g,i)=>pick(g+' +1','',3-p.res[i]+(q.c===i?1:0),{i})).concat(skip('자원 받지 않기'));
+ case 'replace':return p.res.flatMap((n,i)=>n&&q.g!==i?[pick(goods[i]+' → '+goods[q.g],'저장 공간 교체',n-p.res[q.g],{i})]:[]).concat(skip('받지 않기 · 기존 자원 유지'));
+ case 'paw':return side.slice(0,2).map((v,i)=>pick(v+' 발자국 +'+q.n,'현재 '+p.cat[i]+'칸',p.cat[i]===5||p.cat[i]===9?8:4-p.cat[i]*.2,{i})).concat(skip('발자국 받지 않기'));
+ case 'order':return rewardOptions(p,q);
  case 'queen':{
    s.board.forEach((v,i)=>{if(enemy(v,q.c)&&(q.tier===1?v[1]==='P':!'KQ'.includes(v[1])))out.push(pick(coord(i)+' '+names[v[1]]+' 잡기','카드 보너스',v[1]==='P'?1:3,{i}))});
    return out.concat(skip())
  }
  case 'action':return actionList(s,p,q).concat(skip(q.repeat?'반복하지 않고 휴식':'행동 생략 · 시간 +2'));
- case 'mini':return [0,1].flatMap(c=>actionList(s,p,{...q,c,mini:true}).map(o=>({...o,label:side[c]+' · '+o.label}))).concat(skip());
+ case 'mini':return [0,1].flatMap(c=>actionList(s,p,{...q,c,mini:true}).map(o=>({...o,label:side[c]+' · '+o.label}))).concat(skip('미니 행동 받지 않기'));
  case 'pay':return q.o.plans.map((z,i)=>pick(costText(z),q.o.label,5-z.cost,{i}));
- case 'brick':return brickReward(q.c).flatMap((x,i)=>p.bricks[q.c].includes(i)?[]:[pick(desc(x),'개인판 '+(i+1)+'번 보상',[5,6,4,4,3][i],{i,x})]);
- case 'book':return [...q.list].map(k=>pick(bookNames[k]+' +1','보유 '+p.books[k],+k===0&&p.books[0]===0?6:+k===2?5:3,{i:+k}));
+ case 'brick':return brickReward(q.c).flatMap((x,i)=>p.bricks[q.c].includes(i)?[]:[pick(desc(x,q.c),'개인판 '+(i+1)+'번 보상',[5,6,4,4,3][i],{i,x})]);
+ case 'book':return [...q.list].map(k=>pick(bookNames[k]+' +1','보유 '+p.books[k],+k===0&&p.books[0]===0?6:+k===2?5:3,{i:+k})).concat(skip('책 받지 않기'));
  case 'mark':return chooseMark(p,s).concat(skip('책 보관'));
  case 'buy':return buyChoices(s,p,q).concat(skip('카드 받지 않기'));
- case 'invite':
-   if(p.dinah)return p.hand.length?p.hand.map(id=>pick(card(id).name,'',1,{id})):[skip()];
-   if(!canInvite(p))return [skip('초대 불가 · 카드 3장 유지')];
-   return [...p.hand,...p.discard].filter(id=>!p.hand.includes(id)||p.hand.length>1||!s.q.some(t=>t.type==='play')).map(id=>{
+ case 'invite':{
+   if(p.dinah){
+     if(!p.hand.length)return [skip()];
+     const id=dinahGuest(p);return [pick(card(id).name,'',1,{id})]
+   }
+   const candidates=inviteOptions(s,p);
+   if(!candidates.length)return [skip(p.hand.length+p.deck.length<=3?'초대 불가 · 손패+덱 3장 유지':'초대 불가 · 내기 전 손패 1장 유지')];
+   return candidates.map(id=>{
      const a=card(id);return pick(a.name,(p.hand.includes(id)?'손패':'버린 카드')+' · '+a.invite,3-a.tier+(p.hand.includes(id)?0:1)+(a.kind==='P'?1:0),{id})
    }).concat(skip('초대하지 않기'));
+ }
  case 'jailer':return [...new Set(s.jail[q.code])].map(i=>pick(s.players[i].name+'의 감옥','시간 +1',i===p.id?2:1,{i}));
  case 'dinah':return [pick('디나 차례','카드를 공개합니다',1)];
  default:throw Error('선택 단계 '+q.type)
  }
 }
 function resolve(s,p,q,o){
- if(o.skip){if(q.type==='queen'&&q.tier===3)cat(s,p,1-q.c,2);if(p.dinah&&q.type==='invite')next(s,task('buy',{level:1}));if(q.type==='action'&&!q.repeat)gainTime(s,p,2);return}
+ if(o.skip){if(q.type==='queen'&&q.tier===3)effect(s,q.c,'O');if(p.dinah&&q.type==='invite')next(s,task('buy',{level:1}));if(q.type==='action'&&!q.repeat)gainTime(s,p,2);return}
  switch(q.type){
  case 'train':
    if(s.solo){let bot=s.players[1];bot.trains=[p.trains.find(i=>i!==o.i)];s.botTrain={i:bot.trains[0],c:1-o.c}}
@@ -567,7 +744,7 @@ function resolve(s,p,q,o){
    if(promo)next(s,task('spawn',{kind,c}));
    else if(!p.dinah)next(s,task('land',{c,row,g,to}));
    if(s.board[to])capture(s,p,to);
-   if(promo)cat(s,p,c,1);else s.board[to]=code;
+   if(promo)effect(s,c,'f'+c);else s.board[to]=code;
    if(from<0&&q.type!=='spawn'){
      trigger(s,p,24);next(s,task('jailer',{code}))
    }
@@ -577,8 +754,12 @@ function resolve(s,p,q,o){
  case 'resource':putGood(s,p,o.i);break;
  case 'replace':p.res[o.i]--;p.res[q.g]++;break;
  case 'paw':cat(s,p,o.i,q.n);break;
- case 'order':{let a=[...q.items];remove(a,o.x);effect(s,q.c,a.join(' '));gain(s,p,q.c,o.x);break}
- case 'queen':capture(s,p,o.i);if(q.tier===3)cat(s,p,1-q.c,2);break;
+ case 'order':{
+   const a=[...q.items];remove(a,o.x);effect(s,q.c,a);
+   if(!o.decline)gain(s,p,q.c,o.x);
+   else log(s,desc(o.x,q.c)+' 받지 않기');break
+ }
+ case 'queen':capture(s,p,o.i);if(q.tier===3)effect(s,q.c,'O');break;
  case 'pay':{
    let z=q.o.plans[o.i];pay(s,p,z);
    if(q.source.type==='buy')acquire(s,p,q.o.i,q.o.k);else perform(s,p,q.o,q.source);
@@ -589,8 +770,8 @@ function resolve(s,p,q,o){
    else {pay(s,p,o.plans[0]);perform(s,p,o,{...q,mini:q.type==='mini'||q.mini})}
    break
  }
- case 'brick':p.bricks[q.c].push(o.i);effect(s,q.c,[o.x,...q.rewards].join(' '));break;
- case 'book':p.books[o.i]++;p.earnedBooks++;break;
+ case 'brick':p.bricks[q.c].push(o.i);effect(s,q.c,[o.x,...q.rewards]);break;
+ case 'book':awardBook(s,p,o.i,q.c);break;
  case 'mark':mark(s,p,o.id,o.units,q.c);break;
  case 'buy':
    if(o.invite){next(s,task('invite'));break}
@@ -635,6 +816,7 @@ function botStart(s,p){
 function botAction(s,p,q){
  const {c,i,depth}=q,kind=dinahPieces[i],a='PBNR'.indexOf(kind);
  if(depth>14)return;
+ s.botCard=i;
  const draw=()=>next(s,task('botAct',{c,i:botCard(s),depth:depth+1}));
  if(a<0){
    draw();
@@ -663,13 +845,7 @@ function suggest(s,opts=legal(s)){
    let n=o.score;
    if(p.dinah){
      if(q.type==='mini'&&o.c===q.preferred)n+=100;
-     if(q.type==='invite'&&o.id)n+=card(o.id).tier*10;
      if(q.type==='brick')n-=o.i*20;
-     if(q.type==='mark'&&!o.skip){
-       const k=o.id>=32?2:o.id>=20?1:0;
-       const have=[0,1,2].map(v=>p.marks.filter(i=>(i>=32?2:i>=20?1:0)===v).length);
-       n+=(Math.max(...have)-have[k])*100+(markCost(o.id).length===2?30:0)+([7,8].includes(s.botCard)&&s.botCard===8?[2,3,1]:[3,1,2])[k]*5
-     }
    }
    if(q.type==='move'||q.type==='spawn'){
      const c=o.c,a=colSuit[o.to%5],g=rowGood[Math.floor(o.to/5)];
@@ -702,7 +878,7 @@ function settle(s){
      if(p.flowers[0]>=2)gainTime(s,p,[0,0,1,2,2,1,0,0][q.row]);
      const a=colSuit[q.to%5];
      next(s,task('action',{c:q.c,suit:s.king?-1:a,wild:a<0&&!s.king}));
-     if(q.g<0)next(s,task('resource',{c:q.c}));else putGood(s,p,q.g);break
+     if(q.g<0)next(s,task('resource',{c:q.c}));else effect(s,q.c,'g'+q.g);break
    }
    case 'rest':s.q.shift();if(p.dinah&&s.dinahUsed.length>=6){s.dinahDeck=[];s.dinahUsed=[]}rest(s,p);break;
    case 'trainDone':{
@@ -720,7 +896,7 @@ function settle(s){
      if(p.dinah&&q.type!=='dinah'){
        let selected=list[suggest(s,list)];s.q.shift();resolve(s,p,q,selected);break
      }
-     if(list.length===1&&(q.type==='jailer'||q.type==='order'||list[0].skip)){
+     if(list.length===1&&(q.type==='jailer'||q.type==='order'||q.type==='action'&&list[0].skip)){
        s.q.shift();if(q.type==='action'&&!q.repeat)log(s,'지불 가능한 행동 없음 · 시간 +2');
        resolve(s,p,q,list[0]);break
      }
@@ -751,11 +927,12 @@ function validate(s){
    check(p.heart.every(v=>v>=0&&v<=5)&&p.bricks.every(a=>a.length<=5&&a.length===new Set(a).size),'개인판');
    check(p.hand.length+p.deck.length+p.discard.length+p.invited.length===(p.dinah?0:10)+p.got.length,'개인 카드')
  }
+ check(s.market.length===3&&s.market.every(row=>row.length===2),'시장 진열');
  const stock=[...s.market.flat().filter(Boolean),...s.stocks.flat(),...s.players.flatMap(p=>p.got)];
  check(stock.length===90&&new Set(stock).size===90,'시장');
  check(s.result||s.q.length&&legal(s).length,'선택');
  return {ok:!errors.length,errors}
 }
-const api={newGame,act,legal,suggest,validate,score,card,desc,coord,trainText,markText,markCost,side,suits,goods,flowers,wishes,wishPoints,wishCount,names,grades,heights,bookNames,wallReward,wallCost,heartReward,heartCost,brickReward,colSuit,rowGood,egg,invitation,treeRewards,msgReward,messenger,level,destinations};
+const api={newGame,upgrade,isCover,marketRow,trainDeck,gardenNames,act,legal,suggest,validate,score,card,desc,coord,trainText,markText,markCost,side,suits,goods,flowers,wishes,wishPoints,wishCount,names,grades,heights,bookNames,wallReward,wallCost,heartReward,heartCost,brickReward,colSuit,rowGood,egg,invitation,treeRewards,msgReward,messenger,level,destinations};
 if(typeof module==='object'&&module.exports)module.exports=api;else root.QueenAlice=api
 })(globalThis);
