@@ -41,6 +41,7 @@ function prepare(id,info){
  if(id==='andromedasedge')require('./andromeda.cjs')(info,replace);
  if(id==='worldorder')require('./worldorder.cjs')(info,replace);
  if(id==='nippon')require('./nippon.cjs')(info,replace);
+ if(id==='tkid')require('./tkid.cjs')(info,replace);
  if(id==='redcathedral')require('./redcathedral.cjs')(info,replace);
  require('./pilots.cjs')(id,info,replace);
 }
