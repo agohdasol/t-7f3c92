@@ -37,6 +37,22 @@ function readTable(){
   };
 }
 
+function readDeltas(){
+  const svg=document.querySelector(document.documentElement.classList.contains('phone-table')?'#mobile-board svg':'#map svg');
+  const view=svg.getBoundingClientRect(),regions=svg.querySelectorAll('.map-region'),boxes=[];
+  return Array.from(svg.querySelectorAll('.ai-region-deltas [data-ai-delta]'),badge=>{
+    const row=badge.parentNode,text=badge.querySelector('text'),style=getComputedStyle(text);
+    const r=badge.querySelector('rect').getBoundingClientRect(),t=text.getBoundingClientRect();
+    const inside=(a,b)=>a.left>=b.left&&a.right<=b.right&&a.top>=b.top&&a.bottom<=b.bottom;
+    if(style.visibility!=='visible'||!t.width||!inside(t,r)||!inside(r,view))throw Error('Hidden or clipped change');
+    if(parseFloat(style.fontSize)*text.getScreenCTM().d<12)throw Error('Tiny change');
+    if(!(regions[regions.length-1].compareDocumentPosition(row)&Node.DOCUMENT_POSITION_FOLLOWING))throw Error('Land above change');
+    if(boxes.some(b=>r.left<b.right&&r.right>b.left&&r.top<b.bottom&&r.bottom>b.top))throw Error('Overlapping changes');
+    boxes.push(r);
+    return row.dataset.deltaRegion+text.textContent;
+  });
+}
+
 run(async({entry,id,page,open,ready,save})=>{
   await save('late');
   let f=await open();await ready(f);
@@ -86,5 +102,25 @@ run(async({entry,id,page,open,ready,save})=>{
     await pass();
     await f.waitForFunction(()=>!!ChoiceOverviewScope.read().result);
     await check(['패스','패스'],'판정 종료');
+  }
+
+  // Fix only the test opponent's choice. The engine validates and applies the move.
+  const start=await f.evaluate(()=>TKID.newGame({seed:'deltas1'}));
+  for(const [move,expected] of [
+    [{card:'assemble1',effect:{type:'assemble',placements:['moray','devon','northumbria'].map((region,faction)=>({region,faction}))},summon:{region:'essex',faction:1}},
+      ['moray+1','northumbria+1','essex−1','devon+1']],
+    [{card:'outmanoeuvre',effect:{type:'swap',a:'lancaster',b:'northumbria',fromA:[1],fromB:[0,2]},summon:{region:'northumbria',faction:2}},
+      ['northumbria−1','northumbria+1','northumbria−2','lancaster+1','lancaster−1','lancaster+1']]
+  ]){
+    await page.setViewportSize({width:412,height:740});
+    await load(start);
+    await f.evaluate(move=>{TKID_AI.chooseMove=()=>({type:'play',...move})},move);
+    await pass();
+    await f.waitForFunction(()=>ChoiceOverviewScope.read().actionCount===1);
+    for(const [width,height] of [[412,740],[360,740],[320,640],[375,812],[1440,900]]){
+      await page.setViewportSize({width,height});
+      await f.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve()))));
+      assert.deepEqual(await f.evaluate(readDeltas),expected);
+    }
   }
 });

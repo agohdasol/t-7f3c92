@@ -12,6 +12,17 @@ module.exports=function tkid(info,replace){
   replace(draw,draw+'\n    turnSummary(s);');
   replace('<div class="court-last">${p.lastAction?\'마지막 행동 · \'+esc(G.CARDS[p.lastAction]?.name||p.lastAction):\'아직 사용한 카드가 없습니다\'}</div>','');
   replace('<span class="tiny">다음 권력 투쟁</span>','<span class="tiny">현재 판정 예상</span>');
+  // Paint changes above all land polygons (Moray borders Strathclyde).
+  // The signed value is part of its symbol, never a removable map label.
+  replace('${mapChangeHTML(r)}</g>','</g>');
+  replace('>La France</text></svg>','>La France</text>${s.regions.map(mapChangeHTML).join("")}</svg>');
+  replace('devon:{x:307,y:453,','devon:{x:307,y:442,');
+  replace('width=entries.length*29','width=entries.length*32');
+  replace('aria-label="이번 AI 행동 변화" transform="translate(${sh.x-width/2},${sh.y+42})"',
+    'data-delta-region="${r.id}" aria-label="${names[r.id]} · 이번 AI 행동 변화" transform="translate(${sh.x-width/2},${sh.y+44})"');
+  replace('<g transform="translate(${i*29},0)" data-ai-delta="${n}"><rect x="-2" y="-10" width="27" height="16" rx="4" fill="#fff9e9" stroke="${colors[f]}"/><text x="11" y="2" text-anchor="middle" fill="${colors[f]}">',
+    '<g transform="translate(${i*32+16},0)" data-r51-symbol="" data-ai-delta="${n}" aria-label="${G.FACTIONS[f].name} ${aiDelta(n)}"><rect x="-15" y="-11" width="30" height="22" rx="5" stroke="${colors[f]}"/><text x="0" y="5.5" text-anchor="middle">');
+  replace('y="17" text-anchor="middle" class="ai-resolution-label"','y="${r.id===\'devon\'?-70:24}" text-anchor="middle" class="ai-resolution-label"');
 };
 
 function turnSummary(board){

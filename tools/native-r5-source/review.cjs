@@ -46,6 +46,21 @@ function prepare(id,info){
  require('./pilots.cjs')(id,info,replace);
 }
 const handlers={
+ tkid(){
+   // Keep the sign and number together when the map is fitted to a small screen.
+   const svg=one('#mobile-board>svg'),k=svg?.getScreenCTM()?.d;
+   if(!k)return;
+   const scale=Math.min(1.35,Math.max(1,12.25/(16*k)));
+   for(const row of all('.ai-region-deltas',svg)){
+     const badges=all('[data-ai-delta]',row),mid=badges.length*16;
+     // Lancaster and Northumbria are 97 units apart. Keep each row within 96.
+     const sx=badges.length===3?1:scale;
+     badges.forEach((badge,i)=>{
+       const x=mid+(32*i+16-mid)*sx;
+       badge.setAttribute('transform',`translate(${x},${11*(scale-1)}) scale(${sx},${scale})`);
+     });
+   }
+ },
  container(){
    const mini=document.body.matches(':is(.native-peek,.overview-peek):not(.r51-detail)');
    for(const port of all('#mobile-board .mobile-port')){
