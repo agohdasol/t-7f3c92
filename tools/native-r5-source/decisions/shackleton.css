@@ -1,0 +1,2 @@
+html body[data-compact-game]:is(body,#r52-body):is(body,#r52-table) .compact-dock .compact-bar button.compact-title{white-space:normal!important;line-height:1.18!important;text-overflow:clip!important;font-size:12px!important;overflow-wrap:anywhere;padding:0 2px!important}
+html body[data-compact-game]:is(body,#r52-body):is(body,#r52-table) #dock.compact-dock .compact-actions button.compact-card small{font-size:12px!important;letter-spacing:0!important}
