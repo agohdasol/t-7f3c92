@@ -1,0 +1,14 @@
+#board .factory-grid{grid-template-rows:auto auto auto;gap:4px;height:auto;min-height:100%}
+#board .department .department-overview{gap:2px;padding:3px;min-height:62px;overflow:visible}
+#board .department .department-overview strong{font-size:13px;color:#ffedba;line-height:1.2}
+#board .department .overview-stations,#board .department .overview-summary{display:flex;align-items:center;gap:3px;font-size:12px;line-height:1.22}
+#board .department .overview-station{display:flex;align-items:center;gap:2px;font-size:12px;white-space:nowrap}
+#board .department .overview-stations{justify-content:space-between;max-width:225px}
+#board .department .worker{background:var(--person);color:#071824;border-radius:50%;padding:0 4px}
+#board .manager{background:#ffe6bf;color:#482708;padding:0 2px;border-radius:4px}
+#board .overview-summary .part{color:white;background:#142d32;border:1px solid #a5c5c5}
+#board .department .part-value{gap:1px}
+#board .department .part-value .part{height:15px;min-width:15px}
+#production-status{font-size:12px;word-break:keep-all}
+@media(max-width:385px){#board .department .overview-station{gap:1px}#board .department .overview-stations{gap:1px}#board .department .overview-summary{gap:1px}}
+html body[data-compact-game]:is(body,#r52-body):is(body,#r52-table) .compact-dock .compact-bar button.compact-title{white-space:normal!important;line-height:1.18!important;text-overflow:clip!important;font-size:12px!important;overflow-wrap:anywhere;padding:0 2px!important}
