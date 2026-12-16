@@ -2,7 +2,7 @@
 'use strict';
 const E=root.BirthOfThePost;
 // Hand-set label anchors for narrow screens, preserving the supplied road graph.
-const compact=[[207,311],[90,311],[32,268],[42,211],[56,157],[43,104],[62,38],[151,22],[126,87],[130,175],[194,221],[123,263],[255,261],[351,311],[370,224],[356,87],[289,30],[367,23],[285,140],[209,73],[205,158],[303,199]];
+const compact=[[207,311],[90,311],[36,268],[59,211],[56,157],[49,104],[62,38],[151,26],[137,87],[129,175],[194,221],[123,263],[255,261],[345,311],[366,224],[351,87],[289,30],[365,26],[298,140],[228,74],[202,158],[303,199]];
 const desktop=E.D.cities.map(({x,y})=>[28+x*3.44,24+y*2.88]);
 const colors={Baden:'#b7435e',Württemberg:'#638123',Hohenzollern:'#307257',Baiern:'#3264a4',Böhmen:'#b26111',Polen:'#885a90',Salzburg:'#b5462d',Tyrol:'#524baa',Schweiz:'#007984'};
 const player=['#a83520','#126091','#87468d','#46751f'];
@@ -43,9 +43,9 @@ function map(s,wide){
     xy.map(([x,y],id)=>{
       const office=s.players.filter(t=>t.offices.includes(id)),idx=p.route.indexOf(id);
       const cl=idx!==-1?' routed':connections.has(id)?' linked':'';
-      const desc=E.names[id]+' · '+E.region(id)+(office.length?' · 우체국 '+office.map(t=>t.name).join(', '):'')+(idx!==-1?' · 경로 '+(idx+1):'');
+      const desc=E.cityNames[id]+' · '+E.regionName(id)+(office.length?' · 우체국 '+office.map(E.playerName).join(', '):'')+(idx!==-1?' · 경로 '+(idx+1):'');
       return '<button class="town'+cl+'" data-do="city:'+id+'" aria-label="'+desc+'" style="left:'+x/4+'%;top:'+y/3.5+'%;--reg:'+colors[E.region(id)]+'">'+
-        '<span>'+E.names[id]+'</span>'+(office.length?'<b>'+office.map(t=>pin(t.id)).join('')+'</b>':'')+'</button>'
+        '<span>'+E.cityNames[id]+'</span>'+(office.length?'<b>'+office.map(t=>pin(t.id)).join('')+'</b>':'')+'</button>'
     }).join('')
 }
 root.PostMap={map,colors,pin,player}

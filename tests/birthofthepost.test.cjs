@@ -10,6 +10,16 @@ const choose=(s,type,where=()=>true)=>{
 };
 const check=s=>assert.deepEqual(E.validate(s),{ok:true});
 assert.equal(names.length,22);
+assert.equal(new Set(E.cityNames).size,22);
+for(const [i,n] of names.entries()){
+  assert.match(E.cityNames[i],/^[가-힣]+$/);
+  assert.match(E.regionName(i),/^[가-힣]+$/);
+  assert.equal(E.localizeRecord(n),E.cityNames[i])
+}
+for(const k of Object.keys(D.bonus))assert.match(E.bonusNames[k],/^[가-힣 ·+\d]+$/);
+assert.equal(E.localizeRecord('12R · AI 3 · 우체국 München · Zürich / Schweiz/Tyrol +3'),
+ '12라운드 · 컴퓨터 3 · 우체국 뮌헨 · 취리히 / 스위스 · 티롤 +3');
+assert.equal(E.localizeRecord('AI 2 · 7번 마차 획득'),'컴퓨터 2 · 7번 마차 획득');
 assert.equal(new Set(E.edges.map(pair=>pair.slice().sort().join())).size,45);
 assert.equal(Object.keys(D.regions).length,9);
 assert.equal(Object.values(D.bonus).flat().length,30);
@@ -118,7 +128,7 @@ for(const count of [2,3,4])for(const mode of ['AI','random'])for(let j=0;j<25;j+
    const k=kinds[random(kinds.length)],variants=list.filter(a=>a.type===k);
    const a=mode==='AI'?list[A.suggest(s)]:variants[random(variants.length)];
    seen.add(a.type);
-   const next=act(s,a);check(next);steps++;s=next
+   const next=act(s,a);check(next);assert.doesNotMatch(next.log[0]||'',/[a-zA-Z]/);steps++;s=next
  }
  assert.equal(s.players.reduce((n,p)=>n+p.turns,0),s.turn);
  assert.equal(s.players.flatMap(p=>p.tiles.filter(t=>t.key==='gameEnd')).length,1);
