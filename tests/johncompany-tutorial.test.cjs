@@ -12,6 +12,26 @@ vm.runInNewContext(src,g);
 const T=g.JohnCompanyTutorial,expected={};
 assert.equal(T.lessons.length,17);
 assert.equal(Object.keys(T.walkthrough).length,17);
+assert.equal(E.owner(T.setup(10),'pres0'),3);
+assert.match(T.describeLog('장교 손실 판정 · 1'),/주사위 눈 1.*살아남았습니다/);
+assert.match(T.describeLog('장교 손실 판정 · 6'),/주사위 눈 6.*1명을 공급처/);
+assert.deepEqual(Array.from(E.policyChoices(T.setup(14),D.laws.calico.icon)),[2,8]);
+for(const index of [2,8]){
+ assert.equal(D.policies[index].effect,'bonus');assert.equal(D.policies[index].target,'manufacturing');
+}
+assert.match(T.walkthrough[4].rows.flat().join(' '),/5번이 먼저.*두 칸 이상.*부채가 없으면/);
+// The rightmost order has priority. Check lesson 4's alternatives against actual issuance.
+for(const debt of [0,1,2,3]){
+ const s=T.setup(4),other=s.members.find(x=>x.owner===1&&x.loc==='supply');
+ s.debt=debt;
+ E.moveMember(s,other,'exchange',{slot:4});s.exchange[4]=other.id;
+ const next=T.play(s,T.lessons[3].steps[0]);
+ assert.equal(E.shares(next,1).length-E.shares(s,1).length,Number(debt>=1));
+ assert.equal(E.shares(next,0).length-E.shares(s,0).length,Number(debt>=2));
+ assert.equal(next.debt,Math.max(0,debt-2));
+ assert.deepEqual(Array.from(next.exchange,id=>id&&E.member(next,id).owner),
+   debt===0?[null,null,null,0,1]:debt===1?[null,null,null,null,0]:[null,null,null,null,null]);
+}
 const writers=T.setup(3);
 assert.deepEqual(Array.from(writers.offices.filter(o=>o.active&&!o.member),o=>o.id),['director','shipping','military','pres1']);
 const counts=s=>[0,1,2].map(p=>s.members.filter(m=>m.loc==='writer'&&m.pres===p&&m.owner===0).length);
@@ -25,7 +45,7 @@ for(const c of T.lessons){
  let s=T.setup(c.n);
  assert(E.validate(s).ok);assert.equal(s.players.length,4);
  const example=T.walkthrough[c.n];
- assert(example.title.endsWith('?')&&example.lead&&example.tip&&example.rows.length===3);
+ assert(example.title.endsWith('?')&&example.lead&&example.tip&&example.rows.length>=3);
  assert(example.rows.every(([q,a])=>q&&a.length>=25));
  assert(c.refs&&c.terms.length>0&&T.route[c.n-1][1]&&T.route[c.n-1][2]);
  if(c.n===7){
@@ -191,6 +211,46 @@ await wait('#setup-dialog[open]');
      if(info.mode==='before'&&i>0){
        assert.equal(await frame.locator('#coach .jc-previous').textContent(),'직전 안내 '+steps[i-1].text);
      }
+     if(n===8&&i===1&&info.mode==='before'){
+       assert.match(await frame.locator('#jc-decision').textContent(),/£2 이하.*£5.*£3.*임대 여부/);
+       await snap('lease-optional');
+     }
+     if(n===9&&i===1&&info.mode==='before'){
+       assert.deepEqual(await frame.locator('#map .jc-ports .jc-proof b').allTextContents(),['B2','Y0']);
+       assert.equal(await frame.locator('#map line.jc-trade-route').count(),1);
+       assert.match(await frame.locator('.jc-mark').textContent(),/주사위 −1개.*B2 £4.*Y0 £3.*회사 £7/);
+       await snap('trade-route');
+     }
+     if(n===10&&i===0&&info.mode==='before'){
+       const saved=await game();
+       assert.match(await frame.locator('#armies [data-sea="0"]').textContent(),/관구장 AI 3.*사령관 나/);
+       for(const [selector,expected,name] of [
+         ['[data-sea="0"]',/관구장 AI 3.*시크 연맹.*비용 £3.*전력 2.*라지푸트/,'alliance'],
+         ['[data-region="maratha"]',/델리 제국 방어력 3.*펀자브 0층.*델리 1층.*마라타 2층/,'empire'],
+         ['[data-region="bombay"]',/자주권 지역 방어력 1.*트로피 1개.*권력 점수 1점/,'tower']
+       ]){
+         await click('#mainboard '+selector);await wait('#jc-guide-dialog[open]');
+         assert.match(await frame.locator('#jc-guide-dialog').textContent(),expected);
+         await snap(name);
+         // The shelf moves the close control above the game frame for ordinary detail dialogs.
+         await page.locator('#table-popup-close').click();
+         await frame.locator('#jc-guide-dialog').waitFor({state:'hidden'});
+         assert.equal(await game(),saved);assert.equal(await mode(),'before');
+       }
+     }
+     if(n===10&&i===5&&info.mode==='after'){
+       assert.match(await frame.locator('.jc-feedback .jc-recap').first().textContent(),/주사위 눈 1.*살아남았습니다/);
+       assert.match(await frame.locator('.jc-changes').textContent(),/트로피 0개 → 1개.*주사위 눈 1.*살아남았습니다/);
+       await snap('officer-safe');
+     }
+     if(n===14&&i===2&&info.mode==='before'){
+       const dial=frame.locator('#jc-policy-board');
+       assert.equal(await dial.locator('.here').textContent(),'12');
+       assert.deepEqual(await dial.locator('.stop').allTextContents(),['3','9']);
+       assert.match(await dial.textContent(),/시계 방향.*3번.*제조.*반시계 방향.*9번.*제조.*효과는 같고.*출발점/);
+       assert.match(await dial.textContent(),/독립 상회.*£15.*£13/);
+       await snap('policy');
+     }
      if(n===6&&info.mode==='before'&&i===3){
        const rows=await frame.locator('#jc-decision tbody tr').evaluateAll(els=>els.map(el=>Array.from(el.cells,c=>c.textContent)));
        assert.deepEqual(rows,[['회사 자금','£10','£5'],['무역 이사','£3','£8'],['운송 관리관','£3','£3'],['내 가문 금고','£7','£7']]);
@@ -233,7 +293,7 @@ await wait('#setup-dialog[open]');
      }
      if(n===4&&info.mode==='after'){
        const feedback=await frame.locator('.jc-changes').textContent();
-       assert.match(feedback,/기회 마커 위치 미배치 → 주식 주문 칸/);
+       assert.match(feedback,/기회 마커를 ‘주식 주문’ 칸에 놓아 이번에 고른 행동을 표시했습니다/);
        assert.match(feedback,/내 회사 주식 1주 → 2주/);
        assert.match(feedback,/회사 부채 1칸 → 0칸/);
        assert.equal(await frame.locator('#personal .jc-proof').count(),2);
@@ -311,7 +371,7 @@ await wait('#setup-dialog[open]');
            await tab('board');await wait('#company-strip.jc-proof:visible');
          }
        }else{
-         assert.match(proof,/기회 마커 위치\s+조선소 구매 칸/);assert.match(proof,/미편성/);
+         assert.match(proof,/기회 마커로 표시한 행동\s+조선소 구매/);assert.match(proof,/미편성/);
          await tab('board');await tab('personal');await wait(sel+'.jc-proof:visible');
          await page.reload({waitUntil:'load',timeout:45000});
          if(await page.locator('.enter-game[data-game=johncompany]').isVisible())await page.locator('.enter-game[data-game=johncompany]').click();
@@ -363,7 +423,7 @@ await wait('#setup-dialog[open]');
  await reopen(legacy);
  await wait('#jc-guide-dialog[open] .jc-updated');
  const upgraded=await key();
- assert.deepEqual(upgraded,{...legacy,introRevision:2});
+ assert.deepEqual(upgraded,{...legacy,introRevision:3});
  assert.match(await frame.locator('.jc-updated').textContent(),/8과.*운송 관리관/);
  assert.match(await frame.locator('#coach .jc-instruction').textContent(),/내 조선소.*회사를 대표해/);
  const here=await game();
@@ -400,10 +460,15 @@ await wait('#setup-dialog[open]');
  const oldThree={n:3,i:1,mode:'before',introRevision:1,done:[1,2],active:true};
  await reopen(oldThree);
  await wait('.jc-intro[data-example="3"]');
- assert.deepEqual(await key(),{...oldThree,introRevision:2});
+ assert.deepEqual(await key(),{...oldThree,introRevision:3});
  await seeBoard();assert.equal(await mode(),'before');
  await reopen();assert.equal(await article.isVisible(),false);
  assert.match(await frame.locator('#coach .jc-instruction').textContent(),/마드라스 서기 선발/);
+ const savedTen={n:10,i:2,mode:'before',introRevision:2,done:[1,2,3],active:true};
+ await reopen(savedTen);await wait('.jc-intro[data-example="10"]');
+ assert.deepEqual(await key(),{...savedTen,introRevision:3});
+ await seeBoard();await reopen();assert.equal(await article.isVisible(),false);
+ assert.match(await frame.locator('#coach .jc-instruction').textContent(),/자주권/);
  await reopen({n:5,i:1,mode:'before',done:[1,2,3,4],active:true});
  await wait('.jc-updated');await page.waitForTimeout(850);
  assert.equal((await key()).mode,'before');

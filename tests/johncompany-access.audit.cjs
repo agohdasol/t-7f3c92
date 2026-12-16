@@ -71,7 +71,7 @@ await wait('#setup-dialog[open]');
            case 'hire':dock('office',/고용/);info('role');info('pool');info('hirer');dock('fatigue',/피로/);dock('where',/고용|승진/);break;
            case 'director':info('treasury',/금고/);check('closed','#map [data-order]',/×|£/);army('fleet',/선박/);army('writers',/서기/);break;
            case 'voteRound':case 'voteContinue':cash();info('law');info('effect');info('support',/지지도/);info('pm',/총리.+반대파/);if(!s.vote.special)info('policy',/나/);break;
-           case 'policyPick':info('wheel');info('effect');dock('direction',/방향/);dock('mine',/나 /);break;
+           case 'policyPick':check('dial','#jc-policy-board .jc-dial',/총리 다이얼/);info('wheel');info('effect');dock('direction',/방향/);dock('mine',/나 /);break;
            case 'lawDraw':info('draw',/딜레마/);info('wheel');break;
            case 'tradeDeclare':info('treasury');info('penalty',/주사위/);info('fleet');orders();break;
            case 'presidency':info('treasury');info('fleet');army('army',/전력/);break;
@@ -84,10 +84,10 @@ await wait('#setup-dialog[open]');
            case 'electionVote':info('candidate');info('shares');info('majority');info('fallback');break;
            case 'consent':dock('who',/→/);break;
            case 'governor':case 'governorBenefit':info('gov',/주사위.*불만.*세금/);break;
-           case 'commander':army('army',/전력/);check('target','#map small',/타워.*약탈금/);break;
+           case 'commander':army('army',/전력/);army('president',/관구장/);check('target','#map small',/타워.*약탈금/);break;
            case 'blackmailWindow':case 'restriction':mine();break;
            case 'tax':case 'upkeep':cash();dock('payment',/세금|창문세|유지/);break;
-           case 'shipping':info('treasury');break;
+           case 'shipping':info('limit',/£2 이하/);info('treasury');break;
            default:dock(op,/./);
          }
          const fields=sel=>all(sel+' .jc-fact').map(e=>[e.firstElementChild.textContent,e.lastElementChild.textContent]);
@@ -136,7 +136,7 @@ await wait('#setup-dialog[open]');
            for(const [kind,arg,expected] of [
              ['player',0,'가문 금고'],['opponents',null,'권력 점수'],['choices',null,s.prompt.title.split(' · ')[0]],
              ['office','director','직책 금고'],['region','bombay','지배 상태'],['order',s.orders[0].id,'무역 거점 수익'],
-             ['sea',0,'사령관'],['policies',null,'대상'],['law',Object.keys(D.laws)[0],null],['card',s.display.find(Boolean),null],
+             ['sea',0,'사령관'],['sea',0,'관구장 금고'],['sea',0,'시크 연맹'],['region','bombay','방어력'],['law','calico','독립 상회'],['policies',null,'총리 다이얼'],['policies',null,'대상'],['law',Object.keys(D.laws)[0],null],['card',s.display.find(Boolean),null],
              ['records',null,'시나리오'],['playback',null,'빠른 확정'],['rules',null,'라운드와 단계'],['deal',null,'내가 받을 것']
            ]){
              app.showPanel(kind,arg);

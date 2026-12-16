@@ -30,6 +30,67 @@ function fragments(text,format=x=>x){
  return String(text??'').split(' · ').filter(Boolean).map((x,i)=>
    '<span class="jc-part">'+esc(format(x,i))+'</span>').join(' ');
 }
+// Use the live queue. A later order farther right can still change the result.
+function orderPreview(slot){
+ const ahead=state.exchange.slice(slot+1).filter(Boolean).length;
+ return '현재 '+(ahead+1)+'순위 · '+(!state.debt?'부채가 없어 발행 대기':ahead<state.debt?'추가 주문 없으면 1주 발행':'앞선 주문이 먼저 발행되어 대기');
+}
+function exchangeGuide(){
+ const queue=state.exchange.map((id,i)=>id?{i,name:person(E.member(state,id).owner).name}:null).filter(Boolean).reverse();
+ return '<p>가문 단계가 끝나면 오른쪽 주문부터 이사회로 옮깁니다. 한 명을 옮길 때마다 그 가문은 주식 1주를 얻고 회사 부채는 한 칸 줄어듭니다. 부채가 없으면 남은 주문은 순서대로 오른쪽에 모아 둡니다.</p>'+
+   '<p><b>회사 부채 '+state.debt+'칸</b>　'+(queue.length?'지금 발행한다면':'대기 중인 주문이 없습니다.')+'</p>'+
+   queue.map(({i,name},rank)=>'<p>'+(rank+1)+'순위　'+(i+1)+'번 칸　'+esc(name)+'　<b>'+(rank<state.debt?'1주 발행':'다음 발행까지 대기')+'</b></p>').join('');
+}
+function presidentName(i){
+ const p=E.owner(state,'pres'+i);
+ return p==null?'공석':person(p).name;
+}
+function allianceGuide(i){
+ const cmd=E.commander(state,i);
+ return '<h3>'+D.presidencies[i].name+' 관구의 현지 동맹</h3>'+
+  facts([['관구장',presidentName(i)],['관구장 금고','£'+state.treasuries['pres'+i]],['사령관',cmd?person(cmd.owner).name:'공석']])+
+  '<p>현지 동맹은 매수한 라운드에 배치 또는 방어를 한 번 도와주는 현지 세력입니다. 사령관이 요청하고 관구장이 동의하면 관구장 금고에서 비용을 냅니다.</p>'+
+  state.alliances.filter(a=>a.pres===i).map(a=>'<p><b>'+esc(a.name)+'</b><br>'+facts([['비용','£'+a.cost],['전력',a.strength],['상태',a.purchased!==state.turn?'미매수':a.exhausted?'사용 완료':'사용 가능']])+'</p>').join('')+
+  '<p>전력을 나누어 쓸 수 없습니다. 장교와 달리 동맹은 손실 판정을 하지 않습니다.</p>';
+}
+function defenseInfo(r){
+ const lands=r.pres!==null?[]:state.regions.filter(x=>x.pres===null&&x.sovereign===r.sovereign);
+ const total=lands.reduce((n,x)=>n+x.tower,0);
+ const group=lands.length>1?rg(r.sovereign).name+' 제국':lands.length?'자주권 지역':'회사 지배 지역';
+ return {group,total,parts:lands.map(x=>rg(x.id).name+' '+x.tower+'층').join(' + ')};
+}
+function towerGuide(r){
+ const {group,total,parts}=defenseInfo(r);
+ return '<h3>'+group+' 방어력 '+total+'</h3>'+
+  (parts?'<p>타워는 현지 세력의 군사력을 나타냅니다. 한 층이 전력 1입니다. 수도(★)와 그 수도의 깃발(⚑)이 있는 종속 지역은 함께 방어합니다.</p><p><b>'+parts+'</b></p>':'')+
+  '<p>배치 판정에서 '+(total?'주사위 '+total+'개를 뺍니다.':'주사위를 빼지 않습니다.')+'</p>'+
+  (r.tower&&r.pres===null?'<p>성공하면 사령관 가문이 목표인 '+rg(r.id).name+'의 타워 '+r.tower+'층에 대해 트로피 '+r.tower+'개를 받습니다. 한 개당 권력 점수 1점입니다. 타워 한 층마다 약탈금도 £4씩 늘어납니다.</p>':'');
+}
+function monopolyGuide(){
+ return '<p>무역 독점 해제란 가문이 독립 상회를 운영해 인도와 무역할 수 있게 되는 변화입니다. 캘리코법을 통과시켜도 독점 여부는 그대로입니다.</p>'+
+   '<p>'+(state.deregulated?'이미 독점이 끝나 캘리코법으로 회사 자금을 차감하지 않습니다.':'현재 회사가 독점 중입니다. 캘리코법이 적용되면 수익 단계 시작 시 회사 자금 £7마다 £1을 뺍니다. 예를 들어 £15에서 £2를 빼면 £13이 남습니다. 독점이 끝나면 이 차감도 끝납니다.')+'</p>';
+}
+function policyGuide(){
+ const law=state.q[0]?.op==='policyPick'&&D.laws[state.vote?.law];
+ const choices=law?E.policyChoices(state,law.icon):[];
+ const [a,b]=choices.map(i=>D.policies[i]);
+ const same=b&&a.effect===b.effect&&a.target===b.target&&!!a.windows===!!b.windows;
+ return '<section class="jc-dial"><h3>총리 다이얼　현재 '+(state.policy+1)+'번</h3>'+
+  '<p>'+(law?'각 방향에서 '+esc(law.name)+'의 ‘'+esc(T[law.icon])+'’ 표시와 처음 일치하는 칸을 찾습니다.':'법안과 함께 적용할 정책을 정하는 회전판입니다. 총리가 한 방향으로 돌려 법 카드의 표시와 일치하는 첫 칸에 멈춥니다.')+'</p>'+
+  '<div class="jc-track" aria-hidden="true">'+D.policies.map((p,i)=>'<span class="'+(i===state.policy?'here':choices.includes(i)?'stop':'')+'">'+(i+1)+'</span>').join('')+'</div>'+
+  choices.map((i,j)=>'<p><b>'+(choices.length===1?'양방향':j?'반시계 방향':'시계 방향')+'　'+(i+1)+'번</b>　'+powerName(D.policies[i].target)+' '+T[D.policies[i].effect]+(D.policies[i].windows?' (창문세 포함)':'')+'</p>').join('')+
+  (same?'<p><b>두 방향의 효과는 같고 다음 출발점만 달라집니다.</b></p>':'')+
+  (law?.id==='calico'?'<details><summary>무역 독점 해제와 회사 자금</summary>'+monopolyGuide()+'</details>':'')+'</section>';
+}
+function tradeExample(regions){
+ const pres=D.presidencies[state.q[0].pres],first=od(pres.port);
+ if(regions.length!==2)return '';
+ const next=D.edges.filter(pair=>pair.includes(first.id)).map(pair=>od(pair.find(x=>x!==first.id)))
+   .find(d=>d.region!==first.region&&regions.includes(d.region)&&state.orders.some(o=>o.id===d.id&&!o.closed&&!o.writer));
+ if(!next)return '';
+ const value=d=>state.orders.find(o=>o.id===d.id).filled.length?d.repeatValue:d.value;
+ return ' · 예시 '+first.id+' £'+value(first)+' → '+next.id+' £'+value(next)+' · 회사 £'+(value(first)+value(next));
+}
 function actionText(a,title=a.title,detail=a.detail){
  title=ownedPieces(title);
  const pieces=title.split(' · ');
@@ -37,7 +98,30 @@ function actionText(a,title=a.title,detail=a.detail){
    title='후보 '+pieces[0]+' · 현재 자리 '+pieces[1];
    if(a.type==='hire'&&detail)detail=detail.replace(/동의 필요 (.*)/,(_,names)=>'동의 필요 '+names.split('·').join(', '));
  }else if(a.type==='allocate'&&pieces.length===2)title=pieces[0]+' 금고에 '+pieces[1]+' 할당';
- else if(a.type==='familyAct'&&pieces[0]==='주식 주문'&&pieces[1])title='주식 거래소 '+pieces[1]+'에 주문';
+ else if(a.type==='familyAct'&&a.kind==='share'){
+   title='주식 거래소 '+(a.slot+1)+'번 칸에 주문';
+   detail='비용 £'+a.cost+' · '+orderPreview(a.slot);
+ }else if(a.type==='declare'){
+   const extra=a.regions.length-1;
+   title=a.regions.map(id=>rg(id).name).join(', ');
+   detail=detail.split(' · ')[0]+' · '+(extra?'주사위 −'+extra+'개':'차감 없음')+tradeExample(a.regions);
+ }else if(a.type==='tradeRoll'){
+   const extra=state.q[0].regions.length-1;
+   detail=(extra?'기본 '+a.amount+'개에서 '+extra+'개 차감 · ':'')+detail;
+ }else if(a.type==='fillOrder'&&state.q[0].company){
+   detail=detail.replace(/^수익/,'회사 수입');
+ }else if(a.type==='buyAlliance'||a.type==='allianceConsent'&&a.yes){
+   const ally=state.alliances.find(u=>u.id===(a.alliance||state.q[0].alliance)),i=ally.pres;
+   detail=D.presidencies[i].name+' 관구장 '+presidentName(i)+(E.owner(state,'pres'+i)===state.current?'':' 동의 필요')+' · 직책 금고 £'+ally.cost+' 지출 · 전력 '+ally.strength;
+   if(a.type==='allianceConsent')title=ally.name+' 매수에 동의';
+ }else if(a.type==='deploy'){
+   const def=defenseInfo(state.regions.find(r=>r.id===a.region));
+   detail=def.group+' · '+detail.replace(/약탈금 (\d+)/,'약탈금 £$1')+(def.parts.includes('+')?' · '+def.parts:'');
+ }else if(a.type==='deployRoll'){
+   detail=detail.replace('장교는 각각 손실 판정','장교마다 따로 굴려 6이면 손실');
+ }else if(a.type==='done'&&state.q[0].op==='shipping'){
+   detail=state.treasuries.shipping<=2?'£2 이하라 지출 의무를 다했습니다.':'지금 편성하거나 구할 수 있는 선박이 없습니다.';
+ }
  else if(a.type==='fitShip'){
    const ship=state.ships.find(x=>x.id===a.ship),yard=state.assets.find(x=>x.id===ship.yard);
    detail='운송 관리관 금고 £'+a.cost+' 지출 · '+ownerLabel(person(yard.owner).name)+' 조선소';
@@ -79,15 +163,16 @@ function personalHtml(p,privateVisible=false){
  const roles=D.presidencies.filter(d=>E.commander(state,d.id)?.owner===p.id).map(d=>d.name+' 사령관');
  if(state.pm===p.id)roles.push('총리');
  const yards=owned.filter(a=>a.type==='shipyard');
- const opportunity=guide.opportunityName(p.opportunity);
+ const opportunity=p.opportunity&&p.opportunity!=='removed'?guide.opportunityName(p.opportunity).replace(/ 칸$/,''):'아직 표시한 행동 없음';
  const prizes=[['승점',d=>d.vp+'점'],['은퇴 비용',d=>'£'+d.cost],['은퇴 인원',(_,i)=>ms.filter(m=>m.loc==='prize'&&m.prize===i).length+'명'],['유지 비용',d=>'£'+d.upkeep],['창문',d=>d.windows+'개']];
  return '<h2 style="color:'+p.color+'">'+esc(p.name)+' <small>('+esc(family(state,p.id))+')</small></h2>'+
    '<div class="stats">'+finances(p,[['창문',E.windows(state,p.id)+'개']])+'</div>'+
-   '<section><h3>회사와 가문 구성원</h3><p>'+facts([['회사 주식',E.shares(state,p.id).length+'주','jc-shares'],['트로피',p.trophies+'개'],['통과한 법',p.lawsPassed+'개']])+'</p>'+
+   '<section><h3>회사와 가문 구성원</h3><p>'+facts([['회사 주식',E.shares(state,p.id).length+'주','jc-shares'],['트로피',p.trophies+'개 (권력 '+p.trophies+'점)'],['통과한 법',p.lawsPassed+'개']])+'</p>'+
    '<p>'+facts([['서기',count('writer','order')],['장교',count('officer')],['장교 후보생',count('training')],['공급처',count('supply')]])+'</p>'+
    '<div class="tokens"><b>보유 직책</b> '+(offices.map(o=>'<button data-office="'+o.id+'">'+esc(of(o.id).name)+'</button>').join('')+roles.map(x=>'<span>'+esc(x)+'</span>').join(' ')||'없음')+'</div></section>'+
    '<section><h3>사업체와 기회 마커</h3><p>'+facts(['workshop','shipyard','luxury'].map(type=>[T[type],owned.filter(a=>a.type===type).length+'개']))+'</p>'+
-   '<p>'+facts([['기회 마커 위치',opportunity,'jc-marker-position']])+'</p>'+yards.map(a=>{
+   '<p>'+facts([['기회 마커로 표시한 행동',opportunity,'jc-marker-position']])+'</p>'+
+   (p.opportunity&&p.opportunity!=='removed'&&!lesson?'<p>다음 가문 단계 시작 때까지 이 표시가 남아 있으면 이 행동을 두 번까지 할 수 있습니다.</p>':'')+yards.map(a=>{
      const x=state.ships.find(x=>x.id===a.ship);
      return '<small>'+facts([['선박',a.name],['편성',x.loc==='yard'?'미편성':x.loc==='firm'?'상회':D.presidencies[x.sea]?.sea||'중국'],x.fatigued&&['상태','손상']])+'</small>';
    }).join('<br>')+'</section>'+
@@ -134,13 +219,13 @@ function publicHtml(){
  const firms=state.firms.map(f=>'<button class="card card-button" data-firm="'+f.id+'"><b>'+esc(ownerLabel(person(f.manager).name))+' 상회</b>'+firmFacts(f)+'</button>').join('');
  return '<section><h2>사교 시즌 진열대</h2>'+state.display.filter(Boolean).map(id=>cardHtml(id,true)).join('')+'</section>'+
    '<section><h3>회사 평판과 기대치</h3>'+meter(state.standing,7)+facts([['기대치','£'+D.expectations[state.standing]],['회사 자금','£'+state.balance]])+'<h3>회사 부채</h3>'+meter(state.debt,8)+'</section>'+
-   '<section><h3>주식 거래소의 주식 주문</h3><div class="prizes">'+D.exchange.map((cost,i)=>'<div><small>'+(i+1)+'번 칸</small><strong>£'+cost+'</strong>'+ (state.exchange[i]?token(E.member(state,state.exchange[i]).owner,'주'):'빈칸')+'</div>').join('')+'</div></section>'+
+   '<section><h3>주식 거래소의 주식 주문</h3><div class="prizes">'+D.exchange.map((cost,i)=>'<div><small>'+(i+1)+'번 칸</small><strong>£'+cost+'</strong>'+ (state.exchange[i]?token(E.member(state,state.exchange[i]).owner,'주문'):'빈칸')+'</div>').join('')+'</div>'+exchangeGuide()+'</section>'+
    '<section><h2>의회</h2>'+facts([['총리',person(state.pm).name],['반대파 대표',person(state.opposition)?.name||'없음']])+
    '<h3>권력 트랙</h3>'+facts(state.power.map((id,i)=>[powerName(id),'×'+D.powerValues[i]]))+
    '<p><button data-panel="policies">정책 트랙 (현재 '+(state.policy+1)+'번)</button></p>'+
    (state.vote?facts([['상정 법안',D.laws[state.vote.law]?.name||'무역 독점 해제'],['지지도',state.vote.support+'표']]):'')+
    state.laws.map(id=>'<button class="card card-button" data-law="'+id+'"><b>'+esc(D.laws[id].name)+'</b><p>'+fragments(D.laws[id].text)+'</p></button>').join('')+'</section>'+
-   '<section><h2>상회</h2>'+(state.deregulated?firms||'<p class="muted">아직 설립된 상회가 없습니다.</p>':'<p class="muted">무역 독점 해제 후 개방됩니다.</p>')+'</section>';
+   '<section><h2>상회</h2>'+(state.deregulated?firms||'<p class="muted">아직 설립된 상회가 없습니다.</p>':'<p class="muted">현재 회사가 인도 무역을 독점합니다. 독점 해제 후 가문이 독립 상회를 운영할 수 있습니다.</p>')+'</section>';
 }
 function renderPublic(){$('markets').innerHTML=publicHtml();}
 function showPanel(kind,arg){clearTimeout(timer);let title='',body='';
@@ -178,23 +263,23 @@ if(kind==='region'){
  const r=state.regions.find(r=>r.id===arg),d=rg(arg);title=d.name;
  body='<small>'+esc(d.en)+'</small><p>'+facts([['지배 상태',r.pres===null?(r.sovereign===r.id?'자주권 지역':rg(r.sovereign).name+'의 종속 지역'):'회사 지배'],r.pres!=null&&['관구',D.presidencies[r.pres].name]])+'</p>'+
    facts([['타워',r.tower],['불만',r.unrest],['남은 약탈금','£'+(r.loot?d.loot:0)],['수출',d.exports]])+
-   matchingActions(a=>a.region===arg||a.from===arg||a.regions?.includes(arg));
+   towerGuide(r)+matchingActions(a=>a.region===arg||a.from===arg||a.regions?.includes(arg));
 }
 if(kind==='order'){
  const o=state.orders.find(o=>o.id===arg),d=od(arg);title=rg(d.region).name+' 무역 거점 '+arg;
  body=facts([['무역 거점 수익','£'+d.value],['해결된 무역 거점의 상회 수익','£'+d.repeatValue],['상태',o.closed?'폐쇄':o.writer?'해결':'개방'],o.writer&&['배치된 서기',person(E.member(state,o.writer).owner).name]])+matchingActions(a=>a.order===arg);
 }
 if(kind==='sea'){
- const id=+arg,cmd=E.commander(state,id);title=D.presidencies[id].name+' 관구';
- body='<h3>군대</h3>'+facts([['사령관',cmd?person(cmd.owner).name:'없음']])+
+ const id=+arg;title=D.presidencies[id].name+' 관구';
+ body=allianceGuide(id)+'<h3>군대</h3>'+
    E.army(state,id).map(u=>'<p>'+facts([['부대',u.kind==='officer'?ownerLabel(person(u.owner).name)+' 장교':u.kind==='regiment'?'연대':u.name],['전력',u.strength],['상태',u.exhausted?'소진':'준비']])+'</p>').join('')+
    '<h3>선박</h3>'+(state.ships.filter(x=>x.loc==='sea'&&x.sea===id).map(x=>'<p>'+facts([['선박',x.kind==='company'?(x.extra?'추가 선박':'회사 선박'):state.assets.find(a=>a.ship===x.id)?.name||'플레이어 선박'],['상태',x.fatigued?'손상':'정상']])+'</p>').join('')||'없음')+
-   matchingActions(a=>a.pres===id||a.sea===id);
+   matchingActions(a=>a.pres===id||a.sea===id||a.alliance&&state.alliances.some(u=>u.id===a.alliance&&u.pres===id));
 }
-if(kind==='law'){const d=D.laws[arg];title=d.name;body='<p>'+esc(d.en)+'</p><p>'+fragments(d.text)+'</p>'+matchingActions(a=>a.law===arg);}
+if(kind==='law'){const d=D.laws[arg];title=d.name;body='<p>'+esc(d.en)+'</p><p>'+fragments(d.text)+'</p>'+(arg==='calico'?monopolyGuide():'')+matchingActions(a=>a.law===arg);}
 if(kind==='policies'){
  title='정책 트랙과 법';
- body=D.policies.map((p,i)=>'<div class="card">'+facts([['정책', (state.policy===i?'현재 ':'')+(i+1)+'번'],['효과',T[p.effect]],['대상',powerName(p.target)],p.windows&&['창문세','포함']])+'</div>').join('')+
+ body=policyGuide()+D.policies.map((p,i)=>'<div class="card">'+facts([['정책', (state.policy===i?'현재 ':'')+(i+1)+'번'],['효과',T[p.effect]],['대상',powerName(p.target)],p.windows&&['창문세','포함']])+'</div>').join('')+
    '<h3>법 카드</h3>'+Object.values(D.laws).map(d=>'<button class="card card-button" data-law="'+d.id+'">'+esc(d.name)+'</button>').join('');
 }
 if(kind==='firm'){
@@ -208,7 +293,7 @@ if(kind==='records'){
    state.log.slice().reverse().map(x=>{
      const ai=x.text.startsWith('AI 선택 · '),actor=person(x.player)?.name;
      const dice=x.text.match(/^(.+) · (\d(?: \/ \d)*) → (성공|실패|대실패)$/);
-     const line=dice?'<b>'+fragments(dice[1])+'</b> '+facts([['나온 눈',dice[2]],['판정',dice[3]]]):fragments(ai?x.text.slice('AI 선택 · '.length):x.text,ownedPieces);
+     const line=dice?'<b>'+fragments(dice[1])+'</b> '+facts([['나온 눈',dice[2]],['판정',dice[3]]]):fragments(ai?x.text.slice('AI 선택 · '.length):guide.describeLog(x.text),ownedPieces);
      return '<div class="jc-record"><small>'+facts([['라운드',x.turn],['단계',phaseName(x.phase)],actor&&[ai?'AI 선택': '관련 가문',actor]])+'</small>'+line+'</div>';
    }).join('');
 }
