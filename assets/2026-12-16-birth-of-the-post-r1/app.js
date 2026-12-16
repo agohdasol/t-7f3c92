@@ -13,7 +13,7 @@ const path=ids=>ids.map(i=>names[i]).join(' → ');
 const human=()=>!s.result&&!who(s).isAI,me=()=>s.players[0];
 const color=id=>'style="--reg:'+M.colors[region(id)]+'"';
 const tile=t=>bonusNames[t.key]+' +'+t.value;
-const helperInfo={master:'도시 카드 1장 더 가져오기',admin:'가져오기 전에 공개 카드 교체',carrier:'두 번째 도시 카드 연결',maker:'다음 마차 조건을 최대 2장 완화'};
+const helperInfo={master:'도시 카드 1장 더 가져오기',admin:'가져오기 전에 공개 카드 교체',carrier:'이번 차례에 카드 한 장 더 내기',maker:'다음 마차 조건을 최대 2장 완화'};
 const art='<svg viewBox="0 0 300 240" style="width:96%;position:relative" aria-hidden="true"><g stroke="#d9bc7c" fill="none"><ellipse cx="150" cy="122" rx="134" ry="93" stroke-dasharray="3 5"/><path d="M15 79H285M15 167H285M42 45L258 199M258 45L42 199" opacity=".36"/></g><g transform="rotate(-10 150 120)" stroke-linejoin="round"><path fill="#eee0b6" stroke="#b99355" stroke-width="4" d="M48 61H252V184H48Z"/><path fill="#d9bd83" stroke="#91633e" stroke-width="2" d="M48 184l102-88 102 88Z"/><path fill="#fff0c9" stroke="#977242" stroke-width="2" d="M48 61l102 85 102-85Z"/><circle fill="#a43527" stroke="#7e291c" stroke-width="4" cx="150" cy="133" r="28"/><circle stroke="#f1bc7a" fill="none" cx="150" cy="133" r="22"/><path fill="#ffdf99" d="M134 130q17 3 28-12v22q-7-6-28-6zm11 5a8 8 0 1 0 14 0l-4 1a4 4 0 1 1-7 0Z"/></g><g transform="translate(229 62)rotate(15)" stroke="#9a632b" fill="none" stroke-width="2"><circle r="28"/><circle r="24" stroke-dasharray="2 2"/><path d="M-57-5H16M-52 1H16M-46 7H16"/></g></svg>';
 function welcome(restart){
  return '<div class="letter">'+art+'<div class="eyebrow">플레이테 기본판</div><h1>우편의 탄생</h1><p>22개 도시를 잇고 우체국을 세워<br>나만의 우편망을 완성하세요.</p>'+
@@ -75,8 +75,8 @@ function action(a){
  case 'master':return ['우편국장','1장 더 가져오기'];
  case 'play':case 'carrier':return [city+(a.side==='start'?' 시작':' · '+end),(a.type==='carrier'?'우편 배달부 · ':'')+(a.side==='start'?'새 경로':names[p.route.at(a.side==='left'?0:-1)]+'에 연결')];
  case 'restart':return [city+' 새 경로','기존 '+p.route.length+'장 포기'];
- case 'end':return ['경로 유지','다음 차례 더 잇기 · 손패 '+p.hand.filter(i=>sides(p.route,i).length).length+' · 공개 '+s.market.filter(i=>i!=null&&sides(p.route,i).length).length];
- case 'close':return ['경로 마감',forecast()];
+ case 'end':return ['경로 유지','다음 차례에 더 잇기 · 붙일 수 있는 카드 손패 '+p.hand.filter(i=>sides(p.route,i).length).length+' · 공개 '+s.market.filter(i=>i!=null&&sides(p.route,i).length).length];
+ case 'close':return ['경로 마감','마감 시 '+forecast()];
  case 'maker':return [helpers.maker,forecast(true)];
  case 'discard':return [city+' 버리기',regionName(a.id)]
  }
@@ -98,17 +98,17 @@ function prompt(){
  case 'draw':return s.helper==='master'?'우편국장 · '+(s.drawn+1)+'/2장 가져오기':'도시 카드 1장 가져오기';
  case 'play':return !me().route.length?'손패에서 첫 도시 선택':choices.some(a=>a.type==='play')?'손패에서 경로 연결':'연결 불가 · 새 경로 선택';
  case 'close':return me().route.length<3?'배달부로 연결하거나 유지':'경로 마감 또는 유지';
- case 'place':return '우체국 배치 선택';
+ case 'place':return '우체국 놓는 방법 고르기 ('+choices.length+'가지)';
  case 'trim':return '손패 '+(me().hand.length-3)+'장 버리기'
  }
 }
 const T=window.PostTutorial;
-const bonusKeys=[...Object.keys(E.groups),'allProvinces','route5','route6','route7'];
+const bonusKeys=[...Object.keys(E.groups),'allProvinces','route5','route6','route7','gameEnd'];
 const signed=n=>(n>0?'+':'')+n;
 const value=n=>E.D.carriages[n]||0;
 const cities=ids=>ids.map(i=>names[i]).join(' · ');
 let selected=-1,expanded=false,filter='',message='',changes=[],report='',reportTimer,restore=null,trimEnds=[],reuse=false;
-const guide=window.PostCoach({root,storage,show,close,btn,esc,state:()=>s,
+const guide=window.PostCoach({root,storage,show,close,btn,esc,state:()=>s,plans:()=>plans,
   hold(){
     clearTimeout(timer);clearTimeout(reportTimer);restore={s,history,paused,error,trimEnds};paused=true;history=[];error='';report=''
   },
@@ -172,7 +172,7 @@ function regionSummary(){
  const p=me(),byRegion=new Map();
  for(const id of p.route)byRegion.set(region(id),(byRegion.get(region(id))||0)+1);
  const counts=[...byRegion].map(([k,n])=>'<span style="--reg:'+M.colors[k]+'">'+placeNames[k]+' '+n+'</span>').join('');
- const done=[...new Set(plans.flatMap(x=>x.v.tiles.map(t=>t.key)))].filter(k=>{
+ const done=possibleBonuses().filter(k=>{
    if(!E.groups[k]&&k!=='allProvinces')return false;
    const [now,total]=E.progress(p.offices,k);return now<total
  });
@@ -193,18 +193,37 @@ function hand(){
  if(d?.removed.length&&cards.length<4)cards.splice(d.removed[0],0,'<span class="gone">−1</span>');
  return cards.join('')||'<small>'+(human()&&s.phase==='draw'?'공개 카드나 더미에서 가져오세요.':'카드 없음 · 다음 차례에 2장 받습니다.')+'</small>'
 }
+function chipInfo(p){
+ if(!filter)return '';
+ if(filter==='carriage'){
+   const numbers=Object.keys(E.D.carriages).map(Number);
+   const row=(label,format)=>'<tr><th scope="row">'+label+'</th>'+numbers.map(n=>'<td class="'+(n===next(p)?'goal':p.carriage===n?'owned':'')+'">'+format(n)+'</td>').join('')+'</tr>';
+   const caption=(p.carriage?'보유 '+p.carriage+'번 · ':'')+(next(p)>7?'최고 마차 확보':'다음 마차 '+next(p)+'번 · 경로 '+next(p)+'장 이상');
+   return '<div class="chip-info"><table class="carriage-table"><caption>'+caption+'</caption>'+
+    row('마차 번호',n=>n+'번')+row('필요 장수',n=>n+'장')+row('점수',n=>value(n)+'점')+'</table></div>'
+ }
+ const k=filter,stack=s.stacks[k],group=E.groups[k],got=p.tiles.some(t=>t.key===k);
+ const desc=group||k==='allProvinces'?E.progress(p.offices,k).join('/')+'곳':k==='gameEnd'?'처음 종료 조건 달성':'경로 '+k.slice(-1)+'장'+(k==='route7'?' 이상':'')+' 마감';
+ return '<div class="chip-info"><b>'+bonusNames[k]+'　'+desc+(got?' · 받음 ✓':'')+'</b><div class="stack-points">'+
+    (stack.length?'맨 위 '+stack[0]+'점　남은 더미 '+stack.join(' · '):'남은 타일 없음')+'</div></div>'
+}
+function possibleBonuses(){
+ return [...new Set(plans.flatMap(x=>x.v.tiles.map(t=>t.key)))]
+}
 function status(){
- const p=me(),ch=next(p);
- return bonusKeys.map(k=>{
+ const p=me(),ch=next(p),possible=possibleBonuses();
+ return bonusKeys.map((k,key)=>{
   const group=E.groups[k],got=p.tiles.some(t=>t.key===k),n=s.stacks[k][0];
-  const symbol=group?k.split('/').map(r=>'<i style="--reg:'+M.colors[r]+'"></i>').join(''):k==='allProvinces'?'전체':k.slice(-1)+'장';
+  const symbol=group?k.split('/').map(r=>'<i style="--reg:'+M.colors[r]+'"></i>').join(''):k==='allProvinces'?'전체':k==='gameEnd'?'종료':k.slice(-1)+'장';
   const prog=group||k==='allProvinces'?E.progress(p.offices,k).join('/'):'';
-  const top=got&&prog?'✓':n?'+'+n:'–';
-  const key=bonusKeys.indexOf(k);
+  const top=got&&(prog||k==='gameEnd')?'받음 ✓':n?'+'+n:'–';
   const earned=changes.find(d=>!d.actor)?.tiles.find(t=>t.key===k);
+  const ready=prog&&possible.includes(k);
+  const label=bonusNames[k]+(ready?' · 완성 가능':'');
   return btn('group:'+key,'<b>'+symbol+'</b>'+(prog?'<span>'+prog+'</span>':'')+'<em>'+top+'</em>'+(earned?'<sup class="delta">+'+earned.value+'</sup>':''),
-    'chip'+(filter===k?' chosen':''),'title="'+bonusNames[k]+'" aria-label="'+bonusNames[k]+' '+prog+' '+top+'" aria-pressed="'+(filter===k)+'"')
- }).join('')+btn('carriage','마차<b>'+(ch>7?'최고':ch+'번')+'</b>','chip carriage','aria-label="'+(ch>7?'최고 마차':'다음 마차 '+ch+'번')+'"')
+    'chip'+(filter===k?' chosen':'')+(ready?' ready':''),'data-kind="'+k+'" title="'+label+'" aria-label="'+label+' '+prog+' '+top+'" aria-expanded="'+(filter===k)+'"')
+ }).join('')+btn('carriage','마차<b>'+(ch>7?'최고':ch+'번')+'</b>','chip carriage'+(filter==='carriage'?' chosen':''),
+    'aria-expanded="'+(filter==='carriage')+'" aria-label="'+(ch>7?'최고 마차':'다음 마차 '+ch+'번')+'"')+chipInfo(p)
 }
 function highlight(k){
  filter=filter===k?'':k;
@@ -216,7 +235,16 @@ function highlight(k){
    b.classList.toggle('member',inGroup.includes(i))
  });
  root.querySelector('.status').innerHTML=status();
- feed(!filter?'':bonusNames[k]+' · '+(inGroup.length?'강조된 도시에 우체국을 세우세요':k==='allProvinces'?'아직 우체국이 없는 지역':'경로 '+k.slice(-1)+'장 이상 마감'))
+ fitMap();
+ if(!guide.active&&inGroup.length)feed(filter?'강조된 도시를 모두 채우면 이 묶음의 지역 타일을 받습니다.':'')
+}
+// Prefer the full board. In a crowded last round the same progress also appears in the chips.
+function fitMap(){
+ if(wide.matches||guide.active||!s||root.classList.contains('placing'))return;
+ root.classList.remove('tight','chip-view');
+ const map=root.querySelector('.map');
+ if(map.offsetHeight<245)root.classList.add('tight');
+ if(filter&&map.offsetHeight<235)root.classList.add('chip-view')
 }
 function feed(text){
  message=text;const b=root.querySelector('.trail button');
@@ -231,20 +259,28 @@ function compare(p,maker=s.helper==='maker'){
  return (s.phase==='place'&&human()?choices:E.plans(p)).map((a,i)=>({a,i,v:E.preview(s,p,a.ids,maker)})).sort((x,y)=>y.v.gain-x.v.gain)
 }
 function reward(t){
- return E.groups[t.key]||t.key==='allProvinces'?'지역 타일 +'+t.value:tile(t)
+ if(E.groups[t.key])return '지역 타일 +'+t.value;
+ if(t.key.startsWith('route'))return '긴 경로('+t.key.slice(-1)+'장) 타일 +'+t.value;
+ return (t.key==='gameEnd'?'종료':'모든 지역')+' 타일 +'+t.value
 }
 function forecast(maker=false){
  const p=me(),best=maker?compare(p,true)[0]:plans[0];
  if(!best)return '';
- const v=best.v;
- return [v.carriage!==p.carriage?v.carriage+'번 마차'+(maker?'('+value(p.carriage)+'→'+value(v.carriage)+'점)':''):'마차 유지',
-   ...v.tiles.map(reward),'최대 +'+v.gain+'점'].join(' · ')
+ const v=best.v,old=p.carriage;
+ const change=v.carriage!==old?(maker?(old?old+'번':'없음')+' → '+v.carriage+'번 마차(+'+(value(v.carriage)-value(old))+'점)':'마차 '+v.carriage+'번'):(old?'마차 유지':'마차 없음');
+ return [change,...v.tiles.map(reward),'가장 좋은 방법 +'+v.gain+'점'].join(' · ')
+}
+function completes(v,id){
+ return v.tiles.some(t=>E.groups[t.key]?.includes(id)||t.key==='allProvinces'&&!me().offices.some(j=>region(j)===region(id)))
 }
 function placement({a,i,v}){
  const keys=v.tiles.map(t=>bonusNames[t.key]+' +'+t.value).join(', ');
- return btn('move:'+i,'<span><b>'+(a.mode==='each'?'지역별 1개':placeNames[a.mode]+' 전체')+'</b> '+cities(a.ids)+'</span>'+
- '<small>우체국 '+a.ids.length+' · 남음 '+(left(me())-a.ids.length)+' · '+(v.carriage?v.carriage+'번 마차':'마차 없음')+' · '+(v.tiles.map(reward).join(' · ')||'타일 없음')+'</small><strong>+'+v.gain+'점</strong>',
- 'move place','data-plan="'+i+'" aria-pressed="'+(selected===i)+'" title="'+(keys||'추가 타일 없음')+'"')
+ const spots=a.ids.map(id=>(completes(v,id)?'<span class="complete" title="묶음 완성" aria-label="묶음 완성" role="img">★</span>':'')+names[id]).join(' · ');
+ const carriage=v.carriage?'마차 '+v.carriage+'번 '+(v.carriage===me().carriage?'유지':'받음'):'마차 없음';
+ const details=['우체국 '+a.ids.length+'개 세움','남은 우체국 '+(left(me())-a.ids.length),carriage,...(v.tiles.length?v.tiles.map(reward):['타일 없음'])];
+ return btn('move:'+i,'<span class="method"><b>'+(a.mode==='each'?'지역마다 1곳':placeNames[a.mode]+' 전체')+'</b> · '+spots+'</span>'+
+  '<small title="'+details.join(' · ')+'">'+details.map(v=>'<span class="item">'+v+'</span>').join(' · ')+'</small><strong>+'+v.gain+'점</strong>',
+  'move place','data-plan="'+i+'" aria-pressed="'+(selected===i)+'" title="'+(keys||'추가 타일 없음')+'"')
 }
 function placementList(){
  const each=plans.filter(x=>x.a.mode==='each');
@@ -257,13 +293,18 @@ function previewPlan(i,select=false){
  const x=plans.find(r=>r.i===i);
  if(select){
    selected=i;
+   if(x&&!guide.active)feed(T.breakdown(me(),x).formula);
    root.querySelectorAll('[data-plan]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.plan===i)));
    root.querySelector('[data-do=confirm]').disabled=i<0
  }
  root.querySelectorAll('.town').forEach((b,id)=>{
   const use=x?.a.ids.includes(id);
   b.classList.toggle('preview',!!use);
-  b.classList.toggle('star',!!use&&x.v.tiles.some(t=>E.groups[t.key]?.includes(id)||t.key==='allProvinces'))
+  const star=!!use&&completes(x.v,id);
+    b.classList.toggle('star',star);
+    if(!b.dataset.base)b.dataset.base=b.getAttribute('aria-label');
+    b.setAttribute('aria-label',b.dataset.base+(star?' · 묶음 완성':''));
+    if(star)b.title='묶음 완성';else b.removeAttribute('title')
  })
 }
 function seats(){
@@ -339,9 +380,10 @@ function render(){
   pair('놓은 수',p.offices.length+' / 20')+pair('현재 점수',score(p).total+'점')+btn('seat:0','점수 상세')+'</aside>')+dock()+tools;
  changes.forEach(d=>d.added.forEach(i=>root.querySelector('[data-do="city:'+i+'"]').classList.add('new-office')));
  if(selected>=0&&human()&&s.phase==='place')previewPlan(selected);
+ if(lesson)filter=guide.detail();
  if(filter){const k=filter;filter='';highlight(k)}
  if(lesson)guide.paint();
- else schedule()
+ else {if(!filter)fitMap();schedule()}
 }
 
 function results(){
@@ -378,7 +420,7 @@ function handClick(id){
 function select(i){
  const a=choices[i];if(!a)return;
  if(a.type==='place'){
-   if(dlg.open){close();selected=i;render();root.querySelector('[data-plan="'+i+'"]')?.scrollIntoView({block:'nearest'})}
+   if(dlg.open){close();selected=i;render();feed(T.breakdown(me(),plans.find(x=>x.i===i)).formula);root.querySelector('[data-plan="'+i+'"]')?.scrollIntoView({block:'nearest'})}
    else previewPlan(i,true);
    return
  }
@@ -410,7 +452,7 @@ function run(key){
  }
  case 'tutorial':guide.enter();break;
  case 'group':highlight(bonusKeys[i]);break;
- case 'carriage':feed(next(me())>7?'최고 마차 확보':'다음 마차 '+next(me())+'번 · 경로 '+next(me())+'장 · 제작자 '+Math.max(3,next(me())-2)+'장');break;
+ case 'carriage':highlight('carriage');break;
  case 'cards':show('내 손패',me().hand.map(j=>btn('hand:'+j,names[j]+' · '+badge(j,true),'station',color(j))).join(''));break;
  case 'public':{
    const idx=choices.findIndex(a=>a.type==='draw'&&a.slot===i),id=s.market[i];
@@ -456,6 +498,7 @@ root.addEventListener('pointerover',ev=>{const b=ev.target.closest('[data-plan]'
 root.addEventListener('pointerout',ev=>{if(ev.target.closest('[data-plan]')&&!guide.active&&ev.pointerType==='mouse')previewPlan(selected)});
 document.addEventListener('change',ev=>{if(ev.target.id==='delay'){speed=Number(ev.target.value);save()}});
 dlg.addEventListener('close',schedule);
+window.addEventListener('resize',fitMap);
 wide.addEventListener('change',render);
 matchMedia('(min-width:1190px)').addEventListener('change',render);
 window.BirthOfThePostApp={state:()=>s,render};
