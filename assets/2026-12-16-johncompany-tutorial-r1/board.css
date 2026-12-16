@@ -35,9 +35,9 @@
 #dock header{flex:none;align-items:center;min-height:40px}
 #dock #cause:empty,#jc-context:empty,#choice-path:empty{display:none}
 #jc-context{flex:none;display:flex;flex-wrap:wrap;gap:2px 5px;color:#133e43;font-size:13px;line-height:1.28;word-break:keep-all}
-#jc-context span{border-radius:4px;padding:1px 4px;background:#dce8e1}
+#jc-context>span{border-radius:4px;padding:1px 4px;background:#dce8e1}
 #jc-context.jc-law{background:#e9dabe;padding:4px;border-left:3px solid #8b452f;color:#37291a}
-#jc-context.jc-law span{background:none}
+#jc-context.jc-law>span{background:none}
 #jc-context [data-info=policy],#jc-context [data-info=law]{font-weight:800;color:#7e361f}
 #dock #choices{margin:0;max-height:140px;grid-auto-rows:max-content;align-content:start;gap:4px;overscroll-behavior:contain}
 #choices button,#dock #choice-path button{padding:4px;line-height:1.23;min-height:44px;font-size:13px;word-break:keep-all;overflow-wrap:anywhere}
@@ -60,7 +60,7 @@
  #top #turn-title{font-size:13px}#top .top-actions{gap:1px}
  #dock #cause{display:none}
  #jc-context{font-size:12px;gap:1px 3px}
- #jc-context span{padding:1px 2px}
+ #jc-context>span{padding:1px 2px}
  #mainboard .map-title{width:33%;height:35px;top:1px;right:0}
  #mainboard .map-title>div{display:flex;width:100%;gap:1px}
  #mainboard .map-title button{min-width:0;flex:1;height:35px;min-height:35px}
@@ -125,7 +125,7 @@ html body #app #coach [data-coach=term]{min-height:0!important;min-width:0!impor
 #app #dock #choices button{max-height:none}
 #app #dock #choices .jc-votes button{min-width:44px!important}
 #map .jc-land:has(.jc-revolt) .jc-revolt{position:absolute;top:calc(100% - 5px);left:50%;transform:translateX(-50%);z-index:4;white-space:nowrap}
-.jc-training #app #mainboard{display:grid;grid-template-rows:minmax(236px,1fr) auto auto}
+.jc-training #app #mainboard{display:grid;grid-template-rows:minmax(210px,1fr) auto auto}
 @media(max-width:1279px){.jc-training:not([data-view=board]) #app #mainboard{display:none}}
 
 #app #armies{max-height:none;overflow:visible;grid-template-rows:auto auto}
@@ -138,6 +138,7 @@ html body #app #coach [data-coach=term]{min-height:0!important;min-width:0!impor
 #app #coach>header b{font-size:12px}
 #app #coach>header button{padding:2px}
 #app #coach>header [data-coach=next]{width:57px}
+html body.jc-training #app #coach{padding-right:6px!important}
 #app #coach>header{padding-right:48px}
 #app #coach footer{min-height:18px}
 #app #coach section{max-height:17dvh}
@@ -145,3 +146,185 @@ html body #app #coach [data-coach=term]{min-height:0!important;min-width:0!impor
 #app #dock #choices b{font-size:13px}
 #app #dock>header>div:has(button){display:flex!important;flex-direction:row!important;flex-wrap:nowrap;gap:3px}
 #app #dock:has(#choice-path:empty) #choices{min-height:44px}
+
+/* Label and value stay together when a row wraps. Only adjacent facts share a row. */
+.jc-facts{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;max-width:100%;font-variant-numeric:tabular-nums}
+.jc-fact{display:inline-block;max-width:100%;word-break:keep-all;overflow-wrap:anywhere}
+.jc-fact strong{font-weight:750}
+.jc-key{font-weight:500;white-space:nowrap}
+.jc-part{display:inline-block;max-width:100%;vertical-align:baseline;word-break:keep-all;overflow-wrap:anywhere}
+.jc-part+.jc-part{padding-left:.4em;border-left:1px solid currentColor}
+#jc-context .jc-part+.jc-part{padding-left:.3em;border-color:#6c8985}
+#turn-title .jc-facts,#phase-title .jc-facts,#company-strip .jc-facts{column-gap:9px;line-height:1.35}
+#company-strip .jc-facts{justify-content:center}
+#phase-title .jc-fact,#turn-title .jc-key,#company-strip .jc-key{font-size:12px}
+#phase-title .jc-fact{font-weight:400}
+#turn-title .jc-fact{background:#74603e14;padding:1px 4px;border-radius:3px}
+#turn-title .jc-facts{column-gap:3px}
+#turn-title .jc-key,#phase-title .jc-key{color:#655135}
+#players small{white-space:normal}
+#players .jc-facts{column-gap:8px}
+#players .money,#panel .money,#coach .money{font-size:inherit}
+.stats .jc-facts,.stats .jc-key{border:0;padding:0;background:none}
+.stats .jc-facts{gap:3px}
+.stats .jc-fact{padding:3px 6px;font-size:13px;font-weight:400}
+.office-grid .jc-facts{justify-content:center;column-gap:5px}
+.jc-prizes{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+.jc-prizes th,.jc-prizes td{border-bottom:1px solid #97856060;padding:4px 1px;text-align:center}
+.jc-prizes th{text-align:left;white-space:nowrap}
+.jc-prizes tr:first-child{font-weight:bold;background:#99825324}
+.jc-record{padding:7px 0;border-bottom:1px solid #97856060}
+.jc-record small{display:block;margin-bottom:3px}
+#map .jc-land small span{white-space:nowrap;background:none}
+#app #coach header b{word-break:keep-all}
+#app #coach header b span{display:inline-block}
+#app #coach .jc-situation p{color:#ffdf9f}
+#coach footer:empty{display:none}
+#coach .jc-lesson-name{display:flex;align-items:center;flex:1;gap:5px}
+#coach .jc-lesson-name small{color:#c6e0de;white-space:nowrap}
+#coach [data-coach=prev]{margin-left:auto;min-width:50px}
+#coach [data-coach=prev]:disabled{opacity:.55}
+@media(max-width:720px){
+ #app #coach>header{flex-wrap:wrap}
+ #app #coach .jc-lesson-name{order:1;flex:0 0 calc(100% + 48px);line-height:1.2}
+ #app #coach .jc-lesson-name b{font-size:13px}
+ #app #coach [data-coach=prev],#app #coach [data-coach=next]{width:clamp(48px,16vw,72px)}
+}
+#app #coach section:has(.jc-situation){max-height:none}
+.jc-situation{display:grid;align-items:center;gap:4px;line-height:1.22}
+.jc-situation .jc-facts{display:grid;grid-template-columns:1fr 1fr 1.5fr;gap:1px;background:#85b4ba66;border-radius:5px;overflow:hidden;align-items:stretch}
+.jc-situation .jc-fact{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 5px;background:#10343c;padding:4px 6px;color:#fffdf3}
+.jc-situation .jc-key{color:#bcdbdc;font-size:12px}
+.jc-situation p{margin:0;word-break:keep-all}
+#coach .jc-roll{margin-top:4px}
+@media(min-width:900px){
+ .jc-situation{gap:5px 12px}
+ .jc-situation .jc-facts{grid-template-columns:auto auto minmax(180px,1fr) auto auto auto}
+ .jc-situation .jc-fact{padding:6px 9px}
+ .jc-situation p{grid-column:1/-1}
+}
+@media(max-width:480px){
+ #phase-title .jc-facts{column-gap:7px;letter-spacing:-.3px}
+ #turn-title .jc-fact{padding:1px 3px;letter-spacing:-.3px}
+ #company-strip .jc-facts{column-gap:7px}
+ #app #coach .jc-situation .jc-fact{flex-direction:column;gap:1px}
+}
+
+#jc-context [data-info=ranking]{letter-spacing:-.35px}
+#app #armies button span{letter-spacing:-.45px}
+#app #armies button span:nth-child(3){letter-spacing:-.6px}
+#app #armies button span:last-child{word-break:normal}
+@media(max-width:480px){
+ #app #coach .jc-situation .jc-fact:nth-child(n+4){flex-direction:row;column-gap:4px}
+ #app #coach .jc-situation .jc-fact{padding:3px 4px}
+}
+
+/* Instructions and evidence remain visible as separate, non-modal reading areas. */
+#app #coach section:has(.jc-instruction){max-height:none}
+.jc-instruction{word-break:keep-all;overflow-wrap:anywhere}
+.jc-writer-change{word-break:keep-all}
+.jc-feedback,.jc-previous{margin-top:4px;border-top:1px solid #779599;padding-top:4px;overflow:auto;max-height:17dvh}
+.jc-previous{font-size:12px;line-height:1.35;color:#d3e8eb;max-height:11dvh;word-break:keep-all}
+.jc-previous b,.jc-feedback>strong{color:#ffdb90;margin-right:4px}
+#jc-note{display:block;line-height:1.35;text-align:left;border-radius:5px;background:#fff1cd;color:#402b11;font-size:13px;font-weight:500;border-left:4px solid #bb7625;padding:5px 7px;margin:4px 0;word-break:keep-all}
+#company-strip #jc-note{margin:0 2px 3px}
+#company-strip:has(#jc-note) .jc-fact:first-child{background:#174b46;color:white;border-radius:3px;padding:2px 5px}
+#company .jc-proof .money{font-size:inherit;text-decoration:underline;text-underline-offset:2px}
+
+.jc-writers{font-style:normal;white-space:nowrap}
+#armies .jc-presidency.jc-proof{border-radius:3px;padding:2px}
+#armies .jc-presidency.jc-proof b{display:block}
+#armies .jc-writer-target{background:#174b46;color:#fff;padding:1px 3px;border-radius:3px}
+
+#jc-context:has([data-info=vacancies]){letter-spacing:-.35px}
+
+/* While reviewing a result, keep the board context but don't offer the next decision. */
+.jc-training #app:has(#coach .jc-feedback) #dock #choices,
+.jc-training #app:has(#coach .jc-feedback) #dock:has(#jc-context:empty){display:none}
+#coach .jc-feedback:has(.jc-changes){max-height:22dvh}
+
+.jc-candidate{border-radius:5px;border:1px solid #ffdb90;background:#fff3d6;color:#203735;padding:3px 6px;font-size:12px;line-height:1.4;word-break:keep-all}
+.jc-candidate>div{display:grid;grid-template-columns:6.2em 1fr;gap:4px}
+.jc-candidate b{color:#703211}
+.jc-candidate span{display:inline-block}
+.jc-candidate strong{color:#8a4119}
+.jc-candidate .jc-agreed strong{color:#006044}
+
+.jc-goal{color:#fef9e9;border-left:3px solid #ffc96f;padding:3px 6px;background:#27535b;word-break:keep-all}
+.jc-goal b{color:#ffdb90;white-space:nowrap;margin-right:4px}
+.jc-candidate table{width:100%;border-collapse:collapse;font-size:12px;text-align:center}
+.jc-candidate th,.jc-candidate td{padding:2px 1px;border-bottom:1px solid #af925e}
+.jc-candidate tbody td:last-child{background:#cee6d4;font-weight:bold}
+.jc-candidate p{margin:3px 0}
+
+/* The lesson ledger shares the board's viewport. The map switch changes no game state. */
+.jc-training #app #mainboard:has(#jc-decision){grid-template-rows:minmax(min-content,1fr) auto auto;background:#f8f3e8}
+#mainboard:has(#jc-decision) :is(.map-title,#map-viewport),
+#mainboard:has(#jc-decision:not([data-lesson="3"])) #armies{display:none!important}
+#app #mainboard #jc-decision{font-size:13px;padding:3px 6px;line-height:1.36;word-break:keep-all;background:#fffaf0;color:#243e41;align-self:start;min-width:0}
+#jc-decision header{display:flex;justify-content:space-between;align-items:center;gap:4px;font-size:14px}
+#app #jc-decision header button,#app #jc-board-back{font-size:12px;padding:2px 6px;white-space:nowrap}
+#jc-board-back{position:absolute;left:4px;top:4px;z-index:6}
+#jc-decision table{width:100%;border-collapse:collapse;margin:3px 0;font-size:13px;background:#fffdf6}
+#jc-decision th,#jc-decision td{border-bottom:1px solid #cbbfa5;padding:4px;text-align:left}
+#jc-decision th{white-space:nowrap}
+#jc-decision thead{background:#e2ede8}
+#jc-decision p{margin:5px 0}
+#jc-decision[data-lesson="6"] td{font-variant-numeric:tabular-nums}
+#jc-decision[data-lesson="6"] td+td{font-weight:700;color:#125147}
+.jc-debt{display:flex;align-items:center;gap:2px}
+.jc-debt b{margin-right:4px}
+.jc-debt span{padding:3px 0;flex:1;text-align:center;background:#e9e3d6;border-radius:3px}
+.jc-debt .current{background:#164848;color:white;font-weight:800}
+.jc-debt .forecast{box-shadow:inset 0 0 0 2px #97602a;background:#ffebaa}
+
+/* Match the code on the choice to its port, even when a closed port hides its value. */
+#map .jc-ports button{display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.04;font-variant-numeric:tabular-nums}
+#map .jc-ports button :is(b,span){color:inherit;background:transparent;font-size:12px;white-space:nowrap}
+#app #map .jc-chart{min-height:258px}
+#map .jc-ports button:not(.jc-proof){color:#263931}
+.jc-training #app #map .jc-ports .jc-proof{background:#ffdf81!important;color:#442500!important;outline:2px solid #813708!important;outline-offset:0!important}
+#map .jc-land:has(.jc-proof){border-top-color:#963600;box-shadow:inset 0 0 0 2px #963600}
+#map .jc-ports .jc-order-pick{cursor:pointer}
+#coach .jc-roll{line-height:1.4}
+#coach .jc-roll div{display:flex;align-items:center;gap:4px;margin:2px 0}
+#coach .jc-roll b{display:inline-grid;place-items:center;width:22px;height:22px;background:white;color:#1a3e42;border:1px solid #52726f;border-radius:4px;font-size:14px}
+#coach .jc-roll .jc-low{color:white;background:#145142}
+#coach .jc-roll strong{display:block}
+
+/* Keep the full map and the relevant people visible together during trade practice. */
+.jc-training #app:has(#coach:is([data-lesson="3"],[data-lesson="7"],[data-lesson="9"])) #armies :is(button>span:not(.jc-presidency),small){display:none}
+.jc-training #app:has(#coach:is([data-lesson="7"],[data-lesson="9"])) #armies button{min-height:44px}
+.jc-training #app:has(#coach:is([data-lesson="7"],[data-lesson="9"])) #armies .jc-presidency{display:block}
+
+/* Reading the introduction never executes a game action. Keep navigation in reach. */
+#jc-guide-dialog.jc-reading{width:min(95vw,540px);max-width:95vw;max-height:min(92dvh,790px);padding:0;border:1px solid #b8a989;border-radius:14px}
+#jc-guide-dialog.jc-reading>header{gap:5px;align-items:center;padding:5px 10px;background:#103b41;color:#fff9ed}
+#jc-guide-dialog.jc-reading h2{font-size:16px;color:inherit;margin:0 auto 0 0}
+#jc-guide-dialog.jc-reading button{min-height:44px;line-height:1.2;font-size:14px;padding:4px 10px}
+#jc-guide-dialog.jc-reading>div{display:flex;flex-direction:column;padding:0;gap:0}
+.jc-intro{padding:16px 16px 12px;font-size:15px;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere;background:#fffaf0;color:#1b3637}
+.jc-intro h3{color:#10443e;font-size:20px;margin:0 0 7px;line-height:1.3}
+.jc-intro p,.jc-intro dl,.jc-intro dd{margin:0}
+.jc-intro dt{font-weight:750;color:#884217;margin-top:11px}
+.jc-intro aside{padding:9px 12px;background:#e0eee7;border-left:3px solid #196457;margin-top:14px;font-size:14px}
+.jc-intro figure{margin:12px 0 0;text-align:center;background:#cce0d4;border-top:4px solid #387769;border-radius:8px;padding:6px;font-weight:bold}
+.jc-intro figure div{margin-top:4px;display:flex;justify-content:space-around}
+.jc-intro figure b{padding:3px 8px;color:#163e40;background:#fffcf3;border:1px solid #836c49;border-radius:9px}
+.jc-intro figure b:nth-child(2){background:#ffdf81;border:2px solid #813708}
+#jc-guide-dialog .jc-read-nav{display:flex;position:sticky;bottom:0;gap:6px;padding:7px 10px;border-top:1px solid #cfc6ac;background:#f5f1e5}
+#jc-guide-dialog .jc-read-nav button{flex:1;white-space:nowrap}
+#jc-guide-dialog .jc-read-nav button:nth-child(2){background:#124d48;color:white;font-weight:bold}
+
+#jc-guide-dialog.jc-reading[open]{display:flex;flex-direction:column;overflow:hidden}
+#jc-guide-dialog.jc-reading>header,#jc-guide-dialog .jc-read-nav{flex-shrink:0}
+#jc-guide-dialog .jc-read-nav{flex-wrap:wrap}
+#jc-guide-dialog.jc-reading>div{min-height:0}
+#jc-guide-dialog .jc-intro{overflow-y:auto;min-height:0;overscroll-behavior:contain}
+#jc-guide-dialog.jc-reading .jc-read-nav button{padding:4px 7px}
+#jc-guide-dialog .jc-read-nav [data-coach="resume"]{flex-basis:100%}
+#jc-decision[data-lesson="8"] .jc-facts{display:flex;gap:4px 10px;flex-wrap:wrap}
+#jc-decision[data-lesson="8"] .jc-fact{background:#e3efe6;padding:2px 6px}
+
+.jc-feedback .jc-recap{margin:4px 0}
+.jc-feedback summary{color:#fbe7b9;min-height:44px;cursor:pointer;padding:6px 0}

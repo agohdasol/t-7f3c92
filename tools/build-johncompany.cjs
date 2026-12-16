@@ -8,7 +8,7 @@ const ctx = {window:{SOLO_GAMES:{}}}, base=read(source);
 vm.runInNewContext(base,ctx);
 const doc = ctx.window.SOLO_GAMES.johncompany;
 let next=doc.replace(/<style id="jc-board">[\s\S]*?<\/style>/,()=>'<style id="jc-board">'+read(folder+'board.css')+'</style>');
-for(const name of ['names','board','tutorial','coach']){
+for(const name of ['names','information','board','tutorial','coach']){
   const open='/* '+name+' start */',close='/* '+name+' end */';
   const a=next.indexOf(open),b=next.indexOf(close);
   if(a<0||b<a)throw Error(name);

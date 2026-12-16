@@ -14,7 +14,20 @@ assert.equal(T.lessons.length,17);
 for(const c of T.lessons){
  let s=T.setup(c.n);
  assert(E.validate(s).ok);assert.equal(s.players.length,4);
- assert(c.refs&&c.terms.length>0);
+ assert(c.refs&&c.terms.length>0&&T.route[c.n-1][1]&&T.route[c.n-1][2]);
+ if(c.n===7){
+   const prior=T.lessons[5].steps.reduce(T.play,T.setup(6));
+   assert.deepEqual(s.treasuries,prior.treasuries);
+   assert.equal(s.treasuries.director,8);
+   assert.equal(s.players[0].cash,prior.players[0].cash);
+   assert.equal(E.owner(s,'director'),0);
+ }
+ if(c.n===5){
+   const prior=T.play(T.setup(4),T.lessons[3].steps[0]);
+   assert.equal(s.players[0].cash,prior.players[0].cash);
+   assert.equal(s.players[0].opportunity,prior.players[0].opportunity);
+   assert.deepEqual(E.shares(s,0).map(m=>m.id),E.shares(prior,0).map(m=>m.id));
+ }
  for(const word of c.terms)assert.equal(T.book[word].n,c.n,word);
  for(const [i,st] of c.steps.entries()){
    if(st.type){
@@ -62,7 +75,68 @@ await wait('#setup-dialog[open]');
  };
  const normal=JSON.stringify({format:'johncompany-save-v1',state:E.newGame({players:4,humans:1,seed:'normal'}),undo:[],settings:{paused:true}});
  await framebody.evaluate((_,save)=>localStorage.setItem('johncompany-save-v1',save),normal);
- await click('[data-tutorial]');await click('[data-unit="1"]');
+ await click('[data-tutorial]');
+ const intro=frame.locator('.jc-intro');
+ const untouched=await read(()=>[localStorage.getItem('johncompany-tutorial-v1'),JSON.stringify(window.JohnCompanyApp.getState())]);
+ for(let i=0;i<T.introduction.length;i++){
+   assert.equal(await intro.getAttribute('data-page'),String(i));
+   assert.equal(await intro.locator('h3').textContent(),T.introduction[i].title);
+   assert.equal(await intro.locator('dt').count(),T.introduction[i].rows.length);
+   assert(await frame.locator('#jc-guide-dialog').evaluate(el=>el.scrollWidth<=el.clientWidth+1));
+   const canRead=await intro.evaluate(el=>{
+     el.scrollTop=el.scrollHeight;
+     const tip=el.querySelector('aside'),rect=tip.getBoundingClientRect();
+     const ok=tip.contains(document.elementFromPoint(rect.x+rect.width/2,rect.bottom-4));
+     el.scrollTop=0;return ok;
+   });
+   assert(canRead,'안내문 마지막 줄이 가려짐 '+i);
+   await snap('intro-'+(i+1));
+   if(i===2){
+     await click('.jc-read-nav [data-page="1"]');await click('.jc-read-nav [data-page="2"]');
+     assert.match(await intro.locator('figure').textContent(),/봄베이.*B1.*×/);
+   }
+   if(i<T.introduction.length-1)await click('.jc-read-nav [data-page="'+(i+1)+'"]');
+ }
+ assert.deepEqual(await read(()=>[localStorage.getItem('johncompany-tutorial-v1'),JSON.stringify(window.JohnCompanyApp.getState())]),untouched);
+ await click('.jc-read-nav [data-unit="1"]');
+ // Rewind also crosses lesson boundaries. Only the host's session metadata may differ.
+ const prev=()=>click('#coach [data-coach=prev]'),next=()=>click('#coach [data-coach=next]');
+ const unit=async n=>{await click('#coach [data-coach=list]');await click('[data-unit="'+n+'"]')};
+ const act=()=>click('.jc-mark');
+ const mode=()=>read(()=>JSON.parse(localStorage.getItem('johncompany-tutorial-v1')).mode);
+ const game=()=>read(()=>{const {matchRecord,...game}=window.JohnCompanyApp.getState();return JSON.stringify(game)});
+ assert(await frame.locator('[data-coach=prev]').isDisabled());
+ await next();await prev();assert.equal(await mode(),'situation');
+ await next();await act();await next();await act();await next();await act();
+ await next();assert.equal(await mode(),'done');
+ await prev();assert.equal(await mode(),'after');await wait('#company-strip #jc-note');
+ await next();await next();await prev();assert.equal(await mode(),'done');await wait('#company-strip #jc-note');
+ await next();await next();const before=await game();
+ await act();const after=await game();assert.notEqual(before,after);
+ assert.match(await frame.locator('#jc-note').textContent(),/운송 관리관.*보너스 단계.*£0.*£1/);
+ await prev();assert((await game())===before,'before');await act();assert((await game())===after,'after');
+ await next();await next();await snap('three-start');
+ assert.equal(await frame.locator('#armies .jc-presidency.jc-proof').count(),3);
+ assert.match(await frame.locator('[data-info=vacancies].jc-proof').textContent(),/공석 직책 4개/);
+ await tab('public');assert.equal(await frame.locator('#company [data-office].jc-proof').count(),4);
+ await snap('three-market');await tab('board');
+ await next();await snap('three-pick');await act();await snap('three-first');
+ assert.match(await frame.locator('#armies .jc-writer-target').textContent(),/서기 2명 \(나 2명\)/);
+ assert.match(await frame.locator('.jc-writer-change').textContent(),/공석 직책 4개 → 4개/);
+ await next();await act();await snap('three-final');
+ assert.match(await frame.locator('#armies .jc-writer-target').textContent(),/서기 2명 \(나 1명\)/);
+ await unit(5);
+ assert.match(await frame.locator('.jc-candidate').textContent(),/현재 직책벵골 관구장.*피로 1.*벤연 가문.*대기.*라킨스 가문.*대기/);
+ await snap('candidate');
+ await next();await act();await next();await wait('#coach .jc-feedback');
+ assert.equal(await frame.locator('.jc-agreed').count(),1);
+ const consented=await game();await prev();await page.waitForTimeout(800);
+ assert.equal(await mode(),'before');await next();assert((await game())===consented,'consent');
+ await next();await wait('#coach .jc-feedback');
+ assert.equal(await frame.locator('.jc-agreed').count(),2);
+ assert.match(await frame.locator('.jc-candidate').textContent(),/벵골 관구장내 가문 .피로 1.공석 .피로 0.무역 이사공석 .피로 0.내 가문 .피로 1/);
+ await snap('promotion');
+ await unit(1);
  let walked=0,marks=0;
  for(let k=0;k<180;k++){
    const info=await read(()=>{
@@ -75,6 +149,88 @@ await wait('#setup-dialog[open]');
      };
      return {info:find('#coach header b').textContent,word:mark?.innerText,mark:visible(mark),proof:visible(find('.jc-proof')),next:!next.disabled,done:next.textContent==='마치기',nextR:visible(next),mode:JSON.parse(localStorage.getItem('johncompany-tutorial-v1')).mode};
    });
+   if(info.mode!=='situation'){
+     const {n,i}=await read(()=>JSON.parse(localStorage.getItem('johncompany-tutorial-v1')));
+     const steps=T.lessons[n-1].steps;
+     assert.equal(await frame.locator('#coach .jc-instruction').textContent(),steps[i].text);
+     if(info.mode==='before'&&i>0){
+       assert.equal(await frame.locator('#coach .jc-previous').textContent(),'직전 안내 '+steps[i-1].text);
+     }
+     if(n===6&&info.mode==='before'&&i===3){
+       const rows=await frame.locator('#jc-decision tbody tr').evaluateAll(els=>els.map(el=>Array.from(el.cells,c=>c.textContent)));
+       assert.deepEqual(rows,[['회사 자금','£10','£5'],['무역 이사','£3','£8'],['운송 관리관','£3','£3'],['내 가문 금고','£7','£7']]);
+       await snap('director-funds');
+     }
+     if(n===12){
+       const row=await frame.locator('#jc-decision tbody tr:nth-child(2)').allTextContents();
+       assert.deepEqual(row,['1회£12£2']);
+       if(i===1&&info.mode==='before')await snap('dividends');
+     }
+     if(n===8&&i===0&&info.mode==='before'){
+       assert.match(await frame.locator('#jc-decision').textContent(),/조선소 보유자 내 가문.*Diligence.*운송 관리관 금고 → 은행 £3/);
+       const rows=await frame.locator('#jc-decision tbody tr').evaluateAll(els=>els.map(el=>Array.from(el.cells,c=>c.textContent)));
+       assert.deepEqual(rows,[['운송 관리관 금고','£5','£2'],['내 가문 금고','£9','£9'],['서쪽 선박','1척','2척']]);
+       await snap('fit-ship');
+     }
+     if(n===7){
+       const label=await frame.locator('#map [data-order=B1]').textContent();
+       if(i<=1){
+         assert(info.proof?.ok,'보드에서 봄베이 B1 확인');
+         assert.equal(label,i===1&&info.mode==='after'?'B1£3':'B1×');
+       }
+       if(info.mode==='after'){
+         const result=await frame.locator('.jc-feedback').textContent();
+         if(i===0){
+           assert.match(result,/주사위 2개.*나온 눈 1 3.*가장 작은 눈은 1.*성공.*£8 → £6/);
+           assert.doesNotMatch(result,/2\s*[−-]\s*0|1\s*\/\s*3/);
+           await snap('envoy-dice');
+         }
+         if(i===1)assert.match(result,/나중에.*봄베이 무역 거점 B1 폐쇄 → 개방/);
+         if(i===2)assert.match(result,/아직 옮긴 서기나 선박은 없습니다.*최대 두 번/);
+       }
+       if(i===3&&info.mode==='before'){
+         const options=await frame.locator('#choices').textContent();
+         assert.match(options,/내 서기 → 마드라스/);
+         assert.match(options,/AI 2의 서기/);
+         assert.doesNotMatch(options,/나 서기/);
+         await snap('my-writer');
+       }
+     }
+     if(n===4&&info.mode==='after'){
+       const feedback=await frame.locator('.jc-changes').textContent();
+       assert.match(feedback,/기회 마커 위치 미배치 → 주식 주문 칸/);
+       assert.match(feedback,/내 회사 주식 1주 → 2주/);
+       assert.match(feedback,/회사 부채 1칸 → 0칸/);
+       assert.equal(await frame.locator('#personal .jc-proof').count(),2);
+       assert.equal(await frame.locator('#choices').isVisible(),false);
+       await snap('share-issued');
+     }
+     if(['done','after'].includes(info.mode)&&steps[i].note){
+       assert.equal(await frame.locator('#jc-note').textContent(),steps[i].note);
+       assert(await read(()=>{
+         const el=document.getElementById('jc-note'),r=el.getBoundingClientRect();
+         return el.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2));
+       }),n+'과 '+i+' 설명 가려짐');
+       if(n===1&&i===2&&info.mode==='done')await snap('board-next');
+     }
+   }
+   if(info.mode==='situation'){
+     const n=parseInt(info.info),s=T.setup(n),box=frame.locator('.jc-situation');
+     if(n<=6)await wait('#jc-decision[data-lesson="'+n+'"]:visible');
+     if(n===1){
+       const saved=await game();
+       await click('[data-coach=showMap]');await wait('#map-viewport:visible');
+       await click('#jc-board-back');await wait('#jc-decision:visible');
+       assert((await game())===saved,'지도 보기 전후 동일한 상태');
+     }
+     const offices=[...D.offices.filter(o=>E.owner(s,o.id)===0).map(o=>o.name),
+       ...D.presidencies.filter(d=>E.commander(s,d.id)?.owner===0).map(d=>d.name+' 사령관'),...(s.pm===0?['총리']:[])].join(', ')||'없음';
+     assert.deepEqual(await box.locator('.jc-fact').evaluateAll(els=>els.map(el=>[el.firstElementChild.textContent,el.lastElementChild.textContent])),
+       [['라운드',s.turn+'라운드'],['진행 단계',D.phaseNames[s.phase]],['내 직책',offices],['회사 자금','£'+s.balance],['회사 부채',String(s.debt)],['회사 평판',String(s.standing)]]);
+     assert.equal(await box.locator('p').textContent(),T.lessons[n-1].focus);
+     assert(await box.evaluate(el=>[el,el.parentElement,...el.querySelectorAll('.jc-fact')].every(x=>x.scrollWidth<=x.clientWidth+1&&x.scrollHeight<=x.clientHeight+1)),n+'과 상황 표시');
+     if([1,2,5,17].includes(n))await snap('situation'+n);
+   }
    if(info.info.startsWith('7과')&&info.mode==='before'&&info.mark)await checkBrowse();
    if(info.info.startsWith('2과')&&['situation','before'].includes(info.mode)){
      await checkBrowse();
@@ -85,7 +241,14 @@ await wait('#setup-dialog[open]');
    }
    if(info.mode==='after'){
      const state=await read(()=>JSON.parse(localStorage.getItem('johncompany-tutorial-v1')));
-     assert.deepEqual(await frame.locator('.jc-changes span').allTextContents(),expected[state.n+'-'+state.i]);
+     if(state.n===5&&state.i===2)assert.equal(await frame.locator('.jc-candidate tbody tr').count(),2);
+     else assert.deepEqual(await frame.locator('.jc-changes span').allTextContents(),expected[state.n+'-'+state.i]);
+     if(state.n===12&&state.i===0){
+       const detail=frame.locator('.jc-feedback details');
+       assert(await detail.isVisible());
+       await click('.jc-feedback summary');
+       assert(await detail.locator('.jc-changes').isVisible());
+     }
      if(state.n<=2){
        const st=T.lessons[state.n-1].steps[state.i],sel=st.afterFocus;
        assert(info.proof?.ok,'missing visible evidence for '+state.n+'.'+state.i);
@@ -94,12 +257,18 @@ await wait('#setup-dialog[open]');
        const coachText=await frame.locator('#coach section').innerText();
        if(state.n===1){
          assert.match(proof,[/가문 금고 £9/,/무역 이사[\s\S]*£3/,/회사 자금 £5/][state.i]);
-         if(state.i===2){assert.match(coachText,/내 판 · 가문 금고 £9/);assert.match(coachText,/보드 · 회사 자금 £5/);
+         if(state.i===0){
+           const sizes=await frame.locator('#personal .stats .jc-fact').evaluateAll(nodes=>nodes.map(e=>
+             [e.querySelector('.jc-key'),e.querySelector('strong')].map(x=>getComputedStyle(x).fontSize).join('/')));
+           assert.equal(sizes.length,4);
+           assert.equal(new Set(sizes).size,1,'가문 금고와 나머지 항목 글자 크기');
+         }
+         if(state.i===2){assert.match(coachText,/‘내 판’의 가문 금고 £9/);assert.match(coachText,/‘보드’의 회사 자금 £5/);
            await tab('personal');await wait('#personal .money.jc-proof:visible');
            await tab('board');await wait('#company-strip.jc-proof:visible');
          }
        }else{
-         assert.match(proof,/기회 마커 · 조선소 구매/);assert.match(proof,/미편성/);
+         assert.match(proof,/기회 마커 위치\s+조선소 구매 칸/);assert.match(proof,/미편성/);
          await tab('board');await tab('personal');await wait(sel+'.jc-proof:visible');
          await page.reload({waitUntil:'load',timeout:45000});
          if(await page.locator('.enter-game[data-game=johncompany]').isVisible())await page.locator('.enter-game[data-game=johncompany]').click();
@@ -115,7 +284,10 @@ await wait('#setup-dialog[open]');
    if(!info.mark){await page.waitForTimeout(780);continue}
    marks++;
    if(dir&&[1,2,5,9,10,14,15,16,17].includes(parseInt(info.info)))await snap('lesson'+parseInt(info.info)+'-'+marks);
-   await click('.jc-mark');
+   if(info.info.startsWith('7과')&&await frame.locator('#map [data-order=B1].jc-order-pick').count()){
+     await snap('open-bombay');
+     await click('#map [data-order=B1]');
+   }else await click('.jc-mark');
    if(await frame.locator('#jc-practice-deal').isVisible())await click('#jc-practice-deal button[type=submit]');
    if(await frame.locator('[data-coach=read]').isVisible())await click('[data-coach=read]');
  }
