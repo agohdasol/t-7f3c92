@@ -20,18 +20,22 @@ window.JohnCompanyTutorial = (function(E){
  }
  const go=(type,match,text,focus,roll)=>({type,match,text,focus,roll});
  const observe=(op,text)=>({op,text}),ai=(type,match,text)=>({...go(type,match,text),ai:true});
- unit('목표와 화면','1, 6','위쪽의 내 돈과 아래쪽의 공동 자금을 비교하세요.',{
+ unit('목표와 화면','1, 6','‘내 판’의 {money}과와 ‘보드’의 {balance}을를 비교해 보세요.',{
    family:'내가 운영하는 집안입니다.',vp:'마지막에 가장 많이 얻은 사람이 이깁니다.',company:'모든 가문이 함께 운영합니다.',
    직책:'맡은 사람이 회사 운영에 참여하는 자리입니다.',money:'나만 지출할 수 있는 돈입니다.',officeMoney:'맡은 일의 비용으로만 쓰는 돈입니다.',balance:'모든 가문의 공동 장부에 표시되는 돈입니다.'
  },[
-   {view:'personal',text:'여러 {family}이가 함께 {company}을를 운영하지만 {vp}은는 따로 얻습니다. 내 판에서 내 돈과 점수를 확인하세요.',summary:'내 판에서 내 가문의 보유물과 점수를 볼 수 있습니다.'},
-   {view:'public',text:'일을 마치고 물러나거나 귀중품과 혼인 카드를 모으면 점수를 얻습니다. 시장에서 어떤 사람이 어떤 {officeMoney}을를 맡았는지 살펴보세요.',summary:'시장에서 직책과 금고, 공개 카드를 비교할 수 있습니다.'},
-   {view:'board',text:'{money}과와 {balance}은는 따로 움직입니다. 보드로 돌아가 아래쪽의 짙은 띠를 찾으세요.',summary:'위쪽은 내 돈, 짙은 띠는 공동 자금입니다.'}
+   {view:'personal',text:'여러 {family}이가 함께 {company}을를 운영하지만 {vp}은는 각자 얻습니다. ‘내 판’을 눌러 가문 이름 바로 아래의 ‘{money}’를 확인하세요.',
+    afterFocus:'#personal .stats .money',summary:s=>[N.money+' £'+s.players[0].cash+' · 내 가문이 쓰는 돈입니다. 그 옆은 내 승점입니다.']},
+   {view:'public',text:'직책을 마치고 물러나거나 귀중품과 혼인 카드를 모으면 승점을 얻습니다. ‘시장’을 눌러 강조된 칸에서 {officeMoney}의 금액을 확인하세요.',
+    afterFocus:'#company [data-office=director]',summary:s=>['직책 금고 £'+s.treasuries.director+' · 이 직책의 업무에만 쓸 수 있는 돈입니다.']},
+   {view:'board',text:'‘보드’를 눌러 지도와 ‘가문 행동’ 사이의 ‘{balance}’을 확인하세요. ‘내 판’에서 본 {money}과와 구분해 보세요.',
+    afterFocus:'#company-strip',summary:s=>['내 판 · '+N.money+' £'+s.players[0].cash+' → 내 가문이 쓰는 돈','보드 · '+N.balance+' £'+s.balance+' → 회사를 운영하는 공동 자금']}
  ]);
- unit('가문 행동 ① 사업체','13','선택지 위 기회 표시와 내 판의 선박을 보세요.',{
+ unit('가문 행동 ① 사업체','13','선택지 위에 ‘기회 없음’이 보입니다. {shipyard}을를 사면 ‘내 판’이 열리고 새 선박이 표시됩니다.',{
    사업체:'운송·제조·사교 세 종류가 있습니다.',shipyard:'운송 사업체로 배 한 척이 딸립니다.',workshop:'제조 사업체입니다. 보통 라운드마다 돈을 법니다.',luxury:'사교 사업체로 2점과 창문 하나를 줍니다.',
    opportunity:'다음에 같은 행동을 고르면 그 행동을 두 번 할 기회가 생깁니다.',창문:'창문세가 부과되면 하나마다 £1을 냅니다.'
- },[go('familyAct',{kind:'shipyard'},'운송 {shipyard}은는 £2에 1표, 배가 일하면 £1을 얻습니다. 제조 {workshop}은는 £5에 2표와 매 라운드 £1, 사교 {luxury}은는 £4에 2점과 창문 하나를 주고 표는 없습니다. {shipyard}을를 사서 {opportunity}을를 옮겨 보세요.','[data-info=opportunity]')]);
+ },[{...go('familyAct',{kind:'shipyard'},'운송 {shipyard}은는 £2에 1표, 배가 일하면 £1을 얻습니다. 제조 {workshop}은는 £5에 2표와 매 라운드 £1, 사교 {luxury}은는 £4에 2점과 창문 하나를 주고 표는 없습니다. {shipyard}을를 사서 {opportunity}을를 옮겨 보세요.','[data-info=opportunity]'),
+    afterView:'personal',afterFocus:'#personal section:nth-of-type(2)',afterHint:'‘내 판’의 ‘사업체 · 기회 마커’에서 선박 이름 옆의 ‘미편성’을 확인하세요.'}]);
  unit('가문 행동 ② 사람과 주식','13','세 관구의 서기 수와 공석을 보세요.',{
    member:'직책이나 일자리에 보내는 내 색의 말입니다.',writer:'관구에서 일하며 무역에 참여할 수 있습니다.',presidency:'지역을 담당하는 세 곳의 행정 단위입니다.',vacancy:'활성화됐지만 맡은 사람이 없는 자리입니다.',supply:'아직 쓰지 않는 가문 구성원을 둡니다.'
  },[go('familyAct',{kind:'writer',pres:0},'공급처에서 {member} 한 명을 {bombay} 관구로 보냅니다. {writer}이가 많아지면 무역에 참여할 기회가 늘어납니다.','[data-info=vacancies]'),

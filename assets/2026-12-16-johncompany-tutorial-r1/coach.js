@@ -14,7 +14,7 @@ function toggleGuide(n,i=0,mode='situation',done=[]){
  state=guide.setup(n);started=true;lastResult=null;undo=[];zoom=1;group=null;votes=0;voteTask=null;
  view='board';let prev=state;
  for(const st of chapter().steps.slice(0,i+Number(mode==='after'))){
-   prev=state;state=guide.play(state,st);if(st.view)view=st.view;
+   prev=state;state=guide.play(state,st);view=st.view||st.afterView||'board';
  }
  if(mode==='after')lesson.prev=prev;
  settingsBeforePaint();
@@ -64,14 +64,26 @@ function linkWords(text){
 function clearMark(){document.querySelectorAll('.jc-mark,.jc-proof').forEach(b=>b.classList.remove('jc-mark','jc-proof'))}
 function showChanges(){
  const st=stepNow(),s=state;
- const rows=st.summary?[st.summary]:guide.diff(lesson.prev,s);
- let html='<strong>무엇이 바뀌었나</strong> ';
+ const rows=st.summary?st.summary(s):guide.diff(lesson.prev,s);
+ let html=st.view?'<strong>확인한 내용</strong> ':'<strong>무엇이 바뀌었나</strong> ';
+ if(st.afterHint)html+=esc(st.afterHint);
  if(st.ai)html+='<b>'+esc(lesson.prev.players[lesson.prev.current].name)+' · '+esc(guide.choice(lesson.prev,st).title)+'</b> '+linkWords(st.text);
  if(st.roll){
    const r=s.lastRoll,sub=st.type==='tradeRoll'?lesson.prev.q[0].regions.length-1:st.type==='deployRoll'?E.army(lesson.prev,0).filter(x=>lesson.prev.q[0].selected.includes(x.id)).reduce((a,x)=>a+x.strength,0)-r.rolls.length:0;
    html+='<div class="jc-roll">주사위 '+(r.rolls.length+sub)+' − '+sub+'개 · '+r.rolls.join(' / ')+' · 최저 '+r.low+' → '+({success:'성공',failure:'실패',catastrophe:'대실패'})[r.result]+'</div>';
  }
  return html+'<div class="jc-changes">'+rows.map(x=>'<span>'+esc(x)+'</span>').join('')+'</div>';
+}
+function markEvidence(){
+ document.querySelectorAll('.jc-proof').forEach(el=>el.classList.remove('jc-proof'));
+ const st=stepNow();
+ // In the comparison, point to the actual balance on whichever pane is open.
+ const evidence=st.view&&lesson.mode==='after'?chapter().steps.find(item=>item.view===view):st;
+ const sel=lesson.mode==='after'?evidence?.afterFocus:lesson.mode==='before'?st.focus:null;
+ const el=sel&&document.querySelector(sel);
+ if(!el||!el.getClientRects().length)return;
+ el.classList.add('jc-proof');
+ el.scrollIntoView({block:'nearest',inline:'nearest'});
 }
 function paintCoach(){
  clearTimeout(coachTimer);clearMark();
@@ -95,17 +107,16 @@ function paintCoach(){
  }
  const next=mode==='done'?(c.n===17?'마치기':'다음 과'):mode==='situation'?'시작':'다음';
  coach.innerHTML='<header><b>'+c.n+'과 · '+esc(c.title)+'</b>'+guideButton('list','과 목록')+guideButton('book','사전')+guideButton('exit','✕','aria-label="튜토리얼 나가기"')+guideButton('next',next,before?'disabled':'')+'</header><section aria-live="polite">'+text+'</section><footer>규칙서 '+c.refs+'쪽 · '+(lesson.i+1)+' / '+c.steps.length+' <span id="jc-hint"></span></footer>';
- if(before&&st.focus)document.querySelector(st.focus)?.classList.add('jc-proof');
+ markEvidence();
  if(target){
    target.classList.add('jc-mark');
    $('jc-hint').textContent='이번에는 ‘'+(target.querySelector('b')||target).innerText.split('\n')[0]+'’ 선택';
    target.scrollIntoView({block:'nearest',inline:'nearest'});
-   if(st.focus)document.querySelector(st.focus)?.scrollIntoView({block:'nearest',inline:'nearest'});
  }
 }
 function runStep(){
  const st=stepNow();
- lesson.prev=state;state=guide.play(state,st);if(st.view)view=st.view;
+ lesson.prev=state;state=guide.play(state,st);view=st.view||st.afterView||'board';
  lesson.mode='after';remember();render();
 }
 function nextGuide(){
@@ -119,6 +130,7 @@ function nextGuide(){
      lesson.mode='done';if(!lesson.done.includes(lesson.n))lesson.done.push(lesson.n);
    }else{lesson.i++;lesson.mode='before'}
  }else if(lesson.mode==='situation')lesson.mode='before';
+ if(lesson.mode==='before')view=chapter().steps[lesson.i-1]?.view||'board';
  remember();render();
 }
 guideDialog.addEventListener('submit',e=>{
@@ -152,5 +164,9 @@ document.addEventListener('click',e=>{
    if(b.dataset.vote){boardControl(b);paintCoach();return}
    return runStep();
  }
- $('jc-hint').textContent='지금은 '+chapter().title+' 연습 중입니다. 강조된 곳만 선택하세요.';
+ // A requested tab in lesson 1 is handled above. Browsing other panes is read-only.
+ if(b.closest('#mobile-nav')&&['board','personal','public'].includes(b.dataset.view)){
+   changeView(b.dataset.view);markEvidence();return;
+ }
+ $('jc-hint').textContent='강조된 행동을 선택하세요. 보드·내 판·시장은 자유롭게 볼 수 있습니다.';
 },true);
