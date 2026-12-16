@@ -89,6 +89,7 @@
 .jc-training #app #top,.jc-training #app #players,.jc-training #app #local-turn-bar,.jc-training #app #dock>header button{display:none!important}
 .jc-training #app #mobile-nav{display:flex;gap:2px;max-width:100%;overflow:auto}
 .jc-training #app #mobile-nav button{flex:1}
+.jc-training #app{grid-template-rows:auto minmax(0,1fr) auto auto}
 .jc-training #app #table{grid-row:auto}
 .jc-training #app #dock #choices{max-height:96px}
 .jc-training #app #dock>header{min-height:20px}

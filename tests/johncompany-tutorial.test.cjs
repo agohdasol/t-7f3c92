@@ -26,7 +26,7 @@ for(const c of T.lessons){
    const prev=s;s=T.play(s,st);
    assert(E.validate(s).ok,c.n+'과 '+i);
    if(st.roll)assert.equal(s.lastRoll.result,st.roll);
-   const rows=st.summary?[st.summary]:Array.from(T.diff(prev,s));
+   const rows=Array.from(st.summary?st.summary(s):T.diff(prev,s));
    assert(rows.length&&!/undefined|NaN/.test(rows.join(' ')));
    if(prev.players[0].cash!==s.players[0].cash)assert(rows.includes('가문 금고 £'+prev.players[0].cash+' → £'+s.players[0].cash));
    expected[c.n+'-'+i]=rows;
@@ -41,7 +41,7 @@ const server=http.createServer((req,res)=>{let file=path.resolve(repo,'.'+new UR
 (async()=>{if(!process.env.AUDIT_URL)await new Promise(r=>server.listen(0,'127.0.0.1',r));
 const b=await chromium.launch({headless:true,executablePath:process.env.CHROME||(process.platform==='win32'?'C:/Program Files/Google/Chrome/Application/chrome.exe':undefined)});
 try{
-const page=await b.newPage({viewport:{width:412,height:740}});page.setDefaultTimeout(process.env.AUDIT_URL?15000:3500);page.setDefaultNavigationTimeout(60000);
+const page=await b.newPage({viewport:{width:Number(process.env.JC_WIDTH||412),height:740}});page.setDefaultTimeout(process.env.AUDIT_URL?15000:3500);page.setDefaultNavigationTimeout(60000);
 const errors=[];page.on('pageerror',e=>{errors.push(e.message); console.log('error',e.message)});
 await page.goto(process.env.AUDIT_URL||'http://127.0.0.1:'+server.address().port);
 const frame=page.frameLocator('#game-frame'),snap=async name=>{if(dir)await page.screenshot({scale:'css',path:path.join(dir,name+'.png')})};
@@ -49,6 +49,17 @@ const click=async sel=>frame.locator(sel+':visible').first().click(),wait=async 
 await page.locator('.enter-game[data-game=johncompany]').click();
 await wait('#setup-dialog[open]');
  const framebody=frame.locator('body'),read=fn=>framebody.evaluate(fn);
+ const tab=name=>click('#mobile-nav [data-view='+name+']');
+ const checkBrowse=async()=>{
+   const snapshot=()=>read(()=>[localStorage.getItem('johncompany-tutorial-v1'),JSON.stringify(window.JohnCompanyApp.getState())]);
+   const prior=await snapshot();
+   for(const [name,id] of [['personal','personal'],['public','public'],['board','mainboard']]){
+     await tab(name);
+     await wait('#'+id+':visible');
+     assert.equal(await read(()=>document.body.dataset.view),name);
+     assert.deepEqual(await snapshot(),prior);
+   }
+ };
  const normal=JSON.stringify({format:'johncompany-save-v1',state:E.newGame({players:4,humans:1,seed:'normal'}),undo:[],settings:{paused:true}});
  await framebody.evaluate((_,save)=>localStorage.setItem('johncompany-save-v1',save),normal);
  await click('[data-tutorial]');await click('[data-unit="1"]');
@@ -64,9 +75,39 @@ await wait('#setup-dialog[open]');
      };
      return {info:find('#coach header b').textContent,word:mark?.innerText,mark:visible(mark),proof:visible(find('.jc-proof')),next:!next.disabled,done:next.textContent==='마치기',nextR:visible(next),mode:JSON.parse(localStorage.getItem('johncompany-tutorial-v1')).mode};
    });
+   if(info.info.startsWith('7과')&&info.mode==='before'&&info.mark)await checkBrowse();
+   if(info.info.startsWith('2과')&&['situation','before'].includes(info.mode)){
+     await checkBrowse();
+     if(info.mode==='before'){
+       await click('#choices button:not(.jc-mark)');
+       assert.equal(await read(()=>JSON.parse(localStorage.getItem('johncompany-tutorial-v1')).mode),'before');
+     }
+   }
    if(info.mode==='after'){
      const state=await read(()=>JSON.parse(localStorage.getItem('johncompany-tutorial-v1')));
      assert.deepEqual(await frame.locator('.jc-changes span').allTextContents(),expected[state.n+'-'+state.i]);
+     if(state.n<=2){
+       const st=T.lessons[state.n-1].steps[state.i],sel=st.afterFocus;
+       assert(info.proof?.ok,'missing visible evidence for '+state.n+'.'+state.i);
+       assert.equal(await read(()=>document.body.dataset.view),st.view||st.afterView);
+       const proof=await frame.locator(sel+'.jc-proof').innerText();
+       const coachText=await frame.locator('#coach section').innerText();
+       if(state.n===1){
+         assert.match(proof,[/가문 금고 £9/,/무역 이사[\s\S]*£3/,/회사 자금 £5/][state.i]);
+         if(state.i===2){assert.match(coachText,/내 판 · 가문 금고 £9/);assert.match(coachText,/보드 · 회사 자금 £5/);
+           await tab('personal');await wait('#personal .money.jc-proof:visible');
+           await tab('board');await wait('#company-strip.jc-proof:visible');
+         }
+       }else{
+         assert.match(proof,/기회 마커 · 조선소 구매/);assert.match(proof,/미편성/);
+         await tab('board');await tab('personal');await wait(sel+'.jc-proof:visible');
+         await page.reload({waitUntil:'load',timeout:45000});
+         if(await page.locator('.enter-game[data-game=johncompany]').isVisible())await page.locator('.enter-game[data-game=johncompany]').click();
+         await wait(sel+'.jc-proof:visible');
+         assert.deepEqual(await read(()=>JSON.parse(localStorage.getItem('johncompany-tutorial-v1'))),state);
+       }
+       await snap('lesson-'+state.n+'-after-'+state.i);
+     }
    }
    if(info.done)break;
    if(!info.nextR?.ok||info.mark&&!info.mark.ok||info.proof&&!info.proof.ok){console.log('bad',info);await snap('jc-bad');throw Error('highlight')}
