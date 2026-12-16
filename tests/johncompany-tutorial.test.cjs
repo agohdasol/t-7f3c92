@@ -307,4 +307,56 @@ await wait('#setup-dialog[open]');
  assert.equal((await key()).active,false);
  assert.equal(await read(()=>window.JohnCompanyApp.getState().seed),'normal');
  assert.deepEqual(errors,[]);
+ // A phone with an active pre-introduction tutorial must see the new guide once,
+ // without rewinding practice, advancing AI behind the dialog or rewriting its normal game.
+ const reopen=async seed=>{
+   if(seed)await framebody.evaluate((_,data)=>localStorage.setItem('johncompany-tutorial-v1',JSON.stringify(data)),seed);
+   await page.reload({waitUntil:'load',timeout:45000});
+   if(await page.locator('.enter-game[data-game=johncompany]').isVisible())await page.locator('.enter-game[data-game=johncompany]').click();
+   await wait('#coach .jc-instruction');
+ };
+ const legacy={n:8,i:0,mode:'before',done:[1,2,3,4,5,6,7],active:true};
+ await reopen(legacy);
+ await wait('#jc-guide-dialog[open] .jc-updated');
+ const upgraded=await key();
+ assert.deepEqual(upgraded,{...legacy,introRevision:1});
+ assert.match(await frame.locator('.jc-updated').textContent(),/8과.*운송 관리관/);
+ assert.match(await frame.locator('#coach .jc-instruction').textContent(),/내 조선소.*회사를 대표해/);
+ const here=await game();
+ const goBack='#jc-guide-dialog header [data-coach=close]';
+ assert.equal(await frame.locator(goBack).innerText(),'8과 이어하기');
+ assert(await frame.locator(goBack).evaluate(el=>{
+   const r=el.getBoundingClientRect(),s=getComputedStyle(el);
+   return s.color==='rgb(22, 60, 64)'&&s.backgroundColor==='rgb(246, 233, 195)'&&
+     el.scrollWidth<=el.clientWidth+1&&window.parent.document.elementFromPoint(r.right-3,r.top+4)===window.frameElement;
+ }),'이어하기 버튼 색상 및 메뉴 겹침');
+ await snap('resume-intro');
+ await click('.jc-read-nav [data-page="1"]');await click(goBack);
+ assert.equal(await intro.isVisible(),false);assert((await game())===here);
+ assert.deepEqual(await key(),upgraded);
+ await reopen();
+ assert.equal(await intro.isVisible(),false);assert.deepEqual(await key(),upgraded);
+ await click('#coach [data-coach=list]');await click('[data-coach=checkVersion]');
+ await frame.locator('.jc-update-check [role=status]').filter({hasText:'최신 버전입니다.'}).waitFor();
+ if(!process.env.AUDIT_URL){
+   const query=/\/\?v=\d+$/;
+   await page.route(query,route=>route.fulfill({contentType:'text/html',body:'<script src="assets/example/johncompany.js?v=abc123"></script>'}));
+   await click('[data-coach=checkVersion]');await wait('.jc-update-check a');
+   assert.equal(new URL(await frame.locator('.jc-update-check a').evaluate(e=>e.href)).origin,new URL(page.url()).origin);
+   await page.unroute(query);
+   await page.route(query,route=>route.abort());
+   await click('[data-coach=checkVersion]');
+   await frame.locator('.jc-update-check [role=status]').filter({hasText:'확인할 수 없습니다'}).waitFor();
+   assert.equal(await frame.locator('.jc-update-check a').count(),0);
+   await page.unroute(query);
+ }
+ await click('[data-coach=intro]');await click(goBack);
+ assert.deepEqual(await key(),upgraded);
+ await reopen({n:5,i:1,mode:'before',done:[1,2,3,4],active:true});
+ await wait('.jc-updated');await page.waitForTimeout(850);
+ assert.equal((await key()).mode,'before');
+ await click(goBack);await wait('#coach .jc-feedback');assert.equal((await key()).mode,'after');
+ assert.equal(await read(()=>localStorage.getItem('johncompany-save-v1')),normal);
+ assert.deepEqual(errors,[]);
+ console.log('PASS previous mobile tutorial, version check and normal save');
 }finally{await b.close();server.close()}})().catch(e=>{console.error(e);process.exitCode=1});
