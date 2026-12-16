@@ -194,7 +194,7 @@
   },
   "johncompany": {
     "source": "assets/2026-12-13-john-company-r1/johncompany.js",
-    "name": "존 컴퍼니 2판",
+    "name": "존 컴퍼니 제2판",
     "nav": "#mobile-nav",
     "board": "#map-viewport",
     "personal": "[data-view=personal]",
@@ -202,7 +202,7 @@
     "layer": "#map > svg",
     "svg": "#map > svg",
     "zoom": 2.5,
-    "key": "지도에서 각 지역의 주문과 지배 상태를 확인할 수 있습니다. 연결선은 지역 사이의 관계를 표시합니다.|£는 파운드입니다. 내 가문에서 가족과 재산을 확인할 수 있습니다."
+    "key": "지도에서 각 지역의 무역 거점과 지배 상태를 확인할 수 있습니다. 연결선은 지역 사이의 관계를 표시합니다.|£는 파운드입니다. 내 판에서 가문 구성원과 재산을 확인할 수 있습니다."
   },
   "kanban": {
     "source": "assets/2026-12-07-choices-faction-r1/kanban.js",

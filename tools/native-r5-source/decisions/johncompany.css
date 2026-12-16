@@ -1,0 +1,5 @@
+/* The hidden local turn bar has no row in solo play. Give the table the flexible
+   track so longer labels scroll inside their pane, above the actions and tabs. */
+html body[data-compact-game=johncompany] #app:has(>#local-turn-bar[hidden]):has(>#dock.compact-dock) {
+  grid-template-rows: auto minmax(0, 1fr) auto auto !important;
+}
