@@ -338,3 +338,20 @@ html body.jc-training #app #coach{padding-right:6px!important}
 #jc-guide-dialog.jc-reading>header{padding-right:50px}
 #jc-guide-dialog.jc-reading>header [data-coach=close]{white-space:nowrap;background:#f6e9c3!important;color:#163c40!important;border:1px solid #d4b572}
 #jc-guide-dialog.jc-reading>header [data-coach=close]:focus-visible{outline:2px solid #ffbe66;outline-offset:2px}
+
+#app #coach .jc-lesson-name [data-coach=explain]{flex:none;min-width:60px;min-height:44px;padding:4px 6px;font-size:13px;color:#fff7df;border-color:#a8c9c7}
+#jc-guide-dialog.jc-reading [data-example] dt{line-height:1.4;margin-top:14px}
+#jc-guide-dialog.jc-reading [data-example] dd{margin-top:3px}
+#jc-guide-dialog.jc-reading [data-example] aside{font-size:15px}
+#jc-guide-dialog.jc-reading .jc-read-nav button:only-child{background:#124d48;color:white}
+
+.jc-training #app:has(#coach[data-review=true]) #dock,
+.jc-training #app:has(#coach[data-lesson="1"]) #dock,
+.jc-training #app:has(#coach .jc-situation):not(:has(#coach[data-lesson="5"])) #dock #choices{display:none}
+@media(max-width:540px) and (max-height:800px){
+ #jc-guide-dialog.jc-reading:has([data-example]){max-height:96dvh}
+ #jc-guide-dialog.jc-reading [data-example]{padding:12px;font-size:14px;line-height:1.42}
+ #jc-guide-dialog.jc-reading [data-example] h3{font-size:18px;margin-bottom:5px}
+ #jc-guide-dialog.jc-reading [data-example] dt{margin-top:10px}
+ #jc-guide-dialog.jc-reading [data-example] aside{font-size:14px;padding:7px 9px;margin-top:10px}
+}

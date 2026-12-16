@@ -11,9 +11,22 @@ assert(scripts[7].includes(src.trim()));
 vm.runInNewContext(src,g);
 const T=g.JohnCompanyTutorial,expected={};
 assert.equal(T.lessons.length,17);
+assert.equal(Object.keys(T.walkthrough).length,17);
+const writers=T.setup(3);
+assert.deepEqual(Array.from(writers.offices.filter(o=>o.active&&!o.member),o=>o.id),['director','shipping','military','pres1']);
+const counts=s=>[0,1,2].map(p=>s.members.filter(m=>m.loc==='writer'&&m.pres===p&&m.owner===0).length);
+assert.deepEqual(counts(writers),[1,0,0]);
+const first=T.play(writers,T.lessons[2].steps[0]),second=T.play(first,T.lessons[2].steps[1]);
+assert.deepEqual(counts(first),[2,0,0]);
+assert.deepEqual(counts(second),[2,1,0]);
+assert.equal(second.offices.filter(o=>o.active&&!o.member).length,4);
+assert.doesNotMatch(scripts[7],/기본 1명 \+ 공석 직책/);
 for(const c of T.lessons){
  let s=T.setup(c.n);
  assert(E.validate(s).ok);assert.equal(s.players.length,4);
+ const example=T.walkthrough[c.n];
+ assert(example.title.endsWith('?')&&example.lead&&example.tip&&example.rows.length===3);
+ assert(example.rows.every(([q,a])=>q&&a.length>=25));
  assert(c.refs&&c.terms.length>0&&T.route[c.n-1][1]&&T.route[c.n-1][2]);
  if(c.n===7){
    const prior=T.lessons[5].steps.reduce(T.play,T.setup(6));
@@ -99,9 +112,12 @@ await wait('#setup-dialog[open]');
  }
  assert.deepEqual(await read(()=>[localStorage.getItem('johncompany-tutorial-v1'),JSON.stringify(window.JohnCompanyApp.getState())]),untouched);
  await click('.jc-read-nav [data-unit="1"]');
+ const article=frame.locator('#jc-guide-dialog[open] [data-example]');
+ const seeBoard=async()=>{await click('#jc-guide-dialog .jc-read-nav [data-coach=close]')};
+ await seeBoard();
  // Rewind also crosses lesson boundaries. Only the host's session metadata may differ.
- const prev=()=>click('#coach [data-coach=prev]'),next=()=>click('#coach [data-coach=next]');
- const unit=async n=>{await click('#coach [data-coach=list]');await click('[data-unit="'+n+'"]')};
+ const prev=()=>click('#coach [data-coach=prev]'),next=async()=>{await click('#coach [data-coach=next]');if(await article.isVisible())await seeBoard()};
+ const unit=async n=>{await click('#coach [data-coach=list]');await click('[data-unit="'+n+'"]');await seeBoard()};
  const act=()=>click('.jc-mark');
  const mode=()=>read(()=>JSON.parse(localStorage.getItem('johncompany-tutorial-v1')).mode);
  const game=()=>read(()=>{const {matchRecord,...game}=window.JohnCompanyApp.getState();return JSON.stringify(game)});
@@ -122,9 +138,10 @@ await wait('#setup-dialog[open]');
  await snap('three-market');await tab('board');
  await next();await snap('three-pick');await act();await snap('three-first');
  assert.match(await frame.locator('#armies .jc-writer-target').textContent(),/서기 2명 \(나 2명\)/);
- assert.match(await frame.locator('.jc-writer-change').textContent(),/공석 직책 4개 → 4개/);
+ assert.match(await frame.locator('.jc-writer-change').textContent(),/공석 직책은 여전히 4개.*한 명을 더 보낼 수 있습니다/);
  await next();await act();await snap('three-final');
  assert.match(await frame.locator('#armies .jc-writer-target').textContent(),/서기 2명 \(나 1명\)/);
+ assert.match(await frame.locator('.jc-writer-change').textContent(),/공석 직책은 여전히 4개.*내 서기는 모두 3명/);
  await unit(5);
  assert.match(await frame.locator('.jc-candidate').textContent(),/현재 직책벵골 관구장.*피로 1.*벤연 가문.*대기.*라킨스 가문.*대기/);
  await snap('candidate');
@@ -136,9 +153,27 @@ await wait('#setup-dialog[open]');
  assert.equal(await frame.locator('.jc-agreed').count(),2);
  assert.match(await frame.locator('.jc-candidate').textContent(),/벵골 관구장내 가문 .피로 1.공석 .피로 0.무역 이사공석 .피로 0.내 가문 .피로 1/);
  await snap('promotion');
- await unit(1);
- let walked=0,marks=0;
+ await click('#coach [data-coach=list]');await click('[data-unit="1"]');
+ let walked=0,marks=0,examples=0,reviews=0;
  for(let k=0;k<180;k++){
+   if(await article.isVisible()){
+     const n=++examples,c=T.walkthrough[n],saved=await game();
+     assert.equal(await article.getAttribute('data-example'),String(n));
+     assert.equal(await mode(),'situation');
+     assert.equal(await article.locator('h3').innerText(),c.title);
+     assert.deepEqual(await article.locator('dd').allTextContents(),Array.from(c.rows,r=>r[1]));
+     if(n===3)assert.match(await article.textContent(),/무역 이사.*마드라스 관구장.*4개 이상.*새로 보낼.*모두 세 명.*4개 그대로/);
+     assert(await article.evaluate(el=>{
+       const d=el.closest('dialog'),start=d.querySelector('[data-coach=start]'),r=start.getBoundingClientRect();
+       if(d.scrollWidth>d.clientWidth+1||el.scrollWidth>el.clientWidth+1||r.bottom>innerHeight||r.height<44)return false;
+       el.scrollTop=el.scrollHeight;
+       const tip=el.querySelector('aside'),b=tip.getBoundingClientRect();
+       const readable=tip.contains(document.elementFromPoint(b.x+b.width/2,b.bottom-3));
+       el.scrollTop=0;return readable;
+     }),n+'과 설명 마지막 문장과 실습 시작 버튼');
+     if([1,3,5,6,7,9,12,15,17].includes(n))await snap('example-'+n);
+     await seeBoard();assert.equal(await game(),saved);
+   }
    const info=await read(()=>{
      const find=s=>document.querySelector(s);
      const mark=find('.jc-mark'),next=find('#coach [data-coach=next]');
@@ -241,6 +276,14 @@ await wait('#setup-dialog[open]');
    }
    if(info.mode==='after'){
      const state=await read(()=>JSON.parse(localStorage.getItem('johncompany-tutorial-v1')));
+     if(state.i===0){
+       const prior=await game();
+       await click('#coach [data-coach=explain]');await wait('.jc-intro[data-example="'+state.n+'"]');
+       assert.equal(await frame.locator('#jc-guide-dialog [data-coach=start]').count(),0);
+       await seeBoard();
+       assert.deepEqual(await read(()=>JSON.parse(localStorage.getItem('johncompany-tutorial-v1'))),state);
+       assert.equal(await game(),prior);reviews++;
+     }
      if(state.n===5&&state.i===2)assert.equal(await frame.locator('.jc-candidate tbody tr').count(),2);
      else assert.deepEqual(await frame.locator('.jc-changes span').allTextContents(),expected[state.n+'-'+state.i]);
      if(state.n===12&&state.i===0){
@@ -291,12 +334,13 @@ await wait('#setup-dialog[open]');
    if(await frame.locator('#jc-practice-deal').isVisible())await click('#jc-practice-deal button[type=submit]');
    if(await frame.locator('[data-coach=read]').isVisible())await click('[data-coach=read]');
  }
- console.log({marks,walked});
+ assert.equal(examples,17);assert.equal(reviews,17);
+ console.log({marks,walked,examples,reviews});
  const saved=await read(()=>JSON.parse(localStorage.getItem('johncompany-tutorial-v1')));
  assert.equal(saved.done.length,17);assert.equal(await read(()=>localStorage.getItem('johncompany-save-v1')),normal);
  assert.deepEqual(errors,[]);
  await click('#coach [data-coach=list]');await click('[data-unit="7"]');
- await click('#coach [data-coach=next]');await click('.jc-mark');
+ await click('#jc-guide-dialog [data-coach=start]');await click('.jc-mark');
  const key=()=>read(()=>JSON.parse(localStorage.getItem('johncompany-tutorial-v1')));
  const prior=await key();assert.equal(prior.mode,'after');
  await page.reload({waitUntil:'load',timeout:45000});
@@ -319,7 +363,7 @@ await wait('#setup-dialog[open]');
  await reopen(legacy);
  await wait('#jc-guide-dialog[open] .jc-updated');
  const upgraded=await key();
- assert.deepEqual(upgraded,{...legacy,introRevision:1});
+ assert.deepEqual(upgraded,{...legacy,introRevision:2});
  assert.match(await frame.locator('.jc-updated').textContent(),/8과.*운송 관리관/);
  assert.match(await frame.locator('#coach .jc-instruction').textContent(),/내 조선소.*회사를 대표해/);
  const here=await game();
@@ -352,6 +396,14 @@ await wait('#setup-dialog[open]');
  }
  await click('[data-coach=intro]');await click(goBack);
  assert.deepEqual(await key(),upgraded);
+ // Existing readers get the new explanation for their current step only once.
+ const oldThree={n:3,i:1,mode:'before',introRevision:1,done:[1,2],active:true};
+ await reopen(oldThree);
+ await wait('.jc-intro[data-example="3"]');
+ assert.deepEqual(await key(),{...oldThree,introRevision:2});
+ await seeBoard();assert.equal(await mode(),'before');
+ await reopen();assert.equal(await article.isVisible(),false);
+ assert.match(await frame.locator('#coach .jc-instruction').textContent(),/마드라스 서기 선발/);
  await reopen({n:5,i:1,mode:'before',done:[1,2,3,4],active:true});
  await wait('.jc-updated');await page.waitForTimeout(850);
  assert.equal((await key()).mode,'before');

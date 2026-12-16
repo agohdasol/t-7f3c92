@@ -1,6 +1,6 @@
 const guide=window.JohnCompanyTutorial,lessonKey='johncompany-tutorial-v1';
-// Older phones stored only the practice position. Show the new orientation once on resume.
-const introRevision=1;
+// Revision 1 introduced the general orientation. Returning readers need only their current example.
+const introRevision=2;
 let lesson=null,prior=null,coachTimer=0;
 const coach=document.createElement('aside'),guideDialog=document.createElement('dialog');
 coach.id='coach';coach.hidden=true;coach.setAttribute('aria-label','튜토리얼 안내');
@@ -32,7 +32,8 @@ function resumeLesson(){
    const p=JSON.parse(localStorage.getItem(lessonKey));
    if(!p?.active||!guide.lessons[p.n-1]?.steps[p.i]||!['situation','before','after','done'].includes(p.mode))return false;
    toggleGuide(p.n,p.i,p.mode,p.done||[],p.reviewAI);
-   if(p.introRevision!==introRevision)guidePanel('intro',0,true);
+   if(!p.introRevision)guidePanel('intro',0,true);
+   else if(p.introRevision<introRevision)guidePanel('explain');
    return true;
  }catch{return false}
 }
@@ -45,24 +46,36 @@ function leaveLesson(practice){
  local.reset();render();if(practice||!started)showSetup();
 }
 function guideButton(key,text,attr=''){return '<button data-coach="'+key+'" '+attr+'>'+esc(text)+'</button>'}
+function beginChapter(n,done){
+ toggleGuide(n,0,'situation',done);
+ guidePanel('explain');
+}
+function readingArticle(c,attr,notice='',map=''){
+ return '<article class="jc-intro" '+attr+'>'+notice+'<h3>'+esc(c.title)+'</h3><p>'+esc(c.lead)+'</p>'+map+
+   '<dl>'+c.rows.map(([k,v])=>'<dt>'+esc(k)+'</dt><dd>'+esc(v)+'</dd>').join('')+'</dl><aside>'+esc(c.tip)+'</aside></article>';
+}
 function introPanel(page,saved,updated){
  const pages=guide.introduction,c=pages[page],last=page===pages.length-1;
  const button=(i,label)=>guideButton('intro',label,'data-page="'+i+'"');
  const map=c.map?'<figure><figcaption>봄베이</figcaption><div><b>B0　£3</b><b>B1　×</b><b>B2　£4</b></div></figure>':'';
  const resume=!lesson&&saved?.n?guideButton('resume',saved.n+'과 이어하기'):'';
  const notice=updated?'<div class="jc-updated"><b>튜토리얼이 업데이트됐습니다.</b> '+lesson.n+'과 ‘'+esc(chapter().title)+'’의 '+(lesson.i+1)+'번째 단계까지 진도를 보관했습니다. 새 안내를 읽거나 바로 이어갈 수 있습니다.</div>':'';
- return '<article class="jc-intro" data-page="'+page+'">'+notice+'<h3>'+esc(c.title)+'</h3><p>'+esc(c.lead)+'</p>'+map+
-   '<dl>'+c.rows.map(([k,v])=>'<dt>'+esc(k)+'</dt><dd>'+esc(v)+'</dd>').join('')+'</dl><aside>'+esc(c.tip)+'</aside></article>'+
+ return readingArticle(c,'data-page="'+page+'"',notice,map)+
    '<footer class="jc-read-nav">'+(page?button(page-1,'이전'):guideButton('list','과 목록'))+
-   (last?(lesson?guideButton('close','실습으로 돌아가기'):guideButton('unit','1과 시작','data-unit="1"')):button(page+1,'다음'))+
+   (last?(lesson?guideButton('close','실습으로 돌아가기'):guideButton('unit','1과 설명 보기','data-unit="1"')):button(page+1,'다음'))+
    (page?guideButton('list','과 목록'):'')+(resume||'')+'</footer>';
 }
 function guidePanel(key,word,updated=false){
  clearTimeout(coachTimer);
  let title='과 목록',body='',done=lesson?.done||[],stored;
  try{stored=JSON.parse(localStorage.getItem(lessonKey));if(!lesson)done=stored?.done||[]}catch{}
- guideDialog.classList.toggle('jc-reading',key==='intro');
- if(key==='intro'){
+ guideDialog.classList.toggle('jc-reading',key==='intro'||key==='explain');
+ if(key==='explain'){
+   title=lesson.n+'과　'+esc(chapter().title);
+   const start=lesson.mode==='situation';
+   body=readingArticle(guide.walkthrough[lesson.n],'data-example="'+lesson.n+'"')+
+     '<footer class="jc-read-nav">'+(start?guideButton('close','보드 먼저 보기')+guideButton('start','실습 시작'):guideButton('close','실습으로 돌아가기'))+'</footer>';
+ }else if(key==='intro'){
    const page=Number(word)||0;
    title='시작 안내　'+(page+1)+' / '+guide.introduction.length;
    body=introPanel(page,stored,updated);
@@ -82,6 +95,8 @@ function guidePanel(key,word,updated=false){
  }
  const closeText=key==='intro'&&lesson?lesson.n+'과 이어하기':'닫기';
  guideDialog.innerHTML='<header><h2>'+title+'</h2>'+guideButton('close',closeText)+'</header><div>'+body+'</div>';if(!guideDialog.open)guideDialog.showModal();guideDialog.scrollTop=0;
+ const article=guideDialog.querySelector('.jc-intro');
+ if(article)article.scrollTop=0;
 }
 // A resumed srcdoc shares the already-loaded shelf. Check only on request and never
 // replace a running game automatically, even if the shelf has since been updated.
@@ -128,7 +143,7 @@ function learningBoard(){
      ['내 가문 금고',money(p.cash),'조선소 구매, 주식 주문'],
      ['회사 자금',money(state.balance),'의장이 직책에 나눠 줄 돈'],
      ['무역 이사 금고',money(state.treasuries.director),'무역 거점을 열기 위한 업무 비용']
-   ])+'<p>내 가문이 맡은 벵골 관구장은 벵골의 무역을 관리합니다. 직책을 맡아도 회사 돈은 개인 재산이 되지 않습니다.</p>';
+   ])+'<p>‘내 판’의 벵골 관구장은 벵골의 무역을 관리합니다. 이 일을 맡아도 내 가문이 조선소를 살 때 쓸 수 있는 돈은 가문 금고의 £9뿐입니다.</p>';
  }
  if(n===2){
    body=facts([['가문 금고',money(p.cash)],['새 선박',E.assets(state,0,'shipyard').length?'미편성':'구매 전']])+
@@ -140,8 +155,9 @@ function learningBoard(){
  }
  if(n===3){
    const vacant=state.offices.filter(o=>o.active&&!o.member).map(o=>of(o.id).name);
-   body='<p><b>공석 직책 '+vacant.length+'개</b> '+esc(vacant.join(', ')||'없음')+'</p>'+
-     '<p>서기는 아래 관구에서 무역을 돕습니다. 위의 직책을 채우는 일은 나중에 고용 단계에서 합니다.</p>';
+   const sent=lesson.i+Number(['after','done'].includes(lesson.mode));
+   body='<p><b>담당자가 없는 직책 '+vacant.length+'개</b><br>'+esc(vacant.join(', ')||'없음')+'</p>'+
+     '<p>'+(sent===0?'서기 한 명을 보낼 수 있습니다. 공석 직책이 4개 이상이므로 원하면 한 명 더 보낼 수 있습니다.':sent===1?'봄베이에 한 명을 보냈습니다. 공석 직책이 4개 이상일 때 주어지는 추가 기회가 한 번 남았습니다.':'두 명을 새로 보냈습니다. 봄베이에 원래 있던 한 명까지 내 서기는 모두 세 명입니다.')+'</p>';
  }
  if(n===4){
    const placed=state.players[0].opportunity==='share';
@@ -162,7 +178,7 @@ function learningBoard(){
    const before=lesson.mode==='before',after=lesson.mode==='after';
    const a=before?state:after?lesson.prev:state,b=before?guide.play(state,st):state;
    const label=st.type==='allocate'?('회사 자금 → '+of(st.match.office).name+' 금고 £'+st.match.amount):st.type==='borrow'?'대출 1회 → 회사 자금 +£5':'대출을 마치고 자금 할당 시작';
-   body='<p><b>'+(before||after?esc(label):lesson.mode==='done'?'두 직책에 £5씩 할당 완료':'목표 금액 £10 = 무역 이사 £5 + 운송 관리관 £5')+'</b></p>'+
+   body='<p><b>'+(before||after?esc(label):lesson.mode==='done'?'두 직책에 £5씩 할당 완료':'두 직책에 £5씩 더 주려면 회사에 £10이 필요합니다.')+'</b></p>'+
     '<div class="jc-debt" aria-label="회사 부채 트랙"><b>회사 부채</b>'+Array.from({length:9},(_,i)=>'<span class="'+(state.debt===i?'current':before&&b.debt===i?'forecast':'')+'">'+i+'</span>').join('')+'</div>'+
     table(before||after?['금고',before?'현재':'선택 전',before?'선택하면':'선택 후']:['금고','현재 금액'],[
      ['회사 자금',a.balance,b.balance],['무역 이사',a.treasuries.director,b.treasuries.director],['운송 관리관',a.treasuries.shipping,b.treasuries.shipping],['내 가문 금고',a.players[0].cash,b.players[0].cash]
@@ -223,12 +239,21 @@ function showChanges(){
  const st=stepNow(),s=state;
  const rows=st.summary?st.summary(s):guide.diff(lesson.prev,s);
  const recap={
-   placeWriter:'무역이 끝났습니다. 회사 자금은 두 거점에서 총 £7 늘었고, 내 가문은 관구장과 서기 자격으로 £3를 받았습니다.',
+   borrow:s.debt===1?'회사가 처음 빌린 £5입니다. 두 직책에 £5씩 나눠 주기에는 아직 £5가 모자랍니다.':'회사에 £10이 모였습니다. 부채가 2라서 이대로 수익 단계가 되면 부채에 대한 경비는 £2입니다.',
+   allocate:s.balance?'무역 이사 금고에 원래 있던 £3에 회사 돈 £5를 더했습니다. 내 가문 금고는 £7 그대로입니다.':'회사 자금 £10을 두 직책에 모두 나눠 줬습니다. 운송 관리관도 이제 금고에 £8이 있습니다.',
+   tradeRoll:'무역 판정에 성공했습니다. 어떤 거점에 누구의 서기를 놓을지 정한 뒤에 돈을 받습니다.',
+   placeWriter:st.match?.owner===0?'B2를 해결해 회사가 £4를 받았습니다. 내 서기가 관구에서 거점으로 옮겨 갔습니다. 가문이 받을 돈은 무역을 마칠 때 정산합니다.':'두 곳에서 회사가 총 £7을 벌었습니다. 은행에서 내 가문은 관구장 몫 £2와 서기 몫 £1을, AI 1은 서기 몫 £1을 따로 받았습니다.',
+   administer:s.lastRoll?.result==='success'?'행정에 성공해 내 가문이 £1을 받았습니다. 회사는 아직 세금을 받지 않았습니다.':'판정에 실패해 봄베이의 불만이 1 늘었습니다. 두 번째로 세금을 걷지는 못했습니다.',
+   governorTax:'회사가 세금 £2를 받았습니다. 이번 라운드에 처음 징수했으므로 불만은 그대로 0입니다.',
    deployRoll:'봄베이를 회사가 지배합니다. 내 가문은 약탈금 £6과 트로피 1개를 얻었고 장교도 살아남았습니다.',
-   bonusesStart:'내 가문은 £1을 받았습니다. 회사는 £6을 지출하고도 £18이 남아 평판을 유지했습니다.',
-   dividends:'회사에서 £6이 나가 내 가문이 £2를 받았습니다. 이어서 인도 이벤트가 자동으로 진행됐습니다.',
-   eventsStart:'서쪽의 Atlas가 손상되고 마이소르 Y0이 닫혔습니다. 코끼리 꼬리가 펀자브로 옮겨 갔습니다.',
+   bonusesStart:'내 작업장에서 £1을 벌었습니다. 회사는 경비 £6을 내고 £18이 남았습니다. 기대치 £10을 넘겼기 때문에 평판이 유지됐습니다.',
+   dividends:'회사에서 배당금 £6을 주주들에게 나눠 줬습니다. 그중 내 몫은 £2입니다. 배 손상과 거점 폐쇄는 배당 직후 자동으로 진행된 인도 이벤트 때문입니다.',
+   eventsStart:'폭풍으로 서쪽의 Atlas가 손상됐습니다. 혼란으로 마이소르 Y0이 닫혀 AI 2의 서기가 돌아갔습니다. 평화가 찾아오자 코끼리 꼬리가 펀자브로 옮겨 갔습니다.',
    resolveVote:'캘리코법이 통과됐습니다. 내 가문은 법의 효과 £2와 정책 보너스 £1을 받았습니다. 다음 라운드도 시작됐습니다.',
+   choosePolicy:'총리 다이얼이 제조 칸에 멈췄습니다. 캘리코법이 통과돼야 내 작업장이 정책 보너스를 받습니다.',
+   castVote:'지지도는 1에서 3으로 올랐습니다. 다른 가문들이 반대하면 다시 내려갈 수 있습니다.',
+   retire:'새 은퇴 보상으로 승점이 2점 늘었습니다. 이 보상을 유지하려면 다음 유지 단계부터 매번 £1이 더 필요합니다.',
+   prestige:'카드로 2점을 더 얻었습니다. 이제 에스터 서머슨의 효과로 모략 카드를 갖고 있을 수 없습니다.',
    upkeep:'벵골 관구장의 주사위 눈 2와 피로 4를 더하면 6입니다. 5 이상이라 이 사람은 직책을 떠나 연금 수령자가 됐습니다.'
  }[st.type||st.op];
  let html=st.view?'<strong>확인한 내용</strong> ':'<strong>무엇이 바뀌었나</strong> ';
@@ -243,14 +268,16 @@ function showChanges(){
  }
  if(st.type==='transferWriter'){
    const left=2-s.q[0].transfers;
-   html+='내 서기 1명이 봄베이에서 마드라스로 이동했습니다. 봄베이에 서기가 없어 B1에서 무역하려면 서기를 다시 보내야 합니다. 남은 이동은 '+left+'회입니다.';
+   html+='내 서기 한 명이 봄베이에서 마드라스로 옮겨 갔습니다. 봄베이는 서기가 부족해도 남은 선박으로 무역 거점 해결 토큰을 쓸 수 있습니다. 회사는 수익을 얻지만 그 칸에서 서기 보너스를 받을 가문은 없습니다. 남은 이동은 '+left+'회입니다.';
  }
  if(st.roll){
    const r=s.lastRoll,sub=st.type==='tradeRoll'?lesson.prev.q[0].regions.length-1:st.type==='deployRoll'?E.army(lesson.prev,0).filter(x=>lesson.prev.q[0].selected.includes(x.id)).reduce((a,x)=>a+x.strength,0)-r.rolls.length:0;
    html+=explainRoll(st,r,sub);
  }
  const list='<div class="jc-changes">'+rows.map(x=>'<span>'+esc(x)+'</span>').join('')+'</div>';
- if(recap&&rows.length>5)return html+'<p class="jc-recap">'+esc(recap)+'</p><details><summary>변화 내역 '+rows.length+'개 보기</summary>'+list+'</details>';
+ if(recap)html+='<p class="jc-recap">'+esc(recap)+'</p>';
+ if(st.result)html+='권력 점수 3점으로 1위가 돼 승점 5점을 받고, 주식 한 주로 승점 1점을 받아 총 6점으로 이겼습니다.';
+ if(recap&&rows.length>5)return html+'<details><summary>변화 내역 '+rows.length+'개 보기</summary>'+list+'</details>';
  return html+list;
 }
 function markEvidence(){
@@ -352,7 +379,28 @@ function situationHtml(){
    '<div class="jc-goal"><b>'+esc(stage)+'</b> '+esc(goal)+'</div>'+
    facts([['라운드',s.round+'라운드'],['진행 단계',s.phase],['내 직책',s.offices.join(', ')||'없음'],
           ['회사 자금','£'+s.balance],['회사 부채',s.debt],['회사 평판',s.standing]])+
-   '<p>'+linkWords(s.focus)+'</p>'+(lesson.n===3?'<strong>기본 1명 + 공석 직책 4개로 추가 1명 = 최대 2명</strong>':'')+'</div>';
+   '<p>'+linkWords(s.focus)+'</p></div>';
+}
+// The engine may already have handed control to the next family. Keep the
+// lesson's own decision visible instead of offering that family's actions.
+function lessonContext(){
+ const {n,i,mode}=lesson;
+ const finished=(mode==='after'||mode==='done')&&i===chapter().steps.length-1;
+ coach.dataset.review=String(finished&&n!==3);
+ if(n>4)return;
+ const ctx=$('jc-context');
+ ctx.replaceChildren();
+ function label(key,text){
+   const el=document.createElement('span');
+   el.dataset.info=key;el.textContent=text;ctx.append(el);
+ }
+ if(n===2)label('opportunity','기회 마커는 이번에 고른 행동을 표시합니다.');
+ if(n===3){
+   const vacancies=state.offices.filter(o=>o.active&&!o.member).length;
+   label('vacancies','공석 직책 '+vacancies+'개');
+   label('opportunity',finished?'이번 차례에 두 명을 모두 보냈습니다.':i||mode==='after'?'한 명을 더 보낼 수 있습니다.':'이번 차례에 최대 두 명을 새로 보낼 수 있습니다.');
+ }
+ if(n===4)label('exchange','주식 거래소에 대기 중인 주문이 없습니다.');
 }
 function paintCoach(){
  clearTimeout(coachTimer);clearMark();
@@ -378,8 +426,9 @@ function paintCoach(){
  const next=mode==='done'?(c.n===17?'마치기':'다음 과'):mode==='situation'?'시작':'다음';
  const first=c.n===1&&mode==='situation';
  coach.dataset.lesson=lesson.n;
+ lessonContext();
  coach.innerHTML='<header><div class="jc-lesson-name"><b>'+c.n+'과 <span>'+esc(c.title)+'</span></b>'+
-   '<small>규칙서 '+c.refs+'쪽　진도 '+(lesson.i+1)+'/'+c.steps.length+'</small></div>'+
+   '<small>규칙서 '+c.refs+'쪽　진도 '+(lesson.i+1)+'/'+c.steps.length+'</small>'+guideButton('explain','과 설명')+'</div>'+
    guideButton('list','과 목록')+guideButton('book','사전')+guideButton('exit','✕','aria-label="튜토리얼 나가기"')+
    guideButton('prev','이전',first?'disabled':'')+guideButton('next',next,before&&!lesson.reviewAI?'disabled':'')+
    '</header><section aria-live="polite">'+text+'</section>'+(lesson.n===5?candidateInfo():'')+'<footer id="jc-hint"></footer>';
@@ -408,7 +457,7 @@ function nextGuide(){
  if(lesson.mode==='before'&&lesson.reviewAI)return runStep();
  if(lesson.mode==='done'){
    if(lesson.n===17)return leaveLesson(false);
-   return toggleGuide(lesson.n+1,0,'situation',lesson.done);
+   return beginChapter(lesson.n+1,lesson.done);
  }
  if(lesson.mode==='after'){
    delete lesson.prev;
@@ -439,9 +488,11 @@ document.addEventListener('click',e=>{
  if(k==='close'){guideDialog.close();if(lesson)paintCoach();return}
  if(k==='resume'||k==='unit'){
    let saved;try{saved=JSON.parse(localStorage.getItem(lessonKey))}catch{}
-   return k==='resume'?toggleGuide(saved.n,saved.i,saved.mode,saved.done,saved.reviewAI):toggleGuide(+b.dataset.unit,0,'situation',lesson?.done||saved?.done||[]);
+   return k==='resume'?toggleGuide(saved.n,saved.i,saved.mode,saved.done,saved.reviewAI):beginChapter(+b.dataset.unit,lesson?.done||saved?.done||[]);
  }
  if(!lesson)return;
+ if(k==='explain')return guidePanel('explain');
+ if(k==='start'&&lesson.mode==='situation'){guideDialog.close();return nextGuide()}
  if(k==='exitYes'||k==='practice')return leaveLesson(k==='practice');
  if(k==='term'||k==='book'||k==='exit')return guidePanel(k,b.dataset.word);
  if(k==='showMap'){
