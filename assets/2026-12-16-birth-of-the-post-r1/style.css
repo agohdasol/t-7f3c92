@@ -15,7 +15,7 @@ button.ghost{background:transparent;border-color:transparent}
 button.icon{width:44px;font-size:19px}
 #app{margin:auto;max-width:1750px;height:100vh;height:100dvh;display:grid;gap:6px;padding:6px 12px 10px;
 grid-template-columns:clamp(255px,21vw,330px) minmax(0,1fr) clamp(264px,22vw,346px);
-grid-template-rows:48px 52px 46px auto minmax(0,1fr) auto auto;
+grid-template-rows:48px 52px var(--status-size,46px) auto minmax(0,1fr) auto auto;
 grid-template-areas:"top top top" "seats seats seats" "market status right" "market map right" "left map right" "left hand right" "left choices right"}
 .welcome{grid-area:1/1/-1/-1;overflow:auto;display:flex;flex-direction:column;align-items:center;padding:32px 15px;background:radial-gradient(ellipse at center,#2c5755,transparent 76%),repeating-linear-gradient(90deg,#173a3d 0 1px,transparent 1px 32px),repeating-linear-gradient(#173a3d 0 1px,transparent 1px 32px)}
 .letter{margin:auto;max-width:428px;width:100%;padding:18px 26px 16px;background:#113234;border:1px solid #c7a86c;outline:1px solid #b7a57555;outline-offset:5px;border-radius:18px;text-align:center;box-shadow:0 12px 26px #00131555}
@@ -43,7 +43,7 @@ em{color:var(--gold);font-size:11px;font-style:normal}
 .built{stroke:#ad2e1c;stroke-width:4}.possible{stroke:#137653;stroke-width:2.8;stroke-dasharray:4 3}
 .built.under,.possible.under{stroke:#fffce9;stroke-width:6;stroke-dasharray:none}
 .town{position:absolute;transform:translate(-50%,-50%);padding:0;min-width:44px;min-height:44px;background:none;border:none;border-radius:7px;color:#1b2929;font:700 clamp(13px,1.07vw,18px)/1.15 system-ui,"Malgun Gothic",sans-serif}
-.town span{display:block;border:2px solid var(--reg);border-radius:7px;padding:5px 6px;box-shadow:0 2px 2px #4b361940;white-space:nowrap;background:#fff9e6}
+.town span{display:block;border:3px solid var(--reg);border-radius:7px;padding:4px 5px;box-shadow:0 2px 2px #4b361940;white-space:nowrap;background:#fff9e6}
 .town b{position:absolute;display:flex;align-items:center;left:50%;top:calc(50% + 12px);transform:translateX(-50%);gap:2px;background:#faf0d4;border-radius:20px;padding:1px;box-shadow:0 1px 2px #58301455}
 .town .pin{width:12px;height:12px;border-width:1px}
 .town.routed span{color:white;background:#9d2d1a;box-shadow:0 0 0 2px #fff1c8}
@@ -97,7 +97,7 @@ h2{font-size:18px}.sheet{overflow:auto;padding:12px 15px 24px;line-height:1.6;ov
 @media(max-width:1049px){
  #app{max-width:730px;grid-template-columns:minmax(0,1fr);padding:4px 6px;gap:4px;
  grid-template-areas:"top" "seats" "status" "map" "market" "hand" "choices";
- grid-template-rows:46px 46px 44px minmax(0,1fr) auto auto auto}
+ grid-template-rows:46px 46px var(--status-size,44px) minmax(0,1fr) auto auto auto}
  aside,.public h3{display:none}
  .top small{display:block;margin:0}
 .top strong{font-size:clamp(13px,3.6vw,15px);letter-spacing:-.4px}
@@ -107,7 +107,8 @@ h2{font-size:18px}.sheet{overflow:auto;padding:12px 15px 24px;line-height:1.6;ov
  .status,.prompt,.top{gap:4px}.status{padding:0 0 0 3px}.status span{font-size:14px}
  .status small{display:block;margin-left:0}.status button,.prompt button{padding-inline:9px}
  .town{font:700 clamp(12px,3vw,16px)/1.25 system-ui,"Malgun Gothic",sans-serif;letter-spacing:-.6px}
- .town span{padding:2px 3px;border-radius:5px;border-width:1.7px}
+ .town span{padding:1px 2px;border-radius:5px;border-width:2.55px;border-color:transparent;position:relative}
+ .town-rim{position:absolute;top:-.725px;left:-.725px;width:calc(100% + 1.45px);height:calc(100% + 1.45px);overflow:visible;pointer-events:none;stroke:var(--reg);fill:none}
  .town b{top:calc(50% + 9px)}
 .town .pin{width:9px;height:9px}
  .public,.personal,.decision{padding:0;border:none;background:none}
@@ -132,8 +133,8 @@ h2{font-size:18px}.sheet{overflow:auto;padding:12px 15px 24px;line-height:1.6;ov
  body{overflow-y:auto}
 }
 @media(min-width:1050px) and (max-height:800px){
- #app{grid-template-rows:44px 46px 44px auto minmax(0,1fr) auto auto;gap:4px}
- .town{font-size:13px}.town span{padding:2px 4px}.town b{top:calc(50% + 8px)}
+ #app{grid-template-rows:44px 46px var(--status-size,44px) auto minmax(0,1fr) auto auto;gap:4px}
+ .town{font-size:13px}.town span{padding:1px 3px}.town b{top:calc(50% + 8px)}
  .bonus{padding:5px 0}.helper{padding:5px}.rail .postal{min-height:44px}
 }
 @media(min-width:1050px) and (max-height:680px){
@@ -141,13 +142,13 @@ h2{font-size:18px}.sheet{overflow:auto;padding:12px 15px 24px;line-height:1.6;ov
 }
 /* Route desk */
 .tutorial-launch{background:#1a4947;color:var(--gold);border-color:#518b7d}
-#app:not(:has(.welcome)){grid-template-rows:50px 54px 49px auto minmax(0,1fr) auto auto}
+#app:not(:has(.welcome)){grid-template-rows:50px 54px var(--status-size,49px) auto minmax(0,1fr) auto auto}
 .top .round{margin-right:auto;flex:none}.round strong,.round small{display:block;margin:0}
 .seats{min-width:0}.seat{display:grid;grid-template-columns:1fr auto;gap:1px 5px;padding:2px 7px;text-align:left}
 .seat>strong{color:#ffe6ac;text-align:right}.seat small{font-size:12px;white-space:nowrap}
 .seat small:last-child{text-align:right}.seat strong,.seat small,.chip{position:relative}
 .delta{position:absolute;right:0;top:-7px;font-size:11px;padding:0 2px;line-height:15px;color:#102e31;background:#ffe088;z-index:2;border-radius:4px;animation:change 1.6s both}
-.status{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));padding:0;gap:3px}
+.status{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));padding:0;gap:3px}
 .chip{min-width:0;display:flex;flex-wrap:wrap;justify-content:center;align-content:center;align-items:center;gap:0 3px;padding:1px 0;font-size:12px;line-height:14px;min-height:44px}
 .chip b{flex-basis:100%}.chip i,.key i{display:inline-block;width:9px;height:9px;border-radius:50%;margin:0 1px;background:var(--reg);outline:1px solid #fff7}
 .status .chip span{flex:none;font:inherit}.chip em{font:inherit;color:var(--gold)}
@@ -155,7 +156,7 @@ h2{font-size:18px}.sheet{overflow:auto;padding:12px 15px 24px;line-height:1.6;ov
 .opp-route,.inspect-road{fill:none;stroke-width:2.6;stroke-dasharray:6 4;stroke-linecap:round}
 .route-dot{position:absolute;right:calc(1px + (var(--slot) - 1)*8px);top:calc(50% - 13px);border:1px solid white;border-radius:50%;width:9px;height:9px;background:var(--color)}
 .inspect-road{stroke:#006f56;stroke-dasharray:none;stroke-width:4}
-.town.faded{opacity:.38}.town.member span{border-width:3px}
+.town.faded{opacity:.38}.town.member span{outline:1px solid var(--reg)}
 .town.need span,.town.neighbor span{box-shadow:0 0 0 2px #fff,0 0 0 4px #08745d}
 .town.preview span{outline:2px dashed #005241;outline-offset:2px;background:#c6ffde;color:#041f19}
 .town.star::after{content:'★';position:absolute;right:-5px;top:0;background:#714413;color:#ffeb79;border-radius:50%;width:17px;line-height:17px}
@@ -194,12 +195,12 @@ button.move.place{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1px 
  .seat small{font-size:13px}
 }
 @media(max-width:1049px){
- #app:not(:has(.welcome)){padding:3px 5px;gap:3px;grid-template-rows:50px 50px 46px minmax(0,1fr) 89px auto auto}
- #app.count2{grid-template-areas:"top" "status" "map" "market" "hand" "choices";grid-template-rows:54px 46px minmax(0,1fr) 89px auto auto}
+ #app:not(:has(.welcome)){padding:3px 5px;gap:3px;grid-template-rows:50px 50px var(--status-size,46px) minmax(0,1fr) 89px auto auto}
+ #app.count2{grid-template-areas:"top" "status" "map" "market" "hand" "choices";grid-template-rows:54px var(--status-size,46px) minmax(0,1fr) 89px auto auto}
  #app.placing .public{display:none}
- #app.placing{grid-template-areas:"top" "seats" "status" "map" "hand" "choices";grid-template-rows:50px 50px 46px minmax(0,1fr) auto auto}
- #app.count2.placing{grid-template-areas:"top" "status" "map" "hand" "choices";grid-template-rows:54px 46px minmax(0,1fr) auto auto}
- #app.count2.placing:not(.learning){grid-template-rows:54px 46px minmax(245px,1fr) auto minmax(0,auto)}
+ #app.placing{grid-template-areas:"top" "seats" "status" "map" "hand" "choices";grid-template-rows:50px 50px var(--status-size,46px) minmax(0,1fr) auto auto}
+ #app.count2.placing{grid-template-areas:"top" "status" "map" "hand" "choices";grid-template-rows:54px var(--status-size,46px) minmax(0,1fr) auto auto}
+ #app.count2.placing:not(.learning){grid-template-rows:54px var(--status-size,46px) minmax(245px,1fr) auto minmax(0,auto)}
  .seat{grid-template-columns:1fr;display:flex;flex-flow:row wrap;align-content:center;justify-content:center;gap:0 4px;padding:1px;letter-spacing:-.55px;line-height:14px}
  .seat strong,.seat small,.seat>span{font-size:12px;line-height:14px;gap:2px}.seat small{width:100%;text-align:center!important}
  .seat .pin{width:8px;height:8px}.seat em{font-size:10px}
@@ -280,7 +281,7 @@ button.move.place{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1px 
 
 
 @media(min-width:1050px){
- #app.placing{grid-template-areas:"top top top" "seats seats seats" "market status right" "market map right" "choices map right" "choices hand right";grid-template-rows:50px 52px 48px auto minmax(0,1fr) auto}
+ #app.placing{grid-template-areas:"top top top" "seats seats seats" "market status right" "market map right" "choices map right" "choices hand right";grid-template-rows:50px 52px var(--status-size,48px) auto minmax(0,1fr) auto}
  #app.placing .decision{height:auto;align-self:start;width:100%;max-height:min(40dvh,100%)}
  #app.placing .compare{grid-template-columns:1fr}
  .placing .decision .move.place{grid-template-columns:1fr auto;min-height:fit-content}
@@ -294,8 +295,8 @@ button.move.place{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1px 
  #app:not(.learning).count2 .top .round small{display:none}
  .top .seats .seat{padding:0}
  .count4 .seat{min-height:0;display:flex;align-content:center;padding:0}
- #app:not(.learning).count4,#app:not(.learning).count3{grid-template-rows:50px 56px 46px minmax(0,1fr) 89px auto auto}
- #app.placing:not(.learning).count4,#app.placing:not(.learning).count3{gap:2px;grid-template-rows:44px 52px 44px minmax(245px,1fr) auto minmax(0,auto)}
+ #app:not(.learning).count4,#app:not(.learning).count3{grid-template-rows:50px 56px var(--status-size,46px) minmax(0,1fr) 89px auto auto}
+ #app.placing:not(.learning).count4,#app.placing:not(.learning).count3{gap:2px;grid-template-rows:44px 52px var(--status-size,44px) minmax(245px,1fr) auto minmax(0,auto)}
  /* The comparison and its actions have separate rows so four plans fit above the log. */
  .placing:not(.learning) .decision{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto auto;column-gap:4px}
  .placing:not(.learning) .compare{grid-area:1/1/2/-1}
@@ -339,4 +340,108 @@ button.move.place{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1px 
  .count2:not(.learning) .seat em{display:none}
  .count2:not(.learning) .seat.active{border-color:#ffcf60}
  .count2:not(.learning) .top .seat small,.count4 .seat small{letter-spacing:-1px}
+}
+
+/* Expanded status chips stay in the grid and give their space back on a second tap. */
+#app:has(.chip-info){--status-size:94px}
+#app:has(.carriage-table){--status-size:130px}
+.status .chip{align-self:start;height:44px}
+.chip em{white-space:nowrap;letter-spacing:-.65px}
+@media(max-width:448px){.chip em{word-spacing:-2px;font-size:11px;letter-spacing:-1px}}
+.learning .hand:has(>small:only-child){min-height:19px}
+.place small .item{display:inline-block}
+.placing .lesson .place small{line-height:14px}
+.chip-info{grid-column:1/-1;align-self:stretch;background:#163e3e;border:1px solid #679a89;border-radius:8px;padding:3px 6px;line-height:17px;font-size:13px;text-align:center}
+.chip-info b,.carriage-table caption{color:#ffde98;font-weight:700}
+.carriage-table{width:100%;border-collapse:collapse;line-height:18px;font-size:13px}
+.carriage-table td,.carriage-table th{padding:0 2px}
+.carriage-table .goal{background:#ffe2a0;color:#122d31;font-weight:bold}
+.carriage-table .owned{background:#1d7359}
+.stack-points,.method,.complete{display:block}
+.complete{display:inline-block;color:#ffdc77}
+.placing:not(.learning) .compare .place small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.placing .compare .method,.placing .compare small{line-height:1.18}
+.placing .decision .prompt strong{line-height:1.13}
+.guide-side .lesson{height:35dvh}
+.lesson .lesson-title{padding:0;line-height:17px;gap:3px}
+.lesson-title b{margin-right:auto;font-size:13px;letter-spacing:-.55px}
+.lesson-title span{gap:2px}
+.lesson-title i{width:6px;height:6px}
+.lesson-title .exit{min-height:30px;width:32px;flex:none;font-size:15px;padding:0}
+.exit-actions{display:flex;gap:10px;margin-top:14px}
+.exit-actions button{flex:1}
+.lesson .lesson-nav{margin-top:auto;justify-content:flex-start;gap:3px;align-items:end}
+#app .lesson-nav button{flex:none;min-height:40px;height:40px;padding:1px 6px;font-size:12px}
+#app .lesson-nav button:last-child{width:132px;margin-left:auto;font-size:13px}
+.lesson-nav .wait:disabled{opacity:1;background:#123337;color:#c7dad1;border-style:dashed;cursor:default}
+.lesson .lesson-nav .primary{font-weight:bold}
+.situation,.recap,.term-box{overflow:auto;font-size:13px;line-height:1.42}
+.situation b,.term-box b{color:var(--gold)}
+.situation p{margin-top:5px}
+.situation p+p{color:#c5e7e1}
+.definitions{margin:0;line-height:1.4}
+.definitions dt,.definitions dd{display:inline;margin:0}
+.definitions dt{color:var(--mint);font-weight:bold}
+.definitions>div+div{margin-top:5px}
+.term-box{padding:4px 6px;background:#0c282b;border-radius:6px;font-size:12px;letter-spacing:-.35px}
+.term-box b{float:left;margin-right:6px}
+.bubble p{white-space:pre-line}
+.lesson:has(.compare) .confirm{flex:none}
+.lesson .peek .compare{overflow:hidden}
+.lesson .summary p{font-size:13px;line-height:1.35}
+.lesson .summary{flex:1 1 auto;min-height:0;overflow:auto}
+.lesson .summary ul{flex:0 1 auto}
+.lesson .summary p,.lesson .summary b{flex:none}
+.placing .lesson .compare{scroll-padding:3px}
+.placing .lesson .compare .move{flex:none}
+.placing .lesson[data-step="9-3"] .compare .move:first-child{background:#225656}
+.placing .lesson[data-step="9-3"] .compare .complete{font-size:16px}
+@media(max-width:1049px){
+ .lesson .lesson-title b{font-size:13px}
+ .placing .decision .prompt{max-width:160px}
+ .placing .decision .prompt strong{font-size:12px}
+ .placing .decision .confirm button{white-space:nowrap}
+ .placing .compare .move.place{padding:3px 4px;line-height:14px}
+ .placing .compare .place small{font-size:12px;letter-spacing:-.72px;word-spacing:-1px}
+ .learning .lesson:has(.compare) .compare{max-height:145px}
+ .learning .lesson .peek{max-height:66px;overflow:hidden}
+ .learning .lesson[data-stage=before]:has(.term-box) .confirm{display:none}
+ .learning .lesson[data-step="9-3"] .compare .move:not(:first-child){display:none}
+ .learning .lesson .key{font-size:12px;line-height:15px;gap:2px 8px;padding:0}
+ .learning .lesson .extras button{min-height:44px}
+ .lesson .extras .move{font-size:13px;padding:3px}
+ .lesson .lesson-nav{padding-top:1px}
+}
+@media(min-width:1050px){
+ #app.placing.learning{grid-template-rows:50px 54px var(--status-size,49px) auto minmax(0,1fr) auto}
+}
+@media(max-width:1049px){
+ /* In the last round the route is two lines long. The status chips already show
+    bonus progress. Keep the map and every card visible during explanations. */
+ .learning:has(.lesson[data-stage=intro]) .region-counts,.learning:has(.lesson[data-step^="11-"]) .region-counts{display:none}
+ #app.tight .region-counts strong{display:none}
+ #app.tight .ready{border-color:#f6d497;box-shadow:inset 0 0 0 1px #f6d497}
+ #app.tight:is(.count4,.count3):not(.learning){gap:2px;grid-template-rows:44px 52px var(--status-size,44px) minmax(0,1fr) 89px auto auto}
+ #app.chip-view.count2:not(.learning){grid-template-rows:54px var(--status-size) minmax(0,1fr) 0 auto auto}
+ #app.chip-view:is(.count4,.count3):not(.learning){grid-template-rows:44px 52px var(--status-size) minmax(0,1fr) 0 auto auto}
+ .chip-view .public{display:none}
+ .situation{line-height:1.27;letter-spacing:-.3px}
+ .situation p{margin-top:1px}
+ .learning .lesson[data-stage=intro]{gap:2px}
+ .learning:has(.lesson[data-stage=intro]) .rail.route{min-height:22px}
+ #app.count2.learning:not(.placing){
+  grid-template-rows:54px var(--status-size,46px) minmax(245px,1fr) 89px auto minmax(0,auto)
+ }
+ #app.count2.learning:not(.placing):has(.chip-info){grid-template-rows:54px var(--status-size) minmax(214px,1fr) 89px auto minmax(0,auto)}
+ .learning .decision .lesson{max-height:100%;margin-top:auto}
+ .learning .lesson:has(.compare):has(.lesson-nav .primary) .confirm{display:none}
+ .learning .lesson:has(.compare):has(.lesson-nav .primary) .compare{max-height:166px}
+ .learning .lesson:has(.compare) .place small{word-break:keep-all}
+ .learning .summary ul{min-height:18px}
+ .learning .lesson-title b{letter-spacing:-.8px}
+}
+
+@media(min-width:1050px) and (max-width:1449px), (max-width:360px){
+ #app .lesson-nav button{padding-inline:4px;letter-spacing:-.7px}
+ #app .lesson-nav button:last-child{width:124px;font-size:12px}
 }

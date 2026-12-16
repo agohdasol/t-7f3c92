@@ -25,6 +25,8 @@ const land=`<defs>
  <g opacity=".34"><use href="#peak" x="263" y="305"/><use href="#peak" x="286" y="314"/><use href="#peak" x="271" y="316"/><use href="#peak" x="254" y="319"/><use href="#peak" x="149" y="318"/><use href="#peak" x="137" y="324"/><use href="#peak" x="219" y="26"/></g>
  <g transform="translate(22 20)" opacity=".68"><circle r="9" fill="none" stroke="#926940" stroke-width=".7"/><use href="#line"/><use href="#line" transform="rotate(90)scale(.73)"/></g>`;
 function map(s,wide){
+  // Chromium rounds CSS borders to integer pixels. SVG keeps the mobile region stroke fractional.
+  const rim=wide?'':'<svg class="town-rim" aria-hidden="true"><rect width="100%" height="100%" rx="3.8" stroke-width="2.55"/></svg>';
   const p=s.players[0],xy=wide&&innerWidth>=1190?desktop:compact;
   const active=new Set(p.route.flatMap((v,i)=>i?[key(v,p.route[i-1])]:[]));
   function key(a,b){return Math.min(a,b)*100+Math.max(a,b)}
@@ -49,7 +51,7 @@ function map(s,wide){
       const cl=idx!==-1?' routed':connections.has(id)?' linked':'';
       const desc=E.cityNames[id]+' · '+E.regionName(id)+(office.length?' · 우체국 '+office.map(E.playerName).join(', '):'')+(idx!==-1?' · 경로 '+(idx+1):'');
       return '<button class="town'+cl+'" data-do="city:'+id+'" aria-label="'+desc+'" style="left:'+x/4+'%;top:'+y/3.5+'%;--reg:'+colors[E.region(id)]+'">'+
-        (s.players.slice(1).filter(t=>t.route.includes(id)).map(t=>'<i class="route-dot" data-owner="'+t.id+'" style="--color:'+player[t.id]+';--slot:'+t.id+'"></i>').join(''))+'<span>'+E.cityNames[id]+'</span>'+(office.length?'<b>'+office.map(t=>pin(t.id)).join('')+'</b>':'')+'</button>'
+        (s.players.slice(1).filter(t=>t.route.includes(id)).map(t=>'<i class="route-dot" data-owner="'+t.id+'" style="--color:'+player[t.id]+';--slot:'+t.id+'"></i>').join(''))+'<span>'+rim+E.cityNames[id]+'</span>'+(office.length?'<b>'+office.map(t=>pin(t.id)).join('')+'</b>':'')+'</button>'
     }).join('')
 }
 function inspect(el,id){

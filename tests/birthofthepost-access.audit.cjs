@@ -44,7 +44,7 @@ for(const [count,seed] of GAMES){
       info.route_regions=!p.route.length||p.route.every(i=>txt('.region-counts').includes(E.regionName(i)));
       info.next_carriage=/다음 마차|최고 마차/.test(txt('.status')+' '+(d.querySelector('.carriage')?.getAttribute('aria-label')||''));
       info.my_score=/점수/.test(txt('.seat:first-child strong'));
-      info.bonus_progress=all('.status .chip').length===10&&all('.status .chip').every(full);
+      info.bonus_progress=all('.status .chip').length===11&&all('.status .chip').every(full);
       // A horizontal/vertical SVG line has a zero-height/width bounding box. Verify its
       // length and the visible colored marker at every stop, including singletons.
       info.opp_route=s.players.slice(1).every(q=>{
@@ -57,7 +57,7 @@ for(const [count,seed] of GAMES){
       const decision=all('.decision .move');info.options_all=decision.length>=legal.length?decision.every(full):false;
       const placeBtns=all('.decision .move.place');
       info.place_all=s.phase!=='place'||placeBtns.length===legal.length&&placeBtns.every(full);
-      info.place_detail=s.phase!=='place'||placeBtns.length>0&&placeBtns.every(e=>/마차/.test(e.innerText)&&/우체국/.test(e.innerText)&&/남음/.test(e.innerText)&&/\+\d+점/.test(e.innerText));
+      info.place_detail=s.phase!=='place'||placeBtns.length>0&&placeBtns.every(e=>/마차/.test(e.innerText)&&/우체국/.test(e.innerText)&&/남은 우체국/.test(e.innerText)&&/\+\d+점/.test(e.innerText));
       info.close_preview=s.phase!=='close'||!legal.some(a=>a.type==='close')||/긴 경로|타일|\+\d+점/.test(txt('.decision'));
       const extMarket=s.market.filter(id=>id!==null&&E.sides(p.route,id).length).length;
       o.extMarket=extMarket;o.extHand=p.hand.filter(id=>E.sides(p.route,id).length).length;
@@ -74,7 +74,7 @@ for(const [count,seed] of GAMES){
     if(rec.phase==='place')compare=await fr().evaluate(()=>{
       const expand=document.querySelector('[data-do=expand]');if(expand)expand.click();
       const list=document.querySelector('.compare'),rows=[...list.querySelectorAll('[data-plan]')];
-      if(rows.length!==BirthOfThePost.legal(BirthOfThePostApp.state()).length||rows.some(b=>!/마차/.test(b.innerText)||!/점/.test(b.innerText)||!/남음/.test(b.innerText)||!/우체국/.test(b.innerText)))throw Error('incomplete comparisons');
+      if(rows.length!==BirthOfThePost.legal(BirthOfThePostApp.state()).length||rows.some(b=>!/마차/.test(b.innerText)||!/점/.test(b.innerText)||!/남은 우체국/.test(b.innerText)||!/우체국/.test(b.innerText)))throw Error('incomplete comparisons');
       return Number(!!expand)+Math.max(0,Math.ceil(list.scrollHeight/list.clientHeight)-1)
     });
     const x=rec.info;
