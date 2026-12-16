@@ -1,4 +1,6 @@
 const guide=window.JohnCompanyTutorial,lessonKey='johncompany-tutorial-v1';
+// Older phones stored only the practice position. Show the new orientation once on resume.
+const introRevision=1;
 let lesson=null,prior=null,coachTimer=0;
 const coach=document.createElement('aside'),guideDialog=document.createElement('dialog');
 coach.id='coach';coach.hidden=true;coach.setAttribute('aria-label','튜토리얼 안내');
@@ -10,7 +12,7 @@ function remember(){
 function toggleGuide(n,i=0,mode='situation',done=[],reviewAI=false){
  clearTimeout(timer);clearTimeout(coachTimer);
  if(!prior)prior={state,view,group,zoom,started,lastResult,undo};
- closeDialogs();lesson={n,i,mode,done};
+ closeDialogs();lesson={n,i,mode,done,introRevision};
  if(reviewAI&&mode==='before'&&stepNow().ai)lesson.reviewAI=true;
  state=guide.setup(n);started=true;lastResult=null;undo=[];zoom=1;group=null;votes=0;voteTask=null;
  view='board';let prev=state;
@@ -29,7 +31,9 @@ function resumeLesson(){
  try{
    const p=JSON.parse(localStorage.getItem(lessonKey));
    if(!p?.active||!guide.lessons[p.n-1]?.steps[p.i]||!['situation','before','after','done'].includes(p.mode))return false;
-   toggleGuide(p.n,p.i,p.mode,p.done||[],p.reviewAI);return true;
+   toggleGuide(p.n,p.i,p.mode,p.done||[],p.reviewAI);
+   if(p.introRevision!==introRevision)guidePanel('intro',0,true);
+   return true;
  }catch{return false}
 }
 function leaveLesson(practice){
@@ -41,18 +45,19 @@ function leaveLesson(practice){
  local.reset();render();if(practice||!started)showSetup();
 }
 function guideButton(key,text,attr=''){return '<button data-coach="'+key+'" '+attr+'>'+esc(text)+'</button>'}
-function introPanel(page,saved){
+function introPanel(page,saved,updated){
  const pages=guide.introduction,c=pages[page],last=page===pages.length-1;
  const button=(i,label)=>guideButton('intro',label,'data-page="'+i+'"');
  const map=c.map?'<figure><figcaption>봄베이</figcaption><div><b>B0　£3</b><b>B1　×</b><b>B2　£4</b></div></figure>':'';
  const resume=!lesson&&saved?.n?guideButton('resume',saved.n+'과 이어하기'):'';
- return '<article class="jc-intro" data-page="'+page+'"><h3>'+esc(c.title)+'</h3><p>'+esc(c.lead)+'</p>'+map+
+ const notice=updated?'<div class="jc-updated"><b>튜토리얼이 업데이트됐습니다.</b> '+lesson.n+'과 ‘'+esc(chapter().title)+'’의 '+(lesson.i+1)+'번째 단계까지 진도를 보관했습니다. 새 안내를 읽거나 바로 이어갈 수 있습니다.</div>':'';
+ return '<article class="jc-intro" data-page="'+page+'">'+notice+'<h3>'+esc(c.title)+'</h3><p>'+esc(c.lead)+'</p>'+map+
    '<dl>'+c.rows.map(([k,v])=>'<dt>'+esc(k)+'</dt><dd>'+esc(v)+'</dd>').join('')+'</dl><aside>'+esc(c.tip)+'</aside></article>'+
    '<footer class="jc-read-nav">'+(page?button(page-1,'이전'):guideButton('list','과 목록'))+
    (last?(lesson?guideButton('close','실습으로 돌아가기'):guideButton('unit','1과 시작','data-unit="1"')):button(page+1,'다음'))+
    (page?guideButton('list','과 목록'):'')+(resume||'')+'</footer>';
 }
-function guidePanel(key,word){
+function guidePanel(key,word,updated=false){
  clearTimeout(coachTimer);
  let title='과 목록',body='',done=lesson?.done||[],stored;
  try{stored=JSON.parse(localStorage.getItem(lessonKey));if(!lesson)done=stored?.done||[]}catch{}
@@ -60,9 +65,10 @@ function guidePanel(key,word){
  if(key==='intro'){
    const page=Number(word)||0;
    title='시작 안내　'+(page+1)+' / '+guide.introduction.length;
-   body=introPanel(page,stored);
+   body=introPanel(page,stored,updated);
  }else if(key==='list'){
    body=guideButton('intro','시작 안내 다시 보기');
+   if(lesson&&shelfScript())body+='<div class="jc-update-check">'+guideButton('checkVersion','최신 버전 확인')+'<span role="status"></span></div>';
    if(!lesson&&stored?.n)body+=guideButton('resume',stored.n+'과 이어하기');
    body+=guide.lessons.map(c=>guideButton('unit',(done.includes(c.n)?'✓ ':'')+c.n+'과　'+c.title,'data-unit="'+c.n+'"')).join('');
  }else if(key==='exit'){
@@ -74,7 +80,31 @@ function guidePanel(key,word){
  }else{
    title='용어 사전';body=Object.entries(guide.book).filter(([k,v])=>v.n<=lesson.n).sort(([a],[b])=>a===word?-1:b===word?1:guide.book[b].n-guide.book[a].n).map(([k,v])=>'<p><b>'+esc(k)+'</b> ('+v.n+'과)<br>'+esc(v.meaning)+'</p>').join('');
  }
- guideDialog.innerHTML='<header><h2>'+title+'</h2>'+guideButton('close','닫기')+'</header><div>'+body+'</div>';if(!guideDialog.open)guideDialog.showModal();guideDialog.scrollTop=0;
+ const closeText=key==='intro'&&lesson?lesson.n+'과 이어하기':'닫기';
+ guideDialog.innerHTML='<header><h2>'+title+'</h2>'+guideButton('close',closeText)+'</header><div>'+body+'</div>';if(!guideDialog.open)guideDialog.showModal();guideDialog.scrollTop=0;
+}
+// A resumed srcdoc shares the already-loaded shelf. Check only on request and never
+// replace a running game automatically, even if the shelf has since been updated.
+function shelfScript(){
+ try{return parent.document.querySelector('script[src*="/johncompany.js?v="]')?.getAttribute('src')}catch{return null}
+}
+async function checkGuideVersion(button){
+ const message=button.nextElementSibling;
+ button.disabled=true;message.textContent='확인 중…';
+ try{
+   const url=new URL(parent.location.href);
+   url.searchParams.set('v',String(Date.now()));
+   const response=await fetch(url,{cache:'no-store',signal:AbortSignal.timeout(10000)});
+   if(!response.ok)throw Error();
+   const latest=(await response.text()).match(/<script src="([^"]+\/johncompany\.js\?v=[a-f0-9]+)"/)?.[1];
+   if(!latest)throw Error();
+   if(latest===shelfScript()){message.textContent='최신 버전입니다.';return}
+   message.textContent='새 버전이 있습니다. 목록에서 존 컴퍼니를 다시 선택하면 현재 진도로 이어집니다. ';
+   const link=document.createElement('a');
+   link.href=url.href;link.target='_top';link.textContent='새 버전 열기';
+   message.append(link);
+ }catch{message.textContent='버전을 확인할 수 없습니다. 연결 상태를 확인해 주세요.'}
+ finally{button.disabled=false}
 }
 function linkWords(text){
  const words=Object.keys(guide.book).filter(w=>guide.book[w].n<=lesson.n).sort((a,b)=>b.length-a.length);
@@ -404,6 +434,7 @@ document.addEventListener('click',e=>{
  const k=b.dataset.coach;
  if(b.hasAttribute('data-tutorial'))return guidePanel('intro',0);
  if(k==='intro')return guidePanel('intro',b.dataset.page);
+ if(k==='checkVersion')return checkGuideVersion(b);
  if(k==='list')return guidePanel('list');
  if(k==='close'){guideDialog.close();if(lesson)paintCoach();return}
  if(k==='resume'||k==='unit'){
