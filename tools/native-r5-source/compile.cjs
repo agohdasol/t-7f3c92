@@ -23,6 +23,7 @@ fs.mkdirSync(pilots,{recursive:true});
 fs.mkdirSync(signals,{recursive:true});
 let index=fs.readFileSync('index.html','utf8');
 for(const [id,{source,style='',...info}]of Object.entries(games)){
+  if(process.argv.includes("--only=johncompany")&&id!=="johncompany")continue;
   const original=fs.readFileSync(source,'utf8');
   const pilot=['shackleton','seti'].includes(id);
   let css=fs.readFileSync(path.join(__dirname,'mobile.css'),'utf8').replaceAll('BOARD',info.board||'#board')+'\n@media(max-width:760px){\n'+style.replaceAll('body.native-peek','body:is(.native-peek,.overview-peek)')+'\n'+(require('./review.cjs').styles[id]||'')+['pilots.css','compact.css'].map(n=>fs.readFileSync(path.join(__dirname,n),'utf8')).join('\n')+'\n}';
@@ -35,6 +36,8 @@ for(const [id,{source,style='',...info}]of Object.entries(games)){
   if(pilot)index=index.replaceAll(dir+id+'.js',file);
   if(id==='seti')index=index.replaceAll(pilots+id+'.js',file);
   let compact=require('./compact.cjs').toString();
+  // This game has a native context strip and vote controls, not a grid of proxy actions.
+  if(id==='johncompany')compact='()=>{}';
   if(info.compactPreview){
     const at="const line=mk('b','',label);";
     if(!compact.includes(at))throw Error(id+' compact preview insertion');
