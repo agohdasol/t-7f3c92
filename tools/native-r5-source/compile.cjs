@@ -23,7 +23,8 @@ fs.mkdirSync(pilots,{recursive:true});
 fs.mkdirSync(signals,{recursive:true});
 let index=fs.readFileSync('index.html','utf8');
 for(const [id,{source,style='',...info}]of Object.entries(games)){
-  const original=fs.readFileSync(source,'utf8');
+  let original=fs.readFileSync(source,'utf8');
+  if(id==='teotihuacan')original=require('./teotihuacan/build.cjs')(original);
   const pilot=['shackleton','seti'].includes(id);
   let css=fs.readFileSync(path.join(__dirname,'mobile.css'),'utf8').replaceAll('BOARD',info.board||'#board')+'\n@media(max-width:760px){\n'+style.replaceAll('body.native-peek','body:is(.native-peek,.overview-peek)')+'\n'+(require('./review.cjs').styles[id]||'')+['pilots.css','compact.css'].map(n=>fs.readFileSync(path.join(__dirname,n),'utf8')).join('\n')+'\n}';
   require('./review.cjs').prepare(id,info);
