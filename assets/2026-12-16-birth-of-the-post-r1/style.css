@@ -19,13 +19,14 @@ grid-template-rows:48px 52px 46px auto minmax(0,1fr) auto auto;
 grid-template-areas:"top top top" "seats seats seats" "market status right" "market map right" "left map right" "left hand right" "left choices right"}
 .welcome{grid-area:1/1/-1/-1;overflow:auto;display:flex;flex-direction:column;align-items:center;padding:32px 15px;background:radial-gradient(ellipse at center,#2c5755,transparent 76%),repeating-linear-gradient(90deg,#173a3d 0 1px,transparent 1px 32px),repeating-linear-gradient(#173a3d 0 1px,transparent 1px 32px)}
 .letter{margin:auto;max-width:428px;width:100%;padding:18px 26px 16px;background:#113234;border:1px solid #c7a86c;outline:1px solid #b7a57555;outline-offset:5px;border-radius:18px;text-align:center;box-shadow:0 12px 26px #00131555}
-.letter svg{height:clamp(98px,21vh,195px)}.eyebrow{font:700 13px Georgia,serif;color:var(--gold);letter-spacing:.16em}
+.letter svg{height:clamp(98px,21vh,195px)}.eyebrow{font:700 13px system-ui,sans-serif;color:var(--gold);letter-spacing:.16em}
 .letter h1{font-size:32px;letter-spacing:-1.6px;margin:6px 0}.letter p{color:var(--muted);margin:10px 0 18px;line-height:1.55}
 label{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:9px 0;font-weight:650}
 select{width:63%;text-align:center;appearance:auto}
 .letter button,.sheet>.primary,.sheet>.danger{width:100%;margin-top:6px}.letter .primary{font-size:16px;min-height:48px}
 .warning,.letter .warning{color:#ffb595}
 .top,.status,.prompt,.trail,.strip,.rail,.extras,header,.seat>span,.pair{display:flex;align-items:center;gap:6px}
+.turn::before{content:' · '}
 .top{grid-area:top;padding-right:55px}.top>div{flex:1}.top strong{font-size:17px}.top small{margin-left:14px;color:var(--gold);font-weight:650}
 .seats{grid-area:seats;display:flex;gap:5px}
 .seat{min-width:0;flex:1;display:flex;align-items:center;justify-content:space-between;padding:0 12px;background:#113337;border-color:#355456}
@@ -41,7 +42,7 @@ em{color:var(--gold);font-size:11px;font-style:normal}
 .under{stroke:#fff9dc;stroke-width:3.6}
 .built{stroke:#ad2e1c;stroke-width:4}.possible{stroke:#137653;stroke-width:2.8;stroke-dasharray:4 3}
 .built.under,.possible.under{stroke:#fffce9;stroke-width:6;stroke-dasharray:none}
-.town{position:absolute;transform:translate(-50%,-50%);padding:0;min-width:44px;min-height:44px;background:none;border:none;border-radius:7px;color:#1b2929;font:700 clamp(13px,1.07vw,18px)/1.15 Georgia,"Times New Roman",serif}
+.town{position:absolute;transform:translate(-50%,-50%);padding:0;min-width:44px;min-height:44px;background:none;border:none;border-radius:7px;color:#1b2929;font:700 clamp(13px,1.07vw,18px)/1.15 system-ui,"Malgun Gothic",sans-serif}
 .town span{display:block;border:2px solid var(--reg);border-radius:7px;padding:5px 6px;box-shadow:0 2px 2px #4b361940;white-space:nowrap;background:#fff9e6}
 .town b{position:absolute;display:flex;align-items:center;left:50%;top:calc(50% + 12px);transform:translateX(-50%);gap:2px;background:#faf0d4;border-radius:20px;padding:1px;box-shadow:0 1px 2px #58301455}
 .town .pin{width:12px;height:12px;border-width:1px}
@@ -58,7 +59,7 @@ aside p{font-size:13px;color:var(--muted);padding:12px 0}
 .market{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;flex:1}
 .postal,.deck{background:linear-gradient(110deg,#fffae7,#e9dcb6);color:var(--ink);position:relative;box-shadow:inset 0 0 0 2px #fffbde75;border-radius:7px}
 .postal{border:1px solid #baa677;border-left:6px solid var(--reg);min-height:56px;padding:4px 3px;white-space:nowrap}
-.postal.owned::before{content:'✓';position:absolute;left:-5px;top:-1px;font-weight:bold;font-size:11px;background:#0e5947;color:white;line-height:11px;width:11px;height:11px;border-radius:50%}.postal b{font-family:Georgia,"Times New Roman",serif;font-size:15px}
+.postal.owned::before{content:'✓';position:absolute;left:-5px;top:-1px;font-weight:bold;font-size:11px;background:#0e5947;color:white;line-height:11px;width:11px;height:11px;border-radius:50%}.postal b{font-family:system-ui,"Malgun Gothic",sans-serif;font-size:15px}
 .postal small{color:#475952;font:12px/1.26 system-ui}
 .postal.fit{background:#bff0d1;color:#03402f;box-shadow:inset 0 0 0 2px #30936d}
 .postal.fit small{color:#16483a;font-weight:650}
@@ -73,7 +74,7 @@ aside p{font-size:13px;color:var(--muted);padding:12px 0}
 .strip>span{font-size:13px;flex:none;color:var(--gold);min-width:49px;font-weight:650}
 .rail{overflow-x:auto;min-height:44px;scrollbar-width:thin;white-space:nowrap;flex:1}
 .rail>*{flex:none}.rail .postal{min-width:112px;padding-inline:7px}
-.station{border-bottom:3px solid var(--reg);padding:0 7px;font-family:Georgia,"Times New Roman",serif}
+.station{border-bottom:3px solid var(--reg);padding:0 7px;font-family:system-ui,"Malgun Gothic",sans-serif}
 .decision{grid-area:choices;padding:4px 8px}
 .extras{overflow:auto;scrollbar-width:thin;padding-top:4px}
 .move,.extras button{flex:1 0 auto;min-height:48px}.extras button{white-space:nowrap}
@@ -81,7 +82,7 @@ aside p{font-size:13px;color:var(--muted);padding:12px 0}
 .extras .move small{overflow:hidden;text-overflow:ellipsis}
 .extras .move.place{flex:1 0 auto;max-width:none}.trail button{flex:1;min-width:0;text-align:left;padding:2px 0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;background:none;border:none;font-size:13px;color:var(--muted);font-weight:500;min-height:30px}
 .trail small{color:var(--gold)}.trail .warning{color:#ffb49f}
-@media(max-width:359px){.town span{letter-spacing:-.65px!important;padding-inline:1px!important}.postal small{letter-spacing:-.6px!important}.town span{transform:scaleX(.88)}.town b{gap:0}.town b .pin{width:8px;height:8px}.postal{padding-inline:0!important}.postal b{font-size:12px!important;letter-spacing:-.4px}.postal.owned::before{left:-3px}.market .postal{border-left-width:2px!important}.deck{min-width:46px!important}}
+@media(max-width:359px){.town span{letter-spacing:-.65px!important;padding-inline:1px!important}.postal small{letter-spacing:-.6px!important}.town span{transform:scaleX(.88)}.town b{gap:0}.town b .pin{width:8px;height:8px}.postal{padding-inline:0!important}.postal b{font-size:12px!important;letter-spacing:-.8px}.postal.owned::before{left:-3px}.market .postal{border-left-width:2px!important}.deck{min-width:46px!important}}
 dialog{padding:0;width:min(580px,100%);max-width:100%;max-height:90dvh;background:#102e31;border:1px solid #77928c;color:var(--light);border-radius:16px;overflow:hidden}
 dialog::backdrop{background:#06191cc2}
 dialog[open]{display:flex;flex-direction:column}
@@ -98,21 +99,24 @@ h2{font-size:18px}.sheet{overflow:auto;padding:12px 15px 24px;line-height:1.6;ov
  grid-template-areas:"top" "seats" "status" "map" "market" "hand" "choices";
  grid-template-rows:46px 46px 44px minmax(0,1fr) auto auto auto}
  aside,.public h3{display:none}
- .top small{display:block;margin:0}.top strong{font-size:15px}
+ .top small{display:block;margin:0}
+ .top .turn{display:block;color:var(--gold);font-size:12px}
+ .top:has(.turn) small{display:none}.top strong{font-size:clamp(13px,3.6vw,15px);letter-spacing:-.4px}
  .seat{flex-direction:column;justify-content:center;padding:0 1px;line-height:1.25}
- .seat small{font-size:12px;margin-top:2px}.seat>span{gap:4px}
+ .seat small{font-size:12px;margin-top:2px}.seat>span{gap:3px;font-size:clamp(12px,3.3vw,14px);letter-spacing:-.4px}
  .seats{gap:3px}.pin{width:11px;height:11px}
  .status,.prompt,.top{gap:4px}.status{padding:0 0 0 3px}.status span{font-size:14px}
  .status small{display:block;margin-left:0}.status button,.prompt button{padding-inline:9px}
- .town{font:700 clamp(12px,3vw,16px)/1.25 Arial,sans-serif;letter-spacing:-.35px}
+ .town{font:700 clamp(12px,3vw,16px)/1.25 system-ui,"Malgun Gothic",sans-serif;letter-spacing:-.6px}
  .town span{padding:2px 3px;border-radius:5px;border-width:1.7px}
- .town b{top:calc(50% + 9px)}.town .pin{width:9px;height:9px}
+ .town b{top:calc(50% + 9px)}
+ .top .turn::before{content:none}.town .pin{width:9px;height:9px}
  .public,.personal,.decision{padding:0;border:none;background:none}
  .rack{display:flex;gap:4px}
  .market{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
  .deck{width:16%;min-width:54px;flex-direction:column;gap:2px;padding:0;margin:0}
  .postal,.rail .postal{height:44px;min-height:44px;padding:1px 2px;border-left-width:4px}
- .postal b{font-size:13px;letter-spacing:-.25px}.postal small{font-family:Arial,sans-serif;letter-spacing:-.3px}
+ .postal b{font-size:clamp(12px,3.1vw,14px);letter-spacing:-.55px}.postal small{letter-spacing:-.45px}
  .rail .postal{min-width:calc((100% - 8px)/3)}
  .rail{gap:4px;scrollbar-width:none}
  .strip{gap:3px}.strip>span{min-width:43px;font-size:12px}

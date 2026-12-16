@@ -8,7 +8,26 @@ const roads=names.map(()=>[]);
 for(const [u,v] of edges){roads[u].push(v);roads[v].push(u)}
 const groups=Object.fromEntries(Object.keys(D.bonus).filter(k=>k.split('/').every(r=>D.regions[r]))
   .map(k=>[k,k.split('/').flatMap(r=>D.regions[r].map(n=>names.indexOf(n)))]));
-const bonusNames={route5:'긴 경로 5',route6:'긴 경로 6',route7:'긴 경로 7+',allProvinces:'모든 지역',gameEnd:'게임 종료'};
+// Keep original city IDs, province keys and player names for saved games and scoring.
+const placeNames={
+  Innsbruck:'인스브루크',Zürich:'취리히',Basel:'바젤',Freiburg:'프라이부르크',
+  Sigmaringen:'지크마링겐',Carlsruhe:'카를스루에',Mannheim:'만하임',Würzburg:'뷔르츠부르크',
+  Stuttgart:'슈투트가르트',Ulm:'울름',Augsburg:'아우크스부르크',Kempten:'켐프텐',
+  München:'뮌헨',Salzburg:'잘츠부르크',Linz:'린츠',Budweis:'부트바이스',
+  Pilsen:'플젠',Lodz:'우치',Regensburg:'레겐스부르크',Nürnberg:'뉘른베르크',
+  Ingolstadt:'잉골슈타트',Passau:'파사우',
+  Baden:'바덴',Württemberg:'뷔르템베르크',Hohenzollern:'호엔촐레른',Baiern:'바이에른',
+  Böhmen:'보헤미아',Polen:'폴란드',Tyrol:'티롤',Schweiz:'스위스'
+};
+const cityNames=names.map(n=>placeNames[n]),regionName=id=>placeNames[region(id)];
+const playerName=p=>p.isAI?'컴퓨터 '+p.id:'나';
+const legacyPlaces=new RegExp([...Object.keys(groups),...Object.keys(placeNames)].join('|'),'g');
+// Older saves contain already-formatted log entries and end-of-game messages.
+function localizeRecord(line){
+  return String(line).replace(legacyPlaces,k=>bonusNames[k]||placeNames[k]).replace(/^(\d+)R\b/,'$1라운드').replace(/\bAI (\d+)\b/g,'컴퓨터 $1')
+}
+const bonusNames={...Object.fromEntries(Object.keys(groups).map(k=>[k,k.split('/').map(r=>placeNames[r]).join(' · ')])),
+  route5:'긴 경로 5',route6:'긴 경로 6',route7:'긴 경로 7+',allProvinces:'모든 지역',gameEnd:'게임 종료'};
 const helpers={master:'우편국장',admin:'행정관',carrier:'우편 배달부',maker:'마차 제작자'};
 const who=s=>s.players[s.current],left=p=>D.housesPerPlayer-p.offices.length;
 const next=p=>p.carriage?p.carriage+1:3;
@@ -30,7 +49,7 @@ function refill(s){
   for(let i=0;i<6;i++)if(s.market[i]==null)s.market[i]=draw(s)
 }
 function log(s,text){
-  s.log.unshift(s.round+'R · '+who(s).name+' · '+text);
+  s.log.unshift(s.round+'라운드 · '+playerName(who(s))+' · '+text);
   if(s.log.length>120)s.log.length=120
 }
 function begin(s){
@@ -167,7 +186,7 @@ function act(before,choice){
       const id=a.type==='blind'?draw(s):a.id;
       if(a.type==='draw')s.market[a.slot]=draw(s);
       p.hand.push(id);s.drawn++;
-      log(s,(s.helper==='master'?'우편국장 · ':'')+(a.type==='blind'?'더미에서 1장':names[id]+' 가져오기'));
+      log(s,(s.helper==='master'?'우편국장 · ':'')+(a.type==='blind'?'더미에서 1장':cityNames[id]+' 가져오기'));
       if(s.helper!=='master'||s.drawn===2||!s.market.some(i=>i!==null))s.phase='play';
       break
     }
@@ -176,7 +195,7 @@ function act(before,choice){
       if(a.type==='carrier')s.helper='carrier';
       p.hand.splice(p.hand.indexOf(a.id),1);
       if(a.side==='left')p.route.unshift(a.id);else p.route.push(a.id);
-      log(s,(a.type==='restart'?'기존 경로 폐기 · ':a.type==='carrier'?'우편 배달부 · ':'')+names[a.id]+(p.route.length===1?' 시작':a.side==='left'?' 왼쪽 연결':' 오른쪽 연결'));
+      log(s,(a.type==='restart'?'기존 경로 폐기 · ':a.type==='carrier'?'우편 배달부 · ':'')+cityNames[a.id]+(p.route.length===1?' 시작':a.side==='left'?' 왼쪽 연결':' 오른쪽 연결'));
       s.phase='close';
       if(p.route.length<3&&(s.helper||!plays(p).length))end(s);
       break;
@@ -187,9 +206,9 @@ function act(before,choice){
       const v=preview(s,p,a.ids);
       if(v.trigger)s.trigger=p.id;
       p.offices.push(...a.ids);p.tiles.push(...v.tiles);
-      const message=['경로 '+p.route.length+'장 마감',a.ids.length?'우체국 '+a.ids.map(i=>names[i]).join(' · '):'추가 우체국 없음'];
+      const message=['경로 '+p.route.length+'장 마감',a.ids.length?'우체국 '+a.ids.map(i=>cityNames[i]).join(' · '):'추가 우체국 없음'];
       if(v.carriage!==p.carriage)message.push((s.helper==='maker'?'마차 제작자 · ':'')+v.carriage+'번 마차');
-      for(const t of v.tiles){s.stacks[t.key].shift();message.push((bonusNames[t.key]||t.key)+' +'+t.value)}
+      for(const t of v.tiles){s.stacks[t.key].shift();message.push(bonusNames[t.key]+' +'+t.value)}
       log(s,message.join(' / '));p.carriage=v.carriage;
       s.discard.push(...p.route.splice(0));
       if(p.hand.length>3)s.phase='trim';else end(s);
@@ -229,6 +248,6 @@ function validate(s){
     return {ok:true}
   }catch{return fail('저장 형식')}
 }
-const api={D,names,region,edges,roads,groups,bonusNames,helpers,who,left,next,progress,plans,preview,sides,score,results,legal,act,newGame,validate};
+const api={D,names,region,cityNames,regionName,placeNames,playerName,localizeRecord,edges,roads,groups,bonusNames,helpers,who,left,next,progress,plans,preview,sides,score,results,legal,act,newGame,validate};
 if(node)module.exports=api;else root.BirthOfThePost=api
 })(globalThis);
