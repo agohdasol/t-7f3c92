@@ -26,7 +26,7 @@ select{width:63%;text-align:center;appearance:auto}
 .letter button,.sheet>.primary,.sheet>.danger{width:100%;margin-top:6px}.letter .primary{font-size:16px;min-height:48px}
 .warning,.letter .warning{color:#ffb595}
 .top,.status,.prompt,.trail,.strip,.rail,.extras,header,.seat>span,.pair{display:flex;align-items:center;gap:6px}
-.turn::before{content:' · '}
+
 .top{grid-area:top;padding-right:55px}.top>div{flex:1}.top strong{font-size:17px}.top small{margin-left:14px;color:var(--gold);font-weight:650}
 .seats{grid-area:seats;display:flex;gap:5px}
 .seat{min-width:0;flex:1;display:flex;align-items:center;justify-content:space-between;padding:0 12px;background:#113337;border-color:#355456}
@@ -100,8 +100,7 @@ h2{font-size:18px}.sheet{overflow:auto;padding:12px 15px 24px;line-height:1.6;ov
  grid-template-rows:46px 46px 44px minmax(0,1fr) auto auto auto}
  aside,.public h3{display:none}
  .top small{display:block;margin:0}
- .top .turn{display:block;color:var(--gold);font-size:12px}
- .top:has(.turn) small{display:none}.top strong{font-size:clamp(13px,3.6vw,15px);letter-spacing:-.4px}
+.top strong{font-size:clamp(13px,3.6vw,15px);letter-spacing:-.4px}
  .seat{flex-direction:column;justify-content:center;padding:0 1px;line-height:1.25}
  .seat small{font-size:12px;margin-top:2px}.seat>span{gap:3px;font-size:clamp(12px,3.3vw,14px);letter-spacing:-.4px}
  .seats{gap:3px}.pin{width:11px;height:11px}
@@ -110,7 +109,7 @@ h2{font-size:18px}.sheet{overflow:auto;padding:12px 15px 24px;line-height:1.6;ov
  .town{font:700 clamp(12px,3vw,16px)/1.25 system-ui,"Malgun Gothic",sans-serif;letter-spacing:-.6px}
  .town span{padding:2px 3px;border-radius:5px;border-width:1.7px}
  .town b{top:calc(50% + 9px)}
- .top .turn::before{content:none}.town .pin{width:9px;height:9px}
+.town .pin{width:9px;height:9px}
  .public,.personal,.decision{padding:0;border:none;background:none}
  .rack{display:flex;gap:4px}
  .market{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
@@ -139,4 +138,205 @@ h2{font-size:18px}.sheet{overflow:auto;padding:12px 15px 24px;line-height:1.6;ov
 }
 @media(min-width:1050px) and (max-height:680px){
  #app{height:710px}body{overflow-y:auto}
+}
+/* Route desk */
+.tutorial-launch{background:#1a4947;color:var(--gold);border-color:#518b7d}
+#app:not(:has(.welcome)){grid-template-rows:50px 54px 49px auto minmax(0,1fr) auto auto}
+.top .round{margin-right:auto;flex:none}.round strong,.round small{display:block;margin:0}
+.seats{min-width:0}.seat{display:grid;grid-template-columns:1fr auto;gap:1px 5px;padding:2px 7px;text-align:left}
+.seat>strong{color:#ffe6ac;text-align:right}.seat small{font-size:12px;white-space:nowrap}
+.seat small:last-child{text-align:right}.seat strong,.seat small,.chip{position:relative}
+.delta{position:absolute;right:0;top:-7px;font-size:11px;padding:0 2px;line-height:15px;color:#102e31;background:#ffe088;z-index:2;border-radius:4px;animation:change 1.6s both}
+.status{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));padding:0;gap:3px}
+.chip{min-width:0;display:flex;flex-wrap:wrap;justify-content:center;align-content:center;align-items:center;gap:0 3px;padding:1px 0;font-size:12px;line-height:14px;min-height:44px}
+.chip b{flex-basis:100%}.chip i,.key i{display:inline-block;width:9px;height:9px;border-radius:50%;margin:0 1px;background:var(--reg);outline:1px solid #fff7}
+.status .chip span{flex:none;font:inherit}.chip em{font:inherit;color:var(--gold)}
+.chip.chosen,.lessons .chosen{background:#7e471a;border-color:#f4cf82}
+.opp-route,.inspect-road{fill:none;stroke-width:2.6;stroke-dasharray:6 4;stroke-linecap:round}
+.route-dot{position:absolute;right:calc(1px + (var(--slot) - 1)*8px);top:calc(50% - 13px);border:1px solid white;border-radius:50%;width:9px;height:9px;background:var(--color)}
+.inspect-road{stroke:#006f56;stroke-dasharray:none;stroke-width:4}
+.town.faded{opacity:.38}.town.member span{border-width:3px}
+.town.need span,.town.neighbor span{box-shadow:0 0 0 2px #fff,0 0 0 4px #08745d}
+.town.preview span{outline:2px dashed #005241;outline-offset:2px;background:#c6ffde;color:#041f19}
+.town.star::after{content:'★';position:absolute;right:-5px;top:0;background:#714413;color:#ffeb79;border-radius:50%;width:17px;line-height:17px}
+.town.new-office b{outline:2px solid #078562;animation:ring 1.5s both}
+.fresh,.plus{position:absolute;right:0;top:-2px;color:white;background:#08634e;padding:0 3px;border-radius:4px;font:700 11px/16px system-ui;animation:mark 1.5s both;z-index:1}
+.plus{font-size:14px}.gone{opacity:0;animation:fade 1.5s;display:grid;place-items:center;border:1px dashed var(--mint);border-radius:5px}
+.seat .delta{position:static;display:inline-block;vertical-align:middle}
+@keyframes change{0%,65%{opacity:1}100%{opacity:.78}}
+@keyframes mark{0%,70%{opacity:1}100%{opacity:0}}
+@keyframes ring{25%{box-shadow:0 0 0 7px #fff7a9}100%{box-shadow:0 0 0 1px #fff7a9}}
+@keyframes fade{from{opacity:.85}to{opacity:0}}
+.personal{display:grid;gap:3px}.strip{display:grid;grid-template-columns:46px minmax(0,1fr);gap:1px 4px}
+.strip>span{min-width:0;line-height:15px;letter-spacing:-.45px}
+.rail{overflow:visible;min-height:24px;gap:3px;flex-wrap:wrap;white-space:normal}
+.rail.route{min-height:25px}.route .station{position:relative;border:2px solid var(--reg);font-size:12px;min-height:26px;line-height:18px;white-space:nowrap;padding:1px 4px;letter-spacing:-.6px;border-radius:6px}
+.region-counts{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:1px 7px;font:600 12px/16px system-ui;color:var(--muted);letter-spacing:-.45px}
+.region-counts span{border-left:4px solid var(--reg);padding-left:3px}.region-counts strong{color:var(--gold)}
+.hand{min-height:44px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.hand>small{grid-column:1/-1}.hand .postal,.rail .postal{min-width:0;padding:1px;border-width:1px 1px 1px 4px}
+.hand .postal.trim small{color:#a02d16;font-weight:bold}
+.decision{position:relative;min-height:0;display:flex;flex-direction:column;justify-content:center}
+.extras{overflow:visible;align-items:stretch;min-width:0}.extras .move,.extras button{flex:1 1 0;overflow:visible;white-space:normal;min-width:0}
+.extras button.danger{max-width:120px}.extras .move small{overflow:visible;font-size:12px;line-height:1.3;color:#cfe9df;letter-spacing:-.4px}
+.prompt{justify-content:space-between;min-height:34px}.prompt button{min-height:34px}.trail{min-height:22px}
+.trail button{white-space:normal;line-height:1.25;min-height:22px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.report{position:absolute;inset:0;width:100%;height:100%;background:#214d47;color:#ffe5ab;font-size:15px;z-index:2}
+.compare,.all-plans{display:grid;gap:3px;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;min-height:0}
+button.move.place{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1px 5px;align-items:center;text-align:left;min-height:44px;font-size:13px;line-height:1.25;padding:4px 7px;letter-spacing:-.4px}
+.place b,.place strong{color:var(--gold)}.place small{grid-area:2/1;font-size:12px}.place strong{grid-area:1/2/3/3;font-size:16px}
+.place[aria-pressed=true]{background:#12604d;border-color:var(--mint)}.confirm{display:flex;gap:4px;margin-top:3px}.confirm button{flex:1}
+.placing .decision{justify-content:flex-start;max-height:40dvh}
+.placing .trail,.placing .confirm,.placing .prompt{flex:none}
+@media(min-width:1050px){
+ #app.placing .public{grid-area:market;overflow:auto}
+ #app.placing .left{display:none}
+ .seat small{font-size:13px}
+}
+@media(max-width:1049px){
+ #app:not(:has(.welcome)){padding:3px 5px;gap:3px;grid-template-rows:50px 50px 46px minmax(0,1fr) 89px auto auto}
+ #app.count2{grid-template-areas:"top" "status" "map" "market" "hand" "choices";grid-template-rows:54px 46px minmax(0,1fr) 89px auto auto}
+ #app.placing .public{display:none}
+ #app.placing{grid-template-areas:"top" "seats" "status" "map" "hand" "choices";grid-template-rows:50px 50px 46px minmax(0,1fr) auto auto}
+ #app.count2.placing{grid-template-areas:"top" "status" "map" "hand" "choices";grid-template-rows:54px 46px minmax(0,1fr) auto auto}
+ #app.count2.placing:not(.learning){grid-template-rows:54px 46px minmax(245px,1fr) auto minmax(0,auto)}
+ .seat{grid-template-columns:1fr;display:flex;flex-flow:row wrap;align-content:center;justify-content:center;gap:0 4px;padding:1px;letter-spacing:-.55px;line-height:14px}
+ .seat strong,.seat small,.seat>span{font-size:12px;line-height:14px;gap:2px}.seat small{width:100%;text-align:center!important}
+ .seat .pin{width:8px;height:8px}.seat em{font-size:10px}
+ .seat>span{white-space:nowrap}.count4 .seat{gap:0;line-height:12px}
+ .count4 .seat span,.count4 .seat small,.count4 .seat strong{line-height:12px}
+ .count4 .seat strong{width:100%}
+ .count4 .seat small,.count2 .seat small{margin-top:0}
+ .top .round{white-space:nowrap}.top .seats{flex:1;margin:0;height:52px}
+ .count2 .top,.seats{gap:2px}.count2 .icon,.count2 .hint{font-size:17px;width:34px;padding:0;min-height:42px}
+ .count2 .round strong,.count2 .round small{font-size:12px}.count2 .seat small,.count2 .seat>span,.count2 .seat strong{line-height:12px}
+ .count2:not(.learning) .hint{font-size:0}.count2:not(.learning) .hint::after{content:'✦';font-size:19px}
+ .count2:not(.learning) .seat strong{width:100%;text-align:center}
+ .status{padding:0;gap:2px}.status .chip{padding:0;letter-spacing:-.4px;line-height:14px}
+ .chip b,.chip span,.chip em{width:100%}.chip i{width:8px;height:8px}
+ .market{gap:2px 3px}.deck{min-width:45px;width:13%}
+ .public .postal{height:43px;min-height:43px;padding:1px;border-left-width:3px}
+ .hand .postal{height:auto;min-height:44px;white-space:normal}
+ .hand .postal b,.hand .postal small{font-size:12px;letter-spacing:-.7px;line-height:14px;word-break:normal}
+ .hand .postal small{font-weight:660}.hand .postal.fit{border-left-color:var(--reg)}
+ .strip{grid-template-columns:38px minmax(0,1fr);gap:2px}
+ .strip>span{font-size:12px}.rail{gap:2px}
+ .route .station{padding:0 2px;font-size:12px;letter-spacing:-.8px;min-height:22px;line-height:18px}
+ .prompt{min-height:32px}.prompt button{min-height:32px;font-size:12px}.prompt strong{font-size:14px}
+ .extras .move,.extras button{min-height:48px;padding:3px 4px;letter-spacing:-.6px}
+ .extras .move small{letter-spacing:-.7px;line-height:14px}
+ .decision .trail button{font-size:12px}.decision{justify-content:flex-start}
+.placing .compare{min-height:0}
+ .move.place{flex:none}.confirm button{min-height:39px}
+ .region-counts{gap:0 5px}
+}
+@media(max-width:359px){.seat .pin,.seat em{display:none}.chip i{width:7px;height:7px}.status .chip{font-size:11px}.seat small{letter-spacing:-.85px}.hand .postal small{letter-spacing:-.8px}}
+
+/* Lesson controls stay in the desk grid. Only the anchored tip floats. */
+.guide-side{grid-area:right;min-height:0;align-self:start}
+.lesson{display:flex;flex-direction:column;min-height:0;max-height:35dvh;gap:5px;padding:7px;background:#123539;border:1px solid #567871;border-radius:11px}
+.lesson-title,.lesson-nav{display:flex;gap:4px;align-items:center;justify-content:space-between;flex:none}
+.lesson-title{padding:1px 4px;color:var(--gold);font-size:14px}
+.lesson-title span{display:flex;gap:4px}.lesson-title i{width:8px;height:8px;border:1px solid #99c6b9;border-radius:50%}
+.lesson-title .past{background:#8de6c0}.lesson-title .here{background:var(--gold);border-color:#fae5be}
+.lesson-nav button{flex:1;white-space:nowrap;font-size:13px;min-height:40px;padding:3px 5px;letter-spacing:-.6px}
+.lesson-nav button.primary{flex:1.5}.lessons{display:grid;gap:5px}.lessons button{text-align:left}
+.summary,.recap{display:flex;flex-direction:column;min-height:0;gap:3px;font-size:13px;line-height:1.42;padding:3px 5px}
+.summary ul{overflow:auto;margin:0;padding:0 0 0 15px;color:#d4e7dc;min-height:28px}
+.summary p,.recap p{color:#fff2cc}.summary b,.recap b{color:#a9f3d1}
+.key{display:flex;gap:4px 12px;flex-wrap:wrap;font-size:13px;padding:5px}
+.key i{margin-right:4px}.peek{display:none}
+.learning .guide-side .lesson{padding:10px}
+.learning .decision{max-height:35dvh}.lesson .confirm{flex:none}.lesson .confirm button{min-height:37px}
+#spotlight,.shade{position:fixed;inset:0;z-index:60;pointer-events:none}
+.bubble{position:absolute;width:min(348px,calc(100vw - 16px));padding:11px 14px;background:#fff4d9;color:#173c3d;box-shadow:0 5px 20px #001b1ca6;border-radius:12px;z-index:62;font-size:14px;letter-spacing:-.3px;line-height:1.45}
+.bubble b{font-size:16px;display:block;margin-bottom:2px}.bubble small{display:block;color:#735122;line-height:1.45;margin-top:3px;font-weight:620}
+.bubble.above::after,.bubble.below::after{content:'';position:absolute;left:var(--tail);width:14px;height:14px;transform:translateX(-50%) rotate(45deg);background:inherit}
+.bubble.above::after{bottom:-6px}.bubble.below::after{top:-6px}
+.mistake:not(:empty){padding-top:4px;color:#932f1b;font-size:13px;font-weight:700;border-top:1px solid #dbcaa5;margin-top:5px}
+.pulse{animation:glow 1.5s ease-in-out infinite;outline:2px solid #ffda79;outline-offset:1px}
+.shake{animation:shake .25s}
+@keyframes shake{25%,75%{transform:translateX(-4px)}50%{transform:translateX(4px)}}
+@keyframes glow{50%{box-shadow:0 0 0 4px #fff19c88,0 0 18px #ffe775}}
+.tally{margin-top:9px;width:100%;border-collapse:collapse;text-align:center;font-size:13px}
+.tally td,.tally th{padding:4px 2px;border-top:1px solid #d6cba2}
+@media(max-width:1049px){
+ .learning .lesson{width:100%;padding:5px;gap:4px}
+ .learning .lesson-nav button{min-height:38px}
+ .learning .decision{padding:0}.learning .summary{max-height:139px}
+ .learning .lesson .extras{padding-top:0}
+ .lesson .compare{flex:auto}.lesson .move.place{font-size:12px;line-height:14px}
+ .learning .lesson:has(.compare) .lesson-nav button{min-height:32px}
+ .learning .lesson:has(.compare) .confirm button{min-height:34px}
+ .learning .lesson:has(.compare) .compare{max-height:140px}
+ .learning .peek{display:block;flex:none}
+ .learning .peek .move:not(:first-child),.peek .confirm{display:none}
+ .learning .peek .move{min-height:36px}
+ .learning .lesson:has(.peek) .summary{max-height:110px}
+ .lesson-title{line-height:18px}
+ .learning .seat{padding:0 1px}
+}
+@media(prefers-reduced-motion:reduce){.pulse,.shake,.town.new-office b{animation:none}}
+
+
+@media(min-width:1050px){
+ #app.placing{grid-template-areas:"top top top" "seats seats seats" "market status right" "market map right" "choices map right" "choices hand right";grid-template-rows:50px 52px 48px auto minmax(0,1fr) auto}
+ #app.placing .decision{height:auto;align-self:start;width:100%;max-height:min(40dvh,100%)}
+ #app.placing .compare{grid-template-columns:1fr}
+ .placing .decision .move.place{grid-template-columns:1fr auto;min-height:fit-content}
+ .placing .decision .prompt strong{font-size:13px}
+ .placing .confirm button{font-size:12px;padding:1px}
+ .placing .public h3{display:none}.placing .postal{min-height:45px}
+ .placing .public .deck{min-height:32px}.placing .public{padding:6px}
+}
+@media(max-width:1049px){
+ #app:not(.learning).count2 .top .round{display:block;max-width:50px;white-space:normal}
+ #app:not(.learning).count2 .top .round small{display:none}
+ .top .seats .seat{padding:0}
+ .count4 .seat{min-height:0;display:flex;align-content:center;padding:0}
+ #app:not(.learning).count4,#app:not(.learning).count3{grid-template-rows:50px 56px 46px minmax(0,1fr) 89px auto auto}
+ #app.placing:not(.learning).count4,#app.placing:not(.learning).count3{gap:2px;grid-template-rows:44px 52px 44px minmax(245px,1fr) auto minmax(0,auto)}
+ /* The comparison and its actions have separate rows so four plans fit above the log. */
+ .placing:not(.learning) .decision{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto auto;column-gap:4px}
+ .placing:not(.learning) .compare{grid-area:1/1/2/-1}
+ .placing:not(.learning) .prompt{grid-area:2/1;gap:4px}
+ .placing:not(.learning) .confirm{grid-area:2/2}
+ .placing:not(.learning) .trail{grid-area:3/1/4/-1}
+ .placing:not(.learning) .prompt strong{font-size:12px;letter-spacing:-.6px}
+ .placing:not(.learning) .prompt button,.placing:not(.learning) .confirm button{padding:1px 4px;min-height:39px;font-size:12px;letter-spacing:-.6px}
+ .count3 .seat small,.count3 .seat strong,.count3 .seat>span{line-height:13px}
+ .seat{overflow:visible}.seat small{font-variant-numeric:tabular-nums}
+ .placing .decision{min-height:0}
+ .placing .decision .compare{flex:1 1 auto;grid-auto-rows:max-content}
+ .placing .decision .confirm{margin-top:2px}
+}
+
+
+.seat small:last-child{word-spacing:1px}
+.summary b small{float:right;font-weight:500}
+.learning .summary ul{scrollbar-width:thin;scrollbar-color:#89baa7 #193f41}
+.market .fresh{font-size:10px;line-height:13px;top:auto;bottom:0;right:1px}
+.market .postal:has(.fresh) small span{animation:swap 1.5s}
+.market .postal:has(.fresh) small{animation:labelmark 1.5s}
+@keyframes labelmark{0%,70%{text-align:left}100%{text-align:center}}
+@media(max-width:380px){.public .postal small{letter-spacing:-1px}.public .postal small span{letter-spacing:-1px}}
+@media(max-width:349px){.public .postal small span{display:none}}
+@keyframes swap{0%,70%{opacity:.04}100%{opacity:1}}
+@media(max-width:1049px){
+ .hand .postal .carrier-label{letter-spacing:-1px;word-spacing:-2.5px;word-break:keep-all}
+ .hand .postal:has(.plus) .plus{right:-1px;top:-4px}
+ .hand .postal b{display:block}
+ .hand .postal b:has(+.carrier-label){letter-spacing:-1px}
+ .count2:not(.learning) .seat>span{gap:1px}
+ .count2:not(.learning) .seat small{word-spacing:0;letter-spacing:-.7px}
+ .seat .delta{font-size:10px;letter-spacing:-.5px;line-height:11px;padding:0 1px}
+ .seat small:has(.delta){letter-spacing:-1px;word-spacing:-2px}
+ .chip .delta{top:-2px}
+}
+@media(max-width:390px){
+ #app.count2:not(.learning) .top .round{font-size:12px;max-width:38px}
+ .count2:not(.learning) .top .round strong{letter-spacing:-1px}
+ .count2:not(.learning) .seat em{display:none}
+ .count2:not(.learning) .seat.active{border-color:#ffcf60}
+ .count2:not(.learning) .top .seat small,.count4 .seat small{letter-spacing:-1px}
 }

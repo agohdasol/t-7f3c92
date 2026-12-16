@@ -13,7 +13,7 @@ try{for(const [width,height] of [[360,740],[412,740],[1440,900]]){
  await page.addInitScript(()=>{
    if(parent===window)return;
    const timer=window.setTimeout;
-   window.setTimeout=(fn,t,...args)=>timer(fn,t===800?14:t,...args);
+   window.setTimeout=(fn,t,...args)=>timer(fn,t===800?14:t===2000?40:t,...args);
    Date.now=()=>20261216
  });
  await page.goto(process.env.AUDIT_URL||'http://127.0.0.1:'+server.address().port,{timeout:30000});
@@ -50,7 +50,87 @@ try{for(const [width,height] of [[360,740],[412,740],[1440,900]]){
  assert.equal(await frame.locator('.market button').count(),6);
  const initial=await state();assert.equal(initial.helper,'master');
  assert.equal(await frame.locator('.town').filter({hasText:'뮌헨'}).count(),1);
- await click('help');await korean();await page.locator('#table-popup-close').click();
+ const stored=()=>page.evaluate(()=>SoloShelf.storage.getItem('birthofthepost-save-v1'));
+ const historyCount=()=>page.evaluate(()=>GameHistory.read(localStorage).length);
+ const normal=await stored(),total=await historyCount();
+ const menu=async k=>{await page.locator('#table-tools-open').click();await page.locator('[data-game-utility="'+k+'"]').click()};
+ await menu('tutorial');
+ const tap=async sel=>frame.locator(sel).first().evaluate(el=>el.click());
+ const advance=()=>tap('[data-do="learn:next"]');
+ const getStep=()=>frame.locator('.lesson').evaluate(el=>[el.dataset.step,el.dataset.stage]);
+ const checkBubble=async id=>{
+  const err=await frame.locator('.lesson').evaluate(el=>{
+    const d=el.ownerDocument,w=d.defaultView,rect=b=>b.getBoundingClientRect(),r=rect(el),fail=[];
+    const overlap=(a,b)=>a.top<b.bottom-.1&&a.bottom>b.top+.1&&a.left<b.right-.1&&a.right>b.left+.1;
+    const outside=a=>a.left<-.1||a.right>w.innerWidth+.1||a.top<-.1||a.bottom>w.innerHeight+.1;
+    if(r.height>w.innerHeight*.35+.1||outside(r))fail.push('guide size');
+    if(d.documentElement.scrollWidth>w.innerWidth||d.documentElement.scrollHeight>w.innerHeight)fail.push('scroll');
+    for(const b of d.querySelectorAll('.map,.public,.personal'))if(b.offsetWidth&&overlap(rect(b),r))fail.push('overlap '+b.className);
+    const bubble=d.querySelector('.bubble'),target=d.querySelector('.pulse');
+    if(bubble){
+      if(outside(rect(bubble)))fail.push('bubble outside');
+      if(target&&(overlap(rect(target),rect(bubble))||!target.offsetWidth))fail.push('bubble overlap '+target.className);
+      if(/[{}a-zA-Z]/.test(bubble.innerText))fail.push('translation')
+    }
+    return fail
+  });
+  assert.deepEqual(err,[],id+' '+width+' '+err)
+ };
+ const capture=async (n,type)=>{if(dir&&width===412)await page.screenshot({path:path.join(dir,'lessons',String(n).padStart(2,'0')+'-'+type+'.png')})};
+ const focusStep=[0,3,2,2,3,2,2,2,3,2,4,3];
+ for(let n=1;n<=11;n++){
+   for(let j=1;j<=8;j++){
+     const id=n+'-'+j;
+     const [step,stage]=await getStep();
+     if(stage==='end')break;
+     assert.equal(step,id);assert.equal(stage,'before');
+     await checkBubble(id);
+     if(focusStep[n]===j)await capture(n,'before');
+     const target=await frame.locator('body').evaluate(el=>{
+       const w=el.ownerDocument.defaultView,t=w.PostTutorial.current(w.BirthOfThePostApp.state());
+       return t.auto?'auto':t.expect.length?t.target:'read'
+     });
+     if(target==='read'){await advance();continue}
+     if(id==='3-2'){
+       const old=await state();await tap('[data-do="hand:2"]');
+       assert.match(await frame.locator('.mistake').innerText(),/바젤.*도로/);assert.deepEqual(await state(),old);
+       await checkBubble(id)
+     }
+     if(target==='auto'){
+       if(id==='2-5')await frame.locator('.summary').waitFor();
+       else await tap('[data-do="learn:auto"]')
+     }else if(target==='place'){
+       await tap('.compare.pulse [data-plan],.compare [data-plan].pulse');
+       assert.ok(await frame.locator('.preview').count());await checkBubble(id+' confirm');
+       await tap('[data-do=confirm]')
+     }else await tap(target==='market'?'.market.pulse .postal,.market .pulse':'.pulse');
+     assert.deepEqual(await getStep(),[id,'after'],id);
+     assert.equal(await frame.locator('.summary').count(),1);
+     await checkBubble(id+' after');
+     if(id==='6-2'){
+       const deltas=await frame.locator('.seat:first-child .delta').evaluateAll(nodes=>nodes.map(n=>{
+         const r=n.getBoundingClientRect();
+         return {value:n.innerText,left:r.left,right:r.right}
+       }));
+       assert.deepEqual(deltas.map(d=>d.value),['+7','-3','+3']);
+       assert.ok(deltas[1].right<=deltas[2].left,'office and carriage changes must be distinct');
+       const after=await state();await page.reload();await open();assert.deepEqual(await state(),after);
+       assert.deepEqual(await getStep(),[id,'after']);
+       assert.equal(await stored(),normal)
+     }
+     if(focusStep[n]===j)await capture(n,'after');
+     await advance();
+   }
+   assert.equal((await getStep())[1],'end');
+   if(n===11)await capture(n,'recap');
+   else await advance()
+ }
+ assert.equal(await stored(),normal);
+ assert.equal(await historyCount(),total);
+ await advance();assert.match(await frame.locator('dialog .warning').innerText(),/덮어/);await click('learn:cancel');
+ await click('learn:exit');assert.equal(await stored(),normal);
+ assert.deepEqual(await state(),initial);console.log(width,'all 11 lessons passed');
+ await menu('helpers');await korean();await page.locator('#table-popup-close').click();
  await click('move:0');const drawn=await state();assert.equal(drawn.drawn,1);
  await click('undo');assert.deepEqual(await state(),initial);
  await click('move:0');
@@ -60,7 +140,7 @@ try{for(const [width,height] of [[360,740],[412,740],[1440,900]]){
  await click('all');await frame.locator('#detail[open]').waitFor();
  const close=()=>page.locator('#table-popup-close').click();
  await korean();await close();
- await click('bonus');await snap('bonus');await close();
+ await menu('bonus');await snap('bonus');await close();
  await click('city:4');await korean();assert.match(await frame.locator('#detail').innerText(),/지크마링겐/);await close();
  await click('seat:1');await korean();await close();
  await frame.locator('.rail .postal').first().click();
@@ -75,6 +155,7 @@ try{for(const [width,height] of [[360,740],[412,740],[1440,900]]){
    await frame.locator('button[data-do=hint]').evaluate(el=>el.click());
    if(width===412)await korean();
    await frame.locator('#detail .move').evaluate(el=>el.click());
+   if(st.phase==='place'){assert.equal(await frame.locator('#detail[open]').count(),0);await tap('[data-do=confirm]')}
    if(await frame.locator('#detail[open] [data-do^="take:"]').count()){
      await korean();await frame.locator('#detail [data-do^="take:"]').evaluate(el=>el.click())
    }
@@ -93,6 +174,53 @@ try{for(const [width,height] of [[360,740],[412,740],[1440,900]]){
  await frame.locator('#count').selectOption('2');await click('start');
  assert.equal((await state()).players.length,2);
  assert.equal(await page.evaluate(()=>GameHistory.read(localStorage).filter(r=>r.game==='birthofthepost').length),1);
+ // Reproduce decision screens without modifying the stored match.
+ if(width<=412){
+   const setScene=async(n,types=[])=>frame.locator('#app').evaluate((el,{n,types})=>{
+     const win=el.ownerDocument.defaultView,app=win.BirthOfThePostApp,E=win.BirthOfThePost;
+     let s=win.PostTutorial.setup(n);delete s.tutorial;
+     for(const type of types)s=E.act(s,E.legal(s).find(a=>a.type===type&&(a.type!=='place'||a.mode==='Baiern')));
+     if(n===6&&types.length===0)s.players[1].route=[2,1];
+     Object.assign(app.state(),s);app.render()
+   },{n,types});
+   const desk=async (name)=>{
+     const bad=await frame.locator('#app').evaluate(el=>{
+       const d=el.ownerDocument,w=d.defaultView,r=e=>e.getBoundingClientRect(),fail=[];
+       for(const e of el.querySelectorAll('.rail button,.market .postal,.status button,.seat,.seat small,.seat strong,.extras button,.top,.town span')){
+         if(!e.offsetWidth)continue;
+         const box=r(e);
+         if(box.top<0||box.left<0||box.right>w.innerWidth+.1||box.bottom>w.innerHeight+.1||e.scrollWidth>e.clientWidth+1||e.scrollHeight>e.clientHeight+3)fail.push(e.className+' '+e.innerText)
+       }
+       if(el.scrollWidth>w.innerWidth||d.documentElement.scrollHeight>w.innerHeight)fail.push('scroll');
+       const p=w.BirthOfThePostApp.state().players[0];
+       if(p.route.length&&w.BirthOfThePostApp.state().phase!=='trim')
+        for(const e of el.querySelectorAll('.postal'))if(e.offsetWidth&&!/[←→↔×]/.test(e.innerText))fail.push('연결 표시 '+e.innerText);
+       return fail
+     });
+     assert.deepEqual(bad,[],name+' '+width+' '+bad)
+   };
+   await setScene(6);await snap('close');await desk('close');
+   assert.match(await frame.locator('.extras .close').innerText(),/긴 경로.*최대 \+7점/);
+   assert.equal(await frame.locator('.hand button').count(),4);
+   assert.equal(await frame.locator('.chip').count(),10);
+   assert.ok(await frame.locator('.opp-route').count());
+   assert.match(await frame.locator('.seat').last().innerText(),/점수[\s\S]*경로.*손패/);
+   await click('group:2');assert.equal(await frame.locator('.map .need').count(),3);await click('group:2');
+   await setScene(6,['close']);await desk('place');
+   assert.match(await frame.locator('.compare .place').first().innerText(),/바이에른 전체[\s\S]*우체국 3.*마차.*긴 경로[\s\S]*\+7점/);
+   await frame.locator('.compare .place').first().click();assert.equal(await frame.locator('.preview').count(),3);
+   await snap('compare');await click('expand');
+   assert.equal(await frame.locator('.compare .place').count(),8);
+   await setScene(6,['close','place']);await desk('trim');assert.match(await frame.locator('.personal').innerText(),/한도 3/);assert.equal(await frame.locator('.trim').count(),4);
+   await setScene(7);await desk('maker');assert.match(await frame.locator('.maker.move').innerText(),/3→5점/);
+   await setScene(8,['close']);await frame.locator('.compare .place').first().click();assert.equal(await frame.locator('.town.star').count(),1);
+   await setScene(10,['draw','play']);await desk('seven');await snap('seven');
+   assert.equal(await frame.locator('.route button').count(),7);
+   await setScene(9,['draw']);await desk('restart');await click('hand:16');
+   assert.equal(await frame.locator('#detail[open]').count(),0);assert.match(await frame.locator('.trail').innerText(),/도로/);
+   await setScene(4,['draw','play']);await desk('carrier');await click('hand:7');
+   assert.equal((await state()).players[0].route[0],7);assert.equal(await frame.locator('#detail[open]').count(),0);
+ }
  if(width===412){
    // A saved log predating localization must render in Korean without rewriting history.
    await frame.locator('.map').evaluate(el=>{

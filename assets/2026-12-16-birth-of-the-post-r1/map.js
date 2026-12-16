@@ -39,14 +39,24 @@ function map(s,wide){
     const d=lines.filter(l=>l.weight===i).map(l=>l.path).join('');
     return d?'<path class="under '+k+'" d="'+d+'"/><path class="'+k+'" d="'+d+'"/>':''
   }).join('');
-  return '<svg class="chart" viewBox="0 0 400 350" preserveAspectRatio="none" aria-hidden="true">'+land+paths+'</svg>'+
+  function trace(seq,cl,attrs=''){
+    return '<path class="'+cl+'" d="M'+seq.map(i=>xy[i].join(' ')).join('L')+'" '+attrs+'/>'
+  }
+  const opponents=s.players.slice(1).filter(q=>q.route.length).map(q=>trace(q.route,'opp-route','data-route-owner="'+q.id+'" stroke="'+player[q.id]+'"')).join('');
+  return '<svg class="chart" viewBox="0 0 400 350" preserveAspectRatio="none" aria-hidden="true">'+land+paths+opponents+'</svg>'+
     xy.map(([x,y],id)=>{
       const office=s.players.filter(t=>t.offices.includes(id)),idx=p.route.indexOf(id);
       const cl=idx!==-1?' routed':connections.has(id)?' linked':'';
       const desc=E.cityNames[id]+' · '+E.regionName(id)+(office.length?' · 우체국 '+office.map(E.playerName).join(', '):'')+(idx!==-1?' · 경로 '+(idx+1):'');
       return '<button class="town'+cl+'" data-do="city:'+id+'" aria-label="'+desc+'" style="left:'+x/4+'%;top:'+y/3.5+'%;--reg:'+colors[E.region(id)]+'">'+
-        '<span>'+E.cityNames[id]+'</span>'+(office.length?'<b>'+office.map(t=>pin(t.id)).join('')+'</b>':'')+'</button>'
+        (s.players.slice(1).filter(t=>t.route.includes(id)).map(t=>'<i class="route-dot" data-owner="'+t.id+'" style="--color:'+player[t.id]+';--slot:'+t.id+'"></i>').join(''))+'<span>'+E.cityNames[id]+'</span>'+(office.length?'<b>'+office.map(t=>pin(t.id)).join('')+'</b>':'')+'</button>'
     }).join('')
 }
-root.PostMap={map,colors,pin,player}
+function inspect(el,id){
+ const xy=innerWidth>=1190?desktop:compact;
+ const d=E.roads[id].map(i=>'M'+xy[id].join(' ')+'L'+xy[i].join(' ')).join('');
+ el.querySelector('.chart').insertAdjacentHTML('beforeend','<path class="inspect-road" d="'+d+'"/>');
+ el.querySelectorAll('.town').forEach((b,i)=>b.classList.add(id===i||E.roads[id].includes(i)?'neighbor':'faded'))
+}
+root.PostMap={map,colors,pin,player,inspect}
 })(globalThis);
