@@ -90,6 +90,13 @@ await wait('#setup-dialog[open]');
            case 'shipping':info('treasury');break;
            default:dock(op,/./);
          }
+         const fields=sel=>all(sel+' .jc-fact').map(e=>[e.firstElementChild.textContent,e.lastElementChild.textContent]);
+         const header=fields('#turn-title');
+         const expected=[['라운드',s.turn+'/'+s.endTurn],['단계',window.JohnCompany.D.phaseNames[s.phase]],['차례',s.players[s.current].name]];
+         if(JSON.stringify(header)!==JSON.stringify(expected))issues.push('라운드, 단계, 차례 구분');
+         for(const sel of ['#turn-title','#phase-title','#company-strip','#personal','#public','#dock']){
+           if(/ · |undefined|NaN/.test($(sel).textContent))issues.push('표시 확인 '+sel);
+         }
          const context=$('#jc-context');
          // The separate bill card includes full effect text and can use more than two lines.
          if(!context.classList.contains('jc-law')&&rect(context).height>38)issues.push('맥락 2줄 초과 '+context.textContent);
@@ -111,11 +118,37 @@ await wait('#setup-dialog[open]');
          if(cat)$('#choice-path [data-back]').click();
          for(const v of ['personal','public','board']){
            nav(v);
+           if(v==='personal'){
+             const sizes=all('#personal .stats .jc-fact strong').map(e=>getComputedStyle(e).fontSize);
+             if(sizes.length!==4||new Set(sizes).size!==1)issues.push('가문 금고 글자 크기');
+           }
            if(rect($('#dock')).bottom>rect($('#mobile-nav')).top+1||rect($('#table')).bottom>rect($('#dock')).top+1)issues.push('겹침 '+v);
            for(const e of all('#app :is(small,button,span,b,strong,i)'))if(e.textContent.trim()&&e.getClientRects().length&&parseFloat(getComputedStyle(e).fontSize)<11)issues.push('작은 글자 '+e.textContent.slice(0,16));
          }
          return {op,issues:[...new Set(issues)],items,extra,total:items.reduce((a,v)=>a+v.cost,extra)};
        },[s,action]);
+       if(!out.length){
+         // Exercise details through the same panel renderer used by map and menu buttons.
+         const checks=await frame.locator('body').evaluate(()=>{
+           const app=window.JohnCompanyApp,s=app.getState(),D=window.JohnCompany.D;
+           const panel=document.getElementById('panel'),content=document.getElementById('panel-content');
+           const errors=[],before=JSON.stringify(s);
+           for(const [kind,arg,expected] of [
+             ['player',0,'가문 금고'],['opponents',null,'권력 점수'],['choices',null,s.prompt.title.split(' · ')[0]],
+             ['office','director','직책 금고'],['region','bombay','지배 상태'],['order',s.orders[0].id,'무역 거점 수익'],
+             ['sea',0,'사령관'],['policies',null,'대상'],['law',Object.keys(D.laws)[0],null],['card',s.display.find(Boolean),null],
+             ['records',null,'시나리오'],['playback',null,'빠른 확정'],['rules',null,'라운드와 단계'],['deal',null,'내가 받을 것']
+           ]){
+             app.showPanel(kind,arg);
+             const text=content.textContent;
+             if(!text||expected&&!text.includes(expected)||/ · |undefined|NaN/.test(text))errors.push([kind,text.slice(0,130)]);
+             panel.close();
+           }
+           if(before!==JSON.stringify(app.getState()))errors.push('열람 중 게임 변경');
+           return errors;
+         });
+         assert.deepEqual(checks,[]);
+       }
        row.seed=seed;row.step=step;out.push(row);
        if(row.issues.length)failures.push([seed,step,row.op,row.issues]);
        if(dir&&out.findIndex(a=>a.op===row.op)===out.length-1)await snap('audit-'+row.op);
