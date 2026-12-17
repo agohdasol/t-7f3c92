@@ -34,6 +34,12 @@ try{for(const [width,height] of [[360,740],[412,740],[1440,900]]){
  assert.equal(await page.locator('#game-picker-list [data-game=birthofthepost]:visible').count(),1);
  await page.locator('#game-picker-close').click();
  await open();await snap('setup');
+ await click('rules');
+ const chapters=frame.locator('.handbook details');
+ assert.equal(await chapters.count(),8);
+ for(let i=1;i<8;i++)await chapters.nth(i).locator('summary').click();
+ assert.match(await frame.locator('.handbook').innerText(),/−13점[\s\S]*이대로 마감[\s\S]*필요 장수[\s\S]*동점자/);
+ await korean();await page.locator('#table-popup-close').click();
  await frame.locator('#count').selectOption('4');
  await click('start');
  await frame.locator('.map').waitFor();await snap('board');
@@ -55,6 +61,13 @@ try{for(const [width,height] of [[360,740],[412,740],[1440,900]]){
  const normal=await stored(),total=await historyCount();
  const menu=async k=>{await page.locator('#table-tools-open').click();await page.locator('[data-game-utility="'+k+'"]').click()};
  await menu('tutorial');
+ const see=async key=>frame.locator('#detail[open] [data-do="learn:'+key+'"]').click();
+ for(let i=1;i<=6;i++){
+   assert.match(await frame.locator('#detail h2').innerText(),new RegExp(i+' / 6'));
+   await korean();
+   if(i===2){await see('tour-0');await see('tour-1')}
+   await see(i===6?'cancel':'tour-'+i)
+ }
  const tap=async sel=>frame.locator(sel).first().evaluate(el=>el.click());
  const advance=()=>tap('[data-do="learn:next"]');
  const getStep=()=>frame.locator('.lesson').evaluate(el=>[el.dataset.step,el.dataset.stage]);
@@ -110,6 +123,10 @@ try{for(const [width,height] of [[360,740],[412,740],[1440,900]]){
    assert.equal((await getStep())[1],'intro');
    assert.match(await frame.locator('.situation').innerText(),/이번 과의 상황[\s\S]+경로[\s\S]+마차[\s\S]+우체국[\s\S]+손패/);
    await checkBubble(n+' intro');await border();
+   const board=await state();
+   await click('learn:about');assert.match(await frame.locator('#detail').innerText(),/선택을 비교하는 방법[\s\S]*내 손패/);await korean();await see('cancel');
+   assert.deepEqual(await state(),board);
+   if(n===2){await click('learn:prev');assert.deepEqual(await getStep(),['1-7','end']);await advance();assert.deepEqual(await state(),board)}
    if(n===8)await shot('08-intro');
    await advance();
    for(let j=1;j<=10;j++){
@@ -127,14 +144,29 @@ try{for(const [width,height] of [[360,740],[412,740],[1440,900]]){
        return t.auto?'auto':t.expect.length?t.target:'read'
      });
      if(target==='read'){await advance();continue}
+     if(id==='1-2'||id==='7-5'){
+       const board=await state();
+       await click('learn:about');assert.match(await frame.locator('#detail').innerText(),/지금 안내[\s\S]*직전 안내/);await see('cancel');
+       await click('seat:0');assert.match(await frame.locator('#detail').innerText(),/합계/);await tap('#detail [data-do=close]');
+       await tap('.map .town');assert.equal(await frame.locator('#detail[open] .move').count(),0);await tap('#detail [data-do=close]');
+       await click('carriage');assert.match(await frame.locator('#detail').innerText(),/필요 장수/);await tap('#detail [data-do=close]');
+       assert.deepEqual(await state(),board);
+     }
      if(id==='4-2'){
+       const board=await state();
+       await click('learn:prev');assert.deepEqual(await getStep(),['4-1','after']);await advance();assert.deepEqual(await state(),board);
        const old=await state();await tap('[data-do="hand:2"]');
        assert.match(await frame.locator('.mistake').innerText(),/바젤.*도로/);assert.deepEqual(await state(),old);
-       await checkBubble(id)
+       await checkBubble(id);
+       await tap('[data-do="hand:7"]');
+       assert.match(await frame.locator('.mistake').innerText(),/가능한 다른 선택/);assert.deepEqual(await state(),old)
      }
      if(target==='auto'){
-       if(id==='3-5')await frame.locator('.summary').waitFor();
-       else await tap('[data-do="learn:auto"]')
+       if(id==='3-5'){
+         await click('learn:about');await page.waitForTimeout(2300);await see('cancel');
+         assert.deepEqual(await getStep(),[id,'before']);
+       }
+       await click('learn:auto')
      }else if(target==='place'){
        await tap('.compare.pulse [data-plan],.compare [data-plan].pulse');
        assert.ok(await frame.locator('.preview').count());await checkBubble(id+' confirm');
@@ -144,6 +176,8 @@ try{for(const [width,height] of [[360,740],[412,740],[1440,900]]){
      assert.equal(await frame.locator('.summary').count(),1);
      await checkBubble(id+' after');
      if(id==='7-6'){
+       await click('learn:review');assert.match(await frame.locator('#detail').innerText(),/현재 점수.*-20점.*-13점.*\+7점/);
+       await see('cancel');
        const deltas=await frame.locator('.seat:first-child .delta').evaluateAll(nodes=>nodes.map(n=>{
          const r=n.getBoundingClientRect();
          return {value:n.innerText,left:r.left,right:r.right}
@@ -168,6 +202,8 @@ try{for(const [width,height] of [[360,740],[412,740],[1440,900]]){
    }
    assert.equal((await getStep())[1],'end');
    await checkBubble(n+' recap');
+   await click('learn:quiz');await frame.locator('#detail details summary').click();
+   assert.ok((await frame.locator('#detail details p').innerText()).length>12);await korean();await see('cancel');
    if(n===12)await capture(n,'recap');
    else await advance()
  }
@@ -248,7 +284,7 @@ try{for(const [width,height] of [[360,740],[412,740],[1440,900]]){
      assert.deepEqual(bad,[],name+' '+width+' '+bad)
    };
    await setScene(6);await snap('close');await desk('close');
-   assert.match(await frame.locator('.extras .close').innerText(),/긴 경로.*가장 좋은 방법 \+7점/);
+   assert.match(await frame.locator('.extras .close').innerText(),/긴 경로.*최대 \+7점/);
    assert.equal(await frame.locator('.hand button').count(),4);
    assert.equal(await frame.locator('.chip').count(),11);
    assert.ok(await frame.locator('.opp-route').count());
@@ -256,11 +292,16 @@ try{for(const [width,height] of [[360,740],[412,740],[1440,900]]){
    await click('carriage');assert.match(await frame.locator('.carriage-table').innerText(),/다음 마차 3번/);await click('carriage');
    await click('group:2');assert.equal(await frame.locator('.map .need').count(),3);await click('group:2');
    await setScene(6,['close']);await desk('place');
-   assert.match(await frame.locator('.compare .place').first().innerText(),/바이에른 전체[\s\S]*우체국 3.*마차.*긴 경로[\s\S]*\+7점/);
+   assert.match(await frame.locator('.compare .place').first().innerText(),/바이에른 전체[\s\S]*우체국 3[\s\S]*마차[\s\S]*긴 경로[\s\S]*\+7점/);
    await frame.locator('.compare .place').first().click();assert.equal(await frame.locator('.preview').count(),3);
    assert.match(await frame.locator('.trail').innerText(),/우체국 3 \+ 마차 2 \+ 타일 2 = 7점/);
-   await snap('compare');await click('expand');
+   await snap('compare');assert.equal(await frame.locator('[data-do=expand]').count(),0);
    assert.equal(await frame.locator('.compare .place').count(),8);
+   const compareBefore=await state();
+   await frame.locator('.compare .place').nth(3).click();
+   assert.equal(await frame.locator('.preview').count(),2);
+   assert.match(await frame.locator('.trail').innerText(),/우체국 2 .* = 6점/);
+   assert.deepEqual(await state(),compareBefore);
    await setScene(6,['close','place']);await desk('trim');assert.match(await frame.locator('.personal').innerText(),/한도 3/);assert.equal(await frame.locator('.trim').count(),4);
    await setScene(7);await desk('maker');assert.match(await frame.locator('.maker.move').innerText(),/4번 → 5번 마차\(\+2점\)/);
    await setScene(8,['close']);await frame.locator('.compare .place').first().click();assert.equal(await frame.locator('.town.star').count(),1);
@@ -268,6 +309,9 @@ try{for(const [width,height] of [[360,740],[412,740],[1440,900]]){
    assert.equal(await frame.locator('.route button').count(),7);
    await setScene(9,['draw']);await desk('restart');await click('hand:16');
    assert.equal(await frame.locator('#detail[open]').count(),0);assert.match(await frame.locator('.trail').innerText(),/도로/);
+   await click('hand:16');
+   assert.match(await frame.locator('#detail[open]').innerText(),/기존 경로 2장.*버립니다/);
+   await close();
    await setScene(4,['draw','play']);await desk('carrier');await click('hand:7');
    assert.equal((await state()).players[0].route[0],7);assert.equal(await frame.locator('#detail[open]').count(),0);
  }
@@ -289,7 +333,9 @@ try{for(const [width,height] of [[360,740],[412,740],[1440,900]]){
        s.players.forEach((p,i)=>p.offices=e.names.map((_,id)=>id).filter(n=>n!==10+i&&n!==19-i));
        s.players[0].route=[4,8,19,18,20,10];s.players[0].hand=[4,3,2];app.render()
      });
-     await assertMap()
+     await frame.locator('#app.placing').waitFor();
+     await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve()))));
+     try{await assertMap()}catch(error){console.log(w,h,await geometry());await snap('fail-'+w+'-');throw error}
    }
    console.log('dense office layouts 16 passed')
  }

@@ -97,8 +97,8 @@ function prompt(){
  switch(s.phase){
  case 'draw':return s.helper==='master'?'우편국장 · '+(s.drawn+1)+'/2장 가져오기':'도시 카드 1장 가져오기';
  case 'play':return !me().route.length?'손패에서 첫 도시 선택':choices.some(a=>a.type==='play')?'손패에서 경로 연결':'연결 불가 · 새 경로 선택';
- case 'close':return me().route.length<3?'배달부로 연결하거나 유지':'경로 마감 또는 유지';
- case 'place':return '우체국 놓는 방법 고르기 ('+choices.length+'가지)';
+ case 'close':return me().route.length>=3?'경로 마감 또는 유지':choices.some(a=>a.type==='carrier')?'배달부로 한 장 더 내거나 유지':'마감까지 '+(3-me().route.length)+'장 더 필요';
+ case 'place':return '우체국 배치 '+choices.length+'가지';
  case 'trim':return '손패 '+(me().hand.length-3)+'장 버리기'
  }
 }
@@ -109,6 +109,13 @@ const value=n=>E.D.carriages[n]||0;
 const cities=ids=>ids.map(i=>names[i]).join(' · ');
 let selected=-1,expanded=false,filter='',message='',changes=[],report='',reportTimer,restore=null,trimEnds=[],reuse=false;
 const guide=window.PostCoach({root,storage,show,close,btn,esc,state:()=>s,plans:()=>plans,
+  lookup(cmd,id){
+    if(cmd==='city')return city(id);
+    const k=cmd==='carriage'?'carriage':bonusKeys[id];
+    show(k==='carriage'?'마차 조건과 점수':bonusNames[k],chipInfo(me(),k)+
+      (E.groups[k]?box('이 묶음에 필요한 도시',E.groups[k].map(i=>pair(names[i],me().offices.includes(i)?'내 우체국 있음':'아직 없음')).join('')):'')+
+      (k==='carriage'?box('마감할 때',T.text(T.glossary['마차'])):btn('bonus','모든 보너스 보기','primary')))
+  },
   hold(){
     clearTimeout(timer);clearTimeout(reportTimer);restore={s,history,paused,error,trimEnds};paused=true;history=[];error='';report=''
   },
@@ -193,16 +200,16 @@ function hand(){
  if(d?.removed.length&&cards.length<4)cards.splice(d.removed[0],0,'<span class="gone">−1</span>');
  return cards.join('')||'<small>'+(human()&&s.phase==='draw'?'공개 카드나 더미에서 가져오세요.':'카드 없음 · 다음 차례에 2장 받습니다.')+'</small>'
 }
-function chipInfo(p){
- if(!filter)return '';
- if(filter==='carriage'){
-   const numbers=Object.keys(E.D.carriages).map(Number);
-   const row=(label,format)=>'<tr><th scope="row">'+label+'</th>'+numbers.map(n=>'<td class="'+(n===next(p)?'goal':p.carriage===n?'owned':'')+'">'+format(n)+'</td>').join('')+'</tr>';
-   const caption=(p.carriage?'보유 '+p.carriage+'번 · ':'')+(next(p)>7?'최고 마차 확보':'다음 마차 '+next(p)+'번 · 경로 '+next(p)+'장 이상');
-   return '<div class="chip-info"><table class="carriage-table"><caption>'+caption+'</caption>'+
-    row('마차 번호',n=>n+'번')+row('필요 장수',n=>n+'장')+row('점수',n=>value(n)+'점')+'</table></div>'
- }
- const k=filter,stack=s.stacks[k],group=E.groups[k],got=p.tiles.some(t=>t.key===k);
+function carriageTable(p){
+ const numbers=Object.keys(E.D.carriages).map(Number);
+ const row=(label,format)=>'<tr><th scope="row">'+label+'</th>'+numbers.map(n=>'<td class="'+(!p?'':n===next(p)?'goal':p.carriage===n?'owned':'')+'">'+format(n)+'</td>').join('')+'</tr>';
+ const caption=!p?'마차 한 장의 점수':(p.carriage?'보유 '+p.carriage+'번 · ':'')+(next(p)>7?'최고 마차 확보':'다음 마차 '+next(p)+'번 · 경로 '+next(p)+'장 이상');
+ return '<table class="carriage-table"><caption>'+caption+'</caption>'+row('마차 번호',n=>n+'번')+row('필요 장수',n=>n+'장')+row('점수',n=>value(n)+'점')+'</table>'
+}
+function chipInfo(p,k=filter){
+ if(!k)return '';
+ if(k==='carriage')return '<div class="chip-info">'+carriageTable(p)+'</div>';
+ const stack=s.stacks[k],group=E.groups[k],got=p.tiles.some(t=>t.key===k);
  const desc=group||k==='allProvinces'?E.progress(p.offices,k).join('/')+'곳':k==='gameEnd'?'처음 종료 조건 달성':'경로 '+k.slice(-1)+'장'+(k==='route7'?' 이상':'')+' 마감';
  return '<div class="chip-info"><b>'+bonusNames[k]+'　'+desc+(got?' · 받음 ✓':'')+'</b><div class="stack-points">'+
     (stack.length?'맨 위 '+stack[0]+'점　남은 더미 '+stack.join(' · '):'남은 타일 없음')+'</div></div>'
@@ -268,7 +275,7 @@ function forecast(maker=false){
  if(!best)return '';
  const v=best.v,old=p.carriage;
  const change=v.carriage!==old?(maker?(old?old+'번':'없음')+' → '+v.carriage+'번 마차(+'+(value(v.carriage)-value(old))+'점)':'마차 '+v.carriage+'번'):(old?'마차 유지':'마차 없음');
- return [change,...v.tiles.map(reward),'가장 좋은 방법 +'+v.gain+'점'].join(' · ')
+ return [change,...v.tiles.map(reward),'최대 +'+v.gain+'점'].join(' · ')
 }
 function completes(v,id){
  return v.tiles.some(t=>E.groups[t.key]?.includes(id)||t.key==='allProvinces'&&!me().offices.some(j=>region(j)===region(id)))
@@ -278,15 +285,21 @@ function placement({a,i,v}){
  const spots=a.ids.map(id=>(completes(v,id)?'<span class="complete" title="묶음 완성" aria-label="묶음 완성" role="img">★</span>':'')+names[id]).join(' · ');
  const carriage=v.carriage?'마차 '+v.carriage+'번 '+(v.carriage===me().carriage?'유지':'받음'):'마차 없음';
  const details=['우체국 '+a.ids.length+'개 세움','남은 우체국 '+(left(me())-a.ids.length),carriage,...(v.tiles.length?v.tiles.map(reward):['타일 없음'])];
+ if(!guide.active){
+   const method=!a.ids.length?'세울 곳 없음':a.mode==='each'?'지역마다 1곳':placeNames[a.mode]+' 전체';
+   const awards=v.tiles.map(t=>(t.key.startsWith('route')?'긴 경로':E.groups[t.key]?'지역':t.key==='gameEnd'?'종료':'모든 지역')+' +'+t.value).map(v=>'<span>'+v+'</span>').join('');
+   return btn('move:'+i,'<b>'+method+'</b><span class="cities">'+spots+'</span><small><span>우체국 '+a.ids.length+'개　남은 우체국 '+(left(me())-a.ids.length)+'</span><span>'+carriage+'</span>'+awards+'</small><strong>+'+v.gain+'점</strong>',
+    'move place plan','data-plan="'+i+'" aria-pressed="'+(selected===i)+'" title="'+details.join(' · ')+'"')
+ }
  return btn('move:'+i,'<span class="method"><b>'+(a.mode==='each'?'지역마다 1곳':placeNames[a.mode]+' 전체')+'</b> · '+spots+'</span>'+
   '<small title="'+details.join(' · ')+'">'+details.map(v=>'<span class="item">'+v+'</span>').join(' · ')+'</small><strong>+'+v.gain+'점</strong>',
   'move place','data-plan="'+i+'" aria-pressed="'+(selected===i)+'" title="'+(keys||'추가 타일 없음')+'"')
 }
 function placementList(){
  const each=plans.filter(x=>x.a.mode==='each');
- const visible=plans.filter(x=>expanded||x.a.mode!=='each'||x===each[0]||x.i===selected);
- return '<div class="compare">'+visible.map(placement).join('')+'</div><div class="confirm">'+
-   (each.length>1?btn('expand',expanded?'조합 접기 ▴':'조합 바꾸기 ▾'):'')+
+ const visible=!guide.active?plans:plans.filter(x=>expanded||x.a.mode!=='each'||x===each[0]||x.i===selected);
+ return '<div class="compare'+(!guide.active&&visible.length>=4?' columns':'')+'">'+visible.map(placement).join('')+'</div><div class="confirm">'+
+   (guide.active&&each.length>1?btn('expand',expanded?'조합 접기 ▴':'조합 바꾸기 ▾'):'')+
    btn('confirm','이대로 마감','primary',selected<0?'disabled':'')+'</div>'
 }
 function previewPlan(i,select=false){
@@ -320,7 +333,7 @@ function dock(){
  const heading='<div class="prompt"><strong>'+prompt()+'</strong>'+
  (human()?btn('all','전체보기 '+choices.length):s.result?btn('results','최종 점수'):btn('pause',paused?'계속':'일시정지'))+'</div>';
  const options=place?placementList():special||extra?'<div class="extras">'+special+extra+'</div>':'';
- const log='<div class="trail">'+btn('log',esc(error||message||localizeRecord(s.log[0]||'')||'진행 기록 · 선 플레이어 '+playerName(s.players[s.first])),error?'warning':'')+'</div>';
+ const log='<div class="trail">'+btn('log',esc(error||message||(place?'우체국 배치안을 눌러 지도와 점수를 비교하세요.':'')||localizeRecord(s.log[0]||'')||'진행 기록 · 선 플레이어 '+playerName(s.players[s.first])),error?'warning':'')+'</div>';
  const notice=report?btn('log',report,'report'):'';
  const lesson=guide.active;
  return '<div class="decision">'+(lesson&&!wide.matches?guide.panel(options):heading+options+log+notice)+'</div>'
@@ -364,7 +377,10 @@ function render(){
  const p=me(),late=s.trigger!==null&&!s.result;
  if(s.phase!=='place'){expanded=false;selected=-1}
  plans=p.route.length>=3&&!s.result&&(s.phase!=='place'||human())?compare(p):[];
- const header='<div class="round"><strong>'+(s.result?'게임 종료':late?'마지막 라운드':s.round+'라운드')+'</strong><small>'+(lesson&&s.helper?helpers[s.helper]:playerName(who(s))+' 차례')+'</small></div>';
+ const phase={draw:'가져오기',play:'내기',close:'마감 결정',place:'우체국 배치',trim:'손패 정리'};
+ const actor=who(s).isAI?playerName(who(s))+' 차례':'내 차례';
+ const turn=s.result?'최종 점수':lesson&&s.helper?helpers[s.helper]:actor;
+ const header='<div class="round"><strong>'+(s.result?'게임 종료':late?'마지막 라운드':lesson?'연습 판':s.round+'라운드')+'</strong><small>'+turn+(!s.result&&!lesson?'<span class="phase">　'+phase[s.phase]+'</span>':'')+'</small></div>';
  const controls=lesson?'':btn('undo','↶','icon','aria-label="직전 선택 취소" '+(!history.length||s.result?'disabled':''))+
  btn('pause',paused?'▷':'Ⅱ','icon','aria-label="컴퓨터 일시정지 또는 재개" '+(s.result?'disabled':''))+
  btn('hint','✦ 추천','hint','aria-label="추천 행동" '+(human()?'':'disabled'));
@@ -405,7 +421,7 @@ function city(id){
  const f=match(id);
  show(names[id],pair('지역',regionName(id))+pair('우체국',owners.join(' · ')||'없음')+
    pair('내 경로',p.route.includes(id)?(p.route.indexOf(id)+1)+'번째 도시':!p.route.length?'새 경로 가능':f!=='×'?f+' 연결 가능':'연결 불가')+
-   (available.length?box('가능한 행동',all(a=>available.includes(a))):'')+
+   (!guide.active&&available.length?box('가능한 행동',all(a=>available.includes(a))):'')+
    box('도로로 이어진 도시','<div class="options">'+E.roads[id].map(i=>btn('city:'+i,names[i],'station',color(i))).join('')+'</div>'))
 }
 function handClick(id){
@@ -413,7 +429,13 @@ function handClick(id){
  const options=choices.filter(pick);
  if(options.length===1)return take(choices.indexOf(options[0]));
  if(options.length)return show(names[id]+' 연결',all(pick));
- if(me().route.length&&match(id)==='×')return feed(cannot(id));
+ if(me().route.length&&match(id)==='×'){
+   const blocked=s.phase==='play'&&!choices.some(a=>a.type==='play');
+   if(!blocked||reuse!=='hand:'+id){
+     reuse='hand:'+id;
+     return feed(cannot(id)+(blocked?' 다시 누르면 이 도시에서 새로 시작할지 묻습니다.':''))
+   }
+ }
  if(choices.some(a=>a.id===id&&a.type==='restart'))return show('새 경로 시작','<p>기존 경로 '+me().route.length+'장을 점수 없이 버립니다.</p>'+all(a=>a.id===id&&a.type==='restart'));
  city(id)
 }
@@ -429,18 +451,12 @@ function select(i){
  take(i)
 }
 function ruleBook(){
- return box('지도 읽기','도시 테두리는 지역, 색 점은 우체국 주인, 빨간 길은 내 경로, 색 점선은 상대의 경로입니다. ⌂는 남은 우체국 수입니다. 지역 색 칩을 누르면 필요한 도시를 찾을 수 있습니다. 도시를 누르면 연결된 도시와 가능한 행동이 나옵니다. 카드의 ✓는 이미 내 우체국이 있는 도시입니다.')+
- box('1 · 가져오기','공개 카드 6장 중 1장이나 더미 맨 위 1장을 가져옵니다. 공개 칸은 즉시 채웁니다. 더미가 비면 버린 카드를 섞습니다.')+
- box('2 · 내기','손패에서 도시 1장을 냅니다. 도로로 연결된 양 끝에만 붙이고, 같은 경로에 도시를 중복할 수 없습니다. 화살표는 붙일 방향, ×는 연결 불가입니다. ×인 공개 카드는 한 번 더 누르면 가져옵니다. 녹색 점선은 손패로 잇는 길입니다. 배달부 표시를 누르면 한 장 더 냅니다. 기존 경로를 포기하면 점수 없이 버리고 새 경로를 시작합니다.')+
- box('3 · 경로 마감 또는 유지','3장부터 마감할 수 있습니다. 각 지역에 한 곳씩 또는 한 지역의 모든 경로 도시에 우체국을 놓습니다. 다른 플레이어와 도시를 공유할 수 있고, 같은 도시에 내 우체국은 1개만 놓습니다. 마감 후 경로는 버리고 손패는 3장 이하로 줄입니다.')+
- box('조력자 · 차례당 한 명',help())+
- box('보너스','5·6·7장 이상 경로를 마감할 때 해당 타일 한 장을 받습니다. 비었으면 남은 낮은 단계 중 가장 높은 타일을 받습니다. 지역 묶음은 모든 도시에, 모든 지역은 9개 지역에 하나씩 우체국을 놓으면 각 1회 받습니다.')+
- box('마차','3번부터 7번까지 한 단계씩, 마감할 때 경로 길이가 다음 마차 번호 이상이면 받습니다. 마차 제작자도 3장 이상 경로가 필요합니다. 최고 마차만 점수로 계산합니다.'+pair('마차 3 / 4 / 5 / 6 / 7','2 / 3 / 5 / 7 / 10점'))+
- box('종료와 점수','7번 마차를 받거나 우체국 20개를 모두 놓은 첫 사람은 1점을 받습니다. 라운드를 마치고 최고 마차 점수와 보너스 점수에서 남은 우체국 수를 뺍니다. 동점이면 종료 타일을 받은 사람부터 시계 방향으로 먼저 만난 동점자가 승리합니다.')+
+ return '<div class="study handbook">'+T.manual.map(([title,paragraphs],i)=>'<details '+(i===0?'open':'')+'><summary>'+title+'</summary>'+
+   paragraphs.map(p=>'<p>'+T.text(p)+'</p>').join('')+(i===6?carriageTable():'')+'</details>').join('')+'</div>'+
  '<p>플레이테판을 기준으로 구성했습니다. 도로와 보너스 값은 구판 판독 자료를 사용했으며 신판 실물과 차이가 있을 수 있습니다.</p>'
 }
 function help(){
- return '<p>첫 차례 또는 손패가 비었을 때 우편국장을 반드시 사용합니다.</p>'+Object.entries(helpers).map(([k,v])=>pair(v,helperInfo[k])).join('')
+ return '<p>차례마다 한 명까지 고릅니다. 차례를 빈손으로 시작하면 우편국장이 자동으로 도와 두 장을 가져옵니다.</p>'+Object.entries(helpers).map(([k,v])=>pair(v,helperInfo[k])).join('')
 }
 function run(key){
  const [k,val]=key.split(':'),i=Number(val);
@@ -474,7 +490,7 @@ function run(key){
  case 'pause':paused=!paused;render();break;
  case 'undo':clearTimeout(reportTimer);report='';resetView();if(history.length&&!s.result){s=history.pop();paused=false;save();render()}break;
  case 'rules':show('게임 방법',ruleBook());break;
- case 'help':show('조력자',help()+(s?staff():'')+btn('rules','게임 방법'));break;
+ case 'help':show('조력자',help()+(s&&!guide.active?staff():'')+btn('rules','게임 방법'));break;
  case 'all':show(prompt(),all());break;
  case 'extra':show('우편 배달부',all(a=>a.type==='carrier'));break;
  case 'restart':show('기존 경로 포기','<p>기존 경로를 버리고 시작할 도시를 선택하세요.</p>'+all(a=>a.type==='restart'));break;
