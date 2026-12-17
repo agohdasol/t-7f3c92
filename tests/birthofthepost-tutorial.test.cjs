@@ -64,6 +64,19 @@ function finish(s,j=0){
 }
 for(let lesson=7;lesson<=11;lesson++)finish(T.setup(lesson));
 assert.equal(T.lessons.length,12);
+assert.equal(T.study.length,T.lessons.length);
+for(const chapter of T.study){
+ for(const key of ['question','link','decision','quiz','answer'])verify(chapter[key]);
+}
+for(const line of [...T.tour,...T.manual].flat(2))verify(line);
+const oldSeven=T.setup(7);oldSeven.tutorial.step=1;
+const placing=T.perform(oldSeven,E.legal(oldSeven).find(a=>a.type==='close')).state;
+placing.tutorial.step=6;
+const oldPlan=T.perform(placing,E.legal(placing).find(a=>a.mode==='each'));
+assert.equal(E.score(oldPlan.state.players[0]).total,-14);
+const sample=T.setup(12).market;
+for(const name of ['Kempten','Zürich','Basel'])assert.ok(sample.includes(E.names.indexOf(name)));
+for(const name of ['Kempten','Basel'])assert.ok(E.roads[E.names.indexOf(name)].includes(E.names.indexOf('Zürich')));
 const known=new Set();
 const terms={'마차':'마차','보너스 타일':'보너스 타일','지역 타일':'지역 타일','긴 경로 타일':'긴 경로 타일','더미':'더미','묶음':'지역 · 묶음','★':'★','+점수':'+점수'};
 const check=(raw,id)=>{
