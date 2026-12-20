@@ -37,15 +37,20 @@ async function audit(page,{s,i}){
    const knight=[...g.querySelectorAll('circle')],minFont=Math.min(...labels.map(height)),minDot=Math.min(...knight.map(el=>Math.min(box(el).width,box(el).height)));
    const named=labels.map(t=>t.textContent).join('').includes(s.board[id].name);
    const visible=inside(target);
-   return {id,visible,named,minFont,minDot:knight.length?minDot:null,readText:minFont>=11.99,readIcon:minDot>=9.99,tap:Math.min(target.width,target.height)>=43.99}
+   return {id,visible,named,minFont,minDot:knight.length?minDot:null,readText:minFont>=12.99,readIcon:minDot>=11.99,tap:Math.min(target.width,target.height)>=43.99}
   });
-  // Region contents must not depend on the mobile overview zoom or the text
-  // metrics of the app around the board.
-  const problems=[];
+  // Include every off-route tile. A clipped board can still show both ends of a move.
+  const problems=[],atlas=$('.atlas');
+  if(atlas.scrollHeight>atlas.clientHeight||atlas.scrollWidth>atlas.clientWidth||atlas.querySelectorAll('.land').length!==s.board.length)problems.push(['incomplete board']);
   for(const g of document.querySelectorAll('.atlas g[data-do]')){
    const id=Number(g.dataset.do.split(':')[1]),r=s.board[id];
    const tokens=Array.from(g.querySelectorAll('text,circle,path:not(.land)'));
-   if(!g.querySelector('.placeName'))continue; // legacy baseline
+   if(!inside(box(g.querySelector('.land'))))problems.push([id,'outside board']);
+   if(tokens.some(t=>t.matches('text')&&height(t)<11.99))problems.push([id,'small text']);
+   if(!!r.tile!==!!g.querySelector('.tileValue')||!!r.enemy!==!!g.querySelector('.enemy')||r.houses.length!==g.querySelectorAll('.structure').length)problems.push([id,'missing marker']);
+   const knights=s.players.reduce((n,p)=>n+p.knights.filter(x=>x===id).length,0);
+   const shown=Array.from(g.querySelectorAll('circle.knight')).reduce((n,t)=>n+(t.nextElementSibling?.matches('.count')?Number(t.nextElementSibling.textContent):1),0);
+   if(knights!==shown)problems.push([id,'knight count']);
    if(Array.from(g.querySelectorAll('.placeName'),el=>el.textContent).join('')!==r.name)problems.push([id,'name']);
    const fullBox=box(g.querySelector('.land'));
    const rects=tokens.map(el=>[el,box(el)]);
@@ -92,7 +97,8 @@ async function audit(page,{s,i}){
    if(!process.env.CR_BASELINE){
     assert.deepEqual(problems.slice(0,6),[],'region labels or markers overlap');
     for(const k of ['text','icon','target','name'])assert.equal(summary[k],100,k);
-    assert.ok(summary.visible>=85&&summary.points>=95,'map navigation regression')
+    assert.equal(summary.visible,100,'all regions in view');
+    assert.ok(summary.points>=95,'map navigation regression')
    }
    if(out)fs.writeFileSync(path.join(out,'map-'+width+'.json'),JSON.stringify({summary,records}));
    await page.close()

@@ -182,11 +182,6 @@ function hint(r){
  const abr=['성','교','농','은'];
  return r.bonus.map(t=>t.split(' ').map(c=>Array.from(c.slice(0,-2),x=>abr[x]).join('')+c.slice(-2)).join(' ')).join(' ')
 }
-// Keep the label grid in CSS pixels. The full-board navigator is a separate
-// rendering, so fitting it in a short viewport never flattens the main map.
-const tileShape='M-52 0L-31 -39H31L52 0L31 39H-31Z';
-const center=r=>[54+r.x*86,42+r.y*41];
-const extent=()=>[108+Math.max(...s.board.map(r=>r.x))*86,84+Math.max(...s.board.map(r=>r.y))*41];
 const regionLabel=r=>r.name===r.id+'번'?'지역 '+r.name:r.name;
 const knightsHere=r=>s.players.flatMap(p=>{
  const count=p.knights.filter(n=>n===r.id).length;
@@ -205,153 +200,146 @@ function tileLabel(r,knights){
  for(const k of knights)fields.push(s.players[k.id].name+' 기사 '+k.count+'명');
  return fields.join(', ')
 }
-const svgText=(t,x,y,color,size=14,cls='')=>'<text class="'+cls+'" x="'+x+'" y="'+y+'" font-size="'+size+'" fill="'+color+'">'+t+'</text>';
-function stamp(r,x,y){
- if(r.tile)return '<g transform="translate('+x+' '+y+')"><path d="M-18 0l5 -7 5 7 -5 7Z" fill="#cdb2ff"/>'+svgText(symbol(r.tile)+r.tile.cost,6,0,'#ebdcff',14,'tileValue')+'</g>';
- if(r.coat>=0)return '<path transform="translate('+x+' '+y+')" d="M-6 8V-8M-5 -7H8L4 -2L8 3H-5Z" stroke="'+colors[r.coat]+'" fill="'+colors[r.coat]+'" stroke-width="2"/>';
- return ''
-}
-function dots(ks,x,y){
- const n=ks.reduce((a,k)=>a+k.count,0),stack=n>4;
- let left=x-(stack?ks.length*18:n*14)/2;
- return join(ks.map(k=>join(E.range(stack?1:k.count).map(()=>{
-  const count=stack&&k.count>1;
-  const cx=left+(stack?9:7);left+=stack?18:14;
-  return '<circle class="knight" cx="'+cx+'" cy="'+y+'" r="'+(count?8.5:6)+'" stroke="#061724" stroke-width="1.6" fill="'+colors[k.id]+'"/>'+(count?svgText(k.count,cx,y,'#071823',12,'count'):'')
- }))))
-}
-function regionContent(r,ks){
- const long=r.name.length>4,n=ks.reduce((a,k)=>a+k.count,0);
- const mark=!!r.tile||r.coat>=0,split=mark&&n>(r.tile?2:3);
- const footer=mark||n,bonus=hint(r),line=!!(r.enemy||r.houses.length||bonus);
- const y=footer?(long?9:0):long?20:11;
- let body='';
- // Keep full Korean names, including the long eastern regions, on two lines.
- const titleY=line?(footer?-22:-12):(footer?-9:0);
- const cut=r.name.length===5?3:4;
- const parts=long?[r.name.slice(0,cut),r.name.slice(cut)]:[r.name];
- for(const [j,t] of parts.entries())body+=svgText(t,0,titleY+(long?j*18+(footer&&line?-7:-9):0),'#fff8e7',long?13:15,'placeName');
- const x=split?(r.tile?-19:-11):0;
+// Lay out the board in screen pixels. Rotate the coordinates, not the text,
+// when six staggered columns fit better than eight or nine across.
+function mapCell(r,width,pitch){
+ const knights=knightsHere(r),count=knights.reduce((n,k)=>n+k.count,0);
+ const long=r.name.length>Math.max(5,Math.floor(width/11.5));
+ const names=long?[r.name.slice(0,4),r.name.slice(4)]:[r.name];
+ const bonus=hint(r),info=[];
  if(r.houses.length){
-  r.houses.forEach((h,i)=>{body+=svgText(B[h.b][0]+(h.l+1),x+(r.houses.length>1?(i?13:-13):0),y,colors[h.player],14,'structure')})
+  for(const h of r.houses)info.push([B[h.b][0]+(h.l+1),colors[h.player],'structure'])
  }else if(r.enemy){
   const reward=r.enemy.f===2?(r.enemy.reward===4?'부':B[r.enemy.reward][0]):'';
-  const value=foe(r)+(reward?' '+reward:'');
-  body+=svgText(value,x,y,'#ffb59b',split||long?14:16,'enemy')
+  info.push([foe(r)+(reward?' '+reward:''),'#ffb59b','enemy'])
  }else if(bonus){
-  body+=svgText(bonus.split(' ')[0].replace('-','−')+(bonus.includes(' ')?'⁺':''),x,y,'#ffdc8d',split?13:14,'bonus')
+  info.push([bonus.split(' ')[0].replace('-','−')+(bonus.includes(' ')?'⁺':''),'#ffdc8d','bonus'])
  }
- const footY=long&&line?29:22;
- if(split){
-  body+=stamp(r,r.tile?24:32,y)+dots(ks,0,footY)
- }else{
-  const iconWidth=r.tile?38:mark?20:0;
-  if(mark)body+=stamp(r,-7*n,footY);
-  if(n)body+=dots(ks,iconWidth/2,footY)
+ // At low heights put the enemy and the tile side by side, keeping
+ // the separate colour and icon for each. Keep long discounts on their own.
+ const pair=(pitch<43||(long&&pitch<56))&&info.length===1&&!!r.tile&&!count&&
+  (r.enemy||info[0][0].length<=2||width>=70);
+ const stamp=r.tile?pair?26:32:r.coat>=0?15:0;
+ const grouped=count*13+stamp>width&&knights.length<count;
+ const dots=knights.flatMap(k=>grouped?[k]:E.range(k.count).map(()=>({id:k.id,count:1})));
+ const split=!!stamp&&stamp+dots.length*13>width;
+ const lines=names.length+Number(!!info.length)+Number(!pair&&(!!stamp||!!count))+Number(split);
+ return {r,knights,names,info,stamp,dots,split,lines,pair}
+}
+function mapLayout(w,h){
+ const n=1+Math.max(...s.board.map(r=>r.x));
+ // Varying instructions and option counts must not turn the map mid-game.
+ const wide=innerWidth>innerHeight&&w>=n*48+10;
+ const cols=wide?n:6,rows=wide?6:n;
+ // Two neighbouring rows share the pointed ends of their hexagons.
+ const tip=wide?Math.min(15,Math.max(3,w/cols*.23-9)):Math.min(12,Math.max(2.5,h/rows*.21-7));
+ const cw=Math.min((w-(wide?tip:0))/cols,Math.max(65,h/rows*1.85));
+ const width=cw-(wide?tip:0)-5;
+ const compact=h/rows<43;
+ const cells=s.board.map(r=>mapCell(r,width,h/rows));
+ const extra=Array(rows).fill(compact&&!wide?-1:0);
+ if(!wide)for(const {r,lines} of cells)extra[r.x]=Math.max(extra[r.x],lines-3);
+ const usable=h-(wide?0:tip),sum=extra.reduce((a,b)=>a+b,0);
+ const step=Math.min(20,(usable-5.5*rows)/(3*rows+sum));
+ const base=Math.min((usable-sum*step)/rows,cw*1.5);
+ const offsets=[0];
+ for(const v of extra)offsets.push(offsets.at(-1)+base+v*step);
+ const totalW=cw*cols+(wide?tip:0),totalH=offsets.at(-1)+(wide?0:tip);
+ for(const cell of cells){
+  const {x,y}=cell.r,dy=wide?base:offsets[x+1]-offsets[x];
+  const a=(cw-1.6)/2,b=(dy-1.6)/2,t=tip/2;
+  cell.x=wide?(x+.5)*cw+t:(11-y)*cw/2;
+  cell.y=wide?(y+1)*base/2:offsets[x]+dy/2+t;
+  cell.shape=wide?
+   'M-'+(a+t)+' 0L-'+(a-t)+' -'+b+'H'+(a-t)+'L'+(a+t)+' 0L'+(a-t)+' '+b+'H-'+(a-t)+'Z':
+   'M0 -'+(b+t)+'L'+a+' -'+(b-t)+'V'+(b-t)+'L0 '+(b+t)+'L-'+a+' '+(b-t)+'V-'+(b-t)+'Z';
+  cell.pitch=dy
+ }
+ return {cells,width,totalW,totalH,wide}
+}
+function regionContent(cell,width){
+ const {r,names,info,dots,split,stamp,lines,pitch,pair}=cell;
+ const line=Math.min((pitch-5.5)/lines,Math.max(17,width*.32),24);
+ const size=Math.min(20,Math.max(11,Math.floor(line)),Math.max(14,Math.floor(width/3.5)));
+ let y=.15-(lines-1)*line/2,body='';
+ // Constrain long names and multi-part discounts horizontally only.
+ function label(value,x,color,cls,limit=width,px=size){
+  const units=Array.from(value).reduce((n,c)=>n+(/[가-힣]/.test(c)?1:/\d/.test(c)?0.62:c===' '?0.32:0.93),0);
+  const length=units*px>limit?' textLength="'+limit+'" lengthAdjust="spacingAndGlyphs"':'';
+  return '<text class="'+cls+'" x="'+x+'" y="'+y+'" font-size="'+px+'" fill="'+color+'"'+length+'>'+value+'</text>'
+ }
+ for(const name of names){
+  body+=label(name,0,'#fff8e7','placeName',width-1);
+  y+=line
+ }
+ for(const [j,[value,color,cls]] of info.entries()){
+  const slot=(width-(pair?stamp:0))/info.length;
+  body+=label(pair?value.replace(" ",""):value,pair?-stamp/2:(j-(info.length-1)/2)*slot,color,cls,slot-1,pair?Math.min(size,14):size)
+ }
+ if(info.length&&!pair)y+=line;
+ const space=split?width:width-stamp;
+ const d=Math.min(19,Math.max(13,line),space/Math.max(dots.length,1));
+ const dx=pair?space/2:split?0:-dots.length*d/2;
+ if(r.tile){
+  const gem=dx-stamp/2+(pair?4:5),dy=Math.min(6,line*.43);
+  body+='<path transform="translate('+gem+' '+y+')" d="M-4 0L0 -'+dy+'L4 0L0 '+dy+'Z" fill="#cfb3ff"/>'+
+   label(symbol(r.tile)+r.tile.cost,dx+(pair?4:5),'#efe1ff','tileValue',stamp-10,Math.min(size,pair?14:16))
+ }else if(r.coat>=0){
+  body+='<path transform="translate('+dx+' '+y+')" d="M-5 6V-6M-5 -5H6L3 -1L6 2H-5Z" stroke="'+colors[r.coat]+'" fill="'+colors[r.coat]+'" stroke-width="1.6"/>'
+ }
+ if(split)y+=line;
+ for(const [i,k] of dots.entries()){
+  const x=(split?0:stamp/2)+(i-(dots.length-1)/2)*d;
+  body+='<circle class="knight" cx="'+x+'" cy="'+y+'" r="'+Math.min(d/2-.45,8.5)+'" stroke="#061724" stroke-width="1.2" fill="'+colors[k.id]+'"/>';
+  if(k.count>1)body+=label(String(k.count),x,'#071823','count',d,13)
  }
  return body
 }
-function overviewContent(r,ks){
- // Large symbols even in the fit-to-screen navigator. Tapping restores labels.
- if(ks.length)return join(ks.map((k,j)=>'<circle cx="'+((j-(ks.length-1)/2)*(ks.length>2?21:32))+'" cy="0" r="'+(ks.length>2?10:15)+'" fill="'+colors[k.id]+'" stroke="#071722" stroke-width="3"/>'));
- if(r.enemy)return svgText(foe(r),0,0,'#ffcab6',34);
- if(r.houses.length)return svgText(B[r.houses[0].b][0],0,0,colors[r.houses[0].player],34);
- if(r.tile)return svgText(symbol(r.tile)+r.tile.cost,0,0,'#decfff',34);
- return svgText(r.name.length<=2?r.name:r.id,0,0,'#e4efed',33)
-}
-function map(overview=false){
- const p=s.players[0],targets=mapTargets(),route=page?.route||[],[w,h]=extent();
- let txt='<svg class="map'+(overview?' overview':'')+'" viewBox="0 0 '+w+' '+h+'" role="group" aria-label="유럽 지도">';
- for(const r of s.board){
-  const [x,y]=center(r),mine=p.knights.includes(r.id),on=targets.includes(r.id),ks=knightsHere(r);
-  const color=on?'#ffd479':mine?'#58ebcf':r.enemy?'#ad675f':'#567f93';
+let pinned=null;
+function fitMap(el){
+ if(!el||!el.clientWidth||!el.clientHeight)return;
+ const key=el.clientWidth+'x'+el.clientHeight+'-'+(innerWidth>innerHeight);
+ if(el.dataset.size===key)return;
+ el.dataset.size=key;
+ const {cells,width,totalW,totalH,wide}=mapLayout(el.clientWidth-4,el.clientHeight-4);
+ const targets=mapTargets(),route=page?.route||[];
+ let txt='<svg class="map" width="'+totalW+'" height="'+totalH+'" role="group" aria-label="유럽 지도">';
+ for(const cell of cells){
+  const {r,x,y,shape,knights}=cell,mine=knights.some(k=>k.id===0),on=targets.includes(r.id);
+  const color=on?'#ffd479':mine?'#58ebcf':r.enemy?'#ac6871':'#567f93';
   const bg=mine?'#104c4c':r.enemy?'#452633':r.houses.length?'#1a3552':'#183d4d';
-  const key=overview?'locate:':'region:';
-  txt+='<g role="button" tabindex="0" aria-label="'+tileLabel(r,ks)+(on?', 선택 가능':'')+'" data-do="'+key+r.id+'" transform="translate('+x+' '+y+')">'+
-    '<path class="land" d="'+tileShape+'" stroke="'+color+'" stroke-width="'+(on?3.5:mine?2.8:1.5)+'" fill="'+(on?'#5c411f':bg)+'"/>'+
-    (overview?overviewContent(r,ks):regionContent(r,ks))+'</g>'
+  txt+='<g role="button" tabindex="0" aria-label="'+tileLabel(r,knights)+(on?', 선택 가능':'')+'" data-do="region:'+r.id+'" transform="translate('+x+' '+y+')"'+(r.id===pinned?' class="pinned"':'')+'>'+
+    '<path class="land" d="'+shape+'" stroke="'+color+'" stroke-width="'+(on?2.5:mine?2:1.2)+'" fill="'+(on?'#5c411f':bg)+'"/>'+
+    regionContent(cell,width)+'</g>'
  }
  for(let j=1;j<route.length;j++){
-  const [x,y]=center(s.board[route[j-1]]),[u,v]=center(s.board[route[j]]);
-  txt+='<g pointer-events="none" class="crossing" transform="translate('+(x+u)/2+' '+(y+v)/2+') rotate('+Math.atan2(v-y,u-x)*180/Math.PI+')"><path d="M-9 -3H0V-8L10 0L0 8V3H-9Z" fill="#ffdf77" stroke="#30200c" stroke-width="1.6"/></g>'
+  const a=cells[route[j-1]],b=cells[route[j]],dx=b.x-a.x,dy=b.y-a.y;
+  const scale=Math.min(1,width/85);
+  const offset=!wide&&dy?(a.pitch-b.pitch)*Math.sign(dy)/4:0;
+  txt+='<g pointer-events="none" class="crossing" transform="translate('+(a.x+dx/2)+' '+(a.y+dy/2+offset)+') rotate('+Math.atan2(dy,dx)*180/Math.PI+') scale('+scale+')"><path d="M-9 -3H0V-8L10 0L0 8V3H-9Z" fill="#ffdf77" stroke="#30200c" stroke-width="1.6"/></g>'
  }
- return txt+'</svg>'
-}
-let overview=false,zoomScale=1.25,centeredOn=null,expandedDesk=false;
-function anchors(){
- const focus=mapTargets(),knights=[...new Set(s.players[0].knights)];
- if(page?.route)return page.route;
- if(page&&focus.length)return focus;
- if(s.phase==='setupPlace')return focus.length?focus:E.starts;
- if(s.phase==='setup')return E.starts;
- if(!page&&recommend>=0&&list[recommend]?.id!=null)return [list[recommend].id];
- if(s.phase==='move'){
-  const origins=[...new Set(list.filter(a=>a.type==='move').map(a=>a.from))];
-  return [...new Set([...origins,...focus,...knights])]
- }
- return focus.length?focus:knights.length?knights:E.starts
-}
-function centerMap(el,ids){
- const svg=el.querySelector('svg'),[width,height]=extent(),scale=svg.getBoundingClientRect().width/width;
- const pts=ids.map(id=>center(s.board[id]));
- const axis=(j,size,margin)=>{
-  const coords=pts.map(pt=>pt[j]*scale),min=Math.min(...coords),max=Math.max(...coords);
-  return (max-min+margin*scale<=size?(min+max)/2:coords[0])-size/2
- };
- el.scrollLeft=axis(0,el.clientWidth,106);
- el.scrollTop=axis(1,el.clientHeight,82)
-}
-function fitMap(el,ids=anchors(),factor=1){
- if(!el)return;
- const svg=el.querySelector('svg'),[w,h]=extent();
- const fit=Math.min(el.clientWidth/w,el.clientHeight/h);
- const scale=svg.classList.contains('overview')?fit:Math.max(factor,fit);
- svg.style.width=w*scale+'px';svg.style.height=h*scale+'px';
- svg.style.marginTop=Math.max(0,(el.clientHeight-h*scale)/2)+'px';
- if(scale>fit)centerMap(el,ids)
+ el.innerHTML=txt+'</svg>'
 }
 function board(){
  const route=page?.route?.map(n=>s.board[n].name).join(' → ');
- return '<div class="board"><div class="maptools">'+button('whole',overview?'지역':'전체',overview?'active':'')+
-  button('knight',s.players[0].knights.length?'내 기사':'출발지')+button('legend','표식')+button('zoom','지도 확대')+
-  '<span>'+(overview?'지역을 눌러 이동':route||'프 '+E.strength(s,0)+'　슬 '+E.strength(s,1)+'　사 6')+'</span></div>'+
-  '<div class="atlas">'+map(overview)+'</div></div>'
-}
-function showMap(id){
- if(id!=null){overview=false;centeredOn=id}
- root.querySelector('.game').classList.toggle('overviewMode',overview);
- const boardEl=root.querySelector('.board');
- boardEl.outerHTML=board();
- fitMap(root.querySelector('.atlas'),id==null?anchors():[id])
+ return '<div class="board"><div class="maptools">'+button('desk','원판·건물','deskToggle')+
+  button('knight',s.players[0].knights.length?'내 기사':'출발지')+button('legend','표식')+button('zoom','큰 지도')+
+  '<span aria-live="polite">'+(route||'프 '+E.strength(s,0)+'　슬 '+E.strength(s,1)+'　사 6')+'</span></div>'+
+  '<div class="atlas"></div></div>'
 }
 function goKnight(){
  const ids=[...new Set(s.players[0].knights)];
  if(!ids.length)ids.push(...E.starts);
- showMap(ids[(ids.indexOf(centeredOn)+1)%ids.length])
+ pinned=ids[(ids.indexOf(pinned)+1)%ids.length];
+ const el=root.querySelector('.atlas');
+ el.querySelector('.pinned')?.classList.remove('pinned');
+ el.querySelector('[data-do="region:'+pinned+'"]').classList.add('pinned');
+ root.querySelector('.maptools span').textContent=s.board[pinned].name
 }
 function largeMap(){
- const el=root.querySelector('.atlas'),svg=el.querySelector('svg');
- const x=viewportFocus(el.scrollLeft,el.clientWidth,svg.clientWidth),y=viewportFocus(el.scrollTop,el.clientHeight,svg.clientHeight);
- popup('유럽 지도','<div class="zoomBar">'+button('smaller','−','','aria-label="지도 축소"')+'<strong></strong>'+button('bigger','+','','aria-label="지도 더 확대"')+'<span>지도를 밀어 이동하세요</span></div><div class="zoom">'+map()+'</div>','atlas');
- scaleMap(x,y)
-}
-// Keep a region at the map boundary visible when the viewport gets smaller.
-function viewportFocus(offset,size,total,previous=.5){
- if(size>=total-1)return previous;
- if(offset<=1)return 0;
- if(offset+size>=total-1)return 1;
- return (offset+size/2)/total
-}
-function scaleMap(cx,cy){
- const el=dlg.querySelector('.zoom'),svg=el.querySelector('svg');
- const x=cx??viewportFocus(el.scrollLeft,el.clientWidth,svg.clientWidth,+el.dataset.x),y=cy??viewportFocus(el.scrollTop,el.clientHeight,svg.clientHeight,+el.dataset.y);
- el.dataset.x=x;el.dataset.y=y;
- fitMap(el,anchors(),zoomScale);
- el.scrollLeft=x*svg.clientWidth-el.clientWidth/2;
- el.scrollTop=y*svg.clientHeight-el.clientHeight/2;
- dlg.querySelector('.zoomBar strong').textContent=Math.round(zoomScale*100)+'%';
- dlg.querySelector('[data-do=smaller]').disabled=zoomScale<=1;
- dlg.querySelector('[data-do=bigger]').disabled=zoomScale>=2
+ popup('유럽 지도','<div class="zoom"></div>','atlas');
+ const zoom=dlg.querySelector('.zoom');
+ fitMap(zoom);mapObserver.observe(zoom)
 }
 function tokenPreview(p,tokens,i){
  return '<div class="preview">'+join(tokens.map((v,j)=>'<span class="'+(j===i?'spent':p.tokens[j]!==v?'plus':'')+'">'+(j+1)+'번<b>'+p.tokens[j]+(v===p.tokens[j]?'':'→'+v)+'</b></span>'))+'</div>'
@@ -432,7 +420,7 @@ function scores(){
  row('순위와 동률',G.sections.at(-1)[1])+(s.result&&!page?button('new','새 게임','primary'):'')
 }
 function mapKey(){
- return row('지도 이동','지도를 밀어 다른 지역을 봅니다. ‘전체’에서 원하는 지역을 누르면 그곳으로 이동합니다. ‘내 기사’를 여러 번 눌러 기사 위치를 차례로 볼 수 있습니다.')+
+ return row('지도 읽기','세로 화면에서는 유럽 서쪽이 위에 있습니다. 지역을 누르면 이웃과 비용, 보상을 봅니다. ‘내 기사’를 누를 때마다 기사 위치가 하나씩 강조됩니다. ‘큰 지도’에서 모든 지역을 함께 크게 볼 수 있습니다.')+
  row('지도 표식',line(dot(0)+'청록색 점','내 기사 한 명')+line('다른 색 점','해당 색 플레이어의 기사')+line('숫자가 든 점','같은 색 기사 수')+
  line('금색 테두리',page?'연습에서 볼 지역':'현재 선택할 수 있는 지역')+
  line('프 · 슬 · 사','프로이센 · 슬라브 · 사라센')+line('사6 교','사라센 세력 6, 선택 보상은 교회')+line('성 · 교 · 농 · 은','성 · 교회 · 농장 · 은행')+
@@ -480,23 +468,32 @@ function actions(){
   if(['plan','sow'].includes(s.phase))
    body+=tokenPreview(p,E.distributions(p,s.chosen)[0].tokens,s.chosen);
   if(s.phase==='setup'&&s.setup[0]==='order'&&p.offer.length>2)body+='<small>아래 목록에서 원하는 기사단을 한 곳 선택하세요.</small>';
-  if(locationStep())extra=button('desk',expandedDesk?'지도 넓게':'원판 보기','mini deskToggle');
   body+='<div class="opts '+(opts.length===1?'single':'')+'">'+join(opts.map(([a,i])=>choice(a,i)))+'</div>'
  }
  return '<div class="action"><header><b>'+prompt()+'</b>'+extra+(!page&&!s.result?button('undo','이전','mini',undo.length?'':'disabled'):'')+'</header><div class="scroll">'+body+'</div></div>'
 }
+// Browser toolbars, orientation and wrapped instructions can independently
+// change the available height. Reflow from the actual board container.
+const mapObserver=new ResizeObserver(entries=>{
+ for(const {target} of entries)if(target.isConnected)fitMap(target)
+});
 function render(){
+ mapObserver.disconnect();
  clearTimeout(timer);s=page?.state||game;
  const alert=error?'<div class="error">'+error+'</div>':'';
  if(!s){root.innerHTML=alert+setup();modeNote();return}
  list=E.choices(s);
- overview=false;centeredOn=null;
- if(!locationStep())expandedDesk=false;
- const wide=!page&&locationStep()&&!expandedDesk;
- root.innerHTML=alert+'<div class="game '+(wide?'navigating '+(list.length<=2?'few ':''):'')+(!page&&s.phase==='setup'?'setting ':'')+(s.exp?'exp ':'')+(page?'practice '+(page.spot==='status'?'statusFocus':''):'')+'">'+(page?guideBar():'')+status()+board()+'<div class="desk">'+wheel()+table()+'</div>'+actions()+
+ pinned=null;
+ const navigating=!page&&locationStep();
+ root.innerHTML=alert+'<div class="game '+(navigating?'navigating ':'')+(!page&&list.length<=2?'few ':'')+(!page&&s.phase==='setup'?'setting ':'')+(s.exp?'exp ':'')+(page?'practice '+(page.spot==='status'?'statusFocus':''):'')+'">'+(page?guideBar():'')+status()+board()+'<div class="desk">'+wheel()+table()+'</div>'+actions()+
  '<nav>'+button('player:0','내 판')+button('scores','점수')+button('log','기록')+button('rules','규칙')+(!page?button('ai','추천','',human()?'':'disabled'):'')+'</nav></div>';
- fitMap(root.querySelector('.atlas'));
- if(page&&(!page.blind||hinted))root.querySelector(page.spot==='unit'?'.unit':'[data-do="'+page.spot+'"]')?.classList.add('focusItem');
+ const atlas=root.querySelector('.atlas');
+ fitMap(atlas);mapObserver.observe(atlas);
+ if(page&&(!page.blind||hinted)){
+  const focus=root.querySelector(page.spot==='unit'?'.unit':'[data-do="'+page.spot+'"]');
+  focus?.classList.add('focusItem');
+  if(focus?.closest('.desk'))root.querySelector('.deskToggle').classList.add('focusItem')
+ }
  if(recommend>=0)root.querySelector('.choice.target')?.scrollIntoView({block:'nearest'});
  schedule()
 }
@@ -548,11 +545,11 @@ function showWedge(i){
 }
 function handle(cmd){
  const [key,n]=cmd.split(':'),i=Number(n);
- if(key==='bigger'||key==='smaller'){
-  zoomScale=Math.max(1,Math.min(2,zoomScale+(key==='bigger'?0.25:-0.25)));
-  scaleMap();return
+ if(dlg.open){
+  const zoom=dlg.querySelector('.zoom');
+  if(zoom)mapObserver.unobserve(zoom);
+  dlg.close()
  }
- if(dlg.open)dlg.close();
  switch(key){
  case 'start':game=E.create({count:+$('count').value,mode:$('mode').value,difficulty:$('difficulty').value,exp:$('exp').checked,noOrder:$('noOrder').checked});undo=[];paused=false;loadFailed=false;recommend=-1;upgrade=false;save();render();break;
  case 'new':popup('새 게임 설정',setup(true),'settings');modeNote();break;
@@ -578,11 +575,12 @@ function handle(cmd){
  case 'act':choose(i);break;
  case 'wedge':showWedge(i);break;
  case 'zoom':largeMap();break;
- case 'whole':overview=!overview;showMap();break;
  case 'knight':goKnight();break;
- case 'locate':showMap(i);break;
- case 'desk':expandedDesk=!expandedDesk;render();break;
- case 'region':popup((s.board[i].name===i+'번'?'지역 ':i+'번　')+s.board[i].name,detail(s.board[i])+button('locate:'+i,'이 지역을 지도 가운데로'));break;
+ case 'desk':
+  popup('행동 원판과 건물','<div class="desk">'+wheel()+table()+'</div>','desk');
+  if(page&&(!page.blind||hinted))dlg.querySelector(page.spot==='unit'?'.unit':'[data-do="'+page.spot+'"]')?.classList.add('focusItem');
+  break;
+ case 'region':popup((s.board[i].name===i+'번'?'지역 ':i+'번　')+s.board[i].name,detail(s.board[i]));break;
  case 'house':popup('건설 비용과 효과',house(i,s.players[0])+'<p>✓는 지은 건물, −는 제거한 건물, 금색 칸은 다음에 지을 레벨입니다. 비용은 지역 할인을 받기 전입니다.</p>');break;
  case 'player':popup(dot(i)+s.players[i].name+'의 플레이어판',person(s.players[i]));break;
  case 'legend':popup('지도 표식',mapKey());break;
@@ -598,11 +596,6 @@ function handle(cmd){
  }
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-do]');if(b&&!b.disabled)handle(b.dataset.do)});
-window.addEventListener('resize',()=>{
- if(!s)return;
- fitMap(root.querySelector('.atlas'),centeredOn==null?anchors():[centeredOn]);
- if(dlg.open&&dlg.dataset.panel==='atlas')scaleMap()
-});
 document.addEventListener('keydown',e=>{const b=e.target.closest('g[data-do]');if(b&&['Enter',' '].includes(e.key)){e.preventDefault();handle(b.dataset.do)}});
 document.addEventListener('change',e=>{if(e.target.id==='mode')modeNote()});
 dlg.addEventListener('close',schedule);
