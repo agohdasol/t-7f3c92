@@ -28,7 +28,7 @@ try{for(const [width,height] of [[412,740],[360,740],[1440,900]]){
    await fit();
    assert.equal(await readStep(),j);
    assert.deepEqual(await state(),t.state,'Practice state '+j);
-   const issues=await f.locator('.practice').evaluate(g=>[g,...g.querySelectorAll('.guide,.guide article,.guide>div,.training,.training button,.action header,.slice,.ranks,.unit,nav')].filter(e=>e.scrollWidth>e.clientWidth+2||e.scrollHeight>e.clientHeight+2).map(e=>e.className+' '+(e.scrollWidth-e.clientWidth)+'x'+(e.scrollHeight-e.clientHeight)));
+   const issues=await f.locator('.practice').evaluate(g=>[g,...g.querySelectorAll('.guide,.guide article,.guide>div,.maptools,.training,.training button,.action header,.slice,.ranks,.unit,nav')].filter(e=>e.scrollWidth>e.clientWidth+2||e.scrollHeight>e.clientHeight+2).map(e=>e.className+' '+(e.scrollWidth-e.clientWidth)+'x'+(e.scrollHeight-e.clientHeight)));
    if(issues.length)overflow.push([j,issues]);
    if([3,10,20,25,33,46,52,59,67,75,88,97,100].includes(j))await snap('step'+j+'-');
    if(j===3){
@@ -42,6 +42,27 @@ try{for(const [width,height] of [[412,740],[360,740],[1440,900]]){
      assert.match(await f.locator('dialog .content').innerText(),/필요한 값 3에 현재 2/);await close()
    }
    if(t.route)assert.equal(await f.locator('.atlas .crossing').count(),t.route.length-1);
+   const route=t.route||(t.spot.startsWith('region:')?[Number(t.spot.slice(7))]:[]);
+   if(route.length){
+    const clipped=await f.locator('.atlas').evaluate((el,ids)=>{
+     const v=el.getBoundingClientRect();
+     return ids.filter(id=>Array.from(el.querySelectorAll('g[data-do="region:'+id+'"] text,g[data-do="region:'+id+'"] circle')).some(t=>{
+      const r=t.getBoundingClientRect();
+      return r.left<v.left-1||r.right>v.right+1||r.top<v.top-1||r.bottom>v.bottom+1
+     }))
+    },route);
+    if(clipped.length)overflow.push([j,'map',clipped])
+   }
+   if(j===25){
+    await click('whole');await snap('overview');
+    await f.locator('.atlas g[data-do="locate:11"]').click();
+    await f.locator('.atlas g[data-do="region:11"]').click();await close();
+    await click('zoom');await snap('zoom');await click('bigger');
+    assert.equal(await f.locator('.zoomBar strong').innerText(),'150%');
+    if(width<860)assert.ok(await f.locator('.zoom').evaluate(el=>el.scrollTop===0));
+    await click('smaller');await close();assert.deepEqual(await state(),t.state);
+    await click('knight');await click('knight');await click('legend');await close()
+   }
    if(j===10){
     await click('compare');await snap('compare');
     await f.locator('dialog .choice:not(.target)').first().click();
@@ -87,6 +108,8 @@ try{for(const [width,height] of [[412,740],[360,740],[1440,900]]){
  await f.locator('#mode').selectOption('first');
  await f.locator('#noOrder').check();await click('start');
  await f.locator('.choice').first().waitFor();await snap('place');
+ if(width<860){await click('desk');await f.locator('.desk').waitFor();await click('desk')}
+ await click('whole');await snap('navigator');await click('whole');
  await f.locator('.choice').first().click();
  await f.locator('[data-do=toggle]').waitFor();await fit();await snap('game');
  const st=await state();assert.equal(st.exp,width!==360);assert.equal(st.board.length,width===360?36:43);

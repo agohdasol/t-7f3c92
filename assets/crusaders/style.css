@@ -44,14 +44,16 @@ sup{color:var(--jade);font-size:10px;margin-left:1px}
 .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:3px;box-shadow:0 0 0 1px #06161e}
 .board,.desk,.action,.guide{background:#0c2330;border-radius:12px;border:1px solid var(--rim);overflow:hidden}
 .board{grid-area:map;display:flex;flex-direction:column;background:radial-gradient(ellipse at center,#174054,#091d2a)}
-.maptools{padding:1px 4px;justify-content:space-between}
-.maptools button{min-height:30px;font-size:12px;padding:2px 8px}
-.maptools span{margin:0 5px 0 auto;color:#ffc7ac;font-size:12px}
-.atlas{flex:1;min-height:0;position:relative}
-.map{width:100%;height:100%;display:block}
+.maptools{padding:2px 3px;gap:4px;background:#112b3a;border-bottom:1px solid #355362}
+.maptools button{flex-shrink:0;min-height:34px;font-size:13px;padding:2px 7px}
+.maptools span{margin:0 3px 0 auto;color:#ffd2b9;font-size:12px;font-weight:700;text-align:right;word-break:keep-all}
+.atlas,.zoom{position:relative;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#76a8b8 #102531;background-color:#0b2331;background-image:radial-gradient(#346076 1px,transparent 1px);background-size:15px 15px}
+.atlas{flex:1;min-height:0;min-width:0;scrollbar-width:none}
+.atlas::-webkit-scrollbar{display:none}
+.map{display:block;max-width:none;flex:none;margin:auto;touch-action:pan-x pan-y pinch-zoom}
 .map g[role]{cursor:pointer;touch-action:manipulation}
 .map text{pointer-events:none;font-weight:bold;text-anchor:middle;letter-spacing:-.4px}
-.map g[role]:hover path,.map g[role]:focus path{stroke:var(--gold);stroke-width:3px}
+.map g[role]:hover .land,.map g[role]:focus-visible .land{stroke:var(--gold);stroke-width:3px}
 .desk{grid-area:desk;display:grid;grid-template-columns:54% 46%;align-items:center;background:linear-gradient(115deg,#112f40,#102434)}
 .wheel{height:100%;max-height:53vw;aspect-ratio:1;max-width:100%;position:relative;justify-self:center}
 .wheel svg{width:100%;height:100%}
@@ -109,7 +111,12 @@ section h3{margin-bottom:5px;font-size:15px}
 .line{justify-content:space-between;padding:5px 0;border-bottom:1px solid #304855}
 .line span{flex-shrink:0;max-width:45%}
 .line b{text-align:right;color:#b6eee1;font-weight:600}
-.zoom{overflow:auto}.zoom .map{width:860px}
+dialog[data-panel=atlas]{width:min(97vw,1320px);max-width:97vw;height:89dvh;max-height:89dvh}
+dialog[data-panel=atlas] .content{min-height:0;flex:1;display:flex;flex-direction:column;padding:4px;overflow:hidden}
+.zoom{flex:1;min-height:0}
+.zoomBar{display:flex;align-items:center;gap:8px;padding:0 4px 5px;font-size:13px}
+.zoomBar button{width:43px;font-size:18px}
+.zoomBar span{color:#c3dde2;margin-left:auto}
 .error{position:fixed;bottom:50px;z-index:4;background:#722c24;color:white;padding:6px}
 @media(max-width:385px){.status header{gap:4px;font-size:12px}.players button{font-size:11px}.guide button{padding:2px 6px}.ranks,.unit{font-size:11px}.action header{font-size:12px}.slice{font-size:11px}}
 @media(max-height:660px){.game{overflow:auto}.practice .guide article{max-height:64px}.game.practice{grid-template-rows:auto auto minmax(100px,1fr) 154px 102px 36px}.welcome{padding-top:6px}.form{gap:4px}}
@@ -131,8 +138,11 @@ section h3{margin-bottom:5px;font-size:15px}
  .scroll{padding:8px}.choice{padding:10px}
 }
 .desk{grid-template-rows:minmax(0,1fr)}
-.map text{paint-order:stroke;stroke:#10232a;stroke-width:1px;stroke-linejoin:round}
-@media(min-width:640px){.atlas{display:flex;align-items:center;justify-content:center}.atlas .map{aspect-ratio:1.42;height:auto;max-height:100%}}
+.map text{paint-order:stroke;stroke:#091c28;stroke-width:1px;stroke-linejoin:round;dominant-baseline:central}
+.map .placeName{font-weight:700}
+.map .count{stroke:none;font-weight:900}
+.map .enemy,.map .bonus,.map .tileValue{font-weight:800}
+
 
 .slice em{font-style:normal;font-size:10px;margin-right:2px;color:#b0d2dd}
 .guide .primary:disabled{color:#152231}
@@ -179,4 +189,25 @@ section h3{margin-bottom:5px;font-size:15px}
  .training small{font-size:15px}
  .practice button.mini{padding:5px 12px;font-size:14px}
  .practice .action header{font-size:15px}
+}
+
+.deskToggle{display:none}
+@media(max-width:859px){
+ .deskToggle{display:block}
+ .game.navigating{grid-template-rows:auto minmax(180px,1fr) clamp(172px,29dvh,250px) 43px;grid-template-areas:"status" "map" "action" "nav"}
+ .game.navigating.few{grid-template-rows:auto minmax(180px,1fr) 127px 43px}
+ .navigating .desk{display:none}
+ .navigating .action header{font-size:12px}
+ .navigating .action header button{font-size:12px;padding:2px 6px}
+ .game:not(.practice) .choice{font-size:14px}
+ .navigating .opts .choice{padding:4px 6px;min-height:48px}
+ .game:not(.practice) .ranks,.game:not(.practice) .players button{font-size:12px}
+ .game:not(.practice) .slice em{font-size:12px;color:#e0f1ff}
+ .game:not(.practice) .slice small{font-size:12px}
+}
+@media(max-width:385px){.maptools button{font-size:12px;padding:2px 6px}}
+
+@media(max-width:859px){
+ .game.overviewMode:not(.navigating) .board{grid-row:map-start / desk-end}
+ .game.overviewMode:not(.navigating) .desk{visibility:hidden}
 }
