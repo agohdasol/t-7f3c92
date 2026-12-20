@@ -90,7 +90,56 @@ for(let b=4;b<8;b++){
  assert.equal(s.supply,0);assert.equal(s.result,null);assert.equal(s.players[0].vp,4);
  s=pick(s,t=>t.type==='up');s=pick(s,t=>t.type==='skip');assert.ok(s.result)
 }
-assert.ok(G.lessons().length>=20);
+{
+ const pages=G.lessons(),units=pages.filter((t,i)=>t.unit.start===i);
+ assert.equal(units.length,12);
+ const history=units.find(t=>t.unit.history).unit.history;
+ assert.equal(history[0].round,7);assert.equal(history.at(-1).round,28);
+ assert.ok(history.every((t,j)=>!j||t.turn===history[j-1].turn+1));
+ assert.equal(pages.filter(p=>p.quiz).length,units.length);
+ assert.ok(pages.filter(p=>p.blind).length>=3);
+ for(const {unit} of units){
+  assert.ok(unit.rule&&unit.ref&&unit.goal&&unit.link);
+  const q=pages[unit.end].quiz;
+  assert.ok(q.q&&q.answers[q.correct]&&q.explain)
+ }
+ for(const [i,t] of pages.entries()){
+  const s=t.state;
+  assert.ok(t.body&&t.spot&&s.tutorial&&E.validate(s),t.h);
+  if(t.route){
+   const a=E.choices(s)[t.idx];let cost=0;
+   assert.equal(t.route[0],a.from);assert.equal(t.route.at(-1),a.id);
+   for(let j=1;j<t.route.length;j++){
+    const r=s.board[t.route[j-1]];assert.ok(r.near.includes(t.route[j]));
+    cost+=1+Number(!!r.enemy)-Number(r.coat===s.current)
+   }
+   assert.equal(cost,a.need)
+  }
+  if(t.idx>=0){
+   assert.ok(t.why&&s.current===0);
+   assert.equal(pages[i+1].moves[0],t.idx,t.h);
+   if(pages[i+1].moves.length>1){
+    const next=E.act(s,t.idx);
+    assert.equal(next.current,1,'only the opponent can follow a practice choice');
+    assert.ok(['sow','skip'].includes(E.choices(s)[t.idx].type))
+   }
+  }
+  let prior=t.reset?{...E.create({count:2,mode:'first',exp:s.exp,first:0,seed:s.exp?9:3,noOrder:s.noOrder}),tutorial:true}:pages[i-1].state;
+  for(const j of t.moves)prior=E.act(prior,j);
+  assert.deepEqual(prior,s,'replay '+i);
+ }
+ const final=pages.find(p=>p.state.result).state;
+ assert.deepEqual(final.result,E.score(final));
+ assert.deepEqual(final.result.rows.map(r=>r.total),[95,75]);
+ assert.equal(final.round,30);
+ assert.equal(final.supply,0);
+ const expansion=pages.at(-1).state;
+ assert.ok(expansion.exp&&expansion.players[0].tiles[0].used);
+ assert.equal(expansion.players[0].vp,3);
+ assert.equal(expansion.players[0].troops,1);
+ assert.deepEqual(expansion.board[5].houses.map(h=>h.b),[0,4]);
+ console.log('Replayed '+pages.length+' pages in '+units.length+' chapters, '+pages.filter(t=>t.idx>=0).length+' guided actions.')
+}
 let games=0,max=0;
 for(const count of [2,3,4])for(const exp of [false,true])for(const mode of ['standard','first','learn','random','custom'])for(const seed of [5,37,138]){
  let s=E.create({count,exp,mode,seed}),n=0;

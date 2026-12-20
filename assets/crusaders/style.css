@@ -147,3 +147,36 @@ section h3{margin-bottom:5px;font-size:15px}
  .game.setting .choice{min-height:48px}
  .game.setting .choice small{line-height:1.45}
 }
+
+/* Keep guidance, board and the live choice visible at the same time. */
+.practice .guide>div{gap:4px}
+.practice .guide>div button{flex:1;white-space:nowrap;padding:2px 4px}
+.practice .guide article{max-height:none;line-height:1.46;margin:2px 2px 4px;font-size:14px;overflow-wrap:anywhere}
+.guide article header{justify-content:space-between;color:var(--gold);margin-bottom:3px}
+.guide article header span{font-size:12px;color:#bddee0;white-space:nowrap}
+.focusItem:not(g){outline:2px solid var(--gold);outline-offset:-2px;opacity:1}
+.practice .ranks.focusItem,.practice .unit.focusItem{background:#443725}
+.practice .action header{gap:4px;font-size:12px}
+.practice .action header b{line-height:1.2}
+.practice button.mini{font-size:12px;padding:2px 5px;min-height:35px;white-space:nowrap}
+.training{flex:1;display:flex;align-items:stretch;padding:4px;overflow:auto}
+.training>button,.readlinks{width:100%;font-size:14px}
+.readlinks{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.training .choice{padding:4px 10px}
+.training small{font-size:12px}
+.content details{margin:5px 0;padding:9px;background:#142f40;border-radius:10px}
+.content summary{cursor:pointer;color:var(--gold);font-weight:700;min-height:32px}
+.content details button{width:100%;margin:2px 0;text-align:left}
+@media(max-width:859px){
+ .game.practice{overflow-y:auto;grid-template-rows:auto auto minmax(142px,1fr) clamp(157px,22dvh,202px) 114px 40px}
+}
+@media(max-width:385px){.practice .guide article{font-size:13px}.practice .guide>div{gap:3px}.practice button.mini{padding:2px 4px}}
+@media(min-width:860px) and (min-height:580px){
+ .practice .guide>div button{flex:none;min-width:90px}
+ .practice .guide article{font-size:16px}
+ .training{padding:10px;align-items:flex-start}
+ .training button{min-height:72px;font-size:17px}
+ .training small{font-size:15px}
+ .practice button.mini{padding:5px 12px;font-size:14px}
+ .practice .action header{font-size:15px}
+}

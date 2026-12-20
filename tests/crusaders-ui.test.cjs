@@ -20,15 +20,67 @@ try{for(const [width,height] of [[412,740],[360,740],[1440,900]]){
  const snap=async n=>{if(dir)await page.screenshot({path:path.join(dir,n+width+'.png')})};
  await open();await snap('welcome');
  await click('tutorial');await snap('learn');
- for(let j=0;j<23;j++){
-   await fit();const step=await f.locator('.guide b').first().innerText();
-   assert.equal(step,(j+1)+' / 23');
-   if(j===3){await page.evaluate(()=>SoloShelf.home());await open();assert.equal(await f.locator('.guide b').first().innerText(),'4 / 23')}
-   if(j===4){await snap('tutorial');await click('prev');await click('next')}
-   if(j===6){await snap('practice');assert.equal((await state()).players[0].vp,0)}
-   if(j===7)assert.equal((await state()).players[0].vp,1);
-   if(await f.locator('.choice.target').count())await f.locator('.choice.target').click();
+ const guide=require('../assets/crusaders/guide').lessons();
+ const readStep=()=>page.evaluate(()=>document.querySelector('#game-frame').contentWindow.CrusadersApp.lesson());
+ const close=()=>page.locator('#table-popup-close').click();
+ const overflow=[];
+ for(const [j,t] of guide.entries()){
+   await fit();
+   assert.equal(await readStep(),j);
+   assert.deepEqual(await state(),t.state,'Practice state '+j);
+   const issues=await f.locator('.practice').evaluate(g=>[g,...g.querySelectorAll('.guide,.guide article,.guide>div,.training,.training button,.action header,.slice,.ranks,.unit,nav')].filter(e=>e.scrollWidth>e.clientWidth+2||e.scrollHeight>e.clientHeight+2).map(e=>e.className+' '+(e.scrollWidth-e.clientWidth)+'x'+(e.scrollHeight-e.clientHeight)));
+   if(issues.length)overflow.push([j,issues]);
+   if([3,10,20,25,33,46,52,59,67,75,88,97,100].includes(j))await snap('step'+j+'-');
+   if(j===3){
+    await click('dict');await close();await click('explain');await close();
+    await click('lessons');await f.locator('details[open] [data-do="go:2"]').click();
+    assert.equal(await readStep(),2);await click('next');
+    await page.evaluate(()=>SoloShelf.home());await open();assert.equal(await readStep(),3)
+   }
+   if(j===8){
+     await click('wedge:5');
+     assert.match(await f.locator('dialog .content').innerText(),/필요한 값 3에 현재 2/);await close()
+   }
+   if(t.route)assert.equal(await f.locator('.atlas .crossing').count(),t.route.length-1);
+   if(j===10){
+    await click('compare');await snap('compare');
+    await f.locator('dialog .choice:not(.target)').first().click();
+    await f.locator('dialog h2').filter({hasText:'실전에서 가능한 선택'}).waitFor();
+    await close();assert.deepEqual(await state(),t.state);
+    await click('exit');await click('tutorial');assert.equal(await readStep(),j)
+   }
+   if(j===11){
+    await click('recent');await snap('changes');await close();
+    await click('prev');assert.equal((await state()).players[0].vp,0);
+    await f.locator('.training .choice').click();assert.deepEqual(await state(),t.state)
+   }
+   if(j===14){await click('prev');await click('next')}
+   if(j===52){await click('montage');await close();await click('recent');await close()}
+   if(j===67){await click('scores');await snap('totals');await close()}
+   if(j===88){
+    await click('player:0');await close();await click('rules');await close();
+    await click('log');await close();await f.locator('g[data-do="region:5"]').click();assert.equal(await f.locator('dialog .choice').count(),0);await close()
+   }
+   if(t.quiz){
+    await click('quiz');await click('answer:'+(j===6?1-t.quiz.correct:t.quiz.correct));
+    const answer=await f.locator('dialog .content').innerText();assert.ok(answer.includes(t.quiz.explain));await close()
+   }
+   if(t.blind){
+    if(j===59){await click('hint');await close();await f.locator('.training .choice').click()}
+    else{await click('compare');await f.locator('dialog [data-do="act:'+t.idx+'"]').click()}
+   }else if(t.idx>=0)await f.locator('.training .choice.target').click();
    else await click('next')
+ }
+ console.log(width,'guide',guide.length,'overflow',JSON.stringify(overflow.slice(0,6)));assert.equal(overflow.length,0);
+ if(width===412){
+   await page.evaluate(()=>{
+    const w=document.querySelector('#game-frame').contentWindow;
+    (w.SoloStorage||w.localStorage).setItem('crusaders-lesson-v1',JSON.stringify({idx:14,active:true}));
+    SoloShelf.home()
+   });
+   await open();assert.equal(await readStep(),32);await click('exit');
+   await click('tutorial');assert.equal(await readStep(),32);await click('lessons');
+   await f.locator('dialog .content > [data-do="go:0"]').click();await click('exit')
  }
  if(width!==360)await f.locator('label[for=exp]').click();
  await f.locator('#count').selectOption(width===360?'2':'4');

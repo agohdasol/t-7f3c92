@@ -26,7 +26,7 @@ function load(){
    game=d.state;undo=(d.history||[]).slice(-10);fast=!!d.fast
   }
  }catch{loadFailed=true;error='저장된 판을 읽을 수 없습니다. 새 게임을 시작하면 기존 저장을 덮어씁니다.'}
- try{const st=JSON.parse(storage.getItem(guideKey));if(st?.active)idx=st.idx}catch{}
+ try{const st=JSON.parse(storage.getItem(guideKey));if(Number.isInteger(st?.idx)&&st.idx>=0){resume=st.v===2?st.idx:legacy[st.idx]||0;if(st.active)idx=resume}}catch{}
 }
 function setup(restart=false){
  return '<div class="welcome">'+(restart?'':art+'<div class="kicker">뜻 대 로　이 루 소 서</div><h1>크루세이더</h1><p>기사단을 이끌고 유럽에 영향력을 펼치세요.</p>')+
@@ -36,7 +36,7 @@ function setup(restart=false){
  select('mode','시작 방식',Object.entries(modes),game?.mode||'standard')+
  '<small id="modeNote"></small><label class="check"><input type="checkbox" id="noOrder" '+(game?.noOrder?'checked':'')+'>기사단 능력 없이 시작</label>'+
  (restart||loadFailed?'<p>기존 대전 저장이 새 판으로 교체됩니다.</p>':'')+button('start',restart?'새 게임 시작':'게임 시작','primary')+
- (!restart?'<div class="startlinks">'+button('tutorial','처음이라면 · 튜토리얼')+button('rules','게임 방법')+'</div>':'')+'</div></div>'
+ (!restart?'<div class="startlinks">'+button('tutorial',resume?'튜토리얼 이어하기':'처음이라면 · 튜토리얼')+button('rules','게임 방법')+'</div>':'')+'</div></div>'
 }
 function modeNote(){
  const m=$('mode').value;$('noOrder').parentElement.hidden=['standard','custom'].includes(m);
@@ -46,16 +46,135 @@ function popup(h,body,panel='info'){
  clearTimeout(timer);dlg.dataset.panel=panel;dlg.innerHTML='<header><h2>'+h+'</h2>'+button('close','닫기')+'</header><div class="content">'+body+'</div>';
  if(!dlg.open)dlg.showModal();dlg.querySelector('.content').scrollTop=0
 }
+// The first guide saved a flat 23-step index. Keep its subject on upgrade.
+const legacy=[0,2,4,3,8,9,10,11,13,14,16,21,24,27,32,33,42,43,38,88,89,97,100];
+let resume=0,hinted=false;
 function guide(n){
- pages??=G.lessons();idx=n>=0&&n<pages.length?n:-1;page=pages[idx]||null;upgrade=page?.h.startsWith('지금 행동')||false;recommend=-1;
- try{storage.setItem(guideKey,JSON.stringify({idx,active:!!page}))}catch{}
+ pages??=G.lessons();
+ idx=Number.isInteger(n)&&pages[n]?n:-1;
+ page=pages[idx]||null;
+ if(page)resume=idx;else if(n===pages.length)resume=0;
+ hinted=false;upgrade=page?.idx>=0&&E.choices(page.state)[page.idx]?.type==='up';recommend=-1;
+ try{storage.setItem(guideKey,JSON.stringify({v:2,idx:resume,active:!!page}))}
+ catch{error='연습 진도를 저장하지 못했습니다. 저장 공간을 확인하세요.'}
  render()
 }
 function guideBar(){
- return '<div class="guide"><div><b>'+ (idx+1)+' / '+pages.length+'</b>'+button('lessons','목차')+button('prev','이전','',''+(!idx?'disabled':''))+button('exit','나가기')+button('next',idx===pages.length-1?'완료':'다음','primary',page.idx>=0?'disabled':'')+'</div><article><strong>'+page.h+'</strong> '+page.body+(page.idx>=0?' <b>금색 선택지를 눌러 보세요.</b>':'')+'</article></div>'
+ const u=page.unit;
+ return '<div class="guide"><div>'+button('lessons','과 목록')+button('explain','과 설명')+button('dict','사전')+button('prev','이전','',idx?'':'disabled')+button('exit','나가기')+'</div>'+
+ '<article aria-live="polite"><header><strong>'+u.n+'과　'+page.h+'</strong><span>'+(idx-u.start+1)+' / '+(u.end-u.start+1)+'</span></header>'+page.body+'</article></div>'
+}
+function lessonList(){
+ const units=pages.filter((t,j)=>t.unit.start===j);
+ popup('연습할 과 선택',button('go:0','처음부터 연습')+join(units.map(({unit:u})=>
+  '<details '+(u===page.unit?'open':'')+'><summary>'+u.n+'과　'+u.title+'</summary>'+
+  '<p>'+u.goal+'</p>'+button('go:'+u.start,'이 과 처음부터')+
+  join(pages.slice(u.start,u.end+1).map((t,j)=>button('go:'+(u.start+j),(j+1)+'. '+t.h,t===page?'active':'')))+'</details>')),'tutorial')
+}
+function lessonInfo(){
+ const u=page.unit,p=s.players[0];
+ popup(u.n+'과　'+u.title,row('앞에서 이어지는 점',u.link)+row('이번 목표',u.goal)+
+ row('지금 판 상황',line('게임',s.exp?'신의 영향력':'본판')+line('진행',s.result?'게임 종료':s.phase.startsWith('setup')?'준비 중':s.round+'라운드')+
+ line('결정할 사람',s.result?'종료 점수 계산':E.cur(s).name)+line('내 역할','기사단장')+line('내 기사',p.knights.map(k=>s.board[k].name).join(', ')||'배치 전')+line('내 부대',p.troops+'개')+line('내 영향력',p.vp+'점')+line('공동 공급처',s.supply+'점'))+
+ row('적용 규칙',u.rule+'<p>규칙서 '+u.ref+'</p>')+row(page.h,page.body)+(page.why?row('판단 기준',page.why):'')+
+ (u.history?button('montage','중간 기록'):'')+button('dict','용어 사전')+
+ '<p>금색은 실습할 대상입니다. 지도와 내 판은 자유롭게 열어도 됩니다. 아래에서 실제 행동을 확정하거나, 읽기 단계에서는 다음을 누르세요. 이전을 누르면 판도 한 단계 돌아갑니다. 나가기를 눌러도 진도는 저장됩니다.</p>')
+}
+function changes(before,after){
+ const rows=[];
+ function diff(label,x,y,unit=''){
+  if(x===y)return;
+  const delta=typeof x==='number'?' ('+(y>x?'+':'')+(y-x)+unit+')':'';
+  rows.push(line(label,x+unit+' → '+y+unit+delta))
+ }
+ for(const p of after.players){
+  const b=before.players[p.id],name=p.id?p.name+' ':'내 ';
+  diff(name+'영향력',b.vp,p.vp,'점');
+  diff(name+'기사단',E.orderName(b),E.orderName(p));
+  const loc=q=>Array.from(new Set(q.knights),k=>s.board[k].name+' '+q.knights.filter(n=>n===k).length+'명').join(', ')||'배치 전';
+  diff(name+'기사',loc(b),loc(p));
+  diff(name+'부대',b.troops,p.troops,'개');
+  p.enemies.forEach((v,i)=>diff(name+E.enemies[i]+' 퇴치',b.enemies[i],v,'개'));
+  p.built.forEach((r,i)=>diff(name+B[i],b.built[i].filter(Boolean).length,r.filter(Boolean).length,'개'));
+  p.tokens.forEach((v,j)=>{
+   diff(name+(j+1)+'번 토큰',b.tokens[j],v,'개');
+   if(p.up[j]&&!b.up[j])rows.push(line(name+(j+1)+'번 향상',A[E.wedge(p,j)[1]]+' 추가'))
+  });
+  diff(name+'타일',b.tiles.map(E.tileText).join(', ')||'없음',p.tiles.map(E.tileText).join(', ')||'없음');
+  A.forEach((a,i)=>diff(name+a+' 보너스',E.bonus(b,i),E.bonus(p,i)))
+ }
+ for(const f of [0,1])diff(E.enemies[f]+' 세력',E.strength(before,f),E.strength(after,f));
+ for(const r of after.board)if(r.coat!==before.board[r.id].coat)rows.push(line(r.name+' 문장',s.players[r.coat].name+' 배치'));
+ diff('공동 공급처',before.supply,after.supply,'점');
+ if(before.phase==='move'||after.phase==='move')diff('남은 이동값',before.phase==='move'?before.left:0,after.phase==='move'?after.left:0);
+ return join(rows)||'아직 점수와 토큰 수는 그대로입니다. 선택한 내용을 다음 단계에서 실행합니다.'
+}
+function infoForResult(a,after){
+ const next=after.players[0];
+ switch(a.type){
+ case 'place':return '기사 한 명을 배치했습니다. 이제 시작 플레이어인 내 차례입니다.';
+ case 'pick':return (a.i+1)+'번을 골랐습니다. 토큰 '+next.tokens[a.i]+'개를 어떻게 쓸지 정합니다.';
+ case 'plan':return a.parts.map(([k,x])=>A[k]+'에 '+x+'개').join(', ')+'를 배정했습니다. 실제 효과는 다음 선택부터 적용합니다.';
+ case 'sow':return (a.i+1)+'번에서 '+a.path.map(n=>n+1+'번').join(' → ')+' 순서로 한 개씩 옮겼습니다.';
+ case 'move':return '이동값 '+a.need+'을 썼습니다. 여행만으로 점수는 오르지 않습니다.';
+ case 'battle':return '적을 퇴치해 '+a.gain+'점을 받았습니다. 순위 보너스는 종료 때 정합니다.';
+ case 'muster':return '부대를 모집해 이후 성전값이 1 늘었습니다. 기사 수는 그대로입니다.';
+ case 'build':return B[a.b]+' '+roman[a.l]+' 건설로 '+a.gain+'점을 받았습니다. 건물 효과는 ‘'+E.effects[a.b][a.l]+'’입니다.';
+ case 'influence':return (after.exp?'가져온 타일 레벨':'영향력 행동값')+'만큼 '+a.gain+'점을 받았습니다.';
+ case 'up':case 'flip':return '쐐기에 두 번째 행동이 열렸습니다. 토큰은 아직 옮기지 않았습니다.';
+ case 'skip':return '분배 없이 마쳐 내 원판의 토큰은 그대로입니다.';
+ default:return ''
+ }
+}
+function recent(){
+ const prev=pages[idx-1];
+ let body=prev?row('직전 안내　'+prev.h,prev.body):'';
+ let j=idx;
+ while(j>0&&!pages[j].reset&&!pages[j].moves.length)j--;
+ const event=pages[j],old=pages[j-1]?.state;
+ if(!old||event.reset)body+=row('연습 시작',page.unit.link);
+ else{
+  const action=E.choices(old)[event.moves[0]];
+  const own=pages[j-1].idx>=0;
+  if(own){
+   const after=event.moves.length===1?event.state:E.act(old,event.moves[0]);
+   body+=row('내 선택　'+choiceLabel(action,old),infoForResult(action,after)+changes(old,after));
+   if(event.moves.length>1)body+=row('상대가 마친 일',event.body+changes(after,event.state));
+   if(pages[j-1].why)body+=row('선택한 이유',pages[j-1].why)
+  }else body+=row('자동 진행',event.body+changes(old,event.state))+button('montage','중간 기록')
+ }
+ popup('직전 안내와 변화',body+row('지금 할 일',page.body))
+}
+function compare(){
+ const target=list[page.idx],multiple=list.length>1;
+ const choices=join(list.map((a,j)=>choice(a,j)));
+ popup(page.blind&&!hinted?'직접 선택':'선택 비교',row(page.h,page.body)+
+ (page.blind&&!hinted?button('hint','힌트 보기'):row('이번 선택의 이유',page.why||page.unit.rule))+
+ (['sow','plan'].includes(target.type)?row('분배 후 토큰 수',tokenPreview(s.players[0],(target.tokens||E.distributions(s.players[0],target.i)[0].tokens),target.i)):'')+
+ '<p>'+(multiple?'아래는 실전에서 고를 수 있는 수입니다. 다른 수를 누르면 설명만 열리며 판은 그대로입니다.':'지금은 아래 한 가지 선택만 가능합니다.')+'</p>'+choices)
+}
+function alternative(i){
+ const a=list[i],after=E.act(s,i),me=after.players[0];
+ const action=a.type==='pick'?'이 칸을 고르면 다음에 배정할 수 있는 행동은 '+E.available(me,a.i).map(k=>A[k]).join(', ')+'입니다. 아직 토큰을 옮기지 않습니다.':
+  a.type==='plan'?'이렇게 배정하면 '+info(a)+' 순서로 진행합니다. 이동 후 대상이 없으면 다음 행동이 생략될 수 있습니다.':
+  a.type==='skip'?'이번에는 토큰을 옮기지 않고 상대에게 차례를 넘깁니다.':changes(s,after);
+ popup('실전에서 가능한 선택',row(choiceLabel(a),action)+row('연습에서는 판을 유지했습니다',page.why||page.unit.rule)+
+ row('다시 시도하기',page.body)+button('compare','다시 선택','primary'))
+}
+function practiceActions(){
+ const a=list[page.idx],blind=page.blind&&!hinted;
+ const spot=page.spot,open=spot==='unit'?'player:0':spot==='status'?'scores':spot;
+ const link=({region:'지역 정보',player:spot==='player:1'?'상대 판':'내 판',scores:s.result?'최종 점수':'예상 점수',wedge:'쐐기 정보',house:'건물 정보'})[open.split(':')[0]];
+ const history=page.unit.history?button('montage','중간 기록','mini'):'';
+ const header='<header><b>'+(a?(blind?'어느 수를 고를까요?':s.phase==='plan'?'배정할 토큰 '+E.power(s.players[0],s.chosen)+'개':prompt()):page.quiz?'복습':s.result?'게임 종료':'읽기')+'</b>'+history+
+  (idx?button('recent','직전 안내·변화','mini'):'')+(a?button(blind?'hint':'compare',blind?'힌트':'선택 비교','mini'):'')+'</header>';
+ const body=a?(blind?button('compare','직접 선택','primary'):choice(a,page.idx)):
+  '<div class="readlinks">'+(page.quiz?button('quiz','복습 문제'):idx===0?button('explain','연습 방법'):button(open,link))+
+  button('next',idx===pages.length-1?'연습 마치기':page.quiz?'다음 과':'다음','primary')+'</div>';
+ return '<div class="action">'+header+'<div class="training">'+body+'</div></div>'
 }
 function status(){
- return '<div class="status"><header><b>'+ (s.exp?'신의 영향력':'크루세이더')+'</b><span>'+s.round+'라운드</span><strong>'+(s.supply?'공급처 ◆ '+s.supply:'마지막 라운드')+'</strong>'+(!page?button('menu','메뉴'):'')+'</header><div class="players">'+join(s.players.map(p=>button('player:'+p.id,dot(p.id)+p.name+' <strong>'+p.vp+'</strong>'+(s.first===p.id?'<sup>선</sup>':''),p.id===s.current?'active':'')))+'</div></div>'
+ return '<div class="status"><header><b>'+ (s.exp?'신의 영향력':'크루세이더')+'</b>'+(page?'<span>'+(s.result?'정산':s.phase.startsWith('setup')?'게임 준비':E.cur(s).id?'상대 차례':'내 차례')+'</span>':'')+'<span>'+s.round+'라운드</span><strong>'+(s.result?'게임 종료':s.supply?'공급처 ◆ '+s.supply:'마지막 라운드')+'</strong>'+(!page?button('menu','메뉴'):'')+'</header><div class="players">'+join(s.players.map(p=>button('player:'+p.id,dot(p.id)+p.name+' <strong>'+p.vp+'</strong>'+(s.first===p.id?'<sup>선</sup>':''),p.id===s.current?'active':'')))+'</div></div>'
 }
 const foe=r=>['프','슬','사'][r.enemy.f]+E.strength(s,r.enemy.f);
 const symbol=t=>({up:'↑',sow:'↻',end:'★'})[t.a]||A[t.a][0];
@@ -65,7 +184,8 @@ function hint(r){
 }
 function map(large=false){
  const p=s.players[0],width=s.board.length===36?552:618;
- const targets=list.filter(a=>a.id!==undefined&&human()&&(page?.idx==null||page.idx<0||a===list[page.idx])).map(a=>a.id);
+ const targets=page?(page.spot.startsWith('region:')&&(!page.blind||hinted)?[Number(page.spot.split(':')[1])]:[]):list.filter(a=>a.id!==undefined&&human()).map(a=>a.id);
+ const route=page?.route||[];
  let txt='<svg class="map" preserveAspectRatio="none" viewBox="0 0 '+width+' 432" role="group" aria-label="유럽 지도">';
  txt+='<defs><linearGradient id="land" x2="0" y2="1"><stop stop-color="#305360"/><stop offset="1" stop-color="#1a3846"/></linearGradient><pattern id="ocean" width="34" height="17" patternUnits="userSpaceOnUse"><path d="M0 9Q8 3 17 9T34 9" fill="none" stroke="#2c5964" opacity=".33"/></pattern></defs><rect width="100%" height="100%" fill="url(#ocean)"/>';
  txt+='<g transform="translate(44 177)" stroke="#ad9967" fill="none"><circle r="29"/><circle r="25" stroke-dasharray="1 5"/><path d="M0-36L6-6L32 0L6 6L0 36L-6 6L-32 0L-6-6Z"/><path fill="#d5b371" d="M0-36V0L-6-6ZM0 36V0L6 6Z"/></g>';
@@ -77,7 +197,7 @@ function map(large=false){
   txt+='<g role="button" tabindex="0" aria-label="'+r.name+(r.enemy?' '+E.enemies[r.enemy.f]:'')+'" data-do="region:'+r.id+'" transform="translate('+x+' '+y+')"><path d="M-42 0L-21 -33H21L42 0L21 33H-21Z" stroke="'+color+'" stroke-width="'+(on||humanHere?3:1.3)+'" fill="'+bg+'"/>';
   let mid=r.enemy?foe(r):hint(r).split(' ')[0]||'';
   if(r.enemy&&r.enemy.f===2)mid+=' '+(r.enemy.reward===4?'부':B[r.enemy.reward][0]);
-  const full=large||humanHere||on||!r.enemy||E.starts.includes(r.id);
+  const full=large||humanHere||on||route.includes(r.id)||!r.enemy||E.starts.includes(r.id);
   const name=r.name.length<=4?r.name:r.name.slice(0,3)+'…';
   const hasBottom=r.tile||r.coat>=0||knights.length,topY=hasBottom?-12:-5,midY=hasBottom?7:17;
   if(full||!r.bonus.length)txt+=text(name,topY,'#f5f2d9',name.length>3?14:18);
@@ -93,10 +213,16 @@ function map(large=false){
   }
   txt+='</g>'
  }
+ // Draw the crossing at the shared edge, away from the names and values.
+ for(let j=1;j<route.length;j++){
+  const a=s.board[route[j-1]],b=s.board[route[j]],dx=(b.x-a.x)*66,dy=(b.y-a.y)*35;
+  txt+='<g pointer-events="none" class="crossing" transform="translate('+(45+a.x*66+dx/2)+' '+(39+a.y*35+dy/2)+') rotate('+Math.atan2(dy,dx)*180/Math.PI+')"><path d="M-12 -4H0V-10L13 0L0 10V4H-12Z" fill="#ffdf77" stroke="#30200c" stroke-width="2"/></g>'
+ }
  return txt+'</svg>'
 }
 function board(){
- return '<div class="board"><div class="maptools">'+button('zoom','지도 확대')+button('legend','표식')+'<span>프 '+E.strength(s,0)+'　슬 '+E.strength(s,1)+'　사 6</span></div><div class="atlas">'+map()+'</div></div>'
+ const route=page?.route?.map(n=>s.board[n].name).join(' → ');
+ return '<div class="board"><div class="maptools">'+button('zoom','지도 확대')+button('legend','표식')+'<span>'+(route||'프 '+E.strength(s,0)+'　슬 '+E.strength(s,1)+'　사 6')+'</span></div><div class="atlas">'+map()+'</div></div>'
 }
 function tokenPreview(p,tokens,i){
  return '<div class="preview">'+join(tokens.map((v,j)=>'<span class="'+(j===i?'spent':p.tokens[j]!==v?'plus':'')+'">'+(j+1)+'번<b>'+p.tokens[j]+(v===p.tokens[j]?'':'→'+v)+'</b></span>'))+'</div>'
@@ -105,7 +231,7 @@ function wheel(){
  const p=s.players[0],turn=human()&&s.phase==='main';
  let radial='<svg viewBox="0 0 200 200" aria-hidden="true">';
  for(const i of E.range(6)){
-  const ok=turn&&list.some(a=>a.type===(upgrade?'up':'pick')&&a.i===i),active=(s.chosen===i&&human()||page&&page.idx>=0&&list[page.idx].i===i);
+  const ok=turn&&list.some(a=>a.type===(upgrade?'up':'pick')&&a.i===i),active=(s.chosen===i&&human()||page&&(!page.blind||hinted)&&page.spot==='wedge:'+i);
   const angle=i*Math.PI/3,deg=i*60;
   radial+='<g transform="rotate('+deg+' 100 100)"><path d="M51 15.13A98 98 0 0 1 149 15.13L111 81A22 22 0 0 0 89 81Z" stroke="'+(active?'#ffcf6d':'#977949')+'" stroke-width="'+(active?3:1.3)+'" fill="'+(active?'#835020':ok?'#185564':'#192f40')+'"/></g>'
  }
@@ -115,7 +241,7 @@ function wheel(){
   if(p.wheel[i]===undefined)return '';const names=E.available(p,i),x=E.power(p,i),v=names.map(a=>x?x+E.bonus(p,a):0),a=names[0];
   const main=turn?list.findIndex(t=>t.type===(upgrade?'up':'pick')&&t.i===i):-1;
   const secondary=p.up[i]?'<small>'+A[names[1]]+' '+v[1]+'</small>':upgrade?'<small>＋'+A[E.wedge(p,i)[1]]+'</small>':'';
-  return button('wedge:'+i,'<b><em>'+(i+1)+'</em>'+A[a]+'</b><span>'+(p.giant===i?'◆':'')+p.tokens[i]+(p.tokens[i]===v[0]?'':'→'+v[0])+'</span>'+secondary,'slice '+(turn&&main===-1?'dim':'')+(page&&main>=0&&page.idx===main?' target':''),xy+' aria-label="'+(i+1)+'번 '+A[a]+' 토큰 '+p.tokens[i]+'"')
+  return button('wedge:'+i,'<b><em>'+(i+1)+'</em>'+A[a]+'</b><span>'+(p.giant===i?'◆':'')+p.tokens[i]+(p.tokens[i]===v[0]?'':'→'+v[0])+'</span>'+secondary,'slice '+(turn&&main===-1?'dim':'')+(page&&(!page.blind||hinted)&&page.spot==='wedge:'+i?' focusItem':''),xy+' aria-label="'+(i+1)+'번 '+A[a]+' 토큰 '+p.tokens[i]+'"')
  }))+'</div>'
 }
 function table(){
@@ -150,13 +276,16 @@ function info(a){
  if(a.type==='stop')return '남은 이동값 '+s.left+' 포기';
  return ''
 }
-function choice(a,i){
- const subtitle=info(a);
- let label=E.label(s,a);
+function choiceLabel(a,state=s){
+ let label=E.label(state,a);
  if(a.type==='up'||a.type==='flip')label=(a.i+1)+'번 쐐기 향상';
- if(a.type==='pick')label=(a.i+1)+'번 '+E.available(E.cur(s),a.i).map(k=>A[k]).join(' / ');
- if(a.type==='skip'&&s.phase==='optional')label='분배 없이 마치기';
- return button('act:'+i,'<b>'+label+'</b>'+(subtitle?'<small>'+subtitle+'</small>':''),'choice '+(page?.idx===i||recommend===i?'target':''),page&&page.idx!==i?'disabled':'')
+ if(a.type==='pick')label=(a.i+1)+'번 '+E.available(E.cur(state),a.i).map(k=>A[k]).join(' / ');
+ if(a.type==='skip'&&state.phase==='optional')label='분배 없이 마치기';
+ return label
+}
+function choice(a,i){
+ const label=choiceLabel(a),subtitle=info(a);
+ return button('act:'+i,'<b>'+label+'</b>'+(subtitle?'<small>'+subtitle+'</small>':''),'choice '+((page?.idx===i&&(!page.blind||hinted))||recommend===i?'target':''))
 }
 function detail(r){
  const k=s.players.flatMap(p=>p.knights.includes(r.id)?[dot(p.id)+p.name+' '+p.knights.filter(n=>n===r.id).length+'명']:[]);
@@ -165,13 +294,13 @@ function detail(r){
  line('건물',r.houses.map(h=>dot(h.player)+s.players[h.player].name+' '+B[h.b]+roman[h.l]).join(', ')||'없음')+line('건설 보너스',E.bonusText(r))+
  (r.tile?line('영향력 비용 '+r.tile.cost,E.tileText(r.tile)+' / 즉시 '+r.tile.l+'점'):r.coat>=0?line('문장',s.players[r.coat].name):'')+
  line('이웃 지역',r.near.map(j=>s.board[j].name).join(', '))+
- (human()?join(list.map((a,i)=>a.id===r.id?choice(a,i):'')):'')
+ (!page&&human()?join(list.map((a,i)=>a.id===r.id?choice(a,i):'')):'')
 }
 function scores(){
  const result=s.result||E.score(s);
  return '<p>'+(s.result?'승리한 기사단장　'+result.winners.map(i=>s.players[i].name).join(', '):'지금 끝난다고 가정한 점수입니다. 위쪽 이름 옆에는 지금까지 모은 영향력만 표시됩니다.')+'</p>'+
  join(result.rows.slice().sort((a,b)=>b.total-a.total).map(({id,total,breakdown})=>row(dot(id)+s.players[id].name+'　'+total+'점',join(Object.entries(breakdown).map(([k,v])=>line(k,v))))))+
- row('순위와 동률',G.sections.at(-1)[1])+(s.result?button('new','새 게임','primary'):'')
+ row('순위와 동률',G.sections.at(-1)[1])+(s.result&&!page?button('new','새 게임','primary'):'')
 }
 function rules(){
  return row('지도 읽는 법','청록색 점이 내 기사이고 다른 색은 상대 기사입니다. 프·슬·사는 프로이센, 슬라브, 사라센이며 옆 숫자는 적 세력입니다. 성·교·농·은은 성, 교회, 농장, 은행입니다. −는 비용 할인, +는 추가 점수입니다. 작은 ⁺ 표시는 더 볼 보너스가 있다는 뜻입니다. 보라색 기호와 숫자는 영향력 타일의 효과와 비용입니다. ↑는 향상, ↻는 분배, ★는 종료 점수입니다. 지역을 누르면 상세 설명이 열립니다.')+
@@ -198,22 +327,21 @@ function prompt(){
  }
 }
 function actions(){
+ if(page)return practiceActions();
  let body='',extra='',opts=list.map((a,i)=>[a,i]);
  const p=E.cur(s);
  if(s.result)body=button('scores','최종 점수표','primary')+button('new','새 게임');
  else if(p.isAI)body=button('pause',paused?'계속하기':'잠시 멈춤');
  else{
   if(s.phase==='main'){
-   if(!page&&list.some(a=>a.type==='up'))extra=button('toggle',upgrade?'행동으로':'쐐기 향상','mini');
+   if(list.some(a=>a.type==='up'))extra=button('toggle',upgrade?'행동으로':'쐐기 향상','mini');
    opts=opts.filter(([a])=>upgrade?a.type==='up':a.type!=='up')
   }
-  if(page)opts=opts.filter(([,i])=>page.idx===i);
-  if(['plan','sow'].includes(s.phase)&&(!page||opts.length))
+  if(['plan','sow'].includes(s.phase))
    body+=tokenPreview(p,E.distributions(p,s.chosen)[0].tokens,s.chosen);
   if(s.phase==='setup'&&s.setup[0]==='order'&&p.offer.length>2)body+='<small>아래 목록에서 원하는 기사단을 한 곳 선택하세요.</small>';
   if(s.phase==='setupPlace')body+='<small>시작 플레이어의 역순으로 놓습니다. 밝은 지역을 누르면 자세히 볼 수 있습니다.</small>';
-  if(page&&page.idx<0)body='<small>지도와 개인판을 자유롭게 확인한 뒤 위쪽 다음을 누르세요.</small>';
-  else body+='<div class="opts '+(opts.length===1?'single':'')+'">'+join(opts.map(([a,i])=>choice(a,i)))+'</div>'
+  body+='<div class="opts '+(opts.length===1?'single':'')+'">'+join(opts.map(([a,i])=>choice(a,i)))+'</div>'
  }
  return '<div class="action"><header><b>'+prompt()+'</b>'+extra+(!page&&!s.result?button('undo','이전','mini',undo.length?'':'disabled'):'')+'</header><div class="scroll">'+body+'</div></div>'
 }
@@ -222,8 +350,9 @@ function render(){
  const alert=error?'<div class="error">'+error+'</div>':'';
  if(!s){root.innerHTML=alert+setup();modeNote();return}
  list=E.choices(s);
- root.innerHTML=alert+'<div class="game '+(s.phase==='setup'?'setting ':'')+(s.exp?'exp ':'')+(page?'practice '+page.focus+'Focus':'')+'">'+(page?guideBar():'')+status()+board()+'<div class="desk">'+wheel()+table()+'</div>'+actions()+
+ root.innerHTML=alert+'<div class="game '+(!page&&s.phase==='setup'?'setting ':'')+(s.exp?'exp ':'')+(page?'practice '+(page.spot==='status'?'statusFocus':''):'')+'">'+(page?guideBar():'')+status()+board()+'<div class="desk">'+wheel()+table()+'</div>'+actions()+
  '<nav>'+button('player:0','내 판')+button('scores','점수')+button('log','기록')+button('rules','규칙')+(!page?button('ai','추천','',human()?'':'disabled'):'')+'</nav></div>';
+ if(page&&(!page.blind||hinted))root.querySelector(page.spot==='unit'?'.unit':'[data-do="'+page.spot+'"]')?.classList.add('focusItem');
  if(recommend>=0)root.querySelector('.choice.target')?.scrollIntoView({block:'nearest'});
  schedule()
 }
@@ -242,9 +371,25 @@ function schedule(){
 function stepDelay(){return game.phase.startsWith('setup')?350:850}
 function choose(i){
  if(!human()||!list[i])return;
- if(page){if(i===page.idx)guide(idx+1);return}
+ if(page){if(page.idx>=0){if(i===page.idx)guide(idx+1);else alternative(i)}return}
  undo.push(game);if(undo.length>10)undo.shift();
  game=E.act(game,i);recommend=-1;upgrade=false;save();render()
+}
+function unavailable(p,k,x){
+ if(!x)return '이 칸에 토큰이 없습니다. 앞쪽 쐐기에서 분배해 채우세요.';
+ const value=x+E.bonus(p,k)+E.boosts(p,k).length;
+ const options=E.targets(s,p,k,100);
+ if(!options.length)return [
+  '여행할 수 있는 기사가 없습니다.',
+  '내 기사가 있는 지역에 적이 없습니다. 먼저 적이 있는 곳으로 여행하세요.',
+  p.tiles.length>=16?'영향력 타일을 모두 채웠습니다.':'내 기사가 가져올 수 있는 지역에 타일이 없습니다.',
+  '내 기사 위치에 지을 수 있는 건물이 없습니다. 적을 퇴치하거나 다른 빈 지역으로 여행하세요.',
+  '마지막 부대까지 모집했습니다.'
+ ][k];
+ const best=options.reduce((u,v)=>u.need<v.need?u:v);
+ const where=best.id==null?'':s.board[best.id].name+' ';
+ const cost=k===0?Math.min(...p.knights.map(n=>1+Number(!!s.board[n].enemy)-Number(s.board[n].coat===p.id))):best.need;
+ return where+(best.b==null?'':B[best.b]+' ')+(k===1?'세력 ':'필요한 값 ')+cost+'에 현재 '+value+'입니다. '+(cost-value)+'만큼 더 필요합니다.'
 }
 function showWedge(i){
  const p=s.players[0];if(i>=p.wheel.length)return;
@@ -254,8 +399,8 @@ function showWedge(i){
  join(a.map(k=>line(A[k],x?'행동값 '+(x+E.bonus(p,k))+' / 보너스 '+E.bonus(p,k):'토큰 없음')))+
  (!p.up[i]?line('향상하면 추가',A[b]):'')+
  (v?row('기본 분배 미리보기',tokenPreview(p,v.tokens,i)):'')+
- (human()&&s.phase==='main'&&!opts.some(([o])=>o.type==='pick')?'<p>지금은 이 쐐기를 해결할 수 없습니다. 토큰 수, 기사 위치와 필요한 비용을 확인하세요.</p>':'')+
- (human()&&!s.phase.startsWith('setup')?join(opts.map(([o,j])=>choice(o,j))):'')+join(a.map(k=>row(A[k],G.sections[[3,5,6,4,5][k]][1]))))
+ (human()&&s.phase==='main'&&!opts.some(([o])=>o.type==='pick')?row('지금 행동할 수 없는 이유',x?join(a.map(k=>'<p>'+A[k]+'　'+unavailable(p,k,x)+'</p>')):unavailable(p,a[0],x)):'')+
+ (!page&&human()&&!s.phase.startsWith('setup')?join(opts.map(([o,j])=>choice(o,j))):'')+join(a.map(k=>row(A[k],G.sections[[3,5,6,4,5][k]][1]))))
 }
 function handle(cmd){
  const [key,n]=cmd.split(':'),i=Number(n);
@@ -263,9 +408,21 @@ function handle(cmd){
  switch(key){
  case 'start':game=E.create({count:+$('count').value,mode:$('mode').value,difficulty:$('difficulty').value,exp:$('exp').checked,noOrder:$('noOrder').checked});undo=[];paused=false;loadFailed=false;recommend=-1;upgrade=false;save();render();break;
  case 'new':popup('새 게임 설정',setup(true),'settings');modeNote();break;
- case 'tutorial':guide(0);break;
+ case 'tutorial':guide(resume);break;
  case 'exit':guide(-1);break;
- case 'lessons':popup('연습 목차',join(pages.map((t,j)=>button('go:'+j,(j+1)+'　'+t.h,j===idx?'active':''))),'tutorial');break;
+ case 'lessons':lessonList();break;
+ case 'explain':lessonInfo();break;
+ case 'dict':popup('용어 사전',join(G.terms.map(([word,meaning])=>row(word,meaning)))+button('rules','규칙과 기사단 도감'));break;
+ case 'montage':popup('중간 기록',join(page.unit.history.map(t=>row(t.round+'라운드　'+s.players[t.who].name+'　+'+t.gain+'점',t.steps.join('<br>')))));break;
+ case 'recent':recent();break;
+ case 'compare':compare();break;
+ case 'hint':hinted=true;render();compare();break;
+ case 'quiz':{
+  const q=page.quiz;popup('복습 문제',row('조건을 바꿔 볼까요?',q.q)+join(q.answers.map((v,j)=>button('answer:'+j,v))));break
+ }
+ case 'answer':{
+  const q=page.quiz;popup(i===q.correct?'맞았습니다':'다시 생각해 보세요',row(q.q,'<strong>'+q.answers[q.correct]+'</strong><p>'+q.explain+'</p>')+button('quiz','다시 풀기')+button('close','연습으로 돌아가기'));break
+ }
  case 'go':guide(i);break;
  case 'prev':if(idx>0)guide(idx-1);break;
  case 'next':if(page.idx<0)guide(idx+1);break;
@@ -284,7 +441,7 @@ function handle(cmd){
  case 'undo':if(undo.length&&!page){game=undo.pop();paused=false;recommend=-1;upgrade=false;save();render()}break;
  case 'pause':paused=!paused;render();break;
  case 'speed':fast=!fast;save();render();break;
- case 'menu':popup('크루세이더',line('게임 구성',s.exp?'신의 영향력 포함':'본판')+line('시작 방식',modes[s.mode])+line('난이도',({easy:'쉬움',normal:'보통',hard:'어려움'})[s.difficulty])+button('speed','컴퓨터 진행 속도　'+(fast?'빠르게':'보통'))+button('tutorial','튜토리얼 · 현재 대전 유지')+button('rules','게임 방법과 기사단')+button('new','새 게임 설정'),'menu');break
+ case 'menu':popup('크루세이더',line('게임 구성',s.exp?'신의 영향력 포함':'본판')+line('시작 방식',modes[s.mode])+line('난이도',({easy:'쉬움',normal:'보통',hard:'어려움'})[s.difficulty])+button('speed','컴퓨터 진행 속도　'+(fast?'빠르게':'보통'))+button('tutorial',resume?'튜토리얼 이어하기':'튜토리얼 · 현재 대전 유지')+button('rules','게임 방법과 기사단')+button('new','새 게임 설정'),'menu');break
  }
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-do]');if(b&&!b.disabled)handle(b.dataset.do)});
