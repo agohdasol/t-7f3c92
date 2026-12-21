@@ -11,7 +11,7 @@
       "height": 812
     }
   ],
-  "games": 36,
+  "games": 35,
   "adapted": 29,
   "preserved": [
     "etchinstone",
@@ -19,7 +19,6 @@
     "seti",
     "marcopolo",
     "nusfjord",
-    "arkham",
     "marvelchampions"
   ],
   "checks": [
@@ -1593,24 +1592,6 @@
       "dialogs": [],
       "diagnostics": [],
       "initialization": ""
-    },
-    {
-      "game": "arkham",
-      "width": 1440,
-      "pageWidth": 1440,
-      "pageHeight": 900,
-      "dialogs": [],
-      "diagnostics": [],
-      "initialization": "configurations is not iterable"
-    },
-    {
-      "game": "arkham",
-      "width": 375,
-      "pageWidth": 375,
-      "pageHeight": 812,
-      "dialogs": [],
-      "diagnostics": [],
-      "initialization": "configurations is not iterable"
     },
     {
       "game": "marvelchampions",

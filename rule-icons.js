@@ -1543,98 +1543,6 @@
       "건설·탐사 가능한 거리를 나타냅니다."
     ]
   ],
-  "arkham": [
-    [
-      "◆",
-      "의지",
-      "능력 테스트와 소모 아이콘입니다."
-    ],
-    [
-      "▣",
-      "지식",
-      "조사 등에 쓰는 능력입니다."
-    ],
-    [
-      "✦",
-      "힘",
-      "전투 등에 쓰는 능력입니다."
-    ],
-    [
-      "➤",
-      "민첩",
-      "회피 등에 쓰는 능력입니다."
-    ],
-    [
-      "✧",
-      "만능",
-      "어떤 능력 테스트에도 더할 수 있습니다."
-    ],
-    [
-      "➟",
-      "행동 기능",
-      "보통 행동을 소비하는 기능입니다."
-    ],
-    [
-      "↻",
-      "반응 기능",
-      "표시된 조건이 발생했을 때 사용합니다."
-    ],
-    [
-      "◇",
-      "자유 기능",
-      "해당 플레이어 행동 기회에 사용합니다."
-    ],
-    [
-      "★",
-      "고대 표식",
-      "조사자의 고대 표식 효과를 적용합니다."
-    ],
-    [
-      "☠",
-      "자동 실패·해골",
-      "자동 실패와 해골은 서로 다른 혼돈 토큰입니다. 토큰 이름도 확인하세요."
-    ],
-    [
-      "◉",
-      "추종자",
-      "시나리오의 혼돈 토큰 보정·효과를 확인합니다."
-    ],
-    [
-      "▰",
-      "석판",
-      "시나리오의 혼돈 토큰 효과를 확인합니다."
-    ],
-    [
-      "✺",
-      "옛것",
-      "시나리오의 혼돈 토큰 효과를 확인합니다."
-    ],
-    [
-      "♜",
-      "수호자",
-      "카드의 역할군입니다."
-    ],
-    [
-      "▣",
-      "탐구자",
-      "카드의 역할군입니다."
-    ],
-    [
-      "♠",
-      "무법자",
-      "카드의 역할군입니다."
-    ],
-    [
-      "✶",
-      "신비주의자",
-      "카드의 역할군입니다."
-    ],
-    [
-      "♟",
-      "생존자",
-      "카드의 역할군입니다."
-    ]
-  ],
   "marvelchampions": [
     [
       "P",
@@ -1851,7 +1759,7 @@
     ]
   ]
 };
-  const aliases={'the-king-is-dead':'tkid','carolus-magnus':'cm','red-cathedral':'redcathedral','andromedas-edge':'andromedasedge','world-order':'worldorder','great-library':'greatlibrary','shackleton-base':'shackleton','white-castle':'whitecastle','kanban-ev':'kanban','gaia-project':'gaia','arkham-horror':'arkham','marvel-champions-mobile':'marvelchampions','stupor-mundi':'stupormundi'};
+  const aliases={'the-king-is-dead':'tkid','carolus-magnus':'cm','red-cathedral':'redcathedral','andromedas-edge':'andromedasedge','world-order':'worldorder','great-library':'greatlibrary','shackleton-base':'shackleton','white-castle':'whitecastle','kanban-ev':'kanban','gaia-project':'gaia','marvel-champions-mobile':'marvelchampions','stupor-mundi':'stupormundi'};
   const installations=new WeakMap();
   const CSS='[data-rule-icons]{display:block!important;position:static!important;box-sizing:border-box!important;margin:0 0 22px!important;padding:16px!important;border:1px solid #668b95!important;border-radius:12px!important;background:#102d37!important;color:#eff6ed!important;text-align:left!important;font-family:inherit!important;max-width:100%!important;font-size:16px!important;line-height:1.5!important;color-scheme:dark!important;clear:both!important}[data-rule-icons] h3{position:static!important;margin:0 0 8px!important;color:#f7dda6!important;font-size:19px!important;line-height:1.4!important}[data-rule-icons] p{margin:0 0 12px!important;color:#d3e3df!important;font-size:14px!important;line-height:1.6!important}[data-rule-icons] dl{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))!important;gap:10px!important;margin:0!important;padding:0!important}[data-rule-icons] .ri-entry{display:grid!important;grid-template-columns:40px minmax(0,1fr)!important;column-gap:10px!important;align-items:start!important;border:1px solid #46646a!important;border-radius:8px!important;padding:10px!important;box-sizing:border-box!important;min-width:0!important;background:#183943!important;color:#f4f6eb!important;position:static!important;overflow-wrap:anywhere!important}[data-rule-icons] dt{display:contents!important}[data-rule-icons] .ri-symbol{grid-column:1!important;grid-row:1/3!important;display:flex!important;position:static!important;align-items:center!important;justify-content:center!important;width:36px!important;height:36px!important;min-width:36px!important;font-size:26px!important;font-style:normal!important;line-height:1!important;color:var(--ri-color,#f2d79f)!important;opacity:1!important}[data-rule-icons] .ri-name{grid-column:2!important;font-size:15px!important;font-weight:700!important;color:#fff8dc!important;line-height:1.4!important}[data-rule-icons] dd{grid-column:2!important;margin:4px 0 0!important;font-size:14px!important;color:#d8e7e4!important;line-height:1.5!important}[data-rule-icons] svg{position:static!important;width:32px!important;height:32px!important;min-height:32px!important;max-width:100%!important;overflow:visible!important;opacity:1!important}[data-rule-icons] .ri-cube{display:block!important;width:22px!important;height:22px!important;background:var(--ri-color,#d0a56a)!important;border:2px solid #f4edcf!important;border-radius:3px!important;box-shadow:inset -4px -4px 0 #0003!important}[data-rule-icons] .ri-diamond{display:block!important;width:21px!important;height:21px!important;background:var(--ri-color,#e0c55a)!important;border:2px solid #fff7db!important;border-radius:3px!important;transform:rotate(45deg)!important}[data-rule-icons] .ri-mc{font-family:mc-icons!important;font-size:28px!important;font-weight:normal!important;font-style:normal!important}';
   function idOf(game){return aliases[game]||game;}
@@ -1889,9 +1797,6 @@
     if(fixed)result.push(fixed.querySelector('.dialog-inner')||fixed);
     const title=doc.querySelector('#panel-title');
     if(title&&rulesTitle(title.textContent)){const content=doc.querySelector('#panel-content');if(content)result.push(content);}
-    if(idOf(game)==='arkham')for(const sheet of doc.querySelectorAll('#modal-root .sheet')){
-      const heading=sheet.querySelector('.sheet-head h2');if(heading&&rulesTitle(heading.textContent)){const content=sheet.querySelector('.sheet-body');if(content)result.push(content);}
-    }
     if(idOf(game)==='marvelchampions')for(const sheet of doc.querySelectorAll('.sheet[role="dialog"]')){
       const heading=sheet.querySelector('h3');if(heading&&rulesTitle(heading.textContent))result.push(sheet);
     }

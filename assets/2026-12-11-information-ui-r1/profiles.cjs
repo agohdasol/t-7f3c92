@@ -34,7 +34,7 @@ const profiles={
  northamericanrailways:{personal:{expr:'assetsHTML()'},public:{expr:'state.companies.map(companyHTML).join("")+incomeHTML()'},board:'#board',dock:'.dock'},
  // These four already have a purpose-built simultaneous desktop workspace.
  seti:{preserve:true},marcopolo:{preserve:true},nusfjord:{preserve:true},
- arkham:{preserve:true,native:true},marvelchampions:{preserve:true,native:true}
+ marvelchampions:{preserve:true,native:true}
 };
 for(const [id,p]of Object.entries(profiles)){p.id=id;if(p.session===undefined)p.session='local';}
 module.exports=profiles;

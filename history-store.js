@@ -1,8 +1,44 @@
 (function(root){'use strict';
 const KEYS=['solo-completed-games-v1','solo-history-cloud-journal-v1','solo-history-cloud-connection-v1','solo-progress-cloud-v1','solo-progress-backup-v1','solo-progress-backup-recovery-v1'];
 const RETENTION_MS=5*24*60*60*1000,LEASE_MS=3*60*1000;
+// The removed title shared both an archive and a sync journal with the
+// remaining games. Strip only its entries, without generating cloud deletes.
+const obsoleteKeys=new Set(['arkham-save-v1','arkham-decks-v1','arkham-setup-v2','arkham-ai-delay']);
+const retired=record=>record?.game==='arkham';
+function cleanShared(key,raw){
+ if(typeof raw!=='string'||!raw.includes('arkham'))return raw;
+ let value;
+ try{value=JSON.parse(raw);}catch{return raw;}
+ if(key===KEYS[4]||key===KEYS[5])return retired(value)?null:raw;
+ if(key===KEYS[0]&&value?.format===key&&Array.isArray(value.records)){
+  if(!value.records.some(retired))return raw;
+  value.records=value.records.filter(r=>!retired(r));
+ }else if(key===KEYS[3]&&value?.games?.arkham!==undefined){
+  delete value.games.arkham;
+ }else if(key===KEYS[1]&&value?.version===1){
+  const ids=new Set();
+  for(const [id,snapshot] of Object.entries(value.observed||{})){
+   try{if(retired(JSON.parse(snapshot)))ids.add(id);}catch{}
+  }
+  for(const field of ['pending','conflicts']){
+   for(const [id,item] of Object.entries(value[field]||{}))if(retired(item?.record))ids.add(id);
+  }
+  if(!ids.size)return raw;
+  for(const id of ids)for(const field of ['observed','pending','conflicts','versions'])delete value[field]?.[id];
+ }else return raw;
+ return JSON.stringify(value);
+}
+function cleanLocal(storage){
+ for(const k of obsoleteKeys)if(storage.getItem(k)!==null)storage.removeItem(k);
+ for(const k of KEYS){
+  const old=storage.getItem(k),next=cleanShared(k,old);
+  if(next===old)continue;
+  if(next===null)storage.removeItem(k);else storage.setItem(k,next);
+ }
+}
 function storageError(e){return /quota|exceeded|storage.*full/i.test(e?.name+' '+e?.message)?Error('기기의 저장 공간이 가득 차 저장을 마치지 못했습니다. 기존 저장은 보존했습니다. 저장 관리에서 현재 진행을 파일로 보관해 주세요.'):e;}
 function create({storage,indexedDB=root.indexedDB,notify=()=>{},database='board-table-history-v1',keys=[],expiringKeys=keys,gameIds={},now=()=>Date.now()}={}){
+ cleanLocal(storage);
  const games=new Set(keys),managed=new Set([...KEYS,...keys]),cache=new Map([...managed].map(k=>[k,storage.getItem(k)])),initial=new Map(cache),dirty=new Map(),versions=new Map(),recoveries=new Map();
  const expiring=new Set(expiringKeys.filter(k=>games.has(k))),activities=new Map(),activityKey=k=>'save-activity:'+k;
  const client=String(Date.now())+'-'+Math.random().toString(36).slice(2),metaKey=k=>'save-meta:'+k,receiptKey=k=>'save-legacy:'+k,recoveryKey=k=>'save-recovery:'+k;
@@ -12,6 +48,27 @@ function create({storage,indexedDB=root.indexedDB,notify=()=>{},database='board-
  function updateActivity(s,k,played,leased,updated){const r=s.get(activityKey(k));r.onsuccess=()=>{const a=r.result||{},leases=liveLeases(a);if(leased)leases[client]=now()+LEASE_MS;else delete leases[client];const next={lastPlayedAt:Math.max(Number(a.lastPlayedAt)||0,played?now():0)||now(),leases};s.put(next,activityKey(k));updated.set(k,next);};}
  function open(){return new Promise((resolve,reject)=>{const r=indexedDB.open(database,1);r.onupgradeneeded=()=>r.result.createObjectStore('records');r.onsuccess=()=>{const value=r.result;value.onversionchange=()=>{closed=true;value.close();lastError=Error('저장소가 다른 창에서 갱신되었습니다. 현재 진행을 파일로 보관한 뒤 새로고침해 주세요.');emit('error',lastError);};resolve(value);};r.onerror=()=>reject(r.error);r.onblocked=()=>reject(Error('다른 게임 창이 저장소를 사용 중입니다. 해당 창을 닫고 다시 시도해 주세요.'));});}
  function transaction(mode){try{return db.transaction('records',mode,mode==='readwrite'?{durability:'strict'}:undefined);}catch{return db.transaction('records',mode);}}
+ // Clean older recovery copies as well as the active record before caching.
+ function cleanDatabase(){return new Promise((resolve,reject)=>{
+  const tx=transaction('readwrite'),records=tx.objectStore('records'),keys=records.getAllKeys();
+  keys.onsuccess=()=>{
+   for(const id of keys.result){
+    if(typeof id!=='string')continue;
+    const key=id.slice(id.lastIndexOf(':')+1);
+    if(obsoleteKeys.has(key)&&(id===key||/^(?:save-(?:meta|activity|legacy|recovery)|legacy):/.test(id))){
+     records.delete(id);
+    }else if(KEYS.includes(key)&&(id===key||id.startsWith('legacy:'))){
+     const r=records.get(id);
+     r.onsuccess=()=>{
+      const value=cleanShared(key,r.result);
+      if(value===r.result)return;
+      if(value===null)records.delete(id);else records.put(value,id);
+     };
+    }
+   }
+  };
+  tx.oncomplete=resolve;tx.onabort=tx.onerror=()=>reject(tx.error);
+ });}
  function readAll(){return new Promise((resolve,reject)=>{const tx=transaction('readonly'),s=tx.objectStore('records'),values=new Map();for(const k of managed)for(const id of [k,...(games.has(k)?[metaKey(k),receiptKey(k),recoveryKey(k)]:[]),...(expiring.has(k)?[activityKey(k)]:[])]){const r=s.get(id);r.onsuccess=()=>values.set(id,r.result??null);}tx.oncomplete=()=>resolve(values);tx.onabort=tx.onerror=()=>reject(tx.error||Error('저장된 게임을 읽을 수 없습니다. 기존 저장은 보존했습니다.'));});}
  function cleanup(k,value){try{if(value!==null&&storage.getItem(k)===value)storage.removeItem(k);}catch{}}
  function commit(){if(!db||!dirty.size)return Promise.resolve();if(closed)return Promise.reject(lastError);const values=new Map(dirty),committed=new Map(),newRecoveries=new Map(),newActivities=new Map();return new Promise((resolve,reject)=>{
@@ -53,7 +110,7 @@ function create({storage,indexedDB=root.indexedDB,notify=()=>{},database='board-
  });}
  const ready=(async()=>{
   if(!indexedDB){loaded=true;emit('ready');return;}
-  db=await open();const persisted=await readAll(),cleanupAfter=[];
+  db=await open();await cleanDatabase();const persisted=await readAll(),cleanupAfter=[];
   for(const k of managed){const old=initial.get(k),saved=persisted.get(k),early=dirty.get(k);if(games.has(k)){
     const meta=persisted.get(metaKey(k))||{revision:0},receipt=persisted.get(receiptKey(k)),recovery=persisted.get(recoveryKey(k));versions.set(k,meta.revision||0);if(recovery)recoveries.set(k,recovery);
     if(meta.expired&&!early){cache.set(k,null);if(old!==null)cleanupAfter.push([k,old]);continue;}
@@ -88,6 +145,6 @@ function create({storage,indexedDB=root.indexedDB,notify=()=>{},database='board-
  };return api;
 }
 let shared=null;
-function get(storage){if(storage?.historyRecordStorage)return storage;if(!root.indexedDB)return storage;if(!shared){const catalog=Object.entries(root.GameHistory?.catalog||{}),expiringKeys=catalog.map(([,c])=>c[1]);shared=create({storage:root.localStorage,keys:[...expiringKeys,'arkham-decks-v1','mc-decks-v1','mc-records-v1','mc-campaign-logs'],expiringKeys,gameIds:Object.fromEntries(catalog.map(([id,c])=>[c[1],id])),notify:e=>{if(root.dispatchEvent&&root.CustomEvent){root.dispatchEvent(new root.CustomEvent('game-save-store-changed',{detail:e}));if(e.type==='ready')root.dispatchEvent(new root.CustomEvent('completed-games-changed'));if(e.type==='error')root.dispatchEvent(new root.CustomEvent('history-record-store-error',{detail:e}));}}});}return shared;}
+function get(storage){if(storage?.historyRecordStorage)return storage;if(!root.indexedDB){if(storage===root.localStorage&&!shared){cleanLocal(storage);shared=storage;}return storage;}if(!shared){const catalog=Object.entries(root.GameHistory?.catalog||{}),expiringKeys=catalog.map(([,c])=>c[1]);shared=create({storage:root.localStorage,keys:[...expiringKeys,'mc-decks-v1','mc-records-v1','mc-campaign-logs'],expiringKeys,gameIds:Object.fromEntries(catalog.map(([id,c])=>[c[1],id])),notify:e=>{if(root.dispatchEvent&&root.CustomEvent){root.dispatchEvent(new root.CustomEvent('game-save-store-changed',{detail:e}));if(e.type==='ready')root.dispatchEvent(new root.CustomEvent('completed-games-changed'));if(e.type==='error')root.dispatchEvent(new root.CustomEvent('history-record-store-error',{detail:e}));}}});}return shared;}
 const api={KEYS,RETENTION_MS,create,get,storageError};root.HistoryStore=api;if(typeof module==='object'&&module.exports)module.exports=api;
 })(typeof window==='undefined'?globalThis:window);

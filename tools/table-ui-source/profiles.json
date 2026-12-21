@@ -467,12 +467,6 @@
     "id": "nusfjord",
     "session": "local"
   },
-  "arkham": {
-    "preserve": true,
-    "native": true,
-    "id": "arkham",
-    "session": "local"
-  },
   "marvelchampions": {
     "preserve": true,
     "native": true,

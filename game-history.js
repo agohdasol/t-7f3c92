@@ -11,7 +11,6 @@
     worldorder:['월드 오더','worldorder-save-v1','WorldOrder'],greatlibrary:['대도서관','greatlibrary-save-v1','GreatLibraryEngine'],seti:['세티','seti-save-v1','SetiEngine'],mlem:['믈렘','mlem-solo-v1','Mlem'],shackleton:['섀클턴 베이스','shackleton-save-v1','Shackleton'],bloodhunt:['블러드 헌트','bloodhunt-save-v1','BloodHunt'],whitecastle:['백로성','whitecastle-save-v1','WhiteCastle'],kanban:['칸반 EV','kanban-save-v1','Kanban'],gaia:['가이아 프로젝트','gaia-save-v1','Gaia']
   };
   catalog.marvelchampions=['마블 챔피언스','mc-mobile-save-v1','MC'];
-  catalog.arkham=['아컴호러 카드게임','arkham-save-v1','Arkham'];
   catalog.barcelona=['바르셀로나','barcelona-save-v1','Barcelona'];
   catalog.distilled=['디스틸드','distilled-save-v1','DistilledEngine'];
   catalog.nippon=['니폰: 자이바츠','nippon-zaibatsu-save-v1','NipponEngine'];
