@@ -7,7 +7,7 @@
     "Original game settings handlers reachable via shared menu",
     "Common cloud continuation, game picker, records, and library actions",
     "Launcher remains fixed during game dialogs and scrolling",
-    "Arkham and Marvel Champions checked after entering a game",
+    "Marvel Champions checked after entering a game",
     "Existing SETI and Barrage v1 saves resume; storage bridge intact"
   ],
   "limitations": [
@@ -613,27 +613,6 @@
             {
               "key": "log",
               "label": "기록"
-            }
-          ],
-          "proxy": true
-        },
-        {
-          "id": "arkham",
-          "launcher": {
-            "x": 323,
-            "y": 4,
-            "width": 44,
-            "height": 44
-          },
-          "nativeLaunchers": 1,
-          "utilities": [
-            {
-              "key": "log",
-              "label": "기록"
-            },
-            {
-              "key": "menu",
-              "label": "게임 설정·저장"
             }
           ],
           "proxy": true
@@ -1571,27 +1550,6 @@
             {
               "key": "log",
               "label": "기록"
-            }
-          ],
-          "proxy": true
-        },
-        {
-          "id": "arkham",
-          "launcher": {
-            "x": 1388,
-            "y": 4,
-            "width": 44,
-            "height": 44
-          },
-          "nativeLaunchers": 1,
-          "utilities": [
-            {
-              "key": "log",
-              "label": "기록"
-            },
-            {
-              "key": "menu",
-              "label": "게임 설정·저장"
             }
           ],
           "proxy": true

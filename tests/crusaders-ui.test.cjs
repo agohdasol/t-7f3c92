@@ -12,7 +12,7 @@ try{for(const [width,height] of [[412,740],[360,740],[1440,900]]){
  await page.goto(process.env.AUDIT_URL||'http://127.0.0.1:'+server.address().port,{timeout:40000});
  const f=page.frameLocator('#game-frame');
  const click=k=>f.locator('button[data-do="'+k+'"]:visible').last().click();
- const open=async()=>{await page.locator('.enter-game[data-game=crusaders]').click();await f.locator('#app button:visible').first().waitFor()};
+ const open=async()=>{await page.evaluate(()=>SoloShelf.open('crusaders'));await f.locator('#app button:visible').first().waitFor()};
  const fit=async()=>{const bad=await f.locator('.game').evaluate(g=>{
    const boxes=[g,...g.querySelectorAll('nav,.slice,.action,.guide,.ranks')];return boxes.filter(el=>{const r=el.getBoundingClientRect();return r.right>innerWidth+1||r.left< -1||r.bottom>innerHeight+1||r.top< -1}).map(el=>el.className)
  });assert.deepEqual(bad,[])};

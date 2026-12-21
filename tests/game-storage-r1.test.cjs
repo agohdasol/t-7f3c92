@@ -13,3 +13,50 @@ test('rapid consecutive saves retain the last update and durable deletion never 
 test('storage without IndexedDB preserves the existing synchronous save behavior',async()=>{const local=native({[key]:payload(1)}),s=Store.create({storage:local,indexedDB:null,keys:[key]});await s.ready;s.setItem(key,payload(2));await s.flush();assert.equal(local.getItem(key),payload(2));});
 test('restoring an older local game cannot overwrite a newer Google save',async()=>{const C=require('../progress-sync.js'),endpoint='test-cloud',local=native({[key]:payload(3),[Store.KEYS[3]]:JSON.stringify({version:1,games:{rail:{endpoint,revision:7}}})}),db=idb(),storage=make(local,db);await storage.ready;let offered=null;const cloud={getConnection:()=>({endpoint}),getStatus:()=>({connected:true}),async requestProgress(r){offered=r.baseVersion;return{kind:'progress',version:1,status:'conflict',item:{game:'rail',revision:7,savedAt:new Date().toISOString(),device:'PC',summary:{name:'철도',detail:'최신 진행',finished:false}}};}};const api=C.create({storage,cloud,catalog:{rail:{key,format:key,name:'철도'}},stop(){},resume(){},uuid:()=> 'restore-attempt',notify(){}});await api.ready;await api.restored(key);assert.equal(api.list()[0].baseVersion,0);assert.equal(api.list()[0].dirty,true);await assert.rejects(api.save('rail'),/차단/);assert.equal(offered,0);});
 
+test('remove only retired title data from mixed saves, archives and the sync queue',async()=>{
+ const [archive,journal,connection,progress,backup,recovery]=Store.KEYS;
+ const gone={id:'old-game',game:'arkham'},keep={id:'still-here',game:'crusaders'};
+ const current='crusaders-save-v1',old='arkham-save-v1';
+ const baseline={
+  [archive]:JSON.stringify({format:archive,version:1,records:[gone,keep],deleted:['existing']}),
+  [journal]:JSON.stringify({version:1,observed:{a:JSON.stringify(gone),b:JSON.stringify(keep)},pending:{a:{record:gone},b:{record:keep}},conflicts:{c:{record:gone}},versions:{a:4,b:3,c:5}}),
+  [progress]:JSON.stringify({version:1,games:{arkham:{revision:1},crusaders:{revision:2}}}),
+  [backup]:JSON.stringify({game:'arkham',payload:'retired'}),
+  [recovery]:JSON.stringify({game:'crusaders',payload:'protected'}),
+  [old]:'campaign','arkham-decks-v1':'deck','arkham-setup-v2':'setup','arkham-ai-delay':'500',
+  [current]:'existing','mc-decks-v1':'other deck',[connection]:'connection'
+ };
+ for(const db of [null,idb()]){
+  const local=native(baseline);
+  if(db){
+   for(const [k,v] of Object.entries(baseline))db.data.set(k,v);
+   for(const prefix of ['save-meta:','save-activity:','save-recovery:','save-legacy:','legacy:123:tab:'])db.data.set(prefix+old,{value:'old'});
+   db.data.set('legacy:123:'+archive,baseline[archive]);
+   db.data.set('legacy:123:'+backup,baseline[backup]);
+   db.data.set('save-recovery:'+current,{value:'keep me'});
+   db.data.set('legacy:123:'+recovery,baseline[recovery]);
+  }
+  for(let i=0;i<2;i++){
+   const storage=make(local,db,[current,'mc-decks-v1']);await storage.ready;
+   for(const k of [old,'arkham-decks-v1','arkham-setup-v2','arkham-ai-delay',backup])assert.equal(storage.getItem(k),null);
+   for(const k of [current,'mc-decks-v1',connection,recovery])assert.equal(storage.getItem(k),baseline[k]);
+   assert.deepEqual(JSON.parse(storage.getItem(archive)),{format:archive,version:1,records:[keep],deleted:['existing']});
+   assert.deepEqual(JSON.parse(storage.getItem(journal)),{version:1,observed:{b:JSON.stringify(keep)},pending:{b:{record:keep}},conflicts:{},versions:{b:3}});
+   assert.deepEqual(JSON.parse(storage.getItem(progress)).games,{crusaders:{revision:2}});
+   if(db){
+    assert.ok([...db.data.keys()].every(k=>!k.includes('arkham')));
+    assert.equal(db.data.has('legacy:123:'+backup),false);
+    assert.deepEqual(JSON.parse(db.data.get('legacy:123:'+archive)).records,[keep]);
+    assert.equal(db.data.get('legacy:123:'+recovery),baseline[recovery]);
+    assert.equal(storage.recovery(current).value,'keep me');
+   }
+  }
+ }
+});
+test('retired title in a remote progress list does not block other games',async()=>{
+ const P=require('../progress-sync.js');
+ const items=['arkham','crusaders'].map(game=>({game,revision:2,savedAt:new Date().toISOString(),device:'test',summary:{name:game,detail:'',finished:false}}));
+ const cloud={getConnection:()=>({endpoint:'mock'}),getStatus:()=>({connected:true}),requestProgress:async()=>({version:1,kind:'progress',items})};
+ const sync=P.create({storage:native(),cloud,catalog:{crusaders:{key:'crusaders-save-v1',name:'크루세이더'}}});
+ assert.deepEqual((await sync.refresh()).map(x=>x.game),['crusaders']);
+});

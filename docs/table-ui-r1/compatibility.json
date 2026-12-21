@@ -1328,45 +1328,6 @@
     },
     "setupOpen": false
   },
-  "arkham": {
-    "saved": true,
-    "sameState": true,
-    "beforeState": true,
-    "afterState": true,
-    "oldErrors": [],
-    "errors": [],
-    "nav": {
-      "tabs": [
-        {
-          "kind": "personal",
-          "shown": true,
-          "mode": "native"
-        },
-        {
-          "kind": "public",
-          "shown": true,
-          "mode": "common"
-        },
-        {
-          "kind": "opponents",
-          "shown": true,
-          "mode": "common"
-        },
-        {
-          "kind": "records",
-          "shown": true,
-          "mode": "native"
-        },
-        {
-          "kind": "board",
-          "shown": true,
-          "mode": "native"
-        }
-      ],
-      "unchanged": true
-    },
-    "setupOpen": false
-  },
   "marvelchampions": {
     "saved": true,
     "sameState": true,
