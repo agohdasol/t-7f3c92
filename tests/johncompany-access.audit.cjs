@@ -99,7 +99,9 @@ await wait('#setup-dialog[open]');
          }
          const context=$('#jc-context');
          // The separate bill card includes full effect text and can use more than two lines.
-         if(!context.classList.contains('jc-law')&&rect(context).height>38)issues.push('맥락 2줄 초과 '+context.textContent);
+         const table=$('#jc-election');
+         if(!context.classList.contains('jc-law')&&rect(context).height-(table?rect(table).height+1:0)>38)issues.push('맥락 2줄 초과 '+context.textContent);
+         if(table&&(rect(table).height>83||rect(table).bottom>rect($('#choices')).top+1||table.scrollWidth>table.clientWidth+1||rect($('#choices')).height<42))issues.push('의장 선출표 크기 또는 선택지 겹침');
          const actual=window.JohnCompany.legalActions(s);
          const idx=actual.findIndex(a=>a.key===action.key);
          let extra=0;
@@ -114,7 +116,7 @@ await wait('#setup-dialog[open]');
          }
          const el=button()||all('#choices [data-action]').find(b=>actual[+b.dataset.action].title===action.title&&actual[+b.dataset.action].detail===action.detail);
          if(!el)issues.push('선택 없음 '+action.title);
-         extra+=(measure(el)?.cost||0)+Number(!['selectUnit','defenseSelect','voteSource'].includes(action.type));
+         extra+=(measure(el)?.cost||0)+Number(window.JohnCompanyApp.needsConfirm(s,action));
          if(cat)$('#choice-path [data-back]').click();
          for(const v of ['personal','public','board']){
            nav(v);
@@ -137,7 +139,7 @@ await wait('#setup-dialog[open]');
              ['player',0,'가문 금고'],['opponents',null,'권력 점수'],['choices',null,s.prompt.title.split(' · ')[0]],
              ['office','director','직책 금고'],['region','bombay','지배 상태'],['order',s.orders[0].id,'무역 거점 수익'],
              ['sea',0,'사령관'],['sea',0,'관구장 금고'],['sea',0,'시크 연맹'],['region','bombay','방어력'],['law','calico','독립 상회'],['policies',null,'총리 다이얼'],['policies',null,'대상'],['law',Object.keys(D.laws)[0],null],['card',s.display.find(Boolean),null],
-             ['records',null,'시나리오'],['playback',null,'빠른 확정'],['rules',null,'라운드와 단계'],['deal',null,'내가 받을 것']
+             ['records',null,'시나리오'],['playback',null,'모든 선택 확인하기'],['rules',null,'라운드와 단계'],['deal',null,'내가 받을 것']
            ]){
              app.showPanel(kind,arg);
              const text=content.textContent;

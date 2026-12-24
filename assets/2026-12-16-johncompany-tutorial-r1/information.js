@@ -230,13 +230,10 @@ function publicHtml(){
 function renderPublic(){$('markets').innerHTML=publicHtml();}
 function showPanel(kind,arg){clearTimeout(timer);let title='',body='';
 if(kind==='menu'){title='게임 메뉴';body='<div class="menu-grid"><button data-tutorial>튜토리얼</button><button data-new>새 게임</button><button data-panel="deal">협상</button><button data-panel="rules">규칙·자료</button><button data-panel="policies">정책·법</button><button data-panel="records">행동·주사위 기록</button><button data-panel="playback">진행·확정 설정</button><button data-export>파일로 저장</button><button data-import>파일 불러오기</button></div>';}
+if(kind==='choices'&&!lesson&&state.q[0]?.op==='chair'&&canPlay()){closeDialogs();$('jc-funds')?.scrollIntoView({block:'nearest'});return;}
 if(kind==='choices'){title='선택지 전체보기';body='<p>'+fragments(state.prompt?.title||'게임 종료')+'</p><div class="choice-list">'+(canPlay()?actions.map(actionButton).join(''):'<p>현재는 다른 가문의 선택 차례입니다.</p>')+'</div>';}
-if(kind==='confirm'){
- const a=actionText(pending);
- title='선택 미리보기';
- body='<h3>'+a.name+'</h3><p>'+a.info+'</p>'+facts([['가문 금고','£'+person(state.current).cash],['회사 자금','£'+state.balance]])+
-   '<p><button class="primary" data-confirm>확인</button> <button data-close>취소</button></p>';
-}
+if(kind==='confirm'){title='선택 확인';body=recap.confirmHtml();}
+if(kind==='recap'){title=arg.title;body=arg.html;}
 if(kind==='player'){const p=person(+arg);title=p.name;body=personalHtml(p,p.id===me().id&&local.privateVisible());}
 if(kind==='opponents'){
  title='가문 선택';
@@ -287,28 +284,19 @@ if(kind==='firm'){
  body=firmFacts(f)+'<h3>가문별 보유 주식</h3>'+facts(state.players.map(p=>[p.name,state.members.filter(m=>m.owner===p.id&&m.loc==='firm'&&m.firm===f.id).length+'주']))+
    '<p>'+facts([['전략',f.revealed?(D.presidencies[f.strategy]?.name||'현행 유지'):'비공개']])+'</p>'+matchingActions(a=>String(a.firm)===String(arg));
 }
-if(kind==='records'){
- title='진행 기록과 주사위';
- body=facts([['시나리오',scenarioName(D.scenarios[state.scenario])],['시드',state.seed]])+
-   state.log.slice().reverse().map(x=>{
-     const ai=x.text.startsWith('AI 선택 · '),actor=person(x.player)?.name;
-     const dice=x.text.match(/^(.+) · (\d(?: \/ \d)*) → (성공|실패|대실패)$/);
-     const line=dice?'<b>'+fragments(dice[1])+'</b> '+facts([['나온 눈',dice[2]],['판정',dice[3]]]):fragments(ai?x.text.slice('AI 선택 · '.length):guide.describeLog(x.text),ownedPieces);
-     return '<div class="jc-record"><small>'+facts([['라운드',x.turn],['단계',phaseName(x.phase)],actor&&[ai?'AI 선택': '관련 가문',actor]])+'</small>'+line+'</div>';
-   }).join('');
-}
-if(kind==='playback'){title='AI·선택 설정';body='<label>AI 진행 속도<select id="speed">'+[[0,'즉시'],[650,'보통'],[1600,'느리게']].map(([v,n])=>'<option value="'+v+'" '+(settings.speed===v?'selected':'')+'>'+n+'</option>').join('')+'</select></label><label><input id="quick" type="checkbox" '+(settings.quick?'checked':'')+'> 빠른 확정 (선택 미리보기 생략)</label><button data-pause>'+(settings.paused?'AI 자동 진행 재개':'AI 자동 진행 정지')+'</button><button data-step>AI 한 선택 진행</button>';}
+if(kind==='records'){title='진행 기록과 주사위';body=recap.records();}
+if(kind==='playback'){title='AI·선택 설정';body='<label>AI 진행 속도<select id="speed">'+[[0,'즉시'],[650,'보통'],[1600,'느리게']].map(([v,n])=>'<option value="'+v+'" '+(settings.speed===v?'selected':'')+'>'+n+'</option>').join('')+'</select></label><label><input id="confirm-all" type="checkbox" '+(settings.confirmAll?'checked':'')+'> 모든 선택 확인하기</label><button data-pause>'+(settings.paused?'AI 자동 진행 재개':'AI 자동 진행 정지')+'</button><button data-step>AI 한 선택 진행</button>';}
 if(kind==='result'){
  title=state.result.reason;
  body=(state.failed?'<h3>회사 파산 카드</h3><p>'+esc(D.failures[state.failureCard])+'</p>':'')+
    '<h3>최종 승점</h3><table class="result-table"><tr><th>가문</th><th>기본</th><th>권력 보상</th><th>회사 주식</th><th>기타</th><th>합계</th></tr>'+
    state.result.rows.map(r=>'<tr><td>'+esc(r.name)+'</td><td>'+r.base+'</td><td>'+r.powerAward+'</td><td>'+r.companyShares+'</td><td>'+(r.workshops+r.firms+r.penalty+r.solo)+'</td><td><b>'+r.score+'</b></td></tr>').join('')+'</table>'+
    '<h3>기타 점수 내역</h3>'+state.result.rows.map(r=>'<p><b>'+esc(r.name)+'</b> '+facts([['작업장',r.workshops+'점'],['상회',r.firms+'점'],['파산 감점',r.penalty+'점']])+'</p>').join('')+
-   '<p>동점은 창문 수, 총리 순서로 판정합니다.</p>';
+   '<p>동점은 창문 수, 총리 순서로 판정합니다.</p>'+recap.finale();
 }
 if(kind==='rules'){title='규칙·자료';body='<section><h3>가문과 회사</h3><p>가문 금고, 회사 자금, 직책 금고는 따로 관리합니다. 회사가 살아남아도 개인 승점으로 승부하며, 회사가 파산하면 회사 파산 카드의 감점이 적용됩니다. 최종 점수는 은퇴 보상·사치품·배우자, 권력 보상, 회사 주식, 상회와 회사 파산 카드로 계산합니다.</p></section><section><h3>라운드와 단계</h3><p>한 라운드는 여러 단계로 나뉩니다. ‘단계’는 현재 진행 중인 절차이고 ‘차례’는 지금 선택할 사람입니다. ‘내 직책’은 내 가문이 맡은 직책입니다.</p><p>사교 시즌 → 가문 → 상회(무역 독점 해제 후) → 고용 → 회사 운영 → 보너스 → 수익 → 인도 이벤트 → 의회 소집 → 유지 및 재정비 순서입니다. 첫 라운드에는 사교 시즌을 생략합니다.</p><p>주사위 중 가장 낮은 눈이 1~2면 성공, 3~4면 실패, 5~6이면 대실패입니다. 금고를 더 쓰거나 병력을 더 보내면 주사위 수가 늘어납니다.</p></section><section><h3>협상·계약 증서</h3><p>가문 금고의 돈, 사업체, 회사·상회 주식, 비공개 모략 카드, 계약 증서를 제안하고 상대의 수락을 받습니다. 의장 마커와 배우자는 양도할 수 없습니다. 장래 행동에 대한 일반 구두 약속은 강제하지 않으며, 계약 증서는 청구 후 보증인에게 돌아갑니다.</p></section><section><h3>포함 구성</h3><p>1710년·1758년·1813년·긴 버전, 일반 가문 3~6개, 사람·자체 AI 조합을 제공합니다. 왕실 자동 가문은 선택에 포함하지 않습니다. AI는 비공개 상대 카드나 앞으로 나올 주사위를 보지 않는 자체 판단 방식입니다.</p></section><section><h3>자료</h3><p><a href="https://wehrlegig.com/products/john-company-second-edition" target="_blank" rel="noopener">Wehrlegig 공식 게임·규칙서·인쇄 자료</a></p><p>한국어 용어는 히트 게임즈의 《존 컴퍼니 제2판》 규칙서와 왕실 핸드북 v1.1을 따릅니다. 지도와 카드 틀은 이 앱에서 새로 그렸습니다.</p></section>';}
 if(kind==='deal'){title='협상 제안';if(!canPlay())body='<p>내 선택 차례에 협상을 제안할 수 있습니다.</p>';else body='<form id="deal-form"><label>상대<select name="to" id="deal-to">'+state.players.filter(p=>p.id!==state.current).map(p=>'<option value="'+p.id+'">'+esc(p.name)+'</option>').join('')+'</select></label><div id="deal-contents"></div><p class="muted">비공개 카드는 내용을 공개하지 않고 양도합니다. AI는 제안받은 자금·물품의 가치를 비교해 수락 여부를 결정합니다.</p><button class="primary" type="submit">상대에게 제안</button></form>';}
-$('panel-title').textContent=title;$('panel-content').innerHTML=body;if(!$('panel').open)$('panel').showModal();if(kind==='deal'&&canPlay())renderDeal();}
+$('panel').classList.toggle('jc-review',kind==='recap');$('panel-title').textContent=title;$('panel-content').innerHTML=body;if(!$('panel').open)$('panel').showModal();$('panel-content').scrollTop=0;$('panel').scrollTop=0;if(kind==='deal'&&canPlay())renderDeal();}
 function matchingActions(test){const xs=canPlay()?actions.map((a,i)=>test(a)?actionButton(a,i):'').join(''):'';return xs?'<div class="choice-list">'+xs+'</div>':'<p class="muted">지금 이 대상으로 선택할 수 있는 행동은 없습니다.</p>';}
 function renderDeal(){
  const to=+$('deal-to').value,from=state.current;
