@@ -102,12 +102,14 @@ function renderMap(){
  const svg='<svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none"><defs><marker id="tip" orient="auto" markerWidth="4" markerHeight="4" refX="3" refY="2"><path d="M0 0L4 2L0 4Z" fill="#982e17"/></marker></defs><g stroke="#745f44" stroke-width=".46" stroke-dasharray="1.1 .6">'+D.edges.map(([u,v])=>route(pos[u],pos[v],[u,v].sort().join('-'))).join('')+'</g><g stroke="#982e17" stroke-width="1" marker-end="url(#tip)">'+arrow+'</g></svg>';
  const path='<div class="jc-path"><b>코끼리 '+(revolt?'반란':'침공')+' 임박</b><span>'+rg(ele.from).name+' → '+rg(ele.to).name+'</span><small>★ 수도　⚑ 종속</small></div>';
  $('jc-policy-board')?.remove();
+ if(t?.op==='chair')$('mainboard').insertAdjacentHTML('afterbegin',recap.allocationGuide());
  if(t?.op==='policyPick'){
    $('mainboard').insertAdjacentHTML('afterbegin','<details open id="jc-policy-board"><summary>정책 비교 <span>지도 보기</span></summary>'+policyGuide()+'</details>');
    $('mainboard').scrollTop=0;
  }
  $('map').innerHTML='<div class="jc-chart" style="width:'+(100*zoom)+'%;height:'+(100*zoom)+'%">'+svg+tiles+path+'</div>';
  $('armies').innerHTML=D.presidencies.map(d=>armyRow(d,me().id)).join('')+'<small>관구를 누르면 동맹 비용과 전력 확인　✓ 매수함</small>';
+ recap.paintMap();
  $('company-strip').innerHTML=facts([...companyFigures(),k&&[of(k)?.name+' 금고','£'+state.treasuries[k]]]);
 }
 let votes=0,voteTask=null;
@@ -122,7 +124,7 @@ function actionButton(a,index,n=1){if(Array.isArray(n))n=1;
  if(a.type==='failedPolicy')detail=impact(state,a.policy,me().id)+(a.extraWindow?' · 추가 창문세 £'+E.windows(state,me().id):'');
  if(n>1)title+=' (같은 조건 '+n+'명)';
  const text=actionText(a,title,detail);
- return '<button data-action="'+index+'"><b>'+text.name+'</b>'+(detail?'<small>'+text.info+'</small>':'')+'</button>';
+ return '<button data-action="'+index+'"><b>'+text.name+'</b>'+(detail?'<small>'+text.info+'</small>':'')+recap.balanceHint(a)+'</button>';
 }
 function voteChoices(){
  const t=state.q[0],limit=Math.max(0,...actions.map(a=>a.cashVotes||0)),price=E.hasLaw(state,'franchise')?2:1;
@@ -130,7 +132,7 @@ function voteChoices(){
  votes=Math.min(limit,votes);
  function send(yes){
    const i=actions.findIndex(a=>a.type==='castVote'&&a.support===yes&&a.cashVotes===votes);
-   return i<0?'<button disabled>'+(yes?'찬성':'반대')+'</button>':'<button data-action="'+i+'">'+esc(actions[i].title)+'</button>';
+   return i<0?'<button disabled>'+(yes?'찬성':'반대')+'</button>':'<button data-action="'+i+'">'+esc(actions[i].title)+recap.balanceHint(actions[i])+'</button>';
  }
  return '<div class="jc-votes"><button data-vote="-1" aria-label="현금 투표 한 표 줄이기" '+(!votes?'disabled':'')+'>−</button><strong>현금 '+votes+'표<br>£'+votes*price+'</strong><button data-vote="1" aria-label="현금 투표 한 표 늘리기" '+(votes>=limit?'disabled':'')+'>＋</button>'+send(true)+send(false)+'<button data-action="'+actions.findIndex(a=>a.type==='votePass')+'">넘기기</button></div>'+actions.map((a,i)=>a.type==='voteSource'?'<button data-action="'+i+'" aria-pressed="'+t.selected.includes(a.source)+'">'+(t.selected.includes(a.source)?'☑ ':'☐ ')+fragments(a.title.replace(/^✓ /,''))+'</button>':!['votePass','castVote'].includes(a.type)?actionButton(a,i):'').join('');
 }
@@ -147,9 +149,9 @@ function renderChoices(){
  ).join('');
  $('choice-path').innerHTML='';
  const box=$('choices');box.scrollTop=0;
+ if(recap.dock(t,box))return;
  if(local.locked){box.innerHTML='';return}
  if(state.result){box.innerHTML='<button data-panel="result">최종 점수 내역 보기</button><button data-new>새 게임</button>';return}
- if(!canPlay()&&!lesson){box.innerHTML='<p>다른 가문이 결정 중입니다.</p>';return}
  if(t.op==='voteRound'){box.innerHTML=voteChoices();return}
  const groups=new Map();
  actions.forEach((a,i)=>{
@@ -157,7 +159,7 @@ function renderChoices(){
    if(!groups.has(key))groups.set(key,{a,i,n:0});
    groups.get(key).n++;
  });
- const items=[...groups.values()],cat=a=>a.category||'일반 선택',cats=[...new Set(items.map(x=>cat(x.a)))];
+ const items=[...groups.values()].sort((x,y)=>Number(x.a.type==='done')-Number(y.a.type==='done')),cat=a=>a.category||'일반 선택',cats=[...new Set(items.map(x=>cat(x.a)))];
  if(group&&!cats.includes(group))group=null;
  const folded=!lesson&&items.length>6&&cats.length>1&&!group;
  if(group)$('choice-path').innerHTML='<button data-back>‹ 분류</button> '+esc(group);
